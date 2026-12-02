@@ -802,7 +802,25 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
   position: relative;
   z-index: 2;
 }
+/* BEST3カード内の説明文を読みやすくする */
+.result-card > p {
+  position: relative;
+  z-index: 3;
+  margin: 11px 0 0;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,.95);
+  border-radius: 10px;
+  background: rgba(255,255,255,.94);
+  color: #303840;
+  font-size: 14px;
+  line-height: 1.85;
+  font-weight: 400;
+}
 
+.result-card > p strong {
+  color: #202820;
+  font-weight: 700;
+}
 /* BEST1 GOLD */
 .result-card.rank-1 {
   background:
