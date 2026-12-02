@@ -1382,7 +1382,9 @@ function showResult(){
  const ranked=calculateScores().slice(0,3),list=$("result-list");list.replaceChildren();
  ranked.forEach((item,index)=>{
   const card=document.createElement("article");card.className="result-card rank-"+(index+1);card.style.animationDelay=(index*.12)+"s";
-  const rank=document.createElement("div");rank.className="rank";rank.textContent="BEST "+(index+1);
+  const rank=document.createElement("div");
+rank.className="rank";
+rank.textContent=["🥇 BEST 1","🥈 BEST 2","🥉 BEST 3"][index];
   const caption=document.createElement("div");caption.className="rank-caption";caption.textContent="あなたの強み";
    const title=document.createElement("h3");title.className="tool-name";title.textContent=item.name;
   const score=document.createElement("div");score.className="result-score";score.textContent="傾向スコア "+item.score+"点";
