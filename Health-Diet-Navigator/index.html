@@ -2712,34 +2712,126 @@ b {
   gap:10px;
 }
 .health-pr-card {
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:10px;
-  min-height:90px;
-  padding:14px 15px;
-  border:1px solid #E3E7E5;
-  border-radius:10px;
-  background:#fff;
-  color:#202426;
-  text-decoration:none;
-  font-size:14px;
-  font-weight:700;
-  line-height:1.65;
-  transition:border-color .2s ease, transform .2s ease;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+
+  min-height: 90px;
+  padding: 14px 15px;
+
+  border: 2px solid transparent;
+  border-radius: 16px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fff9d6 0%,
+      #f7c84b 12%,
+      #fffef0 22%,
+      #d9b4ff 35%,
+      #7cecff 48%,
+      #ffffff 58%,
+      #ff9ed8 70%,
+      #fff0a8 83%,
+      #b77b00 100%
+    ) padding-box,
+    linear-gradient(
+      120deg,
+      #fff8bd,
+      #d89aff,
+      #55eaff,
+      #ffffff,
+      #ff91d2,
+      #f5c34b
+    ) border-box;
+
+  box-shadow:
+    0 12px 24px rgba(40,35,75,.16),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -5px 9px rgba(90,65,120,.16);
+
+  color: #202426;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+  transition: transform .3s ease;
 }
+
+.health-pr-card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255,255,255,.95) 39%,
+    rgba(0,255,255,.24) 44%,
+    rgba(150,110,255,.25) 49%,
+    rgba(255,150,210,.25) 54%,
+    rgba(255,255,255,.90) 60%,
+    transparent 70%
+  );
+
+  transform: translateX(-35%) rotate(12deg);
+  transition: transform .8s ease;
+}
+
+.health-pr-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.72),
+    transparent 35%,
+    rgba(0,255,255,.08) 65%,
+    rgba(170,130,255,.10)
+  );
+}
+
+.health-pr-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .health-pr-card span {
-  color:#9A5B16;
-  font-size:12px;
-  font-weight:700;
+  color: #70451C;
+  font-size: 12px;
+  font-weight: 700;
 }
-.health-pr-card:hover {
-  border-color:#FF962D;
-  transform:translateY(-1px);
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .health-pr-card:hover::before {
+    transform: translateX(35%) rotate(12deg);
+  }
+
+  .health-pr-card:hover {
+    transform: translateY(-4px);
+  }
 }
+
 .health-pr-card:focus-visible {
-  outline:3px solid rgba(255,150,45,.45);
-  outline-offset:2px;
+  outline: 3px solid rgba(255,150,45,.65);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .health-pr-card {
+    transition: none;
+  }
 }
 @media(max-width:600px) {
   .health-pr-section { padding:16px 13px; }
