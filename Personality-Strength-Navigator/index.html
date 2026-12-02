@@ -742,51 +742,163 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
 }
 .result-subtitle span{display:block;white-space:nowrap}
 .result-list{display:grid;gap:16px}
-.result-card{
- position:relative;overflow:hidden;padding:29px;border:1px solid var(--line);
- border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(20,35,38,.05);
- animation:cardIn .45s ease both;
+
+/* =========================================
+   MyPinto BEST3 - Premium Metal Medal
+========================================= */
+
+.result-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 23px;
+  border: 2px solid rgba(255,255,255,.95);
+  transform: translateZ(0);
+  box-shadow:
+    0 22px 38px rgba(25,35,50,.22),
+    0 8px 14px rgba(25,35,50,.12),
+    inset 0 2px 3px rgba(255,255,255,.98),
+    inset 0 -5px 9px rgba(0,0,0,.16);
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.result-card.rank-1{
- padding:34px 31px;border:2px solid var(--gold);
- background:linear-gradient(145deg,#FFFFFF 0%,#FFF9E8 100%);
- box-shadow:0 12px 30px rgba(173,137,35,.11);
+
+/* 鏡面の反射光 */
+.result-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      rgba(255,255,255,.72) 17%,
+      rgba(255,255,255,.08) 27%,
+      transparent 38%,
+      transparent 62%,
+      rgba(255,255,255,.30) 75%,
+      transparent 88%
+    );
+  opacity: .9;
 }
-.result-card.rank-1::before,.result-card.rank-2::before,.result-card.rank-3::before{
- content:"";position:absolute;top:0;left:0;right:0;height:5px;
+
+/* 内側の金属フレーム */
+.result-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 17px;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.85),
+    inset 0 -2px 4px rgba(0,0,0,.12);
 }
-.result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)}
-.result-card.rank-2{
- border:1.5px solid var(--silver);background:linear-gradient(145deg,#FFFFFF 0%,#F3F5F7 100%);
+
+/* カード内の文字を前面に */
+.result-card > * {
+  position: relative;
+  z-index: 2;
 }
-.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)}
-.result-card.rank-3{
- border:1.5px solid var(--bronze);background:linear-gradient(145deg,#FFFFFF 0%,#FBF2EC 100%);
+
+/* BEST1 GOLD */
+.result-card.rank-1 {
+  background:
+    linear-gradient(
+      110deg,
+      #9b6a08 0%,
+      #f9df83 10%,
+      #fff9d9 19%,
+      #d9a927 30%,
+      #fff2ad 43%,
+      #b9810c 55%,
+      #ffe58b 69%,
+      #fffbe5 81%,
+      #b17a0b 100%
+    );
+  border-color: #ffe9a0;
+  box-shadow:
+    0 25px 42px rgba(151,104,8,.32),
+    0 9px 15px rgba(110,72,0,.20),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -7px 12px rgba(111,69,0,.38);
 }
-.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)}
-.rank{
- display:inline-flex;align-items:center;min-height:34px;margin-bottom:13px;padding:6px 15px;
- border-radius:5px;background:#F0F2F2;color:#30383B;font-size:13px;font-weight:900;letter-spacing:.035em;
+
+/* BEST2 SILVER */
+.result-card.rank-2 {
+  background:
+    linear-gradient(
+      110deg,
+      #65717e 0%,
+      #f1f4f7 11%,
+      #ffffff 20%,
+      #aab5c1 32%,
+      #f8fbff 45%,
+      #8794a2 57%,
+      #e9eef3 70%,
+      #ffffff 83%,
+      #788593 100%
+    );
+  border-color: #f8fbff;
+  box-shadow:
+    0 25px 42px rgba(75,91,108,.28),
+    0 9px 15px rgba(50,65,80,.18),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -7px 12px rgba(55,68,82,.35);
 }
-.rank-1 .rank{background:var(--gold);color:#fff;font-size:15px}
-.rank-2 .rank{background:var(--silver);color:#fff}
-.rank-3 .rank{background:var(--bronze);color:#fff}
-.rank-caption{margin:-5px 0 5px;font-size:13px;font-weight:800}
-.rank-1 .rank-caption{color:#96751B}
-.rank-2 .rank-caption{color:#687482}
-.rank-3 .rank-caption{color:#87502D}
-.result-card h3{
- margin:0 0 8px;color:#111;font-size:26px;font-weight:900;letter-spacing:-.035em;line-height:1.4;
+
+/* BEST3 BRONZE */
+.result-card.rank-3 {
+  background:
+    linear-gradient(
+      110deg,
+      #85451f 0%,
+      #f2c49c 11%,
+      #fff0df 20%,
+      #bd7748 32%,
+      #ffe0bd 45%,
+      #95502d 57%,
+      #e9b18a 70%,
+      #fff0df 83%,
+      #884522 100%
+    );
+  border-color: #ffe2c5;
+  box-shadow:
+    0 25px 42px rgba(125,66,35,.30),
+    0 9px 15px rgba(90,45,20,.18),
+    inset 0 3px 5px rgba(255,255,255,.95),
+    inset 0 -7px 12px rgba(90,42,17,.36);
 }
-.result-card.rank-1 h3{font-size:clamp(29px,5vw,38px)}
-.result-score{margin:7px 0 13px;color:#007F83;font-size:18px;font-weight:900}
-.result-card p{margin:8px 0 0;color:#555;font-size:13px;line-height:1.85}
-.score-track{height:7px;margin:10px 0 13px;border-radius:10px;background:#eee;overflow:hidden}
-.score-fill{height:100%;border-radius:10px;background:#008000}
-.rank-1 .score-fill{background:linear-gradient(90deg,#E7CF78,#B78B20)}
-.rank-2 .score-fill{background:linear-gradient(90deg,#D7DCE2,#8E9AA8)}
-.rank-3 .score-fill{background:linear-gradient(90deg,#D5A47E,#A96A3B)}
+
+/* 浮き上がる立体感 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .result-card {
+    transition:
+      transform .35s ease,
+      box-shadow .35s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-7px) scale(1.012);
+  }
+
+  .result-card.rank-1:hover {
+    box-shadow:
+      0 32px 52px rgba(151,104,8,.38),
+      0 12px 20px rgba(110,72,0,.22),
+      inset 0 3px 5px rgba(255,255,255,.98),
+      inset 0 -7px 12px rgba(111,69,0,.38);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-card {
+    transition: none;
+  }
+}
+
 .result-note{
  margin:22px 0;padding:15px 17px;border:1px solid #eee;border-radius:12px;background:#fafafa;
  color:#777;font-size:11px;line-height:1.8;
