@@ -653,31 +653,17 @@ a:focus-visible {
     drop-shadow(0 0 10px rgba(90, 255, 25, 0.15));
 }
 
-
 .result-subtitle {
   display: inline-block;
   margin-top: 16px;
-  padding: 10px 22px;
-
-  border: 2px solid #F28A24;
-  border-radius: 14px;
-
-  background: linear-gradient(
-    145deg,
-    #FFF8E9 0%,
-    #FFE5BD 55%,
-    #FFD69A 100%
-  );
-
-  color: #8A430B;
+  padding: 8px 18px;
+  border: 1px solid #A7EDED;
+  border-radius: 5px;
+  background: var(--brand-cyan-soft);
+  color: #1A5557;
   font-size: 14px;
   font-weight: 800;
   line-height: 1.6;
-
-  box-shadow:
-    0 5px 0 #D97819,
-    0 8px 15px rgba(180, 100, 20, .20),
-    inset 0 2px 4px rgba(255,255,255,.95);
 }
 
 .result-subtitle span {
@@ -1239,8 +1225,7 @@ footer {
 .footer-description {
   margin-top: 5px;
   color: #7A8588;
-  font-size: 11px;
-  letter-spacing: -.02em;
+  font-size: 12px;
 }
 
 .footer-links {
@@ -1448,9 +1433,6 @@ footer {
 .seo-content { background:#fff; }
 .seo-inner { max-width:980px; margin:0 auto; padding:66px 24px; }
 .seo-content h2 { margin:0 0 18px; color:#141b18; font-size:clamp(23px,3vw,30px); line-height:1.5; letter-spacing:-.025em; }
-  .seo-content .public-health-title {
-  font-size: clamp(21px, 2.6vw, 27px);
-}
 .seo-content h3 { margin:27px 0 9px; color:#1c2921; font-size:18px; }
 .seo-content p { margin:0 0 14px; color:#4f5d54; font-size:15px; line-height:1.95; }
 .seo-lead { max-width:820px; margin:0 auto 34px !important; text-align:center; }
@@ -1462,12 +1444,6 @@ footer {
 .seo-table-wrap { margin:22px 0 30px; overflow-x:auto; border:1px solid #e4ebe3; border-radius:12px; }
 .seo-table { width:100%; min-width:620px; border-collapse:collapse; background:#fff; font-size:14px; }
 .seo-table th,.seo-table td { padding:14px 16px; border-bottom:1px solid #edf1ec; text-align:left; vertical-align:top; }
-  .seo-table th:first-child,
-.seo-table td:first-child {
-  width: 18%;
-  min-width: 110px;
-  white-space: nowrap;
-}
 .seo-table th { background:#f4fbf0; color:#263b2a; font-weight:800; }
 .seo-table tr:last-child td { border-bottom:0; }
 .seo-list { margin:12px 0 22px; padding-left:1.35em; color:#4f5d54; line-height:1.95; }
@@ -2726,124 +2702,34 @@ b {
   gap:10px;
 }
 .health-pr-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 10px;
-
-  min-height: 90px;
-  padding: 14px 15px;
-
-  border: 2px solid transparent;
-  border-radius: 16px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #fff9d6 0%,
-      #f7c84b 12%,
-      #fffef0 22%,
-      #d9b4ff 35%,
-      #7cecff 48%,
-      #ffffff 58%,
-      #ff9ed8 70%,
-      #fff0a8 83%,
-      #b77b00 100%
-    ) padding-box,
-    linear-gradient(
-      120deg,
-      #fff8bd,
-      #d89aff,
-      #55eaff,
-      #ffffff,
-      #ff91d2,
-      #f5c34b
-    ) border-box;
-
-  box-shadow:
-    0 12px 24px rgba(40,35,75,.16),
-    inset 0 3px 5px rgba(255,255,255,.98),
-    inset 0 -5px 9px rgba(90,65,120,.16);
-
-  color: #17201D;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.65;
-  transition: transform .3s ease;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:10px;
+  min-height:90px;
+  padding:14px 15px;
+  border:1px solid #E3E7E5;
+  border-radius:10px;
+  background:#fff;
+  color:#202426;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.65;
+  transition:border-color .2s ease, transform .2s ease;
 }
-
-.health-pr-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  background: linear-gradient(
-    115deg,
-    transparent 42%,
-    rgba(255,255,255,.22) 49%,
-    rgba(0,255,255,.08) 53%,
-    rgba(255,150,210,.08) 57%,
-    transparent 65%
-  );
-
-  transform: translateX(-35%);
-  transition: transform .8s ease;
-}
-
-.health-pr-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  border-radius: inherit;
-
-  background: linear-gradient(
-    145deg,
-    rgba(255,255,255,.16),
-    transparent 30%,
-    rgba(0,255,255,.025) 70%,
-    rgba(170,130,255,.035)
-  );
-}
-
-.health-pr-card > * {
-  position: relative;
-  z-index: 1;
-}
-
 .health-pr-card span {
-  color: #57320F;
-  font-size: 12px;
-  font-weight: 700;
+  color:#9A5B16;
+  font-size:12px;
+  font-weight:700;
 }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .health-pr-card:hover::before {
-    transform: translateX(35%) rotate(12deg);
-  }
-
-  .health-pr-card:hover {
-    transform: translateY(-4px);
-  }
+.health-pr-card:hover {
+  border-color:#FF962D;
+  transform:translateY(-1px);
 }
-
 .health-pr-card:focus-visible {
-  outline: 3px solid rgba(255,150,45,.65);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .health-pr-card {
-    transition: none;
-  }
+  outline:3px solid rgba(255,150,45,.45);
+  outline-offset:2px;
 }
 @media(max-width:600px) {
   .health-pr-section { padding:16px 13px; }
@@ -2924,15 +2810,12 @@ b {
     無料で診断をはじめる
   </button>
 
-  <div class="sub-text">診断時間 約3分｜無料｜登録不要</div>
+  <div class="sub-text">目安 約3分｜無料｜登録不要</div>
 </section>
 
 <section class="container">
 
-  <h2 class="section-title">
-  3ステップで自分に合う<br>
-  健康習慣が見つかる
-</h2>
+  <h2 class="section-title">3ステップで自分に合う健康習慣が見つかる</h2>
 
   <p class="section-description">
     専門知識は必要ありません。普段の生活や希望に答えるだけで、取り入れやすい健康習慣の方向性を整理できます。
@@ -2963,10 +2846,7 @@ b {
 
 <section class="category-section">
   <div class="container">
-    <h2 class="section-title">
-  健康習慣を考える<br>
-  5つの視点
-</h2>
+    <h2 class="section-title">健康習慣を考える5つの視点</h2>
     <div class="categories">
       <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 12h32v26H8zM8 20h32M16 8v8M32 8v8"/><path d="M16 28h6M27 28h6M16 34h6" class="icon-accent"/></svg></div><h3>食事バランス</h3></div>
       <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 7v17l12 8" class="icon-accent"/></svg></div><h3>日常の活動</h3></div>
@@ -2983,10 +2863,7 @@ b {
     <h2 id="health-guide-title">健康づくりは、自分の生活に合う小さな一歩から</h2>
     <p class="seo-lead">健康やダイエットの取り組み方は、生活時間、食事環境、体力、好み、続けやすさによって異なります。短期間で大きく変えようとするより、食事・身体活動・睡眠や休養を振り返り、無理なく続けられる行動を見つけることが大切です。MyPintoの診断では、日々の生活や希望に関する12問から、あなたが取り入れやすい健康習慣の方向性をBEST3で整理します。</p>
 
-<h2 class="section-title">
-  健康習慣を考えるときの<br>
-  4つのポイント
-</h2>
+    <h2>健康習慣を考えるときの4つのポイント</h2>
     <div class="seo-grid">
       <article class="seo-card"><h3>1. 食事は全体のバランスで考える</h3><p>主食・主菜・副菜などの組み合わせや、食事のリズムを振り返ります。特定の食品だけに頼ったり、極端に制限したりせず、普段の食事全体を見直す視点が基本です。</p></article>
       <article class="seo-card"><h3>2. 今より少し多く体を動かす</h3><p>運動時間をまとめて確保できなくても、歩く、階段を使う、座りっぱなしを避けるなど、日常の活動機会を見つけられます。体力や体調に合わせて、可能なことから始めます。</p></article>
@@ -2994,66 +2871,21 @@ b {
       <article class="seo-card"><h3>4. 睡眠・生活リズムも振り返る</h3><p>睡眠時間の必要量には個人差があります。起床・就寝のリズム、日中の過ごし方、寝室環境などを見直し、自分にとって休まった感覚があるかも確認します。</p></article>
     </div>
 
-    <h2 class="public-health-title">公的な健康情報を参考にする</h2>
-    <p>この診断は、医療上の診断や個別の栄養・運動指導ではありません。健康づくりの一般的な方向性を考えるため、厚生労働省・農林水産省・消費者庁・食品安全委員会・医薬基盤・健康・栄養研究所などが公開している公的情報を参考にしています。</p>
+    <h2>公的な健康情報を参考にする</h2>
+    <p>この診断は、医療上の診断や個別の栄養・運動指導ではありません。健康づくりの一般的な方向性を考えるため、厚生労働省や農林水産省が公開している情報を参考にしています。</p>
     <div class="seo-table-wrap">
-      
-<table class="seo-table">
-  <thead>
-    <tr>
-      <th>テーマ</th>
-      <th>参考にした公的情報</th>
-      <th>確認できる内容</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>食事バランス</td>
-      <td><a href="https://www.maff.go.jp/j/balance_guide/" target="_blank" rel="noopener noreferrer">農林水産省「食事バランスガイド」</a></td>
-      <td>主食・副菜・主菜・乳製品・果物の組み合わせ</td>
-    </tr>
-    <tr>
-      <td>食育・食生活</td>
-      <td><a href="https://www.maff.go.jp/j/syokuiku/minna_navi/about/chart.html" target="_blank" rel="noopener noreferrer">農林水産省「食育・食生活情報」</a></td>
-      <td>日々の食事や食生活を見直すための情報</td>
-    </tr>
-    <tr>
-      <td>栄養成分表示</td>
-      <td><a href="https://www.caa.go.jp/policies/policy/food_labeling/nutrient_declearation/consumers" target="_blank" rel="noopener noreferrer">消費者庁「栄養成分表示の活用」</a></td>
-      <td>エネルギー・たんぱく質・脂質・炭水化物・食塩相当量など</td>
-    </tr>
-    <tr>
-      <td>身体活動</td>
-      <td><a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-002" target="_blank" rel="noopener noreferrer">厚生労働省「身体活動・運動ガイド2023」</a></td>
-      <td>活動量・座位行動・筋力トレーニングなど</td>
-    </tr>
-    <tr>
-      <td>睡眠・休養</td>
-      <td><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/suimin/index.html" target="_blank" rel="noopener noreferrer">厚生労働省「健康づくりのための睡眠ガイド2023」</a></td>
-      <td>睡眠時間・生活習慣・睡眠環境の見直し</td>
-    </tr>
-    <tr>
-      <td>健康食品</td>
-      <td><a href="https://www.caa.go.jp/policies/policy/consumer_safety/food_safety/food_safety_portal/health_food/" target="_blank" rel="noopener noreferrer">消費者庁「健康食品（一般の方向け）」</a></td>
-      <td>健康食品の利用方法や摂取時の注意点</td>
-    </tr>
-    <tr>
-      <td>食品の安全性</td>
-      <td><a href="https://www.fsc.go.jp/osirase/kenkosyokuhin.html" target="_blank" rel="noopener noreferrer">食品安全委員会「健康食品に関する情報」</a></td>
-      <td>サプリメントや健康食品の過剰摂取・健康被害への注意</td>
-    </tr>
-    <tr>
-      <td>科学的根拠</td>
-      <td><a href="https://hfnet.nibn.go.jp/general-public/" target="_blank" rel="noopener noreferrer">医薬基盤・健康・栄養研究所「健康食品の安全性・有効性情報」</a></td>
-      <td>健康食品の安全性・有効性や情報の見極め方</td>
-    </tr>
-  </tbody>
-</table>
-
+      <table class="seo-table">
+        <thead><tr><th>テーマ</th><th>参考にした公的情報</th><th>確認できる内容</th></tr></thead>
+        <tbody>
+          <tr><td>食事</td><td><a href="https://www.maff.go.jp/j/balance_guide/" target="_blank" rel="noopener noreferrer">農林水産省「食事バランスガイド」</a></td><td>主食・副菜・主菜・乳製品・果物の組み合わせなど</td></tr>
+          <tr><td>身体活動</td><td><a href="https://kennet.mhlw.go.jp/information/information/exercise/s-00-002" target="_blank" rel="noopener noreferrer">厚生労働省 e-ヘルスネット「身体活動・運動ガイド2023 成人版」</a></td><td>個人差に応じた活動量、座位行動、筋力トレーニングなど</td></tr>
+          <tr><td>睡眠・休養</td><td><a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/suimin/index.html" target="_blank" rel="noopener noreferrer">厚生労働省「健康づくりのための睡眠ガイド2023」</a></td><td>睡眠時間の個人差、生活習慣や睡眠環境の見直しなど</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <h2>MyPintoの健康・ダイエット診断は何を基準にBEST3を選ぶ？</h2>
-    <p>食事バランス、食事の準備やリズム、日常の身体活動、運動の好み、筋力づくり、睡眠・休養、習慣化の工夫などを質問で整理します。各回答を設定済みのタグと重みで数値化し、各アプローチに設定した特徴との一致度を同じ計算ルールで比較します。BEST3には、回答との一致が見られた理由と、取り組む際の確認点を表示します。</p>
+    <p>食事バランス、食事の準備やリズム、日常の身体活動、運動の好み、筋力づくり、睡眠・休養、習慣化の工夫などを質問で整理します。12問を同じ重みで集計します。最初と最後の優先回答を合わせて45%、その間の10問で把握する食事・身体活動・筋力・睡眠と休養・習慣化の傾向を55%として照合します。候補ごとの個別加点は行わず、すべての健康習慣を同じ計算ルールで比較してBEST3を選びます。</p>
     <ul class="seo-list">
       <li>食事の組み立てや準備をどのように整えたいか</li>
       <li>日常の活動量や好みに合う運動の方向性</li>
@@ -3074,7 +2906,7 @@ b {
     <div class="seo-disclosure"><strong>広告・PRについて</strong><br>本ページにはアフィリエイト広告を含みます。広告サービスは診断結果や相性スコアとは独立したPR枠で紹介します。広告掲載の有無や報酬額はBEST3の順位に影響しません。</div>
     <div class="seo-cta">
       <button type="button" class="button" onclick="startDiagnosis()"><span data-question-count></span>問の無料健康習慣診断をはじめる</button>
-      <p><span>診断時間 約3分・無料・登録不要。</span><span>自分に合う取り組み方を確認できます。</span></p>
+      <p><span>目安 約3分・無料・登録不要。</span><span>自分に合う取り組み方を確認できます。</span></p>
     </div>
   </div>
 </section>
@@ -3432,7 +3264,7 @@ const diagnosisConfig = {
       {label:"野菜・主菜・主食の組み合わせに偏りがある",scores:{foodBalance:10,mealPlanning:5}},
       {label:"外食や買って食べることが多い",scores:{mealPlanning:8,foodBalance:6,timeFlex:5}},
       {label:"間食や食べる量の調整が難しい",scores:{mindfulEating:10,habitSupport:5}},
-      {label:"比較的バランスよく食べられている",scores:{foodBalance:4,integrated:7}}
+      {label:"比較的バランスよく食べられている",scores:{foodBalance:4}}
     ]},
     {id:"q03", question:"食生活を整えるとき、取り組みやすそうなのは？", answers:[
       {label:"主食・主菜・副菜を意識して組み合わせる",scores:{foodBalance:10}},
@@ -3443,10 +3275,10 @@ const diagnosisConfig = {
     ]},
     {id:"q04", question:"日中の身体活動は、どのような状態に近いですか？", answers:[
       {label:"座っている時間が長く、歩く機会が少ない",scores:{dailyMovement:10,lowImpact:5}},
-      {label:"通勤・家事などで少しは動いている",scores:{dailyMovement:7,integrated:4}},
+      {label:"通勤・家事などで少しは動いている",scores:{dailyMovement:7}},
       {label:"歩くことはあるが、運動の時間はあまりない",scores:{dailyMovement:8,cardio:5,timeFlex:5}},
-      {label:"週に何度か運動している",scores:{strength:5,cardio:7,integrated:5}},
-      {label:"仕事や日常生活でよく体を動かしている",scores:{recovery:5,integrated:6}}
+      {label:"週に何度か運動している",scores:{strength:5,cardio:7}},
+      {label:"仕事や日常生活でよく体を動かしている",scores:{recovery:5}}
     ]},
     {id:"q05", question:"体を動かすなら、どの方法が自分に合いそうですか？", answers:[
       {label:"散歩やウォーキング",scores:{dailyMovement:10,cardio:7,lowImpact:8}},
@@ -3468,14 +3300,14 @@ const diagnosisConfig = {
       {label:"最初に頑張りすぎて疲れてしまう",scores:{habitSupport:10,recovery:7}},
       {label:"変化が感じられず、やる気が続かない",scores:{groupMotivation:6,habitSupport:9}},
       {label:"一人だと忘れたり、後回しにしたりする",scores:{groupMotivation:10,habitSupport:7}},
-      {label:"何から始めればよいかわからない",scores:{habitSupport:10,integrated:5}},
-      {label:"今のところ大きな困りごとはない",scores:{integrated:7,habitSupport:4}}
+      {label:"何から始めればよいかわからない",scores:{habitSupport:10}},
+      {label:"今のところ大きな困りごとはない",scores:{habitSupport:4}}
     ]},
     {id:"q08", question:"睡眠や休養について、近いものは？", answers:[
       {label:"寝る時間・起きる時間が日によって違う",scores:{sleepRhythm:10,recovery:6}},
       {label:"睡眠時間を確保しにくい",scores:{sleepRhythm:9,recovery:10}},
       {label:"寝ても休まった感じが少ない",scores:{recovery:10,sleepRhythm:8}},
-      {label:"おおむね一定のリズムで休めている",scores:{sleepRhythm:4,integrated:7}},
+      {label:"おおむね一定のリズムで休めている",scores:{sleepRhythm:4}},
       {label:"特に意識していない",scores:{sleepRhythm:6,habitSupport:5}}
     ]},
     {id:"q09", question:"取り組みを続けるうえで、どんなサポートがあるとよさそう？", answers:[
@@ -3509,10 +3341,12 @@ const diagnosisConfig = {
     ]}
   ],
   scoring: {
-    questionWeights:[1.45,1.15,1.2,1.1,1.15,0.95,1.2,1.05,0.9,1.0,1.0,1.25],
+    /* 12問は同じ重み。質問ごとの恣意的な加点をなくす */
+    questionWeights:[1,1,1,1,1,1,1,1,1,1,1,1],
+    /* タグの重要度も同一。候補ごとの個別ブーストは行わない */
     tagImportance:{
-      foodBalance:1.2,mealPlanning:1.05,mindfulEating:0.9,dailyMovement:1.2,cardio:0.95,strength:1.1,
-      lowImpact:0.95,sleepRhythm:1.15,recovery:1.0,habitSupport:1.2,timeFlex:0.9,groupMotivation:0.75,integrated:1.0
+      foodBalance:1,mealPlanning:1,mindfulEating:1,dailyMovement:1,cardio:1,strength:1,
+      lowImpact:1,sleepRhythm:1,recovery:1,habitSupport:1,timeFlex:1,groupMotivation:1,integrated:1
     },
     tagLabels:{
       foodBalance:"食事バランス",mealPlanning:"食事の準備・リズム",mindfulEating:"食べ方の振り返り",
@@ -3520,23 +3354,19 @@ const diagnosisConfig = {
       lowImpact:"負担を抑えた活動",sleepRhythm:"睡眠・生活リズム",recovery:"休養",
       habitSupport:"習慣化の工夫",timeFlex:"時間の柔軟さ",groupMotivation:"周囲のサポート",integrated:"総合的な取り組み"
     },
-    intentTags:["foodBalance","mealPlanning","mindfulEating","dailyMovement","cardio","strength","sleepRhythm","recovery","integrated"],
-    directIntentTags:["foodBalance","dailyMovement","strength","sleepRhythm","integrated"],
-    intentFitWeight:0.78,
-    contextFitWeight:0.22,
-    boostClamp:{min:0,max:25},
+    /* 目的・状況タグをすべて同じ土俵で評価し、5領域を均等に集計 */
+    intentTags:["foodBalance","mealPlanning","mindfulEating","dailyMovement","cardio","strength","lowImpact","sleepRhythm","recovery","habitSupport","timeFlex","groupMotivation","integrated"],
+    dimensionGroups:{
+      nutrition:["foodBalance","mealPlanning","mindfulEating"],
+      dailyActivity:["dailyMovement","cardio","lowImpact"],
+      strength:["strength"],
+      rest:["sleepRhythm","recovery"],
+      habit:["habitSupport","timeFlex","groupMotivation"],
+      holistic:["integrated"]
+    },
     fitBounds:{min:0,max:100},
     missingAnswerPolicy:"zero-included-in-denominator",
-    tieBreakOrder:["priorityMatch-desc","fit-desc","directIntentScore-desc","sourceOrder-asc"],
-    specialistRules:[
-      {id:"meal-balance-priority",candidateIds:["meal-balance"],conditions:[{tag:"foodBalance",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"foodBalance",multiplier:18}]},
-      {id:"meal-routine-priority",candidateIds:["meal-routine"],conditions:[{tag:"mealPlanning",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"mealPlanning",multiplier:16}]},
-      {id:"daily-activity-priority",candidateIds:["daily-activity"],conditions:[{tag:"dailyMovement",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"dailyMovement",multiplier:18}]},
-      {id:"strength-priority",candidateIds:["strength-basics"],conditions:[{tag:"strength",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"strength",multiplier:24}]},
-      {id:"sleep-priority",candidateIds:["sleep-rhythm"],conditions:[{tag:"sleepRhythm",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"sleepRhythm",multiplier:18}]},
-      {id:"habit-priority",candidateIds:["habit-design"],conditions:[{tag:"habitSupport",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"habitSupport",multiplier:12}]},
-      {id:"integrated-priority",candidateIds:["integrated-balance"],conditions:[{tag:"integrated",operator:"gt",value:0}],effects:[{type:"tagMultiplier",tag:"integrated",multiplier:18}]}
-    ]
+    tieBreakOrder:["fit-desc","directIntentScore-desc","sourceOrder-asc"],
   },
   candidates:[
     {id:"meal-balance",name:"食事バランスを整える",description:"主食・主菜・副菜などの組み合わせを意識し、普段の食事を少しずつ整えるアプローチです。極端な制限ではなく、日々の食事全体を振り返ることから始めます。",url:"https://www.maff.go.jp/j/balance_guide/",tags:{foodBalance:10,mealPlanning:8,mindfulEating:7,dailyMovement:2,sleepRhythm:3,habitSupport:7,timeFlex:7,integrated:5}},
@@ -3544,7 +3374,7 @@ const diagnosisConfig = {
     {id:"daily-activity",name:"日常の活動量を少しずつ増やす",description:"通勤・買い物・家事・散歩など、日常生活の中で体を動かす機会を増やすアプローチです。今より少し多く動くことから、自分の体力や生活に合わせて始めます。",url:"https://kennet.mhlw.go.jp/information/information/exercise/s-00-002",tags:{foodBalance:2,mealPlanning:2,dailyMovement:10,cardio:8,strength:3,lowImpact:9,sleepRhythm:4,recovery:4,habitSupport:8,timeFlex:10,groupMotivation:4,integrated:6}},
     {id:"strength-basics",name:"筋力・体力づくりを取り入れる",description:"自重運動や無理のない筋力トレーニングなどを、体調と経験に合わせて取り入れるアプローチです。負荷や回数を急に増やさず、休養も含めて計画します。",url:"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/undou/",tags:{dailyMovement:6,cardio:4,strength:10,lowImpact:6,recovery:8,habitSupport:7,timeFlex:6,groupMotivation:5,integrated:6}},
     {id:"sleep-rhythm",name:"睡眠・休養と生活リズムを整える",description:"起床・就寝のリズムや日中の過ごし方、休息の取り方を振り返るアプローチです。必要な睡眠時間には個人差があるため、自分の休養感や日中の状態も手がかりにします。",url:"https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/suimin/index.html",tags:{foodBalance:3,mealPlanning:4,dailyMovement:4,strength:2,lowImpact:4,sleepRhythm:10,recovery:10,habitSupport:8,timeFlex:7,integrated:7}},
-    {id:"habit-design",name:"小さく始めて習慣化する",description:"最初から多くを変えず、続けやすい小さな行動を決め、記録や予定、周囲のサポートを使って定着を目指すアプローチです。できた日を積み重ね、状況に応じて調整します。",url:"https://kennet.mhlw.go.jp/",tags:{foodBalance:5,mealPlanning:6,mindfulEating:6,dailyMovement:6,cardio:5,strength:5,lowImpact:8,sleepRhythm:6,recovery:7,habitSupport:10,timeFlex:10,groupMotivation:8,integrated:8}},
+    {id:"habit-design",name:"小さく始めて習慣化する",description:"最初から多くを変えず、続けやすい小さな行動を決め、記録や予定、周囲のサポートを使って定着を目指すアプローチです。できた日を積み重ね、状況に応じて調整します。",url:"https://kennet.mhlw.go.jp/",tags:{foodBalance:3,mealPlanning:4,mindfulEating:4,dailyMovement:4,cardio:3,strength:3,lowImpact:5,sleepRhythm:4,recovery:4,habitSupport:10,timeFlex:10,groupMotivation:8,integrated:5}},
     {id:"integrated-balance",name:"食事・活動・休養を組み合わせる",description:"食事、身体活動、睡眠・休養を一つだけに偏らず見直すアプローチです。生活全体を振り返り、優先度の高いところから少しずつ組み合わせていきます。",url:"https://kennet.mhlw.go.jp/",tags:{foodBalance:6,mealPlanning:5,mindfulEating:4,dailyMovement:6,cardio:5,strength:5,lowImpact:5,sleepRhythm:6,recovery:6,habitSupport:6,timeFlex:6,groupMotivation:4,integrated:10}}
   ],
   result:{
@@ -3567,7 +3397,6 @@ const questionWeights = diagnosisConfig.scoring.questionWeights;
 const tagImportance = diagnosisConfig.scoring.tagImportance;
 const tagLabels = diagnosisConfig.scoring.tagLabels;
 const intentTags = new Set(diagnosisConfig.scoring.intentTags);
-const directIntentTags = diagnosisConfig.scoring.directIntentTags;
 const bestCount = diagnosisConfig.page.bestCount;
 
 function hexToRgb(hex) {
@@ -3633,11 +3462,6 @@ function validateDiagnosisConfig(config) {
   (config?.candidates||[]).forEach(candidate=>{
     if(!candidate.name||!candidate.description||!candidate.url||!candidate.tags)errors.push('候補「'+(candidate.name||candidate.id)+'」の基本情報が不足しています');
     Object.values(candidate.tags||{}).forEach(value=>{if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>10)errors.push('候補「'+candidate.name+'」の適合値は0〜10で指定してください');});
-  });
-  const ruleIds=(config?.scoring?.specialistRules||[]).map(rule=>rule.id);
-  if(new Set(ruleIds).size!==ruleIds.length||ruleIds.some(id=>!id))errors.push('補正ルールIDが未設定または重複しています');
-  (config?.scoring?.specialistRules||[]).forEach(rule=>{
-    if((rule.candidateIds||[]).some(id=>!candidateIds.includes(id)))errors.push('補正ルール「'+rule.id+'」に存在しない候補IDがあります');
   });
   if(config?.affiliate?.enabled){
     if(!Number.isInteger(config.affiliate.maxItems)||config.affiliate.maxItems<1)errors.push('PR最大表示件数が不正です');
@@ -3965,14 +3789,18 @@ function showQuestion(){
    回答からプロフィール作成
 ========================= */
 
-function buildUserProfile(){
+function buildUserProfile(questionIndexesArg=null){
 
 const totals={};
 const possible={};
 
 
-questions.forEach((q,qi)=>{
+const questionIndexes=Array.isArray(questionIndexesArg)
+  ? questionIndexesArg
+  : questions.map((_,index)=>index);
 
+questionIndexes.forEach(qi=>{
+const q=questions[qi];
 const weight=questionWeights[qi]||1;
 
 const maxForQuestion={};
@@ -4044,35 +3872,7 @@ return levels;
    専門用途を優先する補正
 ========================= */
 
-function getSpecialistBoost(candidate,profile){
-  let boost=0;
-  const rules=diagnosisConfig.scoring.specialistRules||[];
 
-  rules.forEach(rule=>{
-    if(!rule.candidateIds.includes(candidate.id))return;
-    const conditionsPass=(rule.conditions||[]).every(condition=>{
-      const actual=profile[condition.tag]||0;
-      if(condition.operator==="gt")return actual>condition.value;
-      if(condition.operator==="gte")return actual>=condition.value;
-      if(condition.operator==="lt")return actual<condition.value;
-      if(condition.operator==="lte")return actual<=condition.value;
-      if(condition.operator==="eq")return actual===condition.value;
-      return false;
-    });
-    if(!conditionsPass)return;
-
-    (rule.effects||[]).forEach(effect=>{
-      if(effect.type==="tagMultiplier"){
-        boost+=(profile[effect.tag]||0)*effect.multiplier;
-      }else if(effect.type==="maxTagMultiplier"){
-        const strongest=Math.max(0,...effect.tags.map(tag=>profile[tag]||0));
-        boost+=strongest*effect.multiplier;
-      }
-    });
-  });
-
-  return boost;
-}
 
 /* =========================
    BEST3計算
@@ -4080,91 +3880,98 @@ function getSpecialistBoost(candidate,profile){
 
 function calculateResults(){
 
-const profile=buildUserProfile();
+  const profile=buildUserProfile();
+  const contextQuestionIndexes=questions
+    .map((_,index)=>index)
+    .filter(index=>index!==0&&index!==questions.length-1);
+  const contextProfile=buildUserProfile(contextQuestionIndexes);
+  const dimensionGroups=diagnosisConfig.scoring.dimensionGroups;
+  const results=candidates.map((candidate,sourceIndex)=>{
 
-/*
-  利用目的をランキングの中心に置く。
-  端末・料金・初心者向け等の条件だけで汎用AIが上位を独占しないよう、
-  目的タグと利用条件タグを分けて評価する。
-*/
-const scoringIntentTags=intentTags;
+    const matched=[];
+    Object.entries(contextProfile).forEach(([tag,level])=>{
+      if(level<=0)return;
+      const capability=(candidate.tags[tag]||0)/10;
+      const importance=tagImportance[tag]||1;
+      const weight=level*importance;
+      if(capability>=0.7&&level>=0.18){
+        matched.push({tag,level,capability,weight});
+      }
+    });
 
-const results=candidates.map((candidate,sourceIndex)=>{
+    /*
+      5領域と総合志向を同じ基準で評価する。
+      領域内では、回答で示された関心の強さに応じてタグを加重平均。
+      「総合的な取り組み」は各領域に共通する希望として反映する。
+      特定候補だけに加点する補正は行わない。
+    */
+    const dimensionScores=[];
+    Object.values(dimensionGroups).forEach(tags=>{
+      const activeTags=tags.filter(tag=>(contextProfile[tag]||0)>0);
+      if(!activeTags.length)return;
 
-let intentTotal=0;
-let intentWeight=0;
-let contextTotal=0;
-let contextWeight=0;
-const matched=[];
+      let weightedFit=0;
+      let totalWeight=0;
+      activeTags.forEach(tag=>{
+        const weight=(contextProfile[tag]||0)*(tagImportance[tag]||1);
+        const capability=(candidate.tags[tag]||0)/10;
+        weightedFit+=capability*weight;
+        totalWeight+=weight;
+      });
 
-Object.entries(profile).forEach(([tag,level])=>{
-  if(level<=0)return;
-  const importance=tagImportance[tag]||0.5;
-  const capability=(candidate.tags[tag]||0)/10;
-  const weight=level*importance;
+      if(totalWeight>0)dimensionScores.push(weightedFit/totalWeight);
+    });
 
-  if(scoringIntentTags.has(tag)){
-    intentTotal+=capability*weight;
-    intentWeight+=weight;
-  }else{
-    contextTotal+=capability*weight;
-    contextWeight+=weight;
-  }
+    const overallFit=dimensionScores.length
+      ? dimensionScores.reduce((sum,value)=>sum+value,0)/dimensionScores.length
+      : 0;
 
-  if(capability>=0.7&&level>=0.18){
-    matched.push({tag,level,capability,weight});
-  }
-});
+    /*
+      最初と最後の「優先したいこと・目指したい状態」を直接希望として扱う。
+      それぞれの回答内で配点を正規化し、2問を同じ比率で平均する。
+      直接希望25%、残りの生活全体との相性75%で反映する。
+    */
+    const priorityQuestionIndexes=[0,questions.length-1];
+    const priorityFits=priorityQuestionIndexes.map(questionIndex=>{
+      const answerIndex=selectedAnswers[questionIndex];
+      const answer=questions[questionIndex]?.answers?.[answerIndex];
+      if(!answer)return null;
+      const entries=Object.entries(answer.scores||{});
+      const total=entries.reduce((sum,[,value])=>sum+Math.max(0,value),0);
+      if(total<=0)return null;
+      return entries.reduce((sum,[tag,value])=>{
+        return sum+(Math.max(0,value)/total)*((candidate.tags[tag]||0)/10);
+      },0);
+    }).filter(value=>value!==null);
+    const directIntentScore=priorityFits.length
+      ? priorityFits.reduce((sum,value)=>sum+value,0)/priorityFits.length
+      : 0;
+    const rawFit=(overallFit*0.55)+(directIntentScore*0.45);
+    const fit=Math.max(
+      diagnosisConfig.scoring.fitBounds.min,
+      Math.min(diagnosisConfig.scoring.fitBounds.max,Math.round(rawFit*100))
+    );
 
-const intentFit=intentWeight?intentTotal/intentWeight:null;
-const contextFit=contextWeight?contextTotal/contextWeight:null;
+    matched.sort((a,b)=>(b.weight*b.capability)-(a.weight*a.capability));
 
-/* 目的回答がある場合は目的一致72%、利用条件28%。
-   目的タグがない場合は従来どおり全体一致を使用。 */
-let rawFit;
-if(intentFit!==null){
-  rawFit=(intentFit*diagnosisConfig.scoring.intentFitWeight)+(contextFit===null?intentFit:contextFit*diagnosisConfig.scoring.contextFitWeight);
-}else{
-  rawFit=contextFit||0;
-}
+    return{
+      candidate,
+      fit,
+      baseFit:fit,
+      matched,
+      profile,
+      directIntentScore,
+      sourceIndex
+    };
+  });
 
-const baseFit=Math.round(rawFit*100);
-const specialistBoost=getSpecialistBoost(candidate,profile);
-const fit=Math.max(diagnosisConfig.scoring.fitBounds.min,Math.min(diagnosisConfig.scoring.fitBounds.max,Math.round(baseFit+Math.max(diagnosisConfig.scoring.boostClamp.min,Math.min(diagnosisConfig.scoring.boostClamp.max,specialistBoost)))));
+  results.sort((a,b)=>{
+    if(a.fit!==b.fit)return b.fit-a.fit;
+    if(a.directIntentScore!==b.directIntentScore)return b.directIntentScore-a.directIntentScore;
+    return a.sourceIndex-b.sourceIndex;
+  });
 
-matched.sort((a,b)=>(b.weight*b.capability)-(a.weight*a.capability));
-
-/* 専門用途の回答がある場合、該当分野の専門ツールを優先する */
-const directIntentScore=directIntentTags.reduce((sum,tag)=>{
-  return sum+((profile[tag]||0)*((candidate.tags[tag]||0)/10));
-},0);
-
-const priorityMatch=directIntentScore>=0.18;
-
-return{
-  candidate,
-  fit,
-  baseFit,
-  intentFit:intentFit===null?null:Math.round(intentFit*100),
-  contextFit:contextFit===null?null:Math.round(contextFit*100),
-  matched,
-  profile,
-  priorityMatch,
-  directIntentScore,
-  sourceIndex
-};
-
-});
-
-results.sort((a,b)=>{
-  /* 専門用途の優先、相性スコア、直接目的一致、元データ順の順で安定化 */
-  if(a.priorityMatch!==b.priorityMatch)return Number(b.priorityMatch)-Number(a.priorityMatch);
-  if(a.fit!==b.fit)return b.fit-a.fit;
-  if(a.directIntentScore!==b.directIntentScore)return b.directIntentScore-a.directIntentScore;
-  return a.sourceIndex-b.sourceIndex;
-});
-
-return results.slice(0,bestCount);
+  return results.slice(0,bestCount);
 }
 
 /* =========================
