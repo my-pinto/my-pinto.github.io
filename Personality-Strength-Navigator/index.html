@@ -1,1 +1,732 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="application-name" content="MyPinto">
+<meta name="author" content="MyPinto">
+<title>性格・強み診断｜自分の強み・行動傾向を無料診断｜MyPinto</title>
+<meta name="description" content="日常や仕事での行動傾向から、自分の性格や強みを無料診断。9つの観点から強みBEST3と活かし方を見つけます。">
+<link rel="canonical" href="https://my-pinto.github.io/Personality-Strength-Navigator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPinto">
+<meta property="og:title" content="性格・強み診断｜MyPinto">
+<meta property="og:description" content="27問で自分の性格や強みを無料診断。">
+<meta property="og:url" content="https://my-pinto.github.io/Personality-Strength-Navigator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="性格・強み診断｜MyPinto">
+<meta name="twitter:description" content="自分の強みや行動傾向を27問で無料診断。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"MyPinto 性格・強み診断",
+ "url":"https://my-pinto.github.io/Personality-Strength-Navigator/",
+ "applicationCategory":"LifestyleApplication",
+ "operatingSystem":"Any",
+ "inLanguage":"ja",
+ "description":"27問の回答から性格や強みの傾向を整理する無料診断です。"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGW3VX2RE"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XCGW3VX2RE');
+</script>
 
+<style>
+:root{
+ --accent:#008000;
+ --accent-soft:#EFF8EF;
+ --accent-pale:#F7FBF7;
+ --ink:#111;
+ --text:#272727;
+ --muted:#707070;
+ --line:#E8E8E8;
+ --gold:#D4AF37;
+ --silver:#AEB7C2;
+ --bronze:#B8794A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ margin:0;
+ font-family:"LINE Seed JP","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+ color:var(--text);
+ background:#fff;
+ line-height:1.75;
+ letter-spacing:.015em;
+ -webkit-font-smoothing:antialiased;
+ text-rendering:optimizeLegibility;
+}
+button,a{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button:focus-visible:not(.answer-btn),a:focus-visible{
+ outline:3px solid #222;
+ outline-offset:3px;
+}
+
+/* HEADER */
+header{
+ position:relative;
+ z-index:5;
+ background:rgba(255,255,255,.96);
+ border-bottom:1px solid #E5E9EA;
+}
+.header-inner{
+ max-width:1120px;
+ min-height:72px;
+ margin:auto;
+ padding:12px 24px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+}
+.logo{
+ color:#111;
+ font-size:26px;
+ font-weight:700;
+ letter-spacing:-.055em;
+ text-decoration:none;
+ line-height:1;
+}
+.header-category{
+ color:#333;
+ font-size:13px;
+ font-weight:700;
+ letter-spacing:.08em;
+}
+
+/* HERO */
+.hero{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ text-align:center;
+ padding:88px 22px 91px;
+ background:#fff;
+ border-bottom:1px solid #EDF0ED;
+}
+.hero h1{
+ max-width:900px;
+ margin:0 auto 20px;
+ color:#111;
+ font-size:clamp(32px,5.4vw,55px);
+ font-weight:700;
+ letter-spacing:-.045em;
+ line-height:1.35;
+}
+.hero-line{display:block;color:#111}
+.hero p{
+ max-width:720px;
+ margin:0 auto 31px;
+ color:#626B70;
+ font-size:17px;
+ line-height:1.9;
+ text-align:left;
+}
+.primary-btn{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-height:56px;
+ min-width:245px;
+ padding:14px 34px;
+ border:1px solid #006900;
+ border-radius:8px;
+ background:#008000;
+ color:#fff;
+ font-size:16px;
+ font-weight:600;
+ letter-spacing:.025em;
+ cursor:pointer;
+ box-shadow:0 5px 0 rgba(0,100,0,.13);
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+.primary-btn:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 18px rgba(0,110,0,.16);
+}
+.primary-btn:active{transform:translateY(0)}
+.sub-text{
+ margin-top:17px;
+ color:#626B70;
+ font-size:13px;
+ letter-spacing:.04em;
+}
+
+/* COMMON */
+.container{
+ max-width:1080px;
+ margin:auto;
+ padding:72px 24px;
+}
+.section-title{
+ margin:0 0 13px;
+ color:#111;
+ text-align:center;
+ font-size:clamp(24px,3.3vw,32px);
+ font-weight:700;
+ letter-spacing:-.035em;
+ line-height:1.45;
+}
+.section-description{
+ max-width:700px;
+ margin:0 auto 39px;
+ color:#626B70;
+ text-align:left;
+ font-size:15px;
+ line-height:1.9;
+}
+
+/* STEPS */
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.step-card{
+ position:relative;
+ min-height:178px;
+ padding:27px 25px 25px;
+ overflow:hidden;
+ background:#fff;
+ border:1px solid var(--line);
+ border-radius:12px;
+ box-shadow:0 8px 24px rgba(20,35,38,.045);
+}
+.step-card:before{
+ content:"";
+ position:absolute;
+ top:0;left:0;right:0;
+ height:4px;
+ background:var(--accent);
+}
+.step-number{
+ display:grid;
+ place-items:center;
+ width:39px;height:39px;
+ margin-bottom:14px;
+ border-radius:50%;
+ background:var(--accent-soft);
+ color:var(--accent);
+ font-size:17px;
+ font-weight:800;
+}
+.step-card h3{
+ margin:0 0 7px;
+ color:#111;
+ font-size:16px;
+ font-weight:700;
+}
+.step-card p{
+ margin:0;
+ color:#626B70;
+ font-size:13px;
+ line-height:1.75;
+}
+
+/* INTRO GUIDE */
+.guide-section{
+ background:#FAFAFA;
+ border-top:1px solid #F0F0F0;
+ border-bottom:1px solid #F0F0F0;
+}
+.guide-inner{
+ max-width:900px;
+ margin:auto;
+ padding:65px 24px;
+}
+.guide-inner h2{
+ margin:0 0 15px;
+ color:#111;
+ font-size:24px;
+ text-align:center;
+}
+.guide-inner p{
+ margin:0;
+ color:#626B70;
+ font-size:14px;
+ line-height:1.95;
+}
+
+/* DIAGNOSIS */
+#diagnosis,#result{display:none}
+.quiz-section{
+ padding:42px 18px 70px;
+ background:linear-gradient(180deg,#fff 0%,#fafafa 100%);
+}
+.quiz-panel{
+ position:relative;
+ width:min(790px,100%);
+ margin:auto;
+ padding:clamp(22px,4vw,40px);
+ border:1px solid var(--line);
+ border-radius:20px;
+ background:#fff;
+ box-shadow:0 14px 40px rgba(0,0,0,.055);
+}
+.progress-area{margin-bottom:25px}
+.progress-top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:14px;
+ margin-bottom:10px;
+ color:#333;
+ font-size:13px;
+ font-weight:700;
+}
+.progress-track{
+ height:9px;
+ border-radius:20px;
+ background:#eee;
+ overflow:hidden;
+}
+.progress-fill{
+ height:100%;
+ width:0;
+ border-radius:20px;
+ background:linear-gradient(90deg,#6DBB6D,#008000);
+ transition:width .4s ease;
+}
+.pinto-guide{
+ min-height:76px;
+ margin:0 0 12px;
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+}
+.pinto-art{
+ width:68px;
+ height:68px;
+ filter:drop-shadow(0 7px 12px rgba(58,174,118,.22));
+ animation:pintoBob 3.6s ease-in-out infinite;
+}
+@keyframes pintoBob{
+ 0%,100%{transform:translateY(0)}
+ 50%{transform:translateY(-5px)}
+}
+.question-wrap{animation:questionIn .3s ease both}
+.question-wrap.leaving{animation:questionOut .16s ease both}
+@keyframes questionIn{
+ from{opacity:0;transform:translateY(8px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes questionOut{
+ to{opacity:0;transform:translateY(-7px)}
+}
+.question-title{
+ margin:0 0 21px;
+ color:#111;
+ font-size:clamp(20px,3.6vw,26px);
+ font-weight:700;
+ line-height:1.55;
+ letter-spacing:-.025em;
+}
+.answer-list{
+ display:grid;
+ grid-template-columns:1fr;
+ gap:8px;
+}
+.answer-btn{
+ position:relative;
+ display:flex;
+ align-items:center;
+ width:100%;
+ min-height:52px;
+ padding:12px 16px;
+ border:1px solid #E2E9E2;
+ border-radius:10px;
+ background:#fff;
+ color:#303830;
+ text-align:left;
+ font-size:15px;
+ font-weight:500;
+ line-height:1.5;
+ cursor:pointer;
+ appearance:none;
+ touch-action:manipulation;
+ transition:border-color .18s,background .18s,transform .18s;
+}
+@media(hover:hover) and (pointer:fine){
+ .answer-btn:hover{
+  border-color:#8DC58D;
+  background:#F7FBF7;
+  transform:translateX(2px);
+ }
+}
+.answer-btn:focus,.answer-btn:focus-visible{
+ outline:none;
+ box-shadow:none;
+}
+.answer-btn.is-pressed{
+ border-color:#008000;
+ background:#EFF8EF;
+ box-shadow:0 0 0 2px rgba(0,128,0,.10);
+ pointer-events:none;
+}
+.quiz-nav{
+ display:flex;
+ justify-content:flex-start;
+ align-items:center;
+ min-height:48px;
+ margin-top:22px;
+}
+.back-btn{
+ min-height:42px;
+ padding:9px 18px;
+ border:1px solid #ddd;
+ border-radius:8px;
+ background:#fff;
+ color:#333;
+ font-size:13px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+/* RESULT */
+.result-section{
+ padding:48px 18px 75px;
+ background:linear-gradient(180deg,#fff 0%,#fafafa 100%);
+}
+.result-panel{width:min(900px,100%);margin:auto}
+.result-intro{text-align:center;margin-bottom:28px}
+.completion-icon{
+ width:180px;height:180px;
+ margin:0 auto 10px;
+}
+.completion-icon img{
+ width:100%;height:100%;
+ object-fit:contain;
+ mix-blend-mode:multiply;
+}
+.result-intro h2{
+ margin:0;
+ color:#111;
+ font-size:clamp(25px,4vw,34px);
+ letter-spacing:-.035em;
+}
+.result-intro p{
+ margin:7px 0 0;
+ color:#777;
+ font-size:13px;
+}
+.result-subtitle{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:3px;
+ max-width:560px;
+ margin:24px auto 0;
+ padding:17px 20px;
+ border:1px solid #dce8cf;
+ border-radius:14px;
+ background:linear-gradient(135deg,#f5f9ef 0%,#edf5e5 100%);
+ color:#26351f;
+ font-size:clamp(17px,3vw,21px);
+ font-weight:800;
+ line-height:1.45;
+ text-align:center;
+}
+.result-subtitle span{display:block;white-space:nowrap}
+.result-list{display:grid;gap:16px}
+.result-card{
+ position:relative;
+ overflow:hidden;
+ padding:23px 24px 22px;
+ border:1px solid var(--line);
+ border-radius:17px;
+ background:#fff;
+ box-shadow:0 8px 26px rgba(0,0,0,.04);
+ animation:cardIn .45s ease both;
+}
+@keyframes cardIn{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.result-card.rank-1{border:1.5px solid rgba(212,175,55,.65)}
+.result-card.rank-2{border-color:rgba(174,183,194,.8)}
+.result-card.rank-3{border-color:rgba(184,121,74,.55)}
+.rank{
+ display:inline-flex;
+ align-items:center;
+ min-height:34px;
+ margin-bottom:12px;
+ padding:6px 15px;
+ border-radius:5px;
+ background:#F0F2F2;
+ color:#30383B;
+ font-size:13px;
+ font-weight:900;
+}
+.rank-1 .rank{background:var(--gold);color:#fff}
+.rank-2 .rank{background:var(--silver);color:#fff}
+.rank-3 .rank{background:var(--bronze);color:#fff}
+.result-card h3{
+ margin:0 0 8px;
+ color:#111;
+ font-size:21px;
+}
+.result-score{
+ margin-bottom:10px;
+ color:#26351f;
+ font-size:14px;
+ font-weight:700;
+}
+.result-card p{
+ margin:8px 0 0;
+ color:#555;
+ font-size:13px;
+ line-height:1.85;
+}
+.score-track{
+ height:7px;
+ margin:10px 0 13px;
+ border-radius:10px;
+ background:#eee;
+ overflow:hidden;
+}
+.score-fill{
+ height:100%;
+ border-radius:10px;
+ background:#008000;
+}
+.rank-1 .score-fill{background:linear-gradient(90deg,#E7CF78,#B78B20)}
+.rank-2 .score-fill{background:linear-gradient(90deg,#D7DCE2,#8E9AA8)}
+.rank-3 .score-fill{background:linear-gradient(90deg,#D5A47E,#A96A3B)}
+.result-note{
+ margin:22px 0;
+ padding:15px 17px;
+ border:1px solid #eee;
+ border-radius:12px;
+ background:#fafafa;
+ color:#777;
+ font-size:11px;
+ line-height:1.8;
+}
+.restart-btn{
+ display:block;
+ min-height:48px;
+ margin:25px auto 0;
+ padding:10px 25px;
+ border:1px solid #008000;
+ border-radius:8px;
+ background:#fff;
+ color:#006900;
+ font-size:14px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+/* FOOTER */
+footer{
+ padding:38px 20px 25px;
+ border-top:1px solid #E5E9EA;
+ background:#fff;
+ text-align:center;
+}
+.footer-brand{
+ color:#111;
+ font-size:25px;
+ font-weight:800;
+ letter-spacing:-.05em;
+}
+.footer-description{
+ margin-top:5px;
+ color:#777;
+ font-size:12px;
+}
+.footer-links{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:9px;
+ margin:24px 0;
+}
+.footer-links a{
+ color:#555;
+ font-size:12px;
+ text-decoration:none;
+}
+.footer-links a:hover{text-decoration:underline}
+.footer-copy{
+ padding-top:17px;
+ border-top:1px solid #eee;
+ color:#999;
+ font-size:11px;
+}
+
+@media(max-width:700px){
+ .hero{padding:65px 20px 68px}
+ .hero p{font-size:15px}
+ .container{padding:55px 18px}
+ .steps{grid-template-columns:1fr;gap:12px}
+ .step-card{min-height:0;padding:22px}
+ .guide-inner{padding:48px 20px}
+ .quiz-section,.result-section{padding:28px 12px 55px}
+ .quiz-panel{padding:22px 17px}
+ .answer-btn{min-height:50px;font-size:14px}
+ .result-card{padding:20px 17px}
+ .completion-icon{width:145px;height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="header-inner">
+  <a class="logo" href="https://my-pinto.github.io/">MyPinto</a>
+  <span class="header-category">性格・強み診断</span>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <h1>
+  <span class="hero-line">あなたの性格・強みを</span>
+  <span class="hero-line">27問で無料診断</span>
+ </h1>
+ <p>
+  日常や仕事での行動の傾向から、あなたの強みBEST3と活かし方を整理します。
+  自分では気づきにくい得意な行動や、力を発揮しやすい場面を見つけましょう。
+ </p>
+ <button type="button" class="primary-btn" onclick="startDiagnosis()">
+  無料で診断をはじめる
+ </button>
+ <div class="sub-text">無料｜登録不要｜いつでも再診断可能</div>
+</section>
+
+<section class="container" id="steps-section">
+ <h2 class="section-title">3ステップで自分の強みが見えてくる</h2>
+ <p class="section-description">
+  難しい知識や準備は必要ありません。普段の考え方や行動に近いものを選ぶだけで、あなたらしい強みの傾向を整理できます。
+ </p>
+ <div class="steps">
+  <div class="step-card">
+   <div class="step-number">1</div>
+   <h3>質問に答える</h3>
+   <p>日常や仕事での考え方・行動について、27問に回答します。</p>
+  </div>
+  <div class="step-card">
+   <div class="step-number">2</div>
+   <h3>強みの傾向を分析</h3>
+   <p>9つの観点から回答を整理し、得意な行動の傾向を確認します。</p>
+  </div>
+  <div class="step-card">
+   <div class="step-number">3</div>
+   <h3>あなたのBEST3を確認</h3>
+   <p>強みの特徴や活かし方を見て、自分らしい可能性を見つけます。</p>
+  </div>
+ </div>
+</section>
+
+<section class="guide-section">
+ <div class="guide-inner">
+  <h2>性格・強み診断について</h2>
+  <p>
+   この診断は、日常や仕事での行動傾向を振り返り、自分の強みを考えるための自己分析ツールです。
+   性格を一つの型に決めつけるものではありません。回答時の状況や経験によって結果は変わることがあります。
+   診断結果を、自分の特徴や可能性を考えるきっかけとしてご活用ください。
+  </p>
+ </div>
+</section>
+
+<section id="diagnosis" class="quiz-section">
+ <div class="quiz-panel">
+  <div class="progress-area">
+   <div class="progress-top">
+    <span id="progress-label">質問 1 / 27</span>
+    <span id="progress-percent">0%</span>
+   </div>
+   <div class="progress-track">
+    <div class="progress-fill" id="progress-fill"></div>
+   </div>
+  </div>
+
+  <div class="pinto-guide" id="pinto-guide" aria-hidden="true">
+   <svg class="pinto-art" viewBox="0 0 100 100">
+    <defs>
+     <radialGradient id="pintoBody" cx="35%" cy="28%" r="75%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".45" stop-color="#dffff0"/>
+      <stop offset="1" stop-color="#83e5b0"/>
+     </radialGradient>
+     <radialGradient id="pintoCore" cx="40%" cy="35%" r="65%">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#b7ff76"/>
+     </radialGradient>
+    </defs>
+    <circle cx="50" cy="50" r="44" fill="none" stroke="#9be9bd" stroke-width="2" opacity=".7"/>
+    <path d="M19 53C18 31 31 17 50 17S83 32 82 53 68 87 49 87 19 73 19 53Z" fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
+    <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9"/>
+    <ellipse cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+    <ellipse cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+    <circle cx="39" cy="45.5" r="1.4" fill="#fff"/>
+    <circle cx="59" cy="45.5" r="1.4" fill="#fff"/>
+    <path d="M44 61Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+    <circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+   </svg>
+  </div>
+
+  <div class="question-wrap" id="question-wrap">
+   <h2 class="question-title" id="question-title" tabindex="-1"></h2>
+   <div class="answer-list" id="answer-list"></div>
+  </div>
+  <div class="quiz-nav" id="quiz-nav"></div>
+ </div>
+</section>
+
+<section id="result" class="result-section">
+ <div class="result-panel">
+  <div class="result-intro">
+   <div class="completion-icon" aria-hidden="true">
+    <img src="../AI-Tool-Navigator/mypinto-symbol.png" alt="">
+   </div>
+   <h2 id="result-title" tabindex="-1">診断完了！</h2>
+   <p>あなたの回答から、強みの傾向を整理しました。</p>
+   <div class="result-subtitle">
+    <span>あなたの強みBEST3</span>
+    <span>自分らしさを活かすヒント</span>
+   </div>
+  </div>
+  <div class="result-list" id="result-list"></div>
+  <div class="result-note">
+   <strong>診断結果について</strong><br>
+   本診断は回答内容をもとにした自己分析の参考情報です。心理検査としての妥当性・信頼性を検証したものではなく、医学的・心理学的な診断、適性の証明、採用・人事評価を目的とするものではありません。結果はご自身を理解するための一つの手がかりとしてご利用ください。
+  </div>
+  <button type="button" class="restart-btn" onclick="restartDiagnosis()">もう一度診断する</button>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-brand">MyPinto</div>
+ <div class="footer-description">自分に合う答えを見つける、性格・強み診断</div>
+ <div class="footer-links">
+  <a href="https://my-pinto.github.io/">MyPintoトップページ</a>
+  <a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+  <a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a>
+  <a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a>
+ </div>
+ <div class="footer-copy">© MyPinto. All Rights Reserved.</div>
+</footer>
+
+<!-- ここに続けて「コード 2/2」を追加します -->
+</body>
+</html>
