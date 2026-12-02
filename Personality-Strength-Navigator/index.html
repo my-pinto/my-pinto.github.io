@@ -137,21 +137,43 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
  background:linear-gradient(90deg,#6DBB6D,#008000);transition:width .4s ease;
 }
 .pinto-guide{
- position:absolute;top:31px;left:0;z-index:4;width:44px;height:40px;
+ position:absolute;top:31px;left:0;z-index:4;width:52px;height:48px;
  min-height:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+ transition:left .65s cubic-bezier(.22,.75,.25,1);
+ will-change:left;
 }
 .pinto-guide::before{
- content:"";position:absolute;z-index:-1;width:39px;height:39px;
- border:1px solid rgba(126,220,163,.58);border-radius:50%;
- background:radial-gradient(circle,rgba(203,255,220,.72) 0%,rgba(222,250,230,.42) 55%,rgba(255,255,255,0) 100%);
- box-shadow:0 0 13px rgba(80,190,125,.2);
+ content:"";position:absolute;z-index:-1;width:48px;height:48px;
+ border:1.5px solid var(--pinto-ring,#9be9bd);border-radius:50%;
+ background:radial-gradient(circle,var(--pinto-halo,#dff9e8) 0%,rgba(255,255,255,.22) 63%,rgba(255,255,255,0) 100%);
+ box-shadow:0 0 15px var(--pinto-glow,rgba(80,190,125,.24));
+ transition:background .45s ease,border-color .45s ease,box-shadow .45s ease;
 }
 .pinto-art{
- display:block;width:44px;height:40px;flex:0 0 44px;
+ display:block;width:52px;height:48px;flex:0 0 52px;
  filter:drop-shadow(0 3px 7px rgba(58,174,118,.24));
- animation:pintoBob 3.6s ease-in-out infinite;
+ animation:pintoBob 2.8s ease-in-out infinite;
 }
-@keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.pinto-guide.pinto-curious{--pinto-ring:#9bd8f0;--pinto-halo:#e2f6ff;--pinto-glow:rgba(83,178,220,.30)}
+.pinto-guide.pinto-focused{--pinto-ring:#9be9bd;--pinto-halo:#dff9e8;--pinto-glow:rgba(80,190,125,.28)}
+.pinto-guide.pinto-happy{--pinto-ring:#f2d17c;--pinto-halo:#fff5d9;--pinto-glow:rgba(224,177,63,.32)}
+.pinto-guide.pinto-energetic{--pinto-ring:#f3ad91;--pinto-halo:#fff0e7;--pinto-glow:rgba(231,137,99,.32)}
+.pinto-guide.pinto-proud{--pinto-ring:#c5a6ed;--pinto-halo:#f2eaff;--pinto-glow:rgba(157,119,211,.32)}
+.pinto-ring{stroke:var(--pinto-ring,#9be9bd);transition:stroke .45s ease}
+.pinto-eye{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.pinto-guide.pinto-curious .pinto-eye{transform:scaleY(1.18)}
+.pinto-guide.pinto-happy .pinto-eye{transform:scaleY(.78)}
+.pinto-guide.pinto-energetic .pinto-eye{transform:scale(1.13)}
+.pinto-guide.pinto-proud .pinto-eye{transform:scaleY(.9)}
+.pinto-mouth-alt{opacity:0;transition:opacity .3s ease}
+.pinto-guide.pinto-happy .pinto-mouth-main,
+.pinto-guide.pinto-proud .pinto-mouth-main{opacity:0}
+.pinto-guide.pinto-happy .pinto-mouth-alt,
+.pinto-guide.pinto-proud .pinto-mouth-alt{opacity:1}
+@keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.pinto-eye{animation:pintoBlink 5.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pinto-eye{animation:none}}
 .question-wrap{animation:questionIn .3s ease both}
 .question-wrap.leaving{animation:questionOut .16s ease both}
 @keyframes questionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -228,6 +250,10 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
 .rank-1 .rank{background:var(--gold);color:#fff;font-size:15px}
 .rank-2 .rank{background:var(--silver);color:#fff}
 .rank-3 .rank{background:var(--bronze);color:#fff}
+.rank-caption{margin:-5px 0 5px;font-size:13px;font-weight:800}
+.rank-1 .rank-caption{color:#96751B}
+.rank-2 .rank-caption{color:#687482}
+.rank-3 .rank-caption{color:#87502D}
 .result-card h3{
  margin:0 0 8px;color:#111;font-size:26px;font-weight:900;letter-spacing:-.035em;line-height:1.4;
 }
@@ -268,9 +294,9 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
  .quiz-panel{padding:22px 17px}
  .answer-btn{min-height:50px;font-size:14px}
  .progress-area{margin-bottom:14px;padding-bottom:36px}
- .pinto-guide{top:31px;width:38px;height:34px}
- .pinto-guide::before{width:34px;height:34px}
- .pinto-art{width:38px;height:34px;flex-basis:38px}
+ .pinto-guide{top:31px;width:46px;height:42px}
+ .pinto-guide::before{width:42px;height:42px}
+ .pinto-art{width:46px;height:42px;flex-basis:46px}
  .result-card{padding:20px 17px}
  .result-card.rank-1{padding:22px 17px}
  .result-card h3{font-size:23px}
@@ -346,12 +372,13 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
        <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b7ff76"/>
       </radialGradient>
      </defs>
-     <circle cx="50" cy="50" r="44" fill="none" stroke="#9be9bd" stroke-width="2" opacity=".7"/>
+     <circle class="pinto-ring" cx="50" cy="50" r="44" fill="none" stroke="var(--pinto-ring,#9be9bd)" stroke-width="2" opacity=".85"/>
      <path d="M19 53C18 31 31 17 50 17S83 32 82 53 68 87 49 87 19 73 19 53Z" fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
      <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9"/>
-     <ellipse cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/><ellipse cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+     <ellipse class="pinto-eye" cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/><ellipse class="pinto-eye" cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
      <circle cx="39" cy="45.5" r="1.4" fill="#fff"/><circle cx="59" cy="45.5" r="1.4" fill="#fff"/>
-     <path d="M44 61Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+     <path class="pinto-mouth-main" d="M44 61Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="pinto-mouth-alt" d="M42 59Q50 72 58 59" fill="none" stroke="#4b9c70" stroke-width="2.8" stroke-linecap="round"/>
      <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/><circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
     </svg>
    </div>
@@ -457,12 +484,21 @@ function startDiagnosis(){
  $("quiz-panel").scrollIntoView({behavior:"smooth",block:"start"});
 }
 function updateProgress(){
- const answered=answers.filter(v=>Number.isInteger(v)).length;
- const percent=Math.round(answered/questions.length*100);
+ const percent=Math.round((currentQuestion/(questions.length-1))*100);
  $("progress-label").textContent="質問 "+(currentQuestion+1)+" / "+questions.length;
  $("progress-percent").textContent=percent+"%";
  $("progress-fill").style.width=percent+"%";
+ updatePintoExpression(percent);
  updatePintoPosition(percent);
+ requestAnimationFrame(()=>updatePintoPosition(percent));
+}
+function updatePintoExpression(percent){
+ const guide=$("pinto-guide");
+ if(!guide)return;
+ const states=["pinto-curious","pinto-focused","pinto-happy","pinto-energetic","pinto-proud"];
+ const stateIndex=Math.min(4,Math.floor(percent/25));
+ guide.classList.remove(...states);
+ guide.classList.add(states[stateIndex]);
 }
 function updatePintoPosition(percent){
  const guide=$("pinto-guide");
@@ -471,7 +507,7 @@ function updatePintoPosition(percent){
  if(!guide||!progressArea||!progressTrack)return;
  const barRect=progressTrack.getBoundingClientRect();
  const areaRect=progressArea.getBoundingClientRect();
- const guideWidth=guide.offsetWidth||44;
+ const guideWidth=guide.offsetWidth||52;
  const rawLeft=barRect.left-areaRect.left+barRect.width*(percent/100)-guideWidth/2;
  const maxLeft=Math.max(0,progressArea.clientWidth-guideWidth);
  guide.style.left=Math.min(maxLeft,Math.max(0,rawLeft))+"px";
@@ -522,7 +558,8 @@ function showResult(){
  ranked.forEach((item,index)=>{
   const card=document.createElement("article");card.className="result-card rank-"+(index+1);card.style.animationDelay=(index*.12)+"s";
   const rank=document.createElement("div");rank.className="rank";rank.textContent="BEST "+(index+1);
-  const title=document.createElement("h3");title.textContent=item.name;
+  const caption=document.createElement("div");caption.className="rank-caption";caption.textContent="あなたの強み";
+   const title=document.createElement("h3");title.className="tool-name";title.textContent=item.name;
   const score=document.createElement("div");score.className="result-score";score.textContent="傾向スコア "+item.score+"点";
   const track=document.createElement("div");track.className="score-track";
   const fill=document.createElement("div");fill.className="score-fill";fill.style.width=item.score+"%";track.appendChild(fill);
@@ -530,7 +567,7 @@ function showResult(){
   const strength=document.createElement("p");strength.innerHTML="<strong>あなたの強み：</strong>";strength.append(document.createTextNode(item.strength));
   const use=document.createElement("p");use.innerHTML="<strong>活かし方：</strong>";use.append(document.createTextNode(item.use));
   const caution=document.createElement("p");caution.innerHTML="<strong>意識したいこと：</strong>";caution.append(document.createTextNode(item.caution));
-  card.append(rank,title,score,track,description,strength,use,caution);list.appendChild(card);
+  card.append(rank,caption,title,score,track,description,strength,use,caution);list.appendChild(card);
  });
  $("result").scrollIntoView({behavior:"smooth",block:"start"});
  $("result-title").focus({preventScroll:true});
