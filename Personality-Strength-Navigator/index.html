@@ -136,44 +136,566 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
  height:100%;width:0;border-radius:20px;
  background:linear-gradient(90deg,#6DBB6D,#008000);transition:width .4s ease;
 }
-.pinto-guide{
- position:absolute;top:31px;left:0;z-index:4;width:52px;height:48px;
- min-height:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
- transition:left .65s cubic-bezier(.22,.75,.25,1);
- will-change:left;
+/* AIツール診断マスター準拠：ピント進捗ナビゲーター */
+.progress-area{position:relative;padding-bottom:58px}
+.pinto-guide{position:absolute;top:30px;left:0;z-index:4;width:58px;height:54px;min-height:0;margin:0;display:flex;align-items:center;justify-content:center;gap:0;pointer-events:none}
+@media(max-width:700px){.progress-area{padding-bottom:52px}.pinto-guide{top:30px;width:52px;height:48px}}
+.pinto-guide{ min-height:82px; margin:-8px 0 15px; display:flex; align-items:center; justify-content:flex-end; gap:12px; }
+.pinto-art{ width:76px; height:76px; flex:0 0 76px; overflow:visible; filter:drop-shadow(0 7px 12px rgba(58,174,118,.22)); animation:pintoBob 3.6s ease-in-out infinite; }
+.pinto-art .pinto-aura{ transform-origin:50% 50%; animation:pintoAura 3.4s ease-in-out infinite; }
+.pinto-art .pinto-eye{ transform-origin:center; animation:pintoBlink 5.2s infinite; }
+/* 15〜19問目：虹色のシャボン玉ホログラム */
+.pinto-guide.pinto-q15-glow .pinto-art{
+  filter:
+    drop-shadow(0 0 7px rgba(210,170,255,.55))
+    drop-shadow(0 0 15px rgba(110,220,255,.4))
+    drop-shadow(0 0 24px rgba(255,160,220,.3));
 }
-.pinto-guide::before{
- content:"";position:absolute;z-index:-1;width:48px;height:48px;
- border:1.5px solid var(--pinto-ring,#9be9bd);border-radius:50%;
- background:radial-gradient(circle,var(--pinto-halo,#dff9e8) 0%,rgba(255,255,255,.22) 63%,rgba(255,255,255,0) 100%);
- box-shadow:0 0 15px var(--pinto-glow,rgba(80,190,125,.24));
- transition:background .45s ease,border-color .45s ease,box-shadow .45s ease;
+.pinto-guide.pinto-q15-glow .pinto-aura{
+  opacity: 0;
+  filter: none;
+}
+/* 15〜19問目：ピント全体を包む虹色ホログラム */
+.pinto-guide.pinto-q15-glow .pinto-holo-bubble{
+  opacity: 1;
+  fill: url(#pintoHoloFill);
+  fill-opacity: .85;
+  stroke: url(#pintoHoloGradient);
+  stroke-width: 2.5;
+  stroke-opacity: .82;
+  filter:
+    drop-shadow(0 0 5px rgba(255,190,240,.45))
+    drop-shadow(0 0 12px rgba(120,210,255,.38))
+    drop-shadow(0 0 19px rgba(205,160,255,.25));
+  transform-box: view-box;
+  transform-origin: 50% 51%;
+  animation: pintoHoloBubble 3.6s ease-in-out infinite;
+}
+/* 15〜19問目：表面を流れる虹色の反射光 */
+.pinto-guide.pinto-q15-glow .pinto-holo-shine,
+.pinto-guide.pinto-q15-glow .pinto-holo-shine-secondary{
+  opacity: 0;
+  animation: none;
+  filter: none;
+}
+/* 20問目：虹色の流れ星リング */
+.pinto-guide.pinto-q20-ring .pinto-art{
+  filter:
+    drop-shadow(0 0 8px rgba(180,150,255,.65))
+    drop-shadow(0 0 18px rgba(100,220,255,.5));
+}
+.pinto-guide.pinto-q20-ring .pinto-aura{
+  stroke: url(#pintoHoloGradient);
+  stroke-width: 2.5;
+  opacity: .75;
+}
+.pinto-guide.pinto-q20-ring .pinto-q20-orbit{
+  opacity: 1;
+  fill: none;
+  stroke: url(#pintoHoloGradient);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 25 8 5 8;
+  stroke-dashoffset: 0;
+  filter:
+    drop-shadow(0 0 4px #ffffff)
+    drop-shadow(0 0 9px rgba(130,210,255,.95))
+    drop-shadow(0 0 16px rgba(255,140,220,.8));
+  transform-box: view-box;
+  transform-origin: 50% 51%;
+  animation: pintoQ20StarOrbit 1.35s linear infinite;
+}
+@keyframes pintoHoloBubble{
+  0%, 100% {
+    opacity: .62;
+    transform: scale(.96);
+  }
+  50% {
+    opacity: .98;
+    transform: scale(1.07);
+  }
+}
+@keyframes pintoHoloShine{
+  from {
+    opacity: .35;
+    stroke-width: 2;
+  }
+  to {
+    opacity: 1;
+    stroke-width: 4.5;
+  }
+}
+@keyframes pintoQ20StarOrbit{
+  from {
+    stroke-dashoffset: 0;
+    transform: rotate(0deg);
+  }
+  to {
+    stroke-dashoffset: -92;
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+.pinto-guide.pinto-q15-glow .pinto-holo-bubble,
+  .pinto-guide.pinto-q15-glow .pinto-holo-shine,
+  .pinto-guide.pinto-q20-ring .pinto-q20-orbit{
+    animation: none !important;
+  }
+}
+/* 20問目：外周を流れる流れ星の光 */
+.pinto-guide.pinto-q20-ring .pinto-art{
+  filter:
+    drop-shadow(0 0 7px rgba(150,255,90,.55))
+    drop-shadow(0 0 16px rgba(150,255,90,.3));
+}
+.pinto-guide.pinto-q20-ring .pinto-aura{
+  stroke: rgba(205,255,170,.8);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(180,255,120,.7));
+}
+.pinto-guide.pinto-q20-ring .pinto-q20-orbit{
+  opacity: 1;
+  stroke: #dfffad;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 17 8 3 42;
+  filter:
+    drop-shadow(0 0 3px #dfffad)
+    drop-shadow(0 0 8px rgba(150,255,80,.95))
+    drop-shadow(0 0 15px rgba(150,255,80,.65));
+  transform-box: view-box;
+  transform-origin: 50% 51%;
+  animation: pintoQ20StarOrbit 1.8s linear 1 forwards;
+}
+@keyframes pintoQ15Bubble{
+  0%, 100% {
+    opacity: .48;
+    transform: scale(.96);
+  }
+  50% {
+    opacity: .9;
+    transform: scale(1.09);
+  }
+}
+@keyframes pintoQ20StarOrbit{
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+    transform: rotate(0deg) scale(.96);
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+    stroke-dashoffset: -75;
+    transform: rotate(295deg) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -105;
+    transform: rotate(360deg) scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+.pinto-guide.pinto-q15-glow .pinto-aura,
+  .pinto-guide.pinto-q20-ring .pinto-q20-orbit{
+    animation: none !important;
+  }
+}
+@keyframes pintoBob{ 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-8px) rotate(3deg)} }
+@keyframes pintoAura{ 0%,100%{opacity:.48;transform:scale(.94)} 50%{opacity:.9;transform:scale(1.08)} }
+@keyframes pintoBlink{ 0%,45%,49%,100%{transform:scaleY(1)} 47%{transform:scaleY(.12)} }
+@keyframes pintoHello{ 0%,100%{transform:translateY(0) rotate(0)} 35%{transform:translateY(-10px) rotate(9deg)} 70%{transform:translateY(-3px) rotate(-6deg)} }
+@media (max-width:700px){
+.pinto-guide{ min-height:70px; margin-top:-5px; }
+.pinto-art{ width:66px; height:66px; flex-basis:66px; }
+}
+@media (prefers-reduced-motion: reduce){
+#diagnosis::before,#diagnosis::after,.space-backdrop::before,.space-backdrop::after,.space-particle,.pinto-art,.pinto-art *{ animation:none !important; }
+}
+.pinto-art{ width: 84px; height: 76px; flex: 0 0 84px; }
+.pinto-mouth-smile{ opacity: 1; transition: opacity .12s ease; }
+.pinto-mouth-open{ opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pinto-mouth-glint{ opacity: 0; }
+.pinto-eye-spark{ opacity: 0; transform-box: fill-box; transform-origin: center; }
+.pinto-good-hand{
+  opacity: 0;
+  transform-box: view-box;
+  transform-origin: 96px 70px;
+  transform: scale(.65) rotate(-18deg);
+  transition: opacity .18s ease;
+}
+.pinto-arm{ opacity: 0; }
+.pinto-guide.pinto-talking .pinto-mouth-smile,
+.pinto-guide.pinto-good .pinto-mouth-smile{ opacity: 0; }
+.pinto-guide.pinto-talking .pinto-mouth-open,
+.pinto-guide.pinto-good .pinto-mouth-open{
+  opacity: 1;
+  animation: pintoTalk .34s ease-in-out infinite alternate;
+}
+.pinto-guide.pinto-talking .pinto-mouth-glint{ opacity: .65; }
+.pinto-guide.pinto-good .pinto-good-hand{
+  opacity: 1;
+  animation: pintoGood .72s cubic-bezier(.35,.05,.45,1) infinite alternate;
+}
+.pinto-guide.pinto-good .pinto-arm{ opacity: 1; }
+.pinto-guide.pinto-celebrate .pinto-eye{
+  fill: #ffffff;
+  stroke: #4eaf3e;
+  stroke-width: 1.4;
+  filter: drop-shadow(0 0 4px rgba(90,255,25,.95));
+  animation: pintoEyeGlow .65s ease-in-out infinite alternate;
+}
+.pinto-guide.pinto-celebrate .pinto-eye-spark,
+.pinto-guide.pinto-celebrate .pinto-celebration-spark{
+  opacity: 1;
+  animation: pintoSparkle .85s ease-in-out infinite alternate;
+}
+.pinto-guide.pinto-celebrate .pinto-aura{
+  stroke: #5aff19;
+  stroke-width: 3;
+  filter: drop-shadow(0 0 5px rgba(90,255,25,.9));
+}
+@keyframes pintoTalk{ from { transform:scaleY(.72) scaleX(.9); } to { transform:scaleY(1.18) scaleX(1.08); } }
+@keyframes pintoGood{ from { transform:scale(.88) rotate(-8deg); } to { transform:scale(1.08) rotate(8deg); } }
+@keyframes pintoEyeGlow{ from { transform:scale(1); } to { transform:scale(1.32); } }
+@keyframes pintoSparkle{ from { opacity:.45; transform:scale(.72) rotate(-8deg); } to { opacity:1; transform:scale(1.2) rotate(8deg); } }
+@media (max-width:700px){
+.pinto-art{ width:72px; height:66px; flex-basis:72px; }
+}
+@media (prefers-reduced-motion: reduce){
+.cinematic-overlay.active::before,
+  .cinematic-overlay.active::after,
+  .cinematic-overlay.active .cinematic-copy,
+  .cinematic-overlay .cinematic-flash,
+  .cine-particle,
+  .pinto-guide.pinto-talking .pinto-mouth-open,
+  .pinto-guide.pinto-celebrate .pinto-eye,
+  .pinto-guide.pinto-celebrate .pinto-eye-spark,
+  .pinto-guide.pinto-celebrate .pinto-celebration-spark{
+    animation:none !important;
+  }
+}
+.pinto-guide.pinto-celebrate .pinto-eye{
+  fill: #172b22;
+  stroke: none;
+  filter: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pintoEyeZoom 1.05s cubic-bezier(.35,.05,.25,1) infinite alternate;
+}
+.pinto-guide.pinto-celebrate .pinto-eye-spark{
+  opacity: .9;
+  animation: pintoEyeHighlight 1.05s ease-in-out infinite alternate;
+}
+.pinto-guide.pinto-celebrate .pinto-celebration-spark{ opacity: 0; animation: none; }
+.pinto-guide.pinto-celebrate .pinto-aura{
+  stroke: #a8e99a;
+  stroke-width: 2.2;
+  filter: none;
+  animation: pintoAura 1.8s ease-in-out infinite alternate;
+}
+@keyframes pintoEyeZoom{
+  from { transform: scale(1); }
+  to   { transform: scale(1.75); }
+}
+@keyframes pintoEyeHighlight{
+  from { opacity: .65; }
+  to   { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce){
+.pinto-guide.pinto-celebrate .pinto-eye,
+  .pinto-guide.pinto-celebrate .pinto-eye-spark,
+  .pinto-guide.pinto-celebrate .pinto-aura{
+    animation: none !important;
+  }
+.pinto-guide.pinto-good .pinto-good-hand{ transform: scale(.9); }
+.pinto-guide.pinto-celebrate .pinto-eye{ transform: scale(1.45); }
+}
+/* =================================
+   20問目専用・立体レインボーリング
+================================= */
+
+/* 既存のリングとオーラは非表示 */
+.pinto-guide.pinto-q20-ring .pinto-q20-orbit{
+  opacity: 0 !important;
+  animation: none !important;
+}
+.pinto-guide.pinto-q20-ring .pinto-aura{
+  opacity: 0 !important;
+}
+/* 後ろ側のリング：立体的な虹色の光沢 */
+.pinto-guide.pinto-q20-ring .pinto-final-orbit-back{
+  opacity: .95;
+  stroke: url(#pintoFinalRainbow);
+  stroke-width: 4.2;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 5px rgba(120, 220, 255, .9))
+    drop-shadow(0 0 10px rgba(190, 120, 255, .65));
+}
+/* 手前側のリング：厚みと光沢 */
+.pinto-guide.pinto-q20-ring .pinto-final-orbit-front{
+  opacity: 1;
+  stroke: url(#pintoFinalRainbow);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 5px rgba(255, 160, 225, .9))
+    drop-shadow(0 0 11px rgba(110, 210, 255, .75));
+}
+/* リングの表面に細い白いハイライト */
+.pinto-guide.pinto-q20-ring .pinto-final-orbit-front{
+  paint-order: stroke;
+}
+/* =================================
+   Q20：虹色の光の軌跡とシャボン玉
+================================= */
+
+/* Q20以外では非表示 */
+.pinto-final-q20-only{
+  visibility: hidden;
+}
+/* Q20だけ表示 */
+.pinto-guide.pinto-q20-ring .pinto-final-q20-only{
+  visibility: visible;
+}
+/* 左右の光の軌跡 */
+.pinto-guide.pinto-q20-ring .pinto-final-light-trails{
+  opacity: 1 !important;
+}
+/* 左側：ゆっくり明滅 */
+.pinto-guide.pinto-q20-ring .pinto-final-trail-left{
+  animation:
+    pintoFinalTrailLeft 3.2s ease-in-out infinite;
+}
+/* 右側：少し時間をずらして明滅 */
+.pinto-guide.pinto-q20-ring .pinto-final-trail-right{
+  animation:
+    pintoFinalTrailRight 3.2s ease-in-out infinite;
+}
+/* シャボン玉：上下の動きと拡大・縮小 */
+.pinto-guide.pinto-q20-ring .pinto-final-bubbles{
+  opacity: 1 !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pintoFinalBubbleFloat 3.6s ease-in-out infinite;
+}
+@keyframes pintoFinalBubbleFloat{
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.2);
+  }
+}
+/* 虹色のシャボン玉 */
+.pinto-guide.pinto-q20-ring .pinto-final-bubbles{
+  opacity: 1;
+  filter:
+    drop-shadow(0 0 3px rgba(255, 255, 255, .9))
+    drop-shadow(0 0 7px rgba(130, 220, 255, .55));
+}
+/* =================================
+   Q20：装飾をすべて停止
+   ピントの顔だけを表示
+================================= */
+
+.pinto-guide.pinto-q20-ring .pinto-final-q20-only,
+.pinto-guide.pinto-q20-ring .pinto-final-bubbles,
+.pinto-guide.pinto-q20-ring .pinto-q20-orbit,
+.pinto-guide.pinto-q20-ring .pinto-final-orbit,
+.pinto-guide.pinto-q20-ring .pinto-final-light-trails{
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  animation: none !important;
+  filter: none !important;
+}
+/* =========================================
+   Q20：虹色ホログラム＋大きな目と開いた口
+   Q15〜19の既存デザインには変更を加えない
+========================================= */
+
+/* 虹色のホログラム膜 */
+.pinto-guide.pinto-q20-ring .pinto-holo-bubble{
+  opacity: 1 !important;
+  fill: url(#pintoHoloFill);
+  fill-opacity: .85;
+  stroke: url(#pintoHoloGradient);
+  stroke-width: 2.5;
+  stroke-opacity: .82;
+  filter:
+    drop-shadow(0 0 5px rgba(255,190,240,.45))
+    drop-shadow(0 0 12px rgba(120,210,255,.38))
+    drop-shadow(0 0 19px rgba(205,160,255,.25));
+  transform-box: view-box;
+  transform-origin: 50% 51%;
+  animation: pintoHoloBubble 3.6s ease-in-out infinite;
+}
+/* Q20：顔の前の2本の反射光は非表示 */
+.pinto-guide.pinto-q20-ring .pinto-holo-shine,
+.pinto-guide.pinto-q20-ring .pinto-holo-shine-secondary{
+  opacity: 0 !important;
+  animation: none !important;
+  filter: none !important;
+}
+/* 両目を大きくする */
+.pinto-guide.pinto-q20-ring .pinto-eye{
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.65);
+}
+/* 目の白い輝きも大きくする */
+.pinto-guide.pinto-q20-ring .pinto-eye-spark{
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.3);
+}
+/* 元の笑顔の線を隠す */
+.pinto-guide.pinto-q20-ring .pinto-mouth-smile{
+  opacity: 0 !important;
+}
+/* 口を大きく開く */
+.pinto-guide.pinto-q20-ring .pinto-mouth-open{
+  opacity: 1 !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.5, 1.4);
+}
+/* 開いた口の中に光沢を追加 */
+.pinto-guide.pinto-q20-ring .pinto-mouth-glint{
+  opacity: .9 !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1.15);
+}
+/* Q20：口を細い輪郭でパクパク動かす */
+.pinto-guide.pinto-q20-ring .pinto-mouth-open{
+  fill: #3c895f;
+  stroke: #2f7952;
+  stroke-width: .25;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pintoQ20MouthTalk .65s ease-in-out infinite;
+}
+.pinto-guide.pinto-q20-ring .pinto-mouth-glint{
+  animation: pintoQ20MouthGlint .65s ease-in-out infinite;
+}
+@keyframes pintoQ20MouthTalk{
+  0%, 100% {
+    transform: scale(1.0, .2);
+  }
+  50% {
+    transform: scale(1.05, .55);
+  }
+}
+@keyframes pintoQ20MouthGlint{
+  0%, 100% {
+    opacity: 0 !important;
+    transform: scale(.5);
+  }
+  50% {
+    opacity: .9 !important;
+    transform: scale(1.15);
+  }
+}
+@media (prefers-reduced-motion: reduce){
+.pinto-guide.pinto-q20-ring .pinto-mouth-open,
+  .pinto-guide.pinto-q20-ring .pinto-mouth-glint{
+    animation: none !important;
+  }
+}
+.pinto-guide{
+  position: absolute;
+  top: 31px;
+  left: 0;
+  z-index: 4;
+  width: 44px;
+  height: 40px;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  pointer-events: none;
 }
 .pinto-art{
- display:block;width:52px;height:48px;flex:0 0 52px;
- filter:drop-shadow(0 3px 7px rgba(58,174,118,.24));
- animation:pintoBob 2.8s ease-in-out infinite;
+  display: block;
+  width: 44px;
+  height: 40px;
+  flex: 0 0 44px;
 }
-.pinto-guide.pinto-curious{--pinto-ring:#9bd8f0;--pinto-halo:#e2f6ff;--pinto-glow:rgba(83,178,220,.30)}
-.pinto-guide.pinto-focused{--pinto-ring:#9be9bd;--pinto-halo:#dff9e8;--pinto-glow:rgba(80,190,125,.28)}
-.pinto-guide.pinto-happy{--pinto-ring:#f2d17c;--pinto-halo:#fff5d9;--pinto-glow:rgba(224,177,63,.32)}
-.pinto-guide.pinto-energetic{--pinto-ring:#f3ad91;--pinto-halo:#fff0e7;--pinto-glow:rgba(231,137,99,.32)}
-.pinto-guide.pinto-proud{--pinto-ring:#c5a6ed;--pinto-halo:#f2eaff;--pinto-glow:rgba(157,119,211,.32)}
-.pinto-ring{stroke:var(--pinto-ring,#9be9bd);transition:stroke .45s ease}
-.pinto-eye{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
-.pinto-guide.pinto-curious .pinto-eye{transform:scaleY(1.18)}
-.pinto-guide.pinto-happy .pinto-eye{transform:scaleY(.78)}
-.pinto-guide.pinto-energetic .pinto-eye{transform:scale(1.13)}
-.pinto-guide.pinto-proud .pinto-eye{transform:scaleY(.9)}
-.pinto-mouth-alt{opacity:0;transition:opacity .3s ease}
-.pinto-guide.pinto-happy .pinto-mouth-main,
-.pinto-guide.pinto-proud .pinto-mouth-main{opacity:0}
-.pinto-guide.pinto-happy .pinto-mouth-alt,
-.pinto-guide.pinto-proud .pinto-mouth-alt{opacity:1}
-@keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
-.pinto-eye{animation:pintoBlink 5.2s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.pinto-eye{animation:none}}
+.pinto-guide{
+  top: 30px;
+  width: 58px;
+  height: 54px;
+}
+.pinto-art{
+  width: 58px;
+  height: 54px;
+  flex: 0 0 58px;
+  filter:
+    drop-shadow(0 0 5px rgba(90,255,25,.28))
+    drop-shadow(0 7px 12px rgba(58,174,118,.24));
+}
+/* 10問目：口の動きとライムグリーンの光を明確に */
+.pinto-guide.pinto-talking .pinto-art{
+  filter:
+    drop-shadow(0 0 7px rgba(90,255,25,.72))
+    drop-shadow(0 0 17px rgba(70,220,115,.48))
+    drop-shadow(0 7px 12px rgba(58,174,118,.22));
+}
+.pinto-guide.pinto-talking .pinto-aura{
+  stroke: #5aff19;
+  stroke-width: 3.2;
+  opacity: 1;
+  filter: drop-shadow(0 0 7px rgba(90,255,25,.95));
+}
+.pinto-guide.pinto-talking .pinto-mouth-open{
+  fill: #27834f;
+  stroke: #17683c;
+  stroke-width: .55;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pintoTalk .34s ease-in-out infinite alternate;
+}
+/* 15〜19問目：虹色ホログラムの外側の光を強める */
+.pinto-guide.pinto-q15-glow .pinto-art{
+  filter:
+    drop-shadow(0 0 9px rgba(255,150,220,.72))
+    drop-shadow(0 0 18px rgba(100,220,255,.68))
+    drop-shadow(0 0 27px rgba(185,130,255,.48));
+}
+.pinto-guide.pinto-q15-glow .pinto-holo-bubble{
+  stroke-width: 3.2;
+  stroke-opacity: 1;
+  fill-opacity: .94;
+}
+/* 20問目：最終表情と発光を少し強調 */
+.pinto-guide.pinto-q20-ring .pinto-art{
+  filter:
+    drop-shadow(0 0 10px rgba(90,255,25,.82))
+    drop-shadow(0 0 22px rgba(110,235,170,.62))
+    drop-shadow(0 7px 12px rgba(58,174,118,.2));
+}
+@media (max-width:700px){
+.pinto-guide{
+    top: 30px;
+    width: 52px;
+    height: 48px;
+  }
+.pinto-art{
+    width: 52px;
+    height: 48px;
+    flex-basis: 52px;
+  }
+}
 .question-wrap{animation:questionIn .3s ease both}
 .question-wrap.leaving{animation:questionOut .16s ease both}
 @keyframes questionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
@@ -293,10 +815,7 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
  .quiz-section,.result-section{padding:28px 12px 55px}
  .quiz-panel{padding:22px 17px}
  .answer-btn{min-height:50px;font-size:14px}
- .progress-area{margin-bottom:14px;padding-bottom:36px}
- .pinto-guide{top:31px;width:46px;height:42px}
- .pinto-guide::before{width:42px;height:42px}
- .pinto-art{width:46px;height:42px;flex-basis:46px}
+ .progress-area{margin-bottom:14px;padding-bottom:52px}
  .result-card{padding:20px 17px}
  .result-card.rank-1{padding:22px 17px}
  .result-card h3{font-size:23px}
@@ -363,25 +882,200 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
    </div>
    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
    <div class="pinto-guide" id="pinto-guide" aria-hidden="true">
-    <svg class="pinto-art" viewBox="0 0 100 100">
-     <defs>
-      <radialGradient id="pintoBody" cx="35%" cy="28%" r="75%">
-       <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#dffff0"/><stop offset="1" stop-color="#83e5b0"/>
-      </radialGradient>
-      <radialGradient id="pintoCore" cx="40%" cy="35%" r="65%">
-       <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b7ff76"/>
-      </radialGradient>
-     </defs>
-     <circle class="pinto-ring" cx="50" cy="50" r="44" fill="none" stroke="var(--pinto-ring,#9be9bd)" stroke-width="2" opacity=".85"/>
-     <path d="M19 53C18 31 31 17 50 17S83 32 82 53 68 87 49 87 19 73 19 53Z" fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
-     <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9"/>
-     <ellipse class="pinto-eye" cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/><ellipse class="pinto-eye" cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
-     <circle cx="39" cy="45.5" r="1.4" fill="#fff"/><circle cx="59" cy="45.5" r="1.4" fill="#fff"/>
-     <path class="pinto-mouth-main" d="M44 61Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
-      <path class="pinto-mouth-alt" d="M42 59Q50 72 58 59" fill="none" stroke="#4b9c70" stroke-width="2.8" stroke-linecap="round"/>
-     <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/><circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
-    </svg>
-   </div>
+<svg class="pinto-art" viewBox="0 0 112 100" role="img" aria-label="MyPintoの案内キャラクター、ピント">
+          <defs>
+            <radialGradient id="pintoBody" cx="35%" cy="28%" r="75%">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".45" stop-color="#dffff0"/>
+              <stop offset="1" stop-color="#83e5b0"/>
+            </radialGradient>
+            <radialGradient id="pintoCore" cx="40%" cy="35%" r="65%">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#b7ff76"/>
+            </radialGradient>
+            <filter id="pintoGlow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <!-- 虹色ホログラム用グラデーション -->
+<linearGradient id="pintoHoloGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#ff8bd8"/>
+  <stop offset="18%" stop-color="#c5a0ff"/>
+  <stop offset="36%" stop-color="#75cfff"/>
+  <stop offset="54%" stop-color="#8dffe0"/>
+  <stop offset="72%" stop-color="#fff39a"/>
+  <stop offset="100%" stop-color="#ff9bcf"/>
+</linearGradient>
+
+<!-- ピント全体を包む柔らかな虹色の膜 -->
+<radialGradient id="pintoHoloFill" cx="35%" cy="30%" r="85%">
+  <stop offset="0%" stop-color="#fff0fb" stop-opacity=".42"/>
+  <stop offset="22%" stop-color="#f2caff" stop-opacity=".38"/>
+  <stop offset="42%" stop-color="#b9caff" stop-opacity=".34"/>
+  <stop offset="60%" stop-color="#9ceaff" stop-opacity=".34"/>
+  <stop offset="78%" stop-color="#baffdf" stop-opacity=".32"/>
+  <stop offset="100%" stop-color="#ffc6e8" stop-opacity=".40"/>
+</radialGradient>
+
+<!-- 立体ホログラム用・高彩度レインボー -->
+<linearGradient id="pintoFinalRainbow"
+  x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#ff72c8"/>
+  <stop offset="12%" stop-color="#fff4fb"/>
+  <stop offset="24%" stop-color="#b28aff"/>
+  <stop offset="38%" stop-color="#68caff"/>
+  <stop offset="50%" stop-color="#eaffff"/>
+  <stop offset="62%" stop-color="#65f4d0"/>
+  <stop offset="76%" stop-color="#fff18a"/>
+  <stop offset="88%" stop-color="#ffad70"/>
+  <stop offset="100%" stop-color="#ff72c8"/>
+</linearGradient>
+
+<!-- 多層反射・ガラス質感用グロウ -->
+<filter id="pintoFinalGlow"
+  x="-100%" y="-100%" width="300%" height="300%"
+  color-interpolation-filters="sRGB">
+
+  <feGaussianBlur in="SourceGraphic"
+    stdDeviation="3.5" result="outerGlow"/>
+
+  <feGaussianBlur in="SourceGraphic"
+    stdDeviation="1.2" result="innerGlow"/>
+
+  <feMerge>
+    <feMergeNode in="outerGlow"/>
+    <feMergeNode in="innerGlow"/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+<!-- シャボン玉の虹色反射 -->
+<radialGradient id="pintoFinalBubble" cx="30%" cy="25%" r="75%">
+  <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+  <stop offset="30%" stop-color="#ffb9ed" stop-opacity=".55"/>
+  <stop offset="55%" stop-color="#8ceaff" stop-opacity=".48"/>
+  <stop offset="78%" stop-color="#c5a4ff" stop-opacity=".42"/>
+  <stop offset="100%" stop-color="#ffffff" stop-opacity=".18"/>
+</radialGradient>
+
+</defs>
+          
+<circle class="pinto-aura" cx="50" cy="51" r="43" fill="none" stroke="#9be9bd" stroke-width="2" opacity=".7"/>
+
+          <path d="M19 53 C18 31 31 17 50 17 C70 17 83 32 82 53 C81 74 68 87 49 87 C30 87 19 73 19 53Z"
+                fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
+          <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9" filter="url(#pintoGlow)"/>
+          <ellipse class="pinto-eye" cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+          <ellipse class="pinto-eye" cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+          <circle class="pinto-eye-spark pinto-eye-spark-left" cx="39" cy="45.5" r="1.45" fill="#ffffff"/>
+          <circle class="pinto-eye-spark pinto-eye-spark-right" cx="59" cy="45.5" r="1.45" fill="#ffffff"/>
+          <path class="pinto-mouth-smile" d="M44 61 Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse class="pinto-mouth-open" cx="50" cy="62" rx="4.5" ry="6.2" fill="#3c895f" opacity="0"/>
+          <ellipse cx="50" cy="63" rx="2.1" ry="2.5" fill="#f6fff8" opacity="0" class="pinto-mouth-glint"/>
+          <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+          <circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+          <path class="pinto-arm" d="M73 70 Q81 71 87 66" fill="none" stroke="#72cfa0" stroke-width="4" stroke-linecap="round"/>
+          <path class="pinto-celebration-spark" d="M24 29l2.5-5 2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5z"
+                fill="#ffffff" opacity="0"/>
+          <path class="pinto-celebration-spark" d="M74 27l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"
+                fill="#ffffff" opacity="0"/>
+
+<!-- Q20専用：左右に広がる虹色の光の軌跡 -->
+<g
+  class="pinto-final-q20-only pinto-final-light-trails"
+  fill="none"
+  stroke="url(#pintoFinalRainbow)"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  filter="url(#pintoFinalGlow)"
+  opacity="0"
+>
+  <!-- 左側の光の軌跡 -->
+  <path
+    class="pinto-final-trail-left"
+    d="M8 63 C12 48 17 34 29 25"
+    stroke-width="4.5"
+  />
+
+  <!-- 左側の細い反射光 -->
+  <path
+    d="M11 65 C15 51 19 41 27 33"
+    stroke="#ffffff"
+    stroke-width="1.2"
+    opacity=".8"
+  />
+
+  <!-- 右側の光の軌跡 -->
+  <path
+    class="pinto-final-trail-right"
+    d="M73 25 C85 34 94 48 98 63"
+    stroke-width="4.5"
+  />
+
+  <!-- 右側の細い反射光 -->
+  <path
+    d="M76 33 C84 41 89 51 93 65"
+    stroke="#ffffff"
+    stroke-width="1.2"
+    opacity=".8"
+  />
+</g>
+<!-- Q20専用：15個の大小さまざまな虹色ガラスシャボン玉 -->
+<g class="pinto-final-bubbles" opacity="0">
+  <circle cx="13" cy="35" r="4.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".7"/>
+  <circle cx="88" cy="31" r="2.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="91" cy="76" r="5.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".7"/>
+  <circle cx="22" cy="80" r="2.5" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="50" cy="8" r="3.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="6" cy="57" r="2.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="105" cy="48" r="3.5" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+
+  <circle cx="8" cy="13" r="2.7" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="103" cy="13" r="4.1" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="106" cy="84" r="2.4" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="38" cy="94" r="3.4" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="74" cy="94" r="2.1" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="4" cy="43" r="3.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="30" cy="8" r="2.0" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="96" cy="39" r="2.3" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+</g>
+
+<!-- 15〜19問目：虹色のシャボン玉ホログラム -->
+<circle
+  class="pinto-holo-bubble"
+  cx="50"
+  cy="51"
+  r="44"
+  fill="url(#pintoHoloFill)"
+  stroke="url(#pintoHoloGradient)"
+  stroke-width="3"
+  opacity="0"
+/>
+
+<!-- シャボン玉の虹色の反射光 -->
+
+<!-- 15〜19問目：身体の表面を流れる虹色の反射光 -->
+<path
+  class="pinto-holo-shine"
+  d="M24 43 Q38 30 53 39 T78 43"
+  fill="none"
+  stroke="url(#pintoHoloGradient)"
+  stroke-width="8"
+  stroke-linecap="round"
+  opacity="0"
+/>
+<path
+  class="pinto-holo-shine pinto-holo-shine-secondary"
+  d="M27 65 Q43 53 58 62 T75 64"
+  fill="none"
+  stroke="#ffffff"
+  stroke-width="4"
+  stroke-linecap="round"
+  opacity="0"
+/>
+
+</svg>
+</div>
   </div>
   <div class="question-wrap" id="question-wrap">
    <h2 class="question-title" id="question-title" tabindex="-1"></h2>
@@ -495,10 +1189,11 @@ function updateProgress(){
 function updatePintoExpression(percent){
  const guide=$("pinto-guide");
  if(!guide)return;
- const states=["pinto-curious","pinto-focused","pinto-happy","pinto-energetic","pinto-proud"];
- const stateIndex=Math.min(4,Math.floor(percent/25));
- guide.classList.remove(...states);
- guide.classList.add(states[stateIndex]);
+ guide.classList.remove("pinto-talking","pinto-good","pinto-celebrate","pinto-q15-glow","pinto-q20-ring");
+ const masterQuestion=Math.round(((currentQuestion+1)/questions.length)*20);
+ if(masterQuestion===10)guide.classList.add("pinto-talking");
+ if(masterQuestion>=15&&masterQuestion<=19)guide.classList.add("pinto-q15-glow");
+ if(masterQuestion>=20)guide.classList.add("pinto-celebrate","pinto-q20-ring");
 }
 function updatePintoPosition(percent){
  const guide=$("pinto-guide");
@@ -507,7 +1202,7 @@ function updatePintoPosition(percent){
  if(!guide||!progressArea||!progressTrack)return;
  const barRect=progressTrack.getBoundingClientRect();
  const areaRect=progressArea.getBoundingClientRect();
- const guideWidth=guide.offsetWidth||52;
+ const guideWidth=guide.offsetWidth||58;
  const rawLeft=barRect.left-areaRect.left+barRect.width*(percent/100)-guideWidth/2;
  const maxLeft=Math.max(0,progressArea.clientWidth-guideWidth);
  guide.style.left=Math.min(maxLeft,Math.max(0,rawLeft))+"px";
