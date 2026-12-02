@@ -2640,6 +2640,64 @@ b {
   opacity: 0 !important;
   content: none !important;
 }
+/* =================================
+   結果ページ：MyPinto共通デザイン
+================================= */
+
+/* おすすめ副業 BEST3 見出し */
+.result-subtitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  max-width: 560px;
+  margin: 24px auto 0;
+  padding: 17px 20px;
+  border: 1px solid #dce8cf;
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    #f5f9ef 0%,
+    #edf5e5 100%
+  );
+  color: #26351f;
+  font-size: clamp(17px, 3vw, 21px);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -.025em;
+  text-align: center;
+  box-shadow: 0 5px 18px rgba(76,111,49,.07);
+}
+
+.result-subtitle span {
+  display: block;
+  white-space: nowrap;
+}
+
+.result-subtitle span + span {
+  font-size: 1.12em;
+  letter-spacing: -.035em;
+}
+
+/* BEST1〜BEST3カード内のおすすめ理由 */
+.reason-box {
+  border: 1px solid #e5e9e3;
+  background: #ffffff;
+  color: #46504a;
+}
+
+/* カード内の見出し */
+.reason-box .detail-label {
+  color: #26351f;
+}
+
+/* カード内のタグ */
+.tag-chip {
+  border: 1px solid #e5e9e3;
+  background: #ffffff;
+  color: #46504a;
+}
 </style>
 
 <link rel="icon" href="/favicon.ico">
