@@ -653,17 +653,31 @@ a:focus-visible {
     drop-shadow(0 0 10px rgba(90, 255, 25, 0.15));
 }
 
+
 .result-subtitle {
   display: inline-block;
   margin-top: 16px;
-  padding: 8px 18px;
-  border: 1px solid #000000;
-  border-radius: 5px;
-  background: var(--brand-cyan-soft);
-  color: #FFFFFF;
+  padding: 10px 22px;
+
+  border: 2px solid #F28A24;
+  border-radius: 14px;
+
+  background: linear-gradient(
+    145deg,
+    #FFF8E9 0%,
+    #FFE5BD 55%,
+    #FFD69A 100%
+  );
+
+  color: #8A430B;
   font-size: 14px;
   font-weight: 800;
   line-height: 1.6;
+
+  box-shadow:
+    0 5px 0 #D97819,
+    0 8px 15px rgba(180, 100, 20, .20),
+    inset 0 2px 4px rgba(255,255,255,.95);
 }
 
 .result-subtitle span {
