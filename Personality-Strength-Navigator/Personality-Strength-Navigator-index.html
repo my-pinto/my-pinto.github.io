@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="application-name" content="MyPinto">
+<meta name="author" content="MyPinto">
+<title>性格・強み診断｜自分の強み・行動傾向を無料診断｜MyPinto</title>
+<meta name="description" content="日常や仕事での行動傾向から、自分の性格や強みを無料診断。9つの観点から強みBEST3と活かし方を見つけます。">
+<link rel="canonical" href="https://my-pinto.github.io/Personality-Strength-Navigator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPinto">
+<meta property="og:title" content="性格・強み診断｜MyPinto">
+<meta property="og:description" content="27問で自分の性格や強みを無料診断。">
+<meta property="og:url" content="https://my-pinto.github.io/Personality-Strength-Navigator/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="性格・強み診断｜MyPinto">
+<meta name="twitter:description" content="自分の強みや行動傾向を27問で無料診断。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"MyPinto 性格・強み診断",
+ "url":"https://my-pinto.github.io/Personality-Strength-Navigator/",
+ "applicationCategory":"LifestyleApplication",
+ "operatingSystem":"Any",
+ "inLanguage":"ja",
+ "description":"27問の回答から性格や強みの傾向を整理する無料診断です。"
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGW3VX2RE"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-XCGW3VX2RE');
+</script>
+<style>
+:root{
+ --accent:#008000;--accent-soft:#EFF8EF;--accent-pale:#F7FBF7;
+ --ink:#111;--text:#272727;--muted:#707070;--line:#E8E8E8;
+ --gold:#D4AF37;--silver:#AEB7C2;--bronze:#B8794A;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{
+ margin:0;
+ font-family:"LINE Seed JP","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
+ color:var(--text);background:#fff;line-height:1.75;letter-spacing:.015em;
+ -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+button,a{font:inherit}
+button{-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+button:focus-visible:not(.answer-btn),a:focus-visible{outline:3px solid #222;outline-offset:3px}
+
+/* HEADER */
+header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid #E5E9EA}
+.header-inner{
+ max-width:1120px;min-height:72px;margin:auto;padding:12px 24px;
+ display:flex;align-items:center;justify-content:space-between;gap:18px;
+}
+.logo{color:#111;font-size:26px;font-weight:700;letter-spacing:-.055em;text-decoration:none;line-height:1}
+.header-category{color:#333;font-size:13px;font-weight:700;letter-spacing:.08em}
+
+/* HERO */
+.hero{
+ position:relative;isolation:isolate;overflow:hidden;text-align:center;
+ padding:88px 22px 91px;background:#fff;border-bottom:1px solid #EDF0ED;
+}
+.hero h1{
+ max-width:900px;margin:0 auto 20px;color:#111;
+ font-size:clamp(28px,5.4vw,55px);font-weight:700;letter-spacing:-.045em;line-height:1.35;
+}
+.hero-line{display:block;color:#111}
+.hero p{
+ max-width:720px;margin:0 auto 31px;color:#626B70;font-size:17px;
+ line-height:1.9;text-align:left;
+}
+.primary-btn{
+ display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:245px;
+ padding:14px 34px;border:1px solid #006900;border-radius:8px;background:#008000;color:#fff;
+ font-size:16px;font-weight:600;letter-spacing:.025em;cursor:pointer;
+ box-shadow:0 5px 0 rgba(0,100,0,.13);transition:transform .2s ease,box-shadow .2s ease;
+}
+.primary-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,110,0,.16)}
+.primary-btn:active{transform:translateY(0)}
+.sub-text{margin-top:17px;color:#626B70;font-size:13px;letter-spacing:.04em}
+
+/* COMMON */
+.container{max-width:1080px;margin:auto;padding:72px 24px}
+.section-title{
+ margin:0 0 13px;color:#111;text-align:center;font-size:clamp(24px,3.3vw,32px);
+ font-weight:700;letter-spacing:-.035em;line-height:1.45;
+}
+.section-description{max-width:700px;margin:0 auto 39px;color:#626B70;text-align:left;font-size:15px;line-height:1.9}
+
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card{
+ position:relative;min-height:178px;padding:27px 25px 25px;overflow:hidden;background:#fff;
+ border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,35,38,.045);
+}
+.step-card:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.step-number{
+ display:grid;place-items:center;width:39px;height:39px;margin-bottom:14px;border-radius:50%;
+ background:var(--accent-soft);color:var(--accent);font-size:17px;font-weight:800;
+}
+.step-card h3{margin:0 0 7px;color:#111;font-size:16px;font-weight:700}
+.step-card p{margin:0;color:#626B70;font-size:13px;line-height:1.75}
+
+/* INTRO GUIDE */
+.guide-section{background:#FAFAFA;border-top:1px solid #F0F0F0;border-bottom:1px solid #F0F0F0}
+.guide-inner{max-width:900px;margin:auto;padding:65px 24px}
+.guide-inner h2{margin:0 0 15px;color:#111;font-size:24px;text-align:center}
+.guide-inner p{margin:0;color:#626B70;font-size:14px;line-height:1.95}
+
+/* DIAGNOSIS */
+#diagnosis,#result{display:none}
+.quiz-section{padding:42px 18px 70px;background:linear-gradient(180deg,#fff 0%,#fafafa 100%)}
+.quiz-panel{
+ position:relative;width:min(790px,100%);margin:auto;padding:clamp(22px,4vw,40px);
+ border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:0 14px 40px rgba(0,0,0,.055);
+}
+.progress-area{position:relative;margin-bottom:16px;padding-bottom:42px}
+.progress-top{
+ display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;
+ color:#333;font-size:13px;font-weight:700;
+}
+.progress-track{height:9px;border-radius:20px;background:#eee;overflow:hidden}
+.progress-fill{
+ height:100%;width:0;border-radius:20px;
+ background:linear-gradient(90deg,#6DBB6D,#008000);transition:width .4s ease;
+}
+.pinto-guide{
+ position:absolute;top:31px;left:0;z-index:4;width:52px;height:48px;
+ min-height:0;margin:0;display:flex;align-items:center;justify-content:center;pointer-events:none;
+ transition:left .65s cubic-bezier(.22,.75,.25,1);
+ will-change:left;
+}
+.pinto-guide::before{
+ content:"";position:absolute;z-index:-1;width:48px;height:48px;
+ border:1.5px solid var(--pinto-ring,#9be9bd);border-radius:50%;
+ background:radial-gradient(circle,var(--pinto-halo,#dff9e8) 0%,rgba(255,255,255,.22) 63%,rgba(255,255,255,0) 100%);
+ box-shadow:0 0 15px var(--pinto-glow,rgba(80,190,125,.24));
+ transition:background .45s ease,border-color .45s ease,box-shadow .45s ease;
+}
+.pinto-art{
+ display:block;width:52px;height:48px;flex:0 0 52px;
+ filter:drop-shadow(0 3px 7px rgba(58,174,118,.24));
+ animation:pintoBob 2.8s ease-in-out infinite;
+}
+.pinto-guide.pinto-curious{--pinto-ring:#9bd8f0;--pinto-halo:#e2f6ff;--pinto-glow:rgba(83,178,220,.30)}
+.pinto-guide.pinto-focused{--pinto-ring:#9be9bd;--pinto-halo:#dff9e8;--pinto-glow:rgba(80,190,125,.28)}
+.pinto-guide.pinto-happy{--pinto-ring:#f2d17c;--pinto-halo:#fff5d9;--pinto-glow:rgba(224,177,63,.32)}
+.pinto-guide.pinto-energetic{--pinto-ring:#f3ad91;--pinto-halo:#fff0e7;--pinto-glow:rgba(231,137,99,.32)}
+.pinto-guide.pinto-proud{--pinto-ring:#c5a6ed;--pinto-halo:#f2eaff;--pinto-glow:rgba(157,119,211,.32)}
+.pinto-ring{stroke:var(--pinto-ring,#9be9bd);transition:stroke .45s ease}
+.pinto-eye{transform-box:fill-box;transform-origin:center;transition:transform .35s ease}
+.pinto-guide.pinto-curious .pinto-eye{transform:scaleY(1.18)}
+.pinto-guide.pinto-happy .pinto-eye{transform:scaleY(.78)}
+.pinto-guide.pinto-energetic .pinto-eye{transform:scale(1.13)}
+.pinto-guide.pinto-proud .pinto-eye{transform:scaleY(.9)}
+.pinto-mouth-alt{opacity:0;transition:opacity .3s ease}
+.pinto-guide.pinto-happy .pinto-mouth-main,
+.pinto-guide.pinto-proud .pinto-mouth-main{opacity:0}
+.pinto-guide.pinto-happy .pinto-mouth-alt,
+.pinto-guide.pinto-proud .pinto-mouth-alt{opacity:1}
+@keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.pinto-eye{animation:pintoBlink 5.2s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.pinto-eye{animation:none}}
+.question-wrap{animation:questionIn .3s ease both}
+.question-wrap.leaving{animation:questionOut .16s ease both}
+@keyframes questionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes questionOut{to{opacity:0;transform:translateY(-7px)}}
+.question-title{
+ margin:0 0 21px;color:#111;font-size:clamp(20px,3.6vw,26px);
+ font-weight:700;line-height:1.55;letter-spacing:-.025em;
+}
+.answer-list{display:grid;grid-template-columns:1fr;gap:8px}
+.answer-btn{
+ position:relative;display:flex;align-items:center;width:100%;min-height:52px;padding:12px 16px;
+ border:1px solid #E2E9E2;border-radius:10px;background:#fff;color:#303830;text-align:left;
+ font-size:15px;font-weight:500;line-height:1.5;cursor:pointer;appearance:none;
+ touch-action:manipulation;transition:border-color .18s,background .18s,transform .18s;
+}
+@media(hover:hover) and (pointer:fine){
+ .answer-btn:hover{border-color:#8DC58D;background:#F7FBF7;transform:translateX(2px)}
+}
+.answer-btn:focus,.answer-btn:focus-visible{outline:none;box-shadow:none}
+.answer-btn.is-pressed{
+ border:1.5px solid #008000;background:#DDF1DD;color:#124B19;
+ box-shadow:0 0 0 2px rgba(0,128,0,.16),inset 0 0 0 1px rgba(0,128,0,.06);
+ font-weight:700;pointer-events:none;
+}
+.quiz-nav{display:flex;justify-content:flex-start;align-items:center;min-height:48px;margin-top:22px}
+.back-btn{
+ min-height:42px;padding:9px 18px;border:1px solid #ddd;border-radius:8px;background:#fff;
+ color:#333;font-size:13px;font-weight:700;cursor:pointer;
+}
+
+/* RESULT */
+.result-section{padding:48px 18px 75px;background:linear-gradient(180deg,#fff 0%,#fafafa 100%)}
+.result-panel{width:min(900px,100%);margin:auto}
+.result-intro{text-align:center;margin-bottom:28px}
+.completion-icon{width:180px;height:180px;margin:0 auto 10px}
+.completion-icon img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.result-intro h2{margin:0;color:#111;font-size:clamp(25px,4vw,34px);letter-spacing:-.035em}
+.result-intro p{margin:7px 0 0;color:#777;font-size:13px}
+.result-subtitle{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ max-width:560px;margin:24px auto 0;padding:17px 20px;border:1px solid #dce8cf;
+ border-radius:14px;background:linear-gradient(135deg,#f5f9ef 0%,#edf5e5 100%);
+ color:#26351f;font-size:clamp(17px,3vw,21px);font-weight:800;line-height:1.45;text-align:center;
+}
+.result-subtitle span{display:block;white-space:nowrap}
+.result-list{display:grid;gap:16px}
+.result-card{
+ position:relative;overflow:hidden;padding:29px;border:1px solid var(--line);
+ border-radius:14px;background:#fff;box-shadow:0 8px 26px rgba(20,35,38,.05);
+ animation:cardIn .45s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-card.rank-1{
+ padding:34px 31px;border:2px solid var(--gold);
+ background:linear-gradient(145deg,#FFFFFF 0%,#FFF9E8 100%);
+ box-shadow:0 12px 30px rgba(173,137,35,.11);
+}
+.result-card.rank-1::before,.result-card.rank-2::before,.result-card.rank-3::before{
+ content:"";position:absolute;top:0;left:0;right:0;height:5px;
+}
+.result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)}
+.result-card.rank-2{
+ border:1.5px solid var(--silver);background:linear-gradient(145deg,#FFFFFF 0%,#F3F5F7 100%);
+}
+.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)}
+.result-card.rank-3{
+ border:1.5px solid var(--bronze);background:linear-gradient(145deg,#FFFFFF 0%,#FBF2EC 100%);
+}
+.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)}
+.rank{
+ display:inline-flex;align-items:center;min-height:34px;margin-bottom:13px;padding:6px 15px;
+ border-radius:5px;background:#F0F2F2;color:#30383B;font-size:13px;font-weight:900;letter-spacing:.035em;
+}
+.rank-1 .rank{background:var(--gold);color:#fff;font-size:15px}
+.rank-2 .rank{background:var(--silver);color:#fff}
+.rank-3 .rank{background:var(--bronze);color:#fff}
+.rank-caption{margin:-5px 0 5px;font-size:13px;font-weight:800}
+.rank-1 .rank-caption{color:#96751B}
+.rank-2 .rank-caption{color:#687482}
+.rank-3 .rank-caption{color:#87502D}
+.result-card h3{
+ margin:0 0 8px;color:#111;font-size:26px;font-weight:900;letter-spacing:-.035em;line-height:1.4;
+}
+.result-card.rank-1 h3{font-size:clamp(29px,5vw,38px)}
+.result-score{margin:7px 0 13px;color:#007F83;font-size:18px;font-weight:900}
+.result-card p{margin:8px 0 0;color:#555;font-size:13px;line-height:1.85}
+.score-track{height:7px;margin:10px 0 13px;border-radius:10px;background:#eee;overflow:hidden}
+.score-fill{height:100%;border-radius:10px;background:#008000}
+.rank-1 .score-fill{background:linear-gradient(90deg,#E7CF78,#B78B20)}
+.rank-2 .score-fill{background:linear-gradient(90deg,#D7DCE2,#8E9AA8)}
+.rank-3 .score-fill{background:linear-gradient(90deg,#D5A47E,#A96A3B)}
+.result-note{
+ margin:22px 0;padding:15px 17px;border:1px solid #eee;border-radius:12px;background:#fafafa;
+ color:#777;font-size:11px;line-height:1.8;
+}
+.restart-btn{
+ display:block;min-height:48px;margin:25px auto 0;padding:10px 25px;border:1px solid #008000;
+ border-radius:8px;background:#fff;color:#006900;font-size:14px;font-weight:700;cursor:pointer;
+}
+
+/* FOOTER */
+footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-align:center}
+.footer-brand{color:#111;font-size:25px;font-weight:600;letter-spacing:-.05em}
+.footer-description{margin-top:5px;color:#777;font-size:12px}
+.footer-links{display:flex;flex-direction:column;align-items:center;gap:9px;margin:24px 0}
+.footer-links a{color:#555;font-size:12px;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-copy{padding-top:17px;border-top:1px solid #eee;color:#999;font-size:11px}
+
+@media(max-width:700px){
+ .hero{padding:65px 20px 68px}
+ .hero p{font-size:15px}
+ .container{padding:55px 18px}
+ .steps{grid-template-columns:1fr;gap:12px}
+ .step-card{min-height:0;padding:22px}
+ .guide-inner{padding:48px 20px}
+ .quiz-section,.result-section{padding:28px 12px 55px}
+ .quiz-panel{padding:22px 17px}
+ .answer-btn{min-height:50px;font-size:14px}
+ .progress-area{margin-bottom:14px;padding-bottom:36px}
+ .pinto-guide{top:31px;width:46px;height:42px}
+ .pinto-guide::before{width:42px;height:42px}
+ .pinto-art{width:46px;height:42px;flex-basis:46px}
+ .result-card{padding:20px 17px}
+ .result-card.rank-1{padding:22px 17px}
+ .result-card h3{font-size:23px}
+ .completion-icon{width:145px;height:145px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="header-inner">
+  <a class="logo" href="https://my-pinto.github.io/">MyPinto</a>
+  <span class="header-category">性格・強み診断</span>
+ </div>
+</header>
+
+<section class="hero" id="hero">
+ <h1>
+  <span class="hero-line">あなたの性格・強みを</span>
+  <span class="hero-line">27問で無料診断</span>
+ </h1>
+ <p>
+  日常や仕事での行動の傾向から、あなたの強みBEST3と活かし方を整理します。
+  自分では気づきにくい得意な行動や、力を発揮しやすい場面を見つけましょう。
+ </p>
+ <button type="button" class="primary-btn" onclick="startDiagnosis()">無料で診断をはじめる</button>
+ <div class="sub-text">診断時間 約3分｜無料｜登録不要</div>
+</section>
+
+<section class="container" id="steps-section">
+ <h2 class="section-title">
+  <span class="hero-line">3ステップで</span>
+  <span class="hero-line">自分の強みが見えてくる</span>
+ </h2>
+ <p class="section-description">
+  難しい知識や準備は必要ありません。普段の考え方や行動に近いものを選ぶだけで、あなたらしい強みの傾向を整理できます。
+ </p>
+ <div class="steps">
+  <div class="step-card"><div class="step-number">1</div><h3>質問に答える</h3><p>日常や仕事での考え方・行動について、27問に回答します。</p></div>
+  <div class="step-card"><div class="step-number">2</div><h3>強みの傾向を分析</h3><p>9つの観点から回答を整理し、得意な行動の傾向を確認します。</p></div>
+  <div class="step-card"><div class="step-number">3</div><h3>あなたのBEST3を確認</h3><p>強みの特徴や活かし方を見て、自分らしい可能性を見つけます。</p></div>
+ </div>
+</section>
+
+<section class="guide-section">
+ <div class="guide-inner">
+  <h2>性格・強み診断について</h2>
+  <p>
+   この診断は、日常や仕事での行動傾向を振り返り、自分の強みを考えるための自己分析ツールです。
+   性格を一つの型に決めつけるものではありません。回答時の状況や経験によって結果は変わることがあります。
+   診断結果を、自分の特徴や可能性を考えるきっかけとしてご活用ください。
+  </p>
+ </div>
+</section>
+
+<section id="diagnosis" class="quiz-section">
+ <div class="quiz-panel" id="quiz-panel">
+  <div class="progress-area">
+   <div class="progress-top">
+    <span id="progress-label">質問 1 / 27</span>
+    <span id="progress-percent">0%</span>
+   </div>
+   <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+   <div class="pinto-guide" id="pinto-guide" aria-hidden="true">
+    <svg class="pinto-art" viewBox="0 0 100 100">
+     <defs>
+      <radialGradient id="pintoBody" cx="35%" cy="28%" r="75%">
+       <stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#dffff0"/><stop offset="1" stop-color="#83e5b0"/>
+      </radialGradient>
+      <radialGradient id="pintoCore" cx="40%" cy="35%" r="65%">
+       <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#b7ff76"/>
+      </radialGradient>
+     </defs>
+     <circle class="pinto-ring" cx="50" cy="50" r="44" fill="none" stroke="var(--pinto-ring,#9be9bd)" stroke-width="2" opacity=".85"/>
+     <path d="M19 53C18 31 31 17 50 17S83 32 82 53 68 87 49 87 19 73 19 53Z" fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
+     <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9"/>
+     <ellipse class="pinto-eye" cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/><ellipse class="pinto-eye" cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+     <circle cx="39" cy="45.5" r="1.4" fill="#fff"/><circle cx="59" cy="45.5" r="1.4" fill="#fff"/>
+     <path class="pinto-mouth-main" d="M44 61Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="pinto-mouth-alt" d="M42 59Q50 72 58 59" fill="none" stroke="#4b9c70" stroke-width="2.8" stroke-linecap="round"/>
+     <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/><circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+    </svg>
+   </div>
+  </div>
+  <div class="question-wrap" id="question-wrap">
+   <h2 class="question-title" id="question-title" tabindex="-1"></h2>
+   <div class="answer-list" id="answer-list"></div>
+  </div>
+  <div class="quiz-nav" id="quiz-nav"></div>
+ </div>
+</section>
+
+<section id="result" class="result-section">
+ <div class="result-panel">
+  <div class="result-intro">
+   <div class="completion-icon" aria-hidden="true"><img src="../AI-Tool-Navigator/mypinto-symbol.png" alt=""></div>
+   <h2 id="result-title" tabindex="-1">診断完了！</h2>
+   <p>あなたの回答から、強みの傾向を整理しました。</p>
+   <div class="result-subtitle"><span>あなたの強みBEST3</span><span>自分らしさを活かすヒント</span></div>
+  </div>
+  <div class="result-list" id="result-list"></div>
+  <div class="result-note">
+   <strong>診断結果について</strong><br>
+   本診断は回答内容をもとにした自己分析の参考情報です。心理検査としての妥当性・信頼性を検証したものではなく、医学的・心理学的な診断、適性の証明、採用・人事評価を目的とするものではありません。結果はご自身を理解するための一つの手がかりとしてご利用ください。
+  </div>
+  <button type="button" class="restart-btn" onclick="restartDiagnosis()">もう一度診断する</button>
+ </div>
+</section>
+
+<footer>
+ <div class="footer-brand">MyPinto</div>
+ <div class="footer-description">自分に合う答えを見つける、性格・強み診断</div>
+ <div class="footer-links">
+  <a href="https://my-pinto.github.io/">MyPintoトップページ</a>
+  <a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+  <a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a>
+  <a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a>
+ </div>
+ <div class="footer-copy">© MyPinto. All Rights Reserved.</div>
+</footer>
+
+<script>
+/* MyPinto 性格・強み診断｜27問・9評価軸・5段階回答 */
+const dimensions = [
+ {id:"analysis",name:"課題発見・分析力",description:"物事の本質や問題点を見つけ、情報を整理して考える力です。",strength:"複雑な状況を整理し、原因や改善点を見つけることが得意です。",use:"情報収集・調査・企画・問題解決など、考えて答えを導く場面で力を発揮しやすい傾向があります。",caution:"考えることに時間をかけすぎると、行動に移すタイミングを逃すことがあります。"},
+ {id:"creative",name:"発想・創造力",description:"既存の枠にとらわれず、新しい視点やアイデアを生み出す力です。",strength:"異なる情報を結びつけたり、今までにない方法を考えたりすることが得意です。",use:"企画・商品開発・表現・改善案の提案など、アイデアが求められる場面に向いています。",caution:"アイデアを広げるだけでなく、実現するための手順を決めることも大切です。"},
+ {id:"execution",name:"実行・推進力",description:"目標に向けて行動を起こし、周囲を巻き込みながら前進する力です。",strength:"考えたことを行動に移し、物事を前に進めることが得意です。",use:"新しい取り組み・プロジェクト・目標達成など、行動と決断が必要な場面で力を発揮しやすい傾向があります。",caution:"スピードを重視するあまり、確認や周囲との共有が不足しないよう意識しましょう。"},
+ {id:"improvement",name:"継続・改善力",description:"物事を粘り強く続け、振り返りながら少しずつ良くしていく力です。",strength:"一度始めたことに向き合い、試行錯誤を重ねながら成果につなげることが得意です。",use:"長期的な学習・品質管理・習慣づくり・運用改善などで強みを活かせます。",caution:"続けること自体が目的にならないよう、定期的に目標や方法を見直しましょう。"},
+ {id:"cooperation",name:"対人理解・協働力",description:"相手の考えや気持ちを理解し、信頼関係を築きながら協力する力です。",strength:"相手の立場を考え、周囲と協力しながら物事を進めることが得意です。",use:"チーム活動・調整役・接客・プロジェクトなど、人と関わる場面で力を発揮しやすい傾向があります。",caution:"相手を優先しすぎて、自分の意見や負担を後回しにしないようにしましょう。"},
+ {id:"communication",name:"伝達・支援力",description:"自分の考えを分かりやすく伝え、相手の理解や成長を支える力です。",strength:"情報を整理して伝えたり、相手が理解しやすい形でサポートしたりすることが得意です。",use:"説明・教育・相談対応・情報共有・顧客サポートなどで活かしやすい強みです。",caution:"相手に伝わったかを確認し、必要に応じて伝え方を変えることも大切です。"},
+ {id:"planning",name:"計画・整理力",description:"目標や優先順位を整理し、段取りを組み立てて進める力です。",strength:"やるべきことを整理し、順序や期限を考えて着実に進めることが得意です。",use:"事務・管理・進行管理・スケジュール調整など、正確さや段取りが必要な場面で力を発揮しやすい傾向があります。",caution:"計画どおりに進めることにこだわりすぎず、状況に応じた変更も取り入れましょう。"},
+ {id:"adaptability",name:"柔軟・適応力",description:"変化や予想外の出来事に対応し、状況に合わせて考え方や行動を変える力です。",strength:"環境や条件の変化を受け止め、その場に合った方法を探すことが得意です。",use:"変化の多い仕事・新しい環境・複数の役割を担う場面などで強みを活かせます。",caution:"周囲に合わせ続けるだけでなく、自分が大切にしたい基準も意識しましょう。"},
+ {id:"learning",name:"学習・探究力",description:"新しい知識や経験を積極的に吸収し、理解を深めていく力です。",strength:"知らないことを調べたり、新しい知識を身につけたりすることが得意です。",use:"専門性の習得・資格学習・研究・新しい技術への挑戦などで力を発揮しやすい傾向があります。",caution:"学ぶことだけで満足せず、得た知識を実際に使ってみることも意識しましょう。"}
+];
+const questionData = [
+ ["analysis","問題が起きたとき、表面的な現象だけでなく原因を考えることが多いです。",false],
+ ["analysis","複数の情報を比べて、共通点や違いを整理するのが得意です。",false],
+ ["analysis","物事の細かな違和感や改善できそうな点に気づきにくいです。",true],
+ ["creative","一つの課題に対して、複数の方法やアイデアを思いつくことがあります。",false],
+ ["creative","既存のやり方にとらわれず、別の方法を試すことが好きです。",false],
+ ["creative","新しい発想を求められると、何も思いつかず困ることが多いです。",true],
+ ["execution","やるべきことが決まったら、まず行動に移すことが多いです。",false],
+ ["execution","難しそうなことでも、必要だと思えば挑戦できます。",false],
+ ["execution","始める前に考えすぎて、なかなか行動できないことがあります。",true],
+ ["improvement","すぐに成果が出なくても、目標に向けて取り組みを続けられます。",false],
+ ["improvement","失敗や結果を振り返り、次に活かすことを意識しています。",false],
+ ["improvement","一度うまくいかないと、途中で諦めてしまうことがあります。",true],
+ ["cooperation","相手の立場や気持ちを考えて行動することが多いです。",false],
+ ["cooperation","周囲と意見が異なるときも、相手の考えを聞こうとします。",false],
+ ["cooperation","人と協力するより、一人だけで進めたいと感じることが多いです。",true],
+ ["communication","自分の考えを相手に分かりやすく説明することが得意です。",false],
+ ["communication","相手が困っているとき、必要な情報や方法を伝えることがあります。",false],
+ ["communication","説明するとき、話の要点をまとめるのが苦手です。",true],
+ ["planning","取り組む前に、手順や優先順位を整理することが多いです。",false],
+ ["planning","期限や予定を意識し、計画的に進めることができます。",false],
+ ["planning","複数の作業が重なると、何から始めるか迷いやすいです。",true],
+ ["adaptability","予定外の変更があっても、状況に合わせて対応できます。",false],
+ ["adaptability","初めての環境や方法にも、比較的早く慣れることができます。",false],
+ ["adaptability","慣れた方法を変えることに強い抵抗を感じます。",true],
+ ["learning","興味を持ったことは、自分から調べて理解を深めます。",false],
+ ["learning","新しい知識やスキルを身につけることに前向きです。",false],
+ ["learning","知らないことを調べたり学んだりするのは面倒に感じます。",true]
+];
+const questions=questionData.map((item,index)=>({id:index+1,dimension:item[0],text:item[1],reverse:item[2]}));
+const answerOptions=[
+ {label:"まったくあてはまらない",value:0},
+ {label:"あまりあてはまらない",value:1},
+ {label:"どちらともいえない",value:2},
+ {label:"ややあてはまる",value:3},
+ {label:"とてもあてはまる",value:4}
+];
+let currentQuestion=0,answers=[],transitioning=false;
+const $=id=>document.getElementById(id);
+
+function startDiagnosis(){
+ currentQuestion=0;answers=[];transitioning=false;
+ $("hero").style.display="none";
+ $("steps-section").style.display="none";
+ document.querySelector(".guide-section").style.display="none";
+ $("result").style.display="none";
+ $("diagnosis").style.display="block";
+ showQuestion();
+ $("quiz-panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateProgress(){
+ const percent=Math.round((currentQuestion/(questions.length-1))*100);
+ $("progress-label").textContent="質問 "+(currentQuestion+1)+" / "+questions.length;
+ $("progress-percent").textContent=percent+"%";
+ $("progress-fill").style.width=percent+"%";
+ updatePintoExpression(percent);
+ updatePintoPosition(percent);
+ requestAnimationFrame(()=>updatePintoPosition(percent));
+}
+function updatePintoExpression(percent){
+ const guide=$("pinto-guide");
+ if(!guide)return;
+ const states=["pinto-curious","pinto-focused","pinto-happy","pinto-energetic","pinto-proud"];
+ const stateIndex=Math.min(4,Math.floor(percent/25));
+ guide.classList.remove(...states);
+ guide.classList.add(states[stateIndex]);
+}
+function updatePintoPosition(percent){
+ const guide=$("pinto-guide");
+ const progressArea=document.querySelector(".progress-area");
+ const progressTrack=document.querySelector(".progress-track");
+ if(!guide||!progressArea||!progressTrack)return;
+ const barRect=progressTrack.getBoundingClientRect();
+ const areaRect=progressArea.getBoundingClientRect();
+ const guideWidth=guide.offsetWidth||52;
+ const rawLeft=barRect.left-areaRect.left+barRect.width*(percent/100)-guideWidth/2;
+ const maxLeft=Math.max(0,progressArea.clientWidth-guideWidth);
+ guide.style.left=Math.min(maxLeft,Math.max(0,rawLeft))+"px";
+}
+function showQuestion(){
+ const q=questions[currentQuestion],wrap=$("question-wrap"),title=$("question-title");
+ const list=$("answer-list"),nav=$("quiz-nav");
+ updateProgress();title.textContent=q.text;list.replaceChildren();nav.replaceChildren();
+ wrap.classList.remove("leaving");wrap.style.animation="none";void wrap.offsetWidth;wrap.style.animation="";
+ answerOptions.forEach(option=>{
+  const button=document.createElement("button");
+  button.type="button";button.className="answer-btn";button.textContent=option.label;
+  if(answers[currentQuestion]===option.value)button.classList.add("is-pressed");
+  button.addEventListener("click",()=>{
+   if(transitioning)return;
+   transitioning=true;answers[currentQuestion]=option.value;button.classList.add("is-pressed");
+   setTimeout(()=>{
+    wrap.classList.add("leaving");
+    setTimeout(()=>{
+     currentQuestion++;
+     if(currentQuestion<questions.length){transitioning=false;showQuestion()}
+     else{transitioning=false;showResult()}
+    },160);
+   },220);
+  });
+  list.appendChild(button);
+ });
+ if(currentQuestion>0){
+  const back=document.createElement("button");
+  back.type="button";back.className="back-btn";back.textContent="← 前の質問に戻る";
+  back.addEventListener("click",()=>{if(transitioning)return;currentQuestion--;showQuestion()});
+  nav.appendChild(back);
+ }
+ title.focus({preventScroll:true});
+}
+function calculateScores(){
+ const totals={},counts={};
+ dimensions.forEach(d=>{totals[d.id]=0;counts[d.id]=0});
+ questions.forEach((q,index)=>{
+  let value=answers[index];if(!Number.isInteger(value))value=2;if(q.reverse)value=4-value;
+  totals[q.dimension]+=value;counts[q.dimension]++;
+ });
+ return dimensions.map(d=>({...d,score:Math.round((totals[d.id]/counts[d.id])/4*100)})).sort((a,b)=>b.score-a.score);
+}
+function showResult(){
+ $("diagnosis").style.display="none";$("result").style.display="block";
+ const ranked=calculateScores().slice(0,3),list=$("result-list");list.replaceChildren();
+ ranked.forEach((item,index)=>{
+  const card=document.createElement("article");card.className="result-card rank-"+(index+1);card.style.animationDelay=(index*.12)+"s";
+  const rank=document.createElement("div");rank.className="rank";rank.textContent="BEST "+(index+1);
+  const caption=document.createElement("div");caption.className="rank-caption";caption.textContent="あなたの強み";
+   const title=document.createElement("h3");title.className="tool-name";title.textContent=item.name;
+  const score=document.createElement("div");score.className="result-score";score.textContent="傾向スコア "+item.score+"点";
+  const track=document.createElement("div");track.className="score-track";
+  const fill=document.createElement("div");fill.className="score-fill";fill.style.width=item.score+"%";track.appendChild(fill);
+  const description=document.createElement("p");description.textContent=item.description;
+  const strength=document.createElement("p");strength.innerHTML="<strong>あなたの強み：</strong>";strength.append(document.createTextNode(item.strength));
+  const use=document.createElement("p");use.innerHTML="<strong>活かし方：</strong>";use.append(document.createTextNode(item.use));
+  const caution=document.createElement("p");caution.innerHTML="<strong>意識したいこと：</strong>";caution.append(document.createTextNode(item.caution));
+  card.append(rank,caption,title,score,track,description,strength,use,caution);list.appendChild(card);
+ });
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+ $("result-title").focus({preventScroll:true});
+}
+function restartDiagnosis(){
+ currentQuestion=0;answers=[];transitioning=false;
+ $("result").style.display="none";$("diagnosis").style.display="none";
+ $("hero").style.display="block";$("steps-section").style.display="block";
+ document.querySelector(".guide-section").style.display="block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
