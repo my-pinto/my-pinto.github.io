@@ -1195,6 +1195,7 @@ a:focus-visible {
   font-size: 12px;
   line-height: 1.8;
 }
+
 /* SNS SHARE */
 .share-section {
   margin: 30px auto 0;
@@ -1202,7 +1203,7 @@ a:focus-visible {
 }
 
 .share-heading {
-  margin-bottom: 15px;
+  margin-bottom: 17px;
   color: #202426;
   font-size: 15px;
   font-weight: 700;
@@ -1211,7 +1212,7 @@ a:focus-visible {
 .share-grid {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 12px;
+  gap: 13px;
   max-width: 760px;
   margin: 0 auto;
 }
@@ -1221,7 +1222,7 @@ a:focus-visible {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   padding: 5px 2px;
   border: 0;
@@ -1235,18 +1236,25 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid #E8ECEE;
   border-radius: 13px;
-  color: #fff;
-  font-size: 23px;
-  font-weight: 800;
-  line-height: 1;
-  transition: transform .18s ease;
+  background: #FFFFFF;
+  box-shadow: 0 3px 9px rgba(20,35,38,.07);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+
+.share-icon img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
 
 .share-button:hover .share-icon {
   transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(20,35,38,.12);
 }
 
 .share-button:focus-visible {
@@ -1262,27 +1270,16 @@ a:focus-visible {
   white-space: nowrap;
 }
 
-.share-line { background: #06C755; font-size: 12px; }
-.share-youtube { background: #FF0033; }
-.share-x { background: #111111; }
-.share-instagram {
-  background: linear-gradient(135deg, #7B35C8, #E1306C, #FCAF45);
-}
-.share-tiktok { background: #111111; }
-.share-facebook { background: #0866FF; }
-.share-threads { background: #111111; }
-.share-pinterest { background: #BD081C; }
-.share-note { background: #41C9A2; }
-
 @media (max-width: 600px) {
   .share-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    column-gap: 5px;
-    row-gap: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 13px 5px;
   }
 
-  .share-button:nth-child(6) {
-    grid-column: 2;
+  .share-button {
+    flex: 0 0 calc((100% - 20px) / 5);
   }
 
   .share-icon {
@@ -1290,10 +1287,12 @@ a:focus-visible {
     height: 42px;
   }
 
-  .share-name {
-    font-size: 10px;
+  .share-icon img {
+    width: 24px;
+    height: 24px;
   }
 }
+
 /* RESTART */
 
 .restart-button {
