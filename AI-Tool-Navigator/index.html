@@ -5422,7 +5422,360 @@ block:"start"
 });
 
 }
+/* =========================
+   BEST3画像共有
+========================= */
 
+let html2canvasLoader = null;
+
+function loadHtml2Canvas() {
+  if (window.html2canvas) {
+    return Promise.resolve(window.html2canvas);
+  }
+
+  if (html2canvasLoader) return html2canvasLoader;
+
+  html2canvasLoader = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+
+    script.src =
+      "https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+
+    script.onload = () => {
+      if (window.html2canvas) {
+        resolve(window.html2canvas);
+      } else {
+        reject(new Error("画像変換ライブラリを読み込めませんでした"));
+      }
+    };
+
+    script.onerror = () => {
+      reject(new Error("画像変換ライブラリの読み込みに失敗しました"));
+    };
+
+    document.head.appendChild(script);
+  });
+
+  return html2canvasLoader;
+}
+
+
+function buildResultShareMessage(pageUrl) {
+  return [
+    "MyPintoで無料診断してみました！",
+    "",
+    "私におすすめのBEST3はこちら。",
+    "あなたも自分に合う答えを見つけてみませんか？",
+    "",
+    "#MyPinto #無料診断",
+    "",
+    "【診断結果はこちら】",
+    pageUrl,
+    "",
+    "【MyPintoトップページ】",
+    "https://my-pinto.github.io/"
+  ].join("\n");
+}
+
+
+async function shareResultImage() {
+
+  const button =
+    document.getElementById("result-image-share-button");
+
+  const originalLabel = button.innerHTML;
+
+  let stage = null;
+
+  if (!document.querySelector("#result-list .result-card")) {
+    alert("先に診断を完了してください。");
+    return;
+  }
+
+  try {
+
+    button.disabled = true;
+    button.textContent = "共有画像を作成しています…";
+
+    const html2canvas = await loadHtml2Canvas();
+
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+
+    const pageUrl =
+      location.origin + location.pathname;
+
+    const message =
+      buildResultShareMessage(pageUrl);
+
+
+    /* 画像全体の外枠 */
+
+    stage = document.createElement("div");
+
+    Object.assign(stage.style, {
+      position: "fixed",
+      left: "-12000px",
+      top: "0",
+      width: "1000px",
+      padding: "64px 66px 54px",
+      boxSizing: "border-box",
+      overflow: "hidden",
+      color: "#18212a",
+      fontFamily: '"LINE Seed JP", "Noto Sans JP", sans-serif',
+      background: "linear-gradient(145deg,#fffdf4,#ffffff,#f8f5ed)",
+      border: "12px solid #d4ad52",
+      outline: "3px solid #f4e3b2",
+      outlineOffset: "-22px"
+    });
+
+
+    /* MyPintoロゴとタイトル */
+
+    const header = document.createElement("div");
+
+    Object.assign(header.style, {
+      textAlign: "center",
+      paddingBottom: "28px",
+      borderBottom: "1px solid #d8bd79",
+      marginBottom: "30px"
+    });
+
+    const brand = document.createElement("div");
+
+    Object.assign(brand.style, {
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "13px",
+      fontSize: "42px",
+      fontWeight: "800"
+    });
+
+    const logo = document.createElement("img");
+
+    logo.src =
+      new URL("./mypinto-symbol.png", location.href).href;
+
+    Object.assign(logo.style, {
+      width: "54px",
+      height: "54px",
+      objectFit: "contain"
+    });
+
+    brand.appendChild(logo);
+
+    const brandText = document.createElement("span");
+    brandText.textContent = "MyPinto";
+
+    brand.appendChild(brandText);
+
+    const heading = document.createElement("div");
+
+    heading.textContent = "あなたにおすすめの";
+
+    Object.assign(heading.style, {
+      marginTop: "23px",
+      fontSize: "31px",
+      fontWeight: "800"
+    });
+
+    const subheading = document.createElement("div");
+
+    subheading.textContent = "AIツール BEST 3";
+
+    Object.assign(subheading.style, {
+      marginTop: "3px",
+      fontSize: "48px",
+      fontWeight: "900",
+      color: "#8a6418"
+    });
+
+    header.append(brand, heading, subheading);
+
+    stage.appendChild(header);
+
+
+    /* 現在のBEST3カードをそのまま複製 */
+
+    const cards = document.createElement("div");
+
+    Object.assign(cards.style, {
+      display: "flex",
+      flexDirection: "column",
+      gap: "20px"
+    });
+
+    document
+      .querySelectorAll("#result-list .result-card")
+      .forEach(card => {
+
+        const clone = card.cloneNode(true);
+
+        clone.style.animation = "none";
+        clone.style.transform = "none";
+        clone.style.width = "100%";
+        clone.style.boxSizing = "border-box";
+        clone.style.margin = "0";
+
+        clone.querySelectorAll("a").forEach(link => {
+          link.style.pointerEvents = "none";
+        });
+
+        cards.appendChild(clone);
+      });
+
+    stage.appendChild(cards);
+
+
+    /* 画像下部のURL */
+
+    const footer = document.createElement("div");
+
+    Object.assign(footer.style, {
+      marginTop: "34px",
+      paddingTop: "25px",
+      borderTop: "1px solid #d8bd79",
+      textAlign: "center",
+      lineHeight: "1.8"
+    });
+
+    const footerTitle = document.createElement("div");
+
+    footerTitle.textContent = "あなたの診断結果";
+
+    Object.assign(footerTitle.style, {
+      color: "#7c5b19",
+      fontSize: "25px",
+      fontWeight: "800"
+    });
+
+    const diagnosisUrl = document.createElement("div");
+
+    diagnosisUrl.textContent = pageUrl;
+
+    Object.assign(diagnosisUrl.style, {
+      fontSize: "17px",
+      overflowWrap: "anywhere"
+    });
+
+    const homeUrl = document.createElement("div");
+
+    homeUrl.textContent =
+      "MyPintoトップページ https://my-pinto.github.io/";
+
+    Object.assign(homeUrl.style, {
+      marginTop: "8px",
+      fontSize: "16px",
+      fontWeight: "700",
+      color: "#6d5728"
+    });
+
+    footer.append(
+      footerTitle,
+      diagnosisUrl,
+      homeUrl
+    );
+
+    stage.appendChild(footer);
+
+    document.body.appendChild(stage);
+
+
+    /* PNG画像に変換 */
+
+    const canvas = await html2canvas(stage, {
+      backgroundColor: "#fffdf8",
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      width: 1000,
+      windowWidth: 1200
+    });
+
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/png");
+    });
+
+    if (!blob) {
+      throw new Error("画像を作成できませんでした");
+    }
+
+    const file = new File(
+      [blob],
+      "MyPinto-BEST3.png",
+      { type: "image/png" }
+    );
+
+
+    /* 画像とコメントを共有 */
+
+    if (
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+
+      await navigator.share({
+        title: "MyPinto 診断結果 BEST3",
+        text: message,
+        files: [file]
+      });
+
+    } else {
+
+      /* 非対応端末は画像保存と文章コピー */
+
+      const downloadUrl =
+        URL.createObjectURL(blob);
+
+      const link = document.createElement("a");
+
+      link.href = downloadUrl;
+      link.download = "MyPinto-BEST3.png";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      URL.revokeObjectURL(downloadUrl);
+
+      try {
+        await navigator.clipboard.writeText(message);
+
+        alert(
+          "BEST3画像を保存しました。共通コメントと2つのURLもコピーしました。"
+        );
+
+      } catch (error) {
+
+        window.prompt(
+          "共有時に使用する文章です。",
+          message
+        );
+
+      }
+    }
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      "画像の作成・共有ができませんでした。もう一度お試しください。"
+    );
+
+  } finally {
+
+    if (stage) stage.remove();
+
+    button.disabled = false;
+    button.innerHTML = originalLabel;
+
+  }
+}
 /* =========================
    SNS共有
 ========================= */
