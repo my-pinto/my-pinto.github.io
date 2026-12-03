@@ -649,31 +649,83 @@ text-align:center;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+
 .career-pr-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 8px;
   min-height: 100px;
   padding: 15px;
-  border: 1px solid #dfe5e5;
-  border-radius: 10px;
-  background: #f8faf9;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, #fffdf2 0%, #ffffff 42%, #f4fbff 72%, #fff5fb 100%) padding-box,
+    linear-gradient(120deg, #f7c84b 0%, #d89aff 28%, #55eaff 52%, #ff91d2 76%, #f5c34b 100%) border-box;
   color: #263332;
   text-decoration: none;
   line-height: 1.6;
+  box-shadow:
+    0 9px 20px rgba(40, 35, 75, .10),
+    inset 0 2px 4px rgba(255,255,255,.95);
+  transition: transform .25s ease, box-shadow .25s ease;
 }
+
+.career-pr-card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 34%,
+    rgba(255,255,255,.9) 43%,
+    rgba(120,225,255,.18) 50%,
+    rgba(220,150,255,.16) 56%,
+    transparent 66%
+  );
+  transform: translateX(-48%) rotate(12deg);
+  transition: transform .8s ease;
+}
+
+.career-pr-card > * {
+  position: relative;
+  z-index: 1;
+}
+
 .career-pr-card strong {
+  color: #202729;
   font-size: 14px;
 }
+
 .career-pr-card span {
   color: #426b66;
   font-size: 12px;
   font-weight: 700;
 }
-.career-pr-card:hover {
-  border-color: #9ab8b2;
-  background: #f2f7f5;
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .career-pr-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 14px 26px rgba(40, 35, 75, .15),
+      inset 0 2px 4px rgba(255,255,255,.95);
+  }
+
+  .career-pr-card:hover::before {
+    transform: translateX(48%) rotate(12deg);
+  }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .career-pr-card {
+    transition: none;
+  }
+}
+
 .career-pr-card:focus-visible {
   outline: 3px solid rgba(63,104,107,.3);
   outline-offset: 2px;
