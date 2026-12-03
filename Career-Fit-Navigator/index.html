@@ -662,14 +662,26 @@ text-align:center;
   border: 2px solid transparent;
   border-radius: 14px;
   
-  background: linear-gradient(
-    120deg,
-    #fff0b8 0%,
-    #f4ddff 32%,
-    #d9f5ff 65%,
-    #ffe0ef 100%
-  );
-  border: 2px solid #d89aff;
+  
+  border: 2px solid transparent;
+  background:
+    linear-gradient(
+      120deg,
+      #fff0b8 0%,
+      #f4ddff 32%,
+      #d9f5ff 65%,
+      #ffe0ef 100%
+    ) padding-box,
+    linear-gradient(
+      90deg,
+      #ff5b5b 0%,
+      #ffad42 17%,
+      #ffe45c 33%,
+      #5edb82 50%,
+      #48c9f5 67%,
+      #8b75f5 83%,
+      #f16bc8 100%
+    ) border-box;
 
   color: #263332;
   text-decoration: none;
