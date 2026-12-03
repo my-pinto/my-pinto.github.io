@@ -609,6 +609,80 @@ text-align:center;
  .seo-inner{padding:40px 17px 44px}
  .seo-inner p{font-size:12px}
 }
+  .career-pr-section {
+  margin: 24px 0;
+  padding: 20px;
+  border: 1px solid #e5e8e8;
+  border-radius: 14px;
+  background: #fff;
+}
+.career-pr-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.career-pr-heading h3 {
+  margin: 0;
+  color: #202729;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.career-pr-badge {
+  display: inline-flex;
+  padding: 4px 9px;
+  border-radius: 4px;
+  background: #30383b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.career-pr-note {
+  margin: 0 0 14px;
+  color: #687176;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.career-pr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.career-pr-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 100px;
+  padding: 15px;
+  border: 1px solid #dfe5e5;
+  border-radius: 10px;
+  background: #f8faf9;
+  color: #263332;
+  text-decoration: none;
+  line-height: 1.6;
+}
+.career-pr-card strong {
+  font-size: 14px;
+}
+.career-pr-card span {
+  color: #426b66;
+  font-size: 12px;
+  font-weight: 700;
+}
+.career-pr-card:hover {
+  border-color: #9ab8b2;
+  background: #f2f7f5;
+}
+.career-pr-card:focus-visible {
+  outline: 3px solid rgba(63,104,107,.3);
+  outline-offset: 2px;
+}
+@media(max-width:600px) {
+  .career-pr-section { padding: 15px 12px; }
+  .career-pr-heading h3 { font-size: 15px; }
+  .career-pr-grid { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
