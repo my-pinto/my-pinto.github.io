@@ -5352,7 +5352,87 @@ block:"start"
 
 }
 
+/* =========================
+   SNS共有
+========================= */
 
+async function shareTo(platform) {
+
+  const results = calculateResults().slice(0, 3);
+
+  const pageUrl = location.href;
+
+  const resultNames = results.map((item, index) =>
+    `${index + 1}. ${item.candidate.name}`
+  ).join("\n");
+
+  const shareText =
+    "MyPinto AIツール診断の結果\n\n" +
+    "あなたにおすすめのAIツール BEST 3\n" +
+    resultNames +
+    "\n\nあなたも無料診断してみませんか？\n";
+
+  const fullText = shareText + pageUrl;
+
+  const encodedText = encodeURIComponent(fullText);
+  const encodedUrl = encodeURIComponent(pageUrl);
+
+  const shareUrls = {
+    line:
+      `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`,
+
+    x:
+      `https://x.com/intent/tweet?text=${encodedText}`,
+
+    threads:
+      `https://www.threads.net/intent/post?text=${encodedText}`,
+
+    facebook:
+      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+
+    note:
+      `https://note.com/intent/post?url=${encodedUrl}`,
+
+    pinterest:
+      `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`
+  };
+
+  if (shareUrls[platform]) {
+    window.open(
+      shareUrls[platform],
+      "_blank",
+      "noopener,noreferrer"
+    );
+    return;
+  }
+
+  /* Instagram・TikTok・YouTubeは共有メニューを利用 */
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: "AIツール診断の結果｜MyPinto",
+        text: shareText,
+        url: pageUrl
+      });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+
+  /* 共有メニュー非対応の場合 */
+
+  try {
+    await navigator.clipboard.writeText(fullText);
+    alert("診断結果とURLをコピーしました。共有先のアプリに貼り付けてください。");
+  } catch (error) {
+    window.prompt(
+      "以下の診断結果をコピーしてください。",
+      fullText
+    );
+  }
+}
 /* =========================
    もう一度診断
 ========================= */
