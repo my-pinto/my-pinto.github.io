@@ -5614,7 +5614,7 @@ async function shareResultImage() {
     const message = buildResultShareMessage(pageUrl);
 
     /* =====================================
-       1. 画像ステージ
+       1. 共有画像のキャンバス
     ===================================== */
 
     stage = document.createElement("div");
@@ -5625,30 +5625,25 @@ async function shareResultImage() {
       top: "0",
       width: "1600px",
       height: "1200px",
-      padding: "28px 42px 22px",
+      padding: "24px 38px 18px",
       boxSizing: "border-box",
       overflow: "hidden",
       display: "flex",
       flexDirection: "column",
       fontFamily: '"LINE Seed JP","Noto Sans JP",sans-serif',
-      color: "#202820",
+      color: "#26352A",
       background: `
-        radial-gradient(ellipse at 50% 28%,
-          #ffffff 0%,rgba(255,255,255,.96) 32%,transparent 72%),
-        radial-gradient(ellipse at 5% 12%,
-          rgba(169,255,119,.42),transparent 42%),
-        radial-gradient(ellipse at 96% 12%,
-          rgba(113,225,255,.38),transparent 43%),
-        radial-gradient(ellipse at 12% 88%,
-          rgba(255,190,220,.34),transparent 44%),
-        radial-gradient(ellipse at 91% 86%,
-          rgba(255,225,139,.34),transparent 43%),
-        linear-gradient(135deg,#f7fff1 0%,#ffffff 48%,#f4fcff 100%)
+        radial-gradient(circle at 8% 10%, rgba(173,255,194,.42), transparent 34%),
+        radial-gradient(circle at 92% 12%, rgba(139,226,255,.38), transparent 34%),
+        radial-gradient(circle at 8% 90%, rgba(255,190,222,.34), transparent 36%),
+        radial-gradient(circle at 92% 88%, rgba(255,226,153,.38), transparent 36%),
+        linear-gradient(135deg,#F8FFF2 0%,#FFFFFF 48%,#F3FBFF 100%)
       `
     });
 
     /* =====================================
-       2. 虹色の光とシャボン玉
+       2. シャボン玉をたくさん配置
+       大小・透明感・虹色の反射をつける
     ===================================== */
 
     const svg = document.createElementNS(
@@ -5669,198 +5664,352 @@ async function shareResultImage() {
       pointerEvents: "none"
     });
 
+    const bubbles = [
+      [85,90,35],[205,185,22],[390,75,18],[570,150,28],
+      [760,65,16],[980,105,24],[1190,65,19],[1460,100,43],
+      [1530,260,25],[1400,390,34],[155,390,25],[55,570,43],
+      [230,700,18],[1480,710,52],[1360,850,23],[1510,970,32],
+      [120,930,42],[300,1080,25],[520,1140,18],[790,1080,30],
+      [1040,1120,20],[1240,1050,38],[900,260,17],[340,460,31],
+      [1280,520,20],[80,760,18],[600,900,23],[1120,760,28]
+    ];
+
+    const bubbleMarkup = bubbles.map((b, index) => {
+      const [x, y, r] = b;
+      const highlight = Math.max(4, r * 0.17);
+      const arc = r * 0.58;
+
+      return `
+        <g opacity="${index % 3 === 0 ? ".88" : ".72"}">
+          <circle cx="${x}" cy="${y}" r="${r}"
+            fill="url(#bubbleFilm)"
+            stroke="url(#bubbleRim)"
+            stroke-width="${Math.max(1.5, r * 0.055)}"/>
+
+          <path
+            d="M ${x-r*.62} ${y-r*.28}
+               Q ${x-r*.35} ${y-r*.82}
+                 ${x+arc*.55} ${y-r*.65}"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="${Math.max(3, r*.14)}"
+            stroke-linecap="round"
+            opacity=".92"/>
+
+          <path
+            d="M ${x-r*.42} ${y+r*.50}
+               Q ${x} ${y+r*.85}
+                 ${x+r*.55} ${y+r*.43}"
+            fill="none"
+            stroke="${index % 2 ? "#B5EFFF" : "#F4C5FF"}"
+            stroke-width="${Math.max(2, r*.08)}"
+            stroke-linecap="round"
+            opacity=".8"/>
+
+          <circle cx="${x+r*.55}" cy="${y-r*.45}"
+            r="${highlight}" fill="#FFFFFF" opacity=".9"/>
+        </g>
+      `;
+    }).join("");
+
     svg.innerHTML = `
       <defs>
-        <linearGradient id="rainbowFilm" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#A6FFD0"/>
-          <stop offset="22%" stop-color="#7CEAFF"/>
-          <stop offset="43%" stop-color="#BDAAFF"/>
-          <stop offset="65%" stop-color="#FFB9E2"/>
-          <stop offset="83%" stop-color="#FFE89B"/>
-          <stop offset="100%" stop-color="#A9F58D"/>
-        </linearGradient>
-
-        <radialGradient id="bubbleFilm" cx="28%" cy="22%" r="80%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".98"/>
-          <stop offset="13%" stop-color="#FFFFFF" stop-opacity=".65"/>
-          <stop offset="28%" stop-color="#A8F4FF" stop-opacity=".20"/>
-          <stop offset="48%" stop-color="#D6B8FF" stop-opacity=".23"/>
-          <stop offset="67%" stop-color="#FFBFE1" stop-opacity=".19"/>
-          <stop offset="83%" stop-color="#FFE7A2" stop-opacity=".24"/>
+        <radialGradient id="bubbleFilm" cx="28%" cy="22%" r="82%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".92"/>
+          <stop offset="20%" stop-color="#B9F5FF" stop-opacity=".30"/>
+          <stop offset="43%" stop-color="#D9B9FF" stop-opacity=".27"/>
+          <stop offset="63%" stop-color="#FFBFE3" stop-opacity=".25"/>
+          <stop offset="82%" stop-color="#FFE7A4" stop-opacity=".28"/>
           <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".08"/>
         </radialGradient>
 
         <linearGradient id="bubbleRim" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="#FFFFFF"/>
-          <stop offset="20%" stop-color="#A7F5E3"/>
-          <stop offset="42%" stop-color="#94DFFF"/>
-          <stop offset="64%" stop-color="#E0B6FF"/>
-          <stop offset="83%" stop-color="#FFD2B2"/>
+          <stop offset="20%" stop-color="#9FF3DD"/>
+          <stop offset="42%" stop-color="#8DDFFF"/>
+          <stop offset="62%" stop-color="#D7AFFF"/>
+          <stop offset="82%" stop-color="#FFC5DE"/>
           <stop offset="100%" stop-color="#FFFFFF"/>
         </linearGradient>
-
-        <filter id="softLight" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="14"/>
-        </filter>
-
-        <filter id="bubbleShadow" x="-60%" y="-60%" width="220%" height="220%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
-          <feOffset dy="5" result="offset"/>
-          <feComponentTransfer in="offset" result="shadow">
-            <feFuncA type="linear" slope=".13"/>
-          </feComponentTransfer>
-          <feMerge>
-            <feMergeNode in="shadow"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
       </defs>
 
-      <!-- 大きな虹色の光のリング -->
-      <ellipse cx="800" cy="330" rx="710" ry="260"
-        fill="none" stroke="url(#rainbowFilm)"
-        stroke-width="38" opacity=".13"
-        filter="url(#softLight)"
-        transform="rotate(-7 800 330)"/>
+      ${bubbleMarkup}
 
-      <ellipse cx="800" cy="330" rx="710" ry="260"
-        fill="none" stroke="url(#rainbowFilm)"
-        stroke-width="11" opacity=".35"
-        transform="rotate(-7 800 330)"/>
-
-      <ellipse cx="800" cy="330" rx="710" ry="260"
-        fill="none" stroke="#FFFFFF"
-        stroke-width="4" opacity=".8"
-        transform="rotate(-7 800 330)"/>
-
-      <!-- シャボン玉：左上 -->
-      <g filter="url(#bubbleShadow)">
-        <circle cx="115" cy="155" r="62"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="3"/>
-
-        <path d="M76 137 Q88 101 126 101"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="10" stroke-linecap="round"/>
-
-        <path d="M91 173 Q115 199 144 185"
-          fill="none" stroke="#A5EFFF"
-          stroke-width="5" stroke-linecap="round" opacity=".8"/>
-
-        <circle cx="150" cy="125" r="8" fill="#FFFFFF"/>
-        <circle cx="87" cy="190" r="4" fill="#FFFFFF"/>
-      </g>
-
-      <!-- シャボン玉：右上 -->
-      <g filter="url(#bubbleShadow)">
-        <circle cx="1460" cy="180" r="49"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="3"/>
-
-        <path d="M1429 159 Q1440 128 1470 131"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="8" stroke-linecap="round"/>
-
-        <path d="M1442 207 Q1463 218 1482 199"
-          fill="none" stroke="#E3BFFF"
-          stroke-width="4" stroke-linecap="round"/>
-
-        <circle cx="1484" cy="155" r="6" fill="#FFFFFF"/>
-      </g>
-
-      <!-- 小さなシャボン玉 -->
-      <g filter="url(#bubbleShadow)">
-        <circle cx="280" cy="280" r="24"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="2"/>
-        <path d="M267 270 Q275 259 286 261"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="4" stroke-linecap="round"/>
-      </g>
-
-      <g filter="url(#bubbleShadow)">
-        <circle cx="1350" cy="390" r="31"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="2"/>
-        <path d="M1333 377 Q1343 362 1359 365"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="5" stroke-linecap="round"/>
-      </g>
-
-      <g filter="url(#bubbleShadow)">
-        <circle cx="65" cy="660" r="38"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="2"/>
-        <path d="M43 644 Q53 623 73 627"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="6" stroke-linecap="round"/>
-      </g>
-
-      <g filter="url(#bubbleShadow)">
-        <circle cx="1530" cy="690" r="65"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="3"/>
-        <path d="M1489 666 Q1504 627 1540 633"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="10" stroke-linecap="round"/>
-        <path d="M1501 720 Q1530 743 1555 716"
-          fill="none" stroke="#A8E9FF"
-          stroke-width="5" stroke-linecap="round"/>
-        <circle cx="1565" cy="654" r="7" fill="#FFFFFF"/>
-      </g>
-
-      <g filter="url(#bubbleShadow)">
-        <circle cx="120" cy="1040" r="32"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="2"/>
-        <path d="M101 1028 Q111 1009 130 1012"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="5" stroke-linecap="round"/>
-      </g>
-
-      <g filter="url(#bubbleShadow)">
-        <circle cx="1470" cy="1030" r="43"
-          fill="url(#bubbleFilm)"
-          stroke="url(#bubbleRim)" stroke-width="2"/>
-        <path d="M1444 1012 Q1457 987 1481 993"
-          fill="none" stroke="#FFFFFF"
-          stroke-width="7" stroke-linecap="round"/>
-      </g>
-
-      <!-- キラキラ -->
-      <g fill="#FFFFFF">
-        <circle cx="240" cy="430" r="6"/>
-        <circle cx="1320" cy="270" r="6"/>
-        <circle cx="190" cy="850" r="5"/>
-        <circle cx="1390" cy="850" r="6"/>
-        <circle cx="760" cy="80" r="5"/>
-      </g>
-
-      <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round">
-        <path d="M330 140 V176 M312 158 H348"/>
-        <path d="M1280 470 V508 M1261 489 H1299"/>
-        <path d="M220 930 V956 M207 943 H233"/>
+      <g fill="#FFFFFF" opacity=".9">
+        <circle cx="270" cy="300" r="5"/>
+        <circle cx="480" cy="330" r="4"/>
+        <circle cx="1090" cy="300" r="5"/>
+        <circle cx="1320" cy="190" r="4"/>
+        <circle cx="180" cy="570" r="5"/>
+        <circle cx="1420" cy="590" r="5"/>
+        <circle cx="390" cy="850" r="4"/>
+        <circle cx="1180" cy="920" r="5"/>
+        <circle cx="700" cy="1030" r="4"/>
       </g>
     `;
 
     stage.appendChild(svg);
 
     /* =====================================
-       3. メインコンテンツ
+       3. 上部タイトルとピント
+       ピントは右上に配置
     ===================================== */
 
-    const content = document.createElement("div");
+    const header = document.createElement("div");
 
-    Object.assign(content.style, {
+    Object.assign(header.style, {
       position: "relative",
       zIndex: "2",
+      flex: "0 0 190px",
+      height: "190px",
       display: "flex",
       flexDirection: "column",
-      flex: "1",
-      minHeight: "0"
+      alignItems: "center",
+      justifyContent: "center",
+      paddingRight: "170px",
+      boxSizing: "border-box"
     });
 
-    /* 上部：正式ロゴ */
+    const title = document.createElement("div");
+    title.textContent = "診断結果が出ました！";
+
+    Object.assign(title.style, {
+      fontSize: "42px",
+      fontWeight: "800",
+      lineHeight: "1.25",
+      color: "#26382A",
+      textAlign: "center",
+      textShadow: "0 2px 0 rgba(255,255,255,.9)",
+      marginBottom: "12px"
+    });
+
+    const ribbon = document.createElement("div");
+    ribbon.textContent = "あなたにおすすめの AIツール BEST 3";
+
+    Object.assign(ribbon.style, {
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      minWidth: "660px",
+      minHeight: "58px",
+      padding: "8px 52px",
+      boxSizing: "border-box",
+      clipPath: "polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%)",
+      background: `
+        linear-gradient(100deg,
+          #65DDA0 0%,
+          #65DDF0 22%,
+          #A99BFF 43%,
+          #F49AD2 63%,
+          #FFC66E 82%,
+          #9BDF78 100%)
+      `,
+      color: "#173B2B",
+      fontSize: "25px",
+      fontWeight: "800",
+      letterSpacing: ".5px",
+      textAlign: "center",
+      textShadow: "0 1px 0 rgba(255,255,255,.65)",
+      border: "2px solid rgba(255,255,255,.9)",
+      filter: "drop-shadow(0 5px 8px rgba(91,155,126,.20))"
+    });
+
+    header.append(title, ribbon);
+
+    const character = document.createElement("img");
+
+    character.src = new URL(
+      "./pinto-share-character.PNG",
+      location.href
+    ).href;
+
+    character.alt = "MyPintoのピント";
+
+    Object.assign(character.style, {
+      position: "absolute",
+      right: "12px",
+      top: "2px",
+      width: "175px",
+      height: "175px",
+      objectFit: "contain",
+      display: "block",
+      filter: "drop-shadow(0 8px 12px rgba(75,180,115,.20))"
+    });
+
+    header.appendChild(character);
+    stage.appendChild(header);
+
+    /* =====================================
+       4. BEST1・2・3カード
+       カード全体を表示するための領域
+    ===================================== */
+
+    const cardsWrap = document.createElement("div");
+
+    Object.assign(cardsWrap.style, {
+      position: "relative",
+      zIndex: "2",
+      display: "grid",
+      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+      gap: "18px",
+      flex: "1 1 auto",
+      minHeight: "0",
+      alignItems: "stretch",
+      marginTop: "8px",
+      marginBottom: "12px"
+    });
+
+    const cardBackgrounds = {
+      1: `
+        linear-gradient(112deg,
+          #9B6A08 0%,
+          #F9DF83 10%,
+          #FFF9D9 19%,
+          #D9A927 30%,
+          #FFF2AD 43%,
+          #B9810C 55%,
+          #FFE58B 69%,
+          #FFFBE5 81%,
+          #B17A0B 100%)
+      `,
+      2: `
+        linear-gradient(112deg,
+          #65717E 0%,
+          #F1F4F7 11%,
+          #FFFFFF 20%,
+          #AAB5C1 32%,
+          #F8FBFF 45%,
+          #8794A2 57%,
+          #E9EEF3 70%,
+          #FFFFFF 83%,
+          #788593 100%)
+      `,
+      3: `
+        linear-gradient(112deg,
+          #85451F 0%,
+          #F2C49C 11%,
+          #FFF0DF 20%,
+          #BD7748 32%,
+          #FFE0BD 45%,
+          #95502D 57%,
+          #E9B18A 70%,
+          #FFF0DF 83%,
+          #884522 100%)
+      `
+    };
+
+    const cardBorders = {
+      1: "#FFE9A0",
+      2: "#F8FBFF",
+      3: "#FFE2C5"
+    };
+
+    sourceCards.forEach((sourceCard, index) => {
+      const rank = index + 1;
+      const clone = sourceCard.cloneNode(true);
+
+      Object.assign(clone.style, {
+        width: "100%",
+        height: "100%",
+        minWidth: "0",
+        minHeight: "0",
+        margin: "0",
+        padding: "20px 18px",
+        boxSizing: "border-box",
+        overflow: "hidden",
+        background: cardBackgrounds[rank],
+        border: `3px solid ${cardBorders[rank]}`,
+        borderRadius: "23px",
+        boxShadow: `
+          0 16px 28px rgba(60,70,70,.17),
+          inset 0 3px 5px rgba(255,255,255,.95),
+          inset 0 -5px 10px rgba(0,0,0,.13)
+        `,
+        animation: "none",
+        transform: "none",
+        transition: "none",
+        display: "flex",
+        flexDirection: "column"
+      });
+
+      /* 順位・名前 */
+      clone.querySelectorAll(".rank").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      clone.querySelectorAll(".tool-name").forEach(el => {
+        el.style.fontSize = "21px";
+        el.style.lineHeight = "1.35";
+        el.style.overflowWrap = "anywhere";
+      });
+
+      /* スコア */
+      clone.querySelectorAll(".score,.score-note").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      /* 説明文 */
+      clone.querySelectorAll(".tool-description").forEach(el => {
+        el.style.fontSize = "12px";
+        el.style.lineHeight = "1.45";
+        el.style.overflowWrap = "anywhere";
+      });
+
+      /* 理由・注意事項 */
+      clone.querySelectorAll(".reason-box,.caution-box").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.lineHeight = "1.4";
+        el.style.padding = "8px 10px";
+        el.style.marginTop = "7px";
+        el.style.overflowWrap = "anywhere";
+      });
+
+      clone.querySelectorAll(".matched-tags").forEach(el => {
+        el.style.marginTop = "6px";
+      });
+
+      clone.querySelectorAll(".tag-chip").forEach(el => {
+        el.style.fontSize = "10px";
+        el.style.padding = "3px 7px";
+      });
+
+      clone.querySelectorAll(".official-link").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.marginTop = "7px";
+      });
+
+      clone.querySelectorAll("a").forEach(el => {
+        el.style.pointerEvents = "none";
+      });
+
+      cardsWrap.appendChild(clone);
+    });
+
+    stage.appendChild(cardsWrap);
+
+    /* =====================================
+       5. 下部：ロゴとURL
+       キャッチコピーは表示しない
+    ===================================== */
+
+    const footer = document.createElement("div");
+
+    Object.assign(footer.style, {
+      position: "relative",
+      zIndex: "2",
+      flex: "0 0 64px",
+      height: "64px",
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "18px",
+      borderTop: "1px solid rgba(110,190,115,.30)",
+      paddingTop: "7px",
+      boxSizing: "border-box"
+    });
+
     const logo = document.createElement("img");
 
     logo.src = new URL(
@@ -5871,188 +6020,30 @@ async function shareResultImage() {
     logo.alt = "MyPinto";
 
     Object.assign(logo.style, {
-      width: "220px",
-      height: "66px",
+      width: "190px",
+      height: "48px",
       objectFit: "contain",
       display: "block",
-      margin: "0 auto 4px"
-    });
-
-    content.appendChild(logo);
-
-    /* タイトル */
-    const titleArea = document.createElement("div");
-
-    Object.assign(titleArea.style, {
-      textAlign: "center",
-      marginBottom: "4px"
-    });
-
-    const title = document.createElement("div");
-    title.textContent = "診断結果が出ました！";
-
-    Object.assign(title.style, {
-      color: "#18271C",
-      fontSize: "43px",
-      fontWeight: "800",
-      lineHeight: "1.3",
-      letterSpacing: "1px",
-      textShadow: "0 2px 0 rgba(255,255,255,.8)"
-    });
-
-    const subtitle = document.createElement("div");
-    subtitle.textContent = "あなたにおすすめの AIツール BEST 3";
-
-    Object.assign(subtitle.style, {
-      display: "inline-block",
-      marginTop: "9px",
-      padding: "10px 34px",
-      borderRadius: "40px",
-      background: "linear-gradient(100deg,#A9EA60,#68D64D,#9BE7A0)",
-      color: "#FFFFFF",
-      fontSize: "22px",
-      fontWeight: "800",
-      boxShadow: "0 7px 20px rgba(93,190,73,.24)"
-    });
-
-    titleArea.append(title, subtitle);
-    content.appendChild(titleArea);
-
-    /* ピント画像を中央の主役にする */
-    const characterArea = document.createElement("div");
-
-    Object.assign(characterArea.style, {
-      position: "relative",
-      height: "190px",
-      flex: "0 0 190px",
-      display: "flex",
-      justifyContent: "center",
-      alignItems: "center"
-    });
-
-    const character = document.createElement("img");
-
-    character.src = new URL(
-  "./pinto-share-character.PNG",
-  location.href
-).href;
-
-    character.alt = "MyPintoのピント";
-
-    Object.assign(character.style, {
-      width: "260px",
-      height: "190px",
-      objectFit: "contain",
-      display: "block",
-      filter: "drop-shadow(0 10px 16px rgba(75,180,115,.16))"
-    });
-
-    characterArea.appendChild(character);
-    content.appendChild(characterArea);
-
-    /* =====================================
-       4. BEST3カード
-       元ページのデザインを保持
-    ===================================== */
-
-    const cardsWrap = document.createElement("div");
-
-    Object.assign(cardsWrap.style, {
-      display: "grid",
-      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
-      gap: "17px",
-      flex: "1 1 auto",
-      minHeight: "0",
-      alignItems: "stretch",
-      marginTop: "4px"
-    });
-
-    sourceCards.forEach(sourceCard => {
-      const clone = sourceCard.cloneNode(true);
-
-      /* カードの背景・枠・順位デザインは元ページのCSSを維持 */
-      Object.assign(clone.style, {
-        width: "100%",
-        height: "100%",
-        minWidth: "0",
-        minHeight: "0",
-        margin: "0",
-        boxSizing: "border-box",
-        overflow: "hidden",
-        animation: "none",
-        transform: "none",
-        transition: "none"
-      });
-
-      /* 共有画像の横幅に合わせて文字の折り返しを調整 */
-      clone.querySelectorAll(".tool-name").forEach(el => {
-        el.style.fontSize = "22px";
-        el.style.lineHeight = "1.35";
-        el.style.overflowWrap = "anywhere";
-      });
-
-      clone.querySelectorAll(".tool-description").forEach(el => {
-        el.style.fontSize = "13px";
-        el.style.lineHeight = "1.55";
-      });
-
-      clone.querySelectorAll(".reason-box,.caution-box").forEach(el => {
-        el.style.fontSize = "12px";
-        el.style.lineHeight = "1.5";
-      });
-
-      clone.querySelectorAll("a").forEach(el => {
-        el.style.pointerEvents = "none";
-      });
-
-      cardsWrap.appendChild(clone);
-    });
-
-    content.appendChild(cardsWrap);
-
-    /* =====================================
-       5. フッター
-    ===================================== */
-
-    const footer = document.createElement("div");
-
-    Object.assign(footer.style, {
-      flex: "0 0 62px",
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-      alignItems: "center",
-      marginTop: "9px",
-      borderTop: "1px solid rgba(110,190,115,.30)",
-      textAlign: "center"
-    });
-
-    const footerMessage = document.createElement("div");
-    footerMessage.textContent = "あなたの可能性を、もっと広げよう！";
-
-    Object.assign(footerMessage.style, {
-      color: "#438D43",
-      fontSize: "18px",
-      fontWeight: "800"
+      flex: "0 0 auto"
     });
 
     const footerUrl = document.createElement("div");
     footerUrl.textContent = pageUrl;
 
     Object.assign(footerUrl.style, {
-      color: "#65766A",
-      fontSize: "11px",
-      marginTop: "3px"
+      color: "#52685A",
+      fontSize: "16px",
+      fontWeight: "700",
+      whiteSpace: "nowrap"
     });
 
-    footer.append(footerMessage, footerUrl);
-    content.appendChild(footer);
+    footer.append(logo, footerUrl);
+    stage.appendChild(footer);
 
-    stage.appendChild(content);
     document.body.appendChild(stage);
 
     /* =====================================
-       6. 画像読み込み・レイアウト確認
+       6. 画像読み込みを確認
     ===================================== */
 
     const waitForImage = img => new Promise((resolve, reject) => {
@@ -6081,20 +6072,26 @@ async function shareResultImage() {
       requestAnimationFrame(() => requestAnimationFrame(resolve));
     });
 
-    /* カードの内容が領域を超えていないか確認 */
+    /* =====================================
+       7. カードの見切れを検査
+    ===================================== */
+
     const overflowCards = [...cardsWrap.children].filter(card => {
-      return card.scrollHeight > card.clientHeight + 4;
+      return (
+        card.scrollHeight > card.clientHeight + 3 ||
+        card.scrollWidth > card.clientWidth + 3
+      );
     });
 
     if (overflowCards.length) {
       console.warn(
-        "共有画像内でカード内容が収まりきらない可能性があります。",
+        "共有画像のカード内に見切れの可能性があります。",
         overflowCards
       );
     }
 
     /* =====================================
-       7. html2canvasで描画
+       8. 画像化
     ===================================== */
 
     const canvas = await html2canvas(stage, {
@@ -6109,7 +6106,7 @@ async function shareResultImage() {
     });
 
     /* =====================================
-       8. JPEG圧縮
+       9. JPEG圧縮
     ===================================== */
 
     const makeJpeg = (source, quality) =>
@@ -6117,12 +6114,11 @@ async function shareResultImage() {
         source.toBlob(resolve, "image/jpeg", quality);
       });
 
-    let outputCanvas = document.createElement("canvas");
-    let outputContext = outputCanvas.getContext("2d");
-
+    const outputCanvas = document.createElement("canvas");
     outputCanvas.width = 1600;
     outputCanvas.height = 1200;
 
+    const outputContext = outputCanvas.getContext("2d");
     outputContext.fillStyle = "#FFFFFF";
     outputContext.fillRect(0, 0, 1600, 1200);
     outputContext.drawImage(canvas, 0, 0, 1600, 1200);
@@ -6136,11 +6132,10 @@ async function shareResultImage() {
 
     if (blob && blob.size > 1300000) {
       const smaller = document.createElement("canvas");
-      const ctx = smaller.getContext("2d");
-
       smaller.width = 1400;
       smaller.height = 1050;
 
+      const ctx = smaller.getContext("2d");
       ctx.fillStyle = "#FFFFFF";
       ctx.fillRect(0, 0, 1400, 1050);
       ctx.drawImage(canvas, 0, 0, 1400, 1050);
@@ -6162,7 +6157,7 @@ async function shareResultImage() {
     );
 
     /* =====================================
-       9. 共有
+       10. 共有
     ===================================== */
 
     if (
