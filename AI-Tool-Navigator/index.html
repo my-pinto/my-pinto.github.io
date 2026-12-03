@@ -3269,7 +3269,19 @@ b {
     
 <div class="share-section">
   <p class="share-heading">診断結果をシェアする</p>
+<button
+  class="result-image-share-button"
+  type="button"
+  onclick="shareResultImage()"
+  id="result-image-share-button"
+>
+  <span aria-hidden="true">✦</span>
+  BEST3画像とコメントをまとめて共有
+</button>
 
+<p class="result-image-share-note">
+  画像・共通コメント・診断ページURL・MyPintoトップページURLをまとめて共有します
+</p>
   <div class="share-grid">
 
     <button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有">
