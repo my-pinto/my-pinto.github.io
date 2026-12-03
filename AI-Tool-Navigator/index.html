@@ -5601,7 +5601,7 @@ async function shareResultImage() {
 
   try {
     button.disabled = true;
-    button.textContent = "共有画像を作成しています…";
+    button.textContent = "高品質な共有画像を作成しています…";
 
     const html2canvas = await loadHtml2Canvas();
 
@@ -5612,7 +5612,7 @@ async function shareResultImage() {
     const pageUrl = location.origin + location.pathname;
     const message = buildResultShareMessage(pageUrl);
 
-    /* 横長4:3の画像ステージ */
+    /* 4:3 横長キャンバス */
     stage = document.createElement("div");
 
     Object.assign(stage.style, {
@@ -5621,31 +5621,33 @@ async function shareResultImage() {
       top: "0",
       width: "1600px",
       height: "1200px",
-      padding: "48px 54px 35px",
+      padding: "46px 52px 30px",
       boxSizing: "border-box",
       overflow: "hidden",
       display: "flex",
       flexDirection: "column",
-      color: "#29251e",
+      color: "#28251f",
       fontFamily: '"LINE Seed JP","Noto Sans JP",sans-serif',
       background: `
-        radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 60%),
-        linear-gradient(135deg,#fffdf8,#f2ecdf 55%,#fffefa)
+        radial-gradient(ellipse at 50% -8%,#ffffff 0%,rgba(255,255,255,.65) 26%,transparent 58%),
+        radial-gradient(ellipse at 0% 100%,rgba(214,190,140,.13),transparent 42%),
+        linear-gradient(145deg,#fffefa 0%,#f4efe4 52%,#fffdf8 100%)
       `,
-      border: "9px solid #b99a59",
-      outline: "2px solid #ead9ae",
-      outlineOffset: "-17px"
+      border: "8px solid #b99a59",
+      outline: "2px solid #eadbb9",
+      outlineOffset: "-15px",
+      boxShadow: "inset 0 0 50px rgba(153,122,65,.08)"
     });
 
-    /* タイトル */
+    /* 上部タイトル */
     const header = document.createElement("div");
 
     Object.assign(header.style, {
       flex: "0 0 auto",
       textAlign: "center",
-      marginBottom: "27px",
-      paddingBottom: "22px",
-      borderBottom: "1px solid rgba(166,133,70,.4)"
+      marginBottom: "24px",
+      paddingBottom: "20px",
+      borderBottom: "1px solid rgba(166,133,70,.38)"
     });
 
     const eyebrow = document.createElement("div");
@@ -5653,9 +5655,9 @@ async function shareResultImage() {
 
     Object.assign(eyebrow.style, {
       marginBottom: "8px",
-      color: "#96763d",
-      fontSize: "15px",
-      fontWeight: "700",
+      color: "#98783f",
+      fontSize: "14px",
+      fontWeight: "800",
       letterSpacing: "5px"
     });
 
@@ -5663,7 +5665,7 @@ async function shareResultImage() {
     title.textContent = "あなたの診断結果";
 
     Object.assign(title.style, {
-      color: "#29251e",
+      color: "#29251f",
       fontSize: "43px",
       fontWeight: "900",
       letterSpacing: "2px",
@@ -5676,57 +5678,103 @@ async function shareResultImage() {
     Object.assign(subtitle.style, {
       marginTop: "5px",
       color: "#8b6b32",
-      fontSize: "22px",
-      fontWeight: "800"
+      fontSize: "21px",
+      fontWeight: "800",
+      letterSpacing: "1px"
     });
 
     header.append(eyebrow, title, subtitle);
     stage.appendChild(header);
 
-    /* 金・銀・銅のカード内装 */
+    /* 金銀銅：金属外装・パール内装 */
     const metals = [
       {
-        border: "#bd9138",
-        dark: "#735018",
-        pale: "#fff4d7",
-        panel: "#fffaf0",
-        panel2: "#f7e9c9",
-        accent: "#a87922",
-        badge: "linear-gradient(135deg,#fff1b6,#d9ad50,#fff0b0,#bd8d32)",
-        surface: `
-          repeating-linear-gradient(100deg,rgba(255,255,255,.18) 0 2px,transparent 2px 5px),
-          linear-gradient(135deg,#fff0c0,#e6c16e 35%,#f8e5ad 65%,#d2a64b)
-        `
+        border: "#b88a32",
+        dark: "#68490f",
+        accent: "#a77a26",
+        metal: `
+          repeating-linear-gradient(
+            100deg,
+            rgba(255,255,255,.25) 0px,
+            rgba(255,255,255,.04) 2px,
+            rgba(110,72,15,.07) 4px,
+            rgba(255,255,255,.13) 6px
+          ),
+          linear-gradient(
+            118deg,
+            #fff4c8 0%,
+            #d7ad50 15%,
+            #fff0b4 30%,
+            #b9872f 48%,
+            #f9e7b2 66%,
+            #c99b42 83%,
+            #fff1bd 100%
+          )
+        `,
+        badge: "linear-gradient(135deg,#fff5c9,#e3bd68,#fff2bd,#b98a32)",
+        panel: "linear-gradient(145deg,#fffdf7,#fff7e7 58%,#f5e8ca)",
+        panelSoft: "linear-gradient(145deg,#fffaf0,#f4e7c9)",
+        glow: "rgba(183,135,45,.28)"
       },
       {
-        border: "#9da7b2",
-        dark: "#465361",
-        pale: "#edf1f5",
-        panel: "#fbfcfe",
-        panel2: "#e5eaf0",
-        accent: "#637384",
-        badge: "linear-gradient(135deg,#ffffff,#c5cdd6,#f9fbff,#9da8b5)",
-        surface: `
-          repeating-linear-gradient(100deg,rgba(255,255,255,.4) 0 2px,transparent 2px 5px),
-          linear-gradient(135deg,#f7f9fc,#c6ced8 35%,#eef1f5 65%,#aeb8c4)
-        `
+        border: "#929eaa",
+        dark: "#3f4c59",
+        accent: "#657586",
+        metal: `
+          repeating-linear-gradient(
+            100deg,
+            rgba(255,255,255,.52) 0px,
+            rgba(255,255,255,.08) 2px,
+            rgba(75,88,103,.08) 4px,
+            rgba(255,255,255,.25) 6px
+          ),
+          linear-gradient(
+            118deg,
+            #ffffff 0%,
+            #bfc8d2 15%,
+            #fbfcff 30%,
+            #929eaa 48%,
+            #f4f7fa 66%,
+            #b1bbc6 83%,
+            #ffffff 100%
+          )
+        `,
+        badge: "linear-gradient(135deg,#ffffff,#c5ced8,#fbfcff,#929eaa)",
+        panel: "linear-gradient(145deg,#ffffff,#f1f4f8 58%,#e1e7ed)",
+        panelSoft: "linear-gradient(145deg,#f9fbfd,#e4eaf0)",
+        glow: "rgba(104,120,138,.25)"
       },
       {
-        border: "#a66a49",
-        dark: "#673b28",
-        pale: "#f6e3d5",
-        panel: "#fff9f5",
-        panel2: "#f0ddd0",
-        accent: "#985b3c",
-        badge: "linear-gradient(135deg,#f8d1ad,#b8734d,#f4c7a5,#995634)",
-        surface: `
-          repeating-linear-gradient(100deg,rgba(255,255,255,.2) 0 2px,transparent 2px 5px),
-          linear-gradient(135deg,#f4c8a8,#bd805c 35%,#e9b99a 65%,#a86645)
-        `
+        border: "#9e6345",
+        dark: "#603722",
+        accent: "#955a3c",
+        metal: `
+          repeating-linear-gradient(
+            100deg,
+            rgba(255,255,255,.23) 0px,
+            rgba(255,255,255,.04) 2px,
+            rgba(82,37,17,.09) 4px,
+            rgba(255,255,255,.13) 6px
+          ),
+          linear-gradient(
+            118deg,
+            #f8d7bd 0%,
+            #b87653 15%,
+            #f5cfb0 30%,
+            #925337 48%,
+            #edc0a0 66%,
+            #a96543 83%,
+            #f6d1b3 100%
+          )
+        `,
+        badge: "linear-gradient(135deg,#f9d8bd,#bd805d,#f5c9a8,#955638)",
+        panel: "linear-gradient(145deg,#fffaf6,#f8e9df 58%,#efd8c9)",
+        panelSoft: "linear-gradient(145deg,#fff8f2,#f0ddd0)",
+        glow: "rgba(153,89,55,.24)"
       }
     ];
 
-    /* BEST3を横3列に配置 */
+    /* 3枚横並び */
     const cardsWrap = document.createElement("div");
 
     Object.assign(cardsWrap.style, {
@@ -5734,7 +5782,7 @@ async function shareResultImage() {
       minHeight: "0",
       display: "grid",
       gridTemplateColumns: "repeat(3,minmax(0,1fr))",
-      gap: "20px",
+      gap: "19px",
       alignItems: "stretch"
     });
 
@@ -5743,9 +5791,10 @@ async function shareResultImage() {
       const clone = sourceCard.cloneNode(true);
 
       Object.assign(clone.style, {
+        position: "relative",
+        isolation: "isolate",
         display: "flex",
         flexDirection: "column",
-        justifyContent: "flex-start",
         alignItems: "stretch",
         width: "100%",
         height: "100%",
@@ -5753,72 +5802,103 @@ async function shareResultImage() {
         minHeight: "0",
         boxSizing: "border-box",
         margin: "0",
-        padding: "20px",
+        padding: "19px",
         overflow: "hidden",
-        border: `4px solid ${metal.border}`,
+        border: `3px solid ${metal.border}`,
         borderRadius: "19px",
-        background: metal.surface,
+        background: metal.metal,
         boxShadow: `
-          0 8px 18px rgba(65,48,25,.16),
-          inset 0 2px 4px rgba(255,255,255,.95),
-          inset 0 -3px 7px rgba(70,50,25,.14)
+          0 10px 24px ${metal.glow},
+          0 3px 7px rgba(50,40,25,.10),
+          inset 0 2px 4px rgba(255,255,255,.98),
+          inset 0 -3px 7px rgba(60,40,20,.17)
         `,
         animation: "none",
         transform: "none",
         filter: "none"
       });
 
-      /* カード内の動きを停止 */
+      /* 上部の反射光 */
+      const sheen = document.createElement("div");
+
+      Object.assign(sheen.style, {
+        position: "absolute",
+        zIndex: "0",
+        pointerEvents: "none",
+        top: "0",
+        left: "0",
+        right: "0",
+        height: "115px",
+        background: `
+          linear-gradient(
+            115deg,
+            rgba(255,255,255,.72),
+            rgba(255,255,255,.10) 38%,
+            transparent 72%
+          )
+        `
+      });
+
+      clone.insertBefore(sheen, clone.firstChild);
+
+      /* コンテンツを反射レイヤーより前面に */
       clone.querySelectorAll("*").forEach(el => {
         el.style.animation = "none";
         el.style.transition = "none";
         el.style.transform = "none";
         el.style.textShadow = "none";
-        el.style.maxWidth = "100%";
         el.style.boxSizing = "border-box";
+
+        if (el !== sheen) {
+          el.style.position = el.style.position || "relative";
+          el.style.zIndex = "1";
+        }
       });
 
       /* 順位バッジ */
       clone.querySelectorAll(".rank").forEach(el => {
         Object.assign(el.style, {
-          display: "flex",
+          display: "inline-flex",
           alignItems: "center",
           justifyContent: "center",
           alignSelf: "flex-start",
-          minWidth: "100px",
-          minHeight: "49px",
+          minWidth: "105px",
+          minHeight: "48px",
           padding: "7px 16px",
           marginBottom: "9px",
           border: `2px solid ${metal.border}`,
-          borderRadius: "11px",
+          borderRadius: "10px",
           background: metal.badge,
           color: metal.dark,
-          fontSize: "23px",
+          fontSize: "22px",
           fontWeight: "900",
+          letterSpacing: "1px",
           boxShadow: `
-            0 4px 8px rgba(60,45,20,.16),
-            inset 0 2px 3px rgba(255,255,255,.95)
+            0 4px 9px rgba(50,40,20,.16),
+            inset 0 2px 3px rgba(255,255,255,.98),
+            inset 0 -2px 3px rgba(70,50,20,.12)
           `
         });
       });
 
-      /* 順位の説明 */
       clone.querySelectorAll(".rank-caption").forEach(el => {
         Object.assign(el.style, {
           color: metal.dark,
-          fontSize: "14px",
-          fontWeight: "800",
-          marginBottom: "5px"
+          fontSize: "13px",
+          fontWeight: "900",
+          marginBottom: "5px",
+          letterSpacing: ".3px"
         });
       });
 
       /* ツール名 */
       clone.querySelectorAll(".tool-name").forEach(el => {
         Object.assign(el.style, {
-          color: "#28251f",
+          color: "#28241e",
           fontSize: "23px",
           fontWeight: "900",
-          lineHeight: "1.35",
+          lineHeight: "1.38",
+          letterSpacing: "-.3px",
           overflowWrap: "anywhere"
         });
       });
@@ -5829,54 +5909,61 @@ async function shareResultImage() {
           color: metal.dark,
           fontSize: "18px",
           fontWeight: "900",
-          margin: "8px 0 11px"
+          margin: "8px 0 11px",
+          lineHeight: "1.4"
         });
       });
 
       clone.querySelectorAll(".score-note").forEach(el => {
-        el.style.color = "#68645c";
-        el.style.fontSize = "11px";
-      });
-
-      /* 説明文 */
-      clone.querySelectorAll(".tool-description").forEach(el => {
         Object.assign(el.style, {
-          padding: "12px",
-          margin: "0 0 12px",
-          borderRadius: "10px",
-          background: metal.panel,
-          border: `1px solid ${metal.border}66`,
-          color: "#34312b",
-          fontSize: "15px",
-          lineHeight: "1.6",
-          overflowWrap: "anywhere"
+          color: "#6d675d",
+          fontSize: "11px",
+          fontWeight: "500"
         });
       });
 
-      /* おすすめ理由・確認事項 */
-      clone.querySelectorAll(".reason-box").forEach(el => {
+      /* 説明文：明るいパール調 */
+      clone.querySelectorAll(".tool-description").forEach(el => {
         Object.assign(el.style, {
           padding: "12px",
-          margin: "0 0 10px",
+          margin: "0 0 11px",
           borderRadius: "10px",
-          background: metal.panel2,
-          border: `1px solid ${metal.border}88`,
-          color: "#302c25",
+          background: metal.panel,
+          border: `1px solid ${metal.border}66`,
+          boxShadow: "inset 0 1px 3px rgba(255,255,255,.95)",
+          color: "#34312b",
           fontSize: "14px",
           lineHeight: "1.55",
           overflowWrap: "anywhere"
         });
       });
 
+      /* おすすめ理由 */
+      clone.querySelectorAll(".reason-box").forEach(el => {
+        Object.assign(el.style, {
+          padding: "12px",
+          margin: "0 0 10px",
+          borderRadius: "10px",
+          background: metal.panelSoft,
+          border: `1px solid ${metal.border}88`,
+          boxShadow: "inset 0 1px 3px rgba(255,255,255,.9)",
+          color: "#302c25",
+          fontSize: "13px",
+          lineHeight: "1.55",
+          overflowWrap: "anywhere"
+        });
+      });
+
+      /* 確認事項 */
       clone.querySelectorAll(".caution-box").forEach(el => {
         Object.assign(el.style, {
           padding: "11px",
-          margin: "0 0 10px",
+          margin: "0 0 9px",
           borderRadius: "10px",
           background: metal.panel,
           border: `1px solid ${metal.border}66`,
-          color: "#34312b",
-          fontSize: "13px",
+          color: "#40372e",
+          fontSize: "12px",
           lineHeight: "1.5",
           overflowWrap: "anywhere"
         });
@@ -5886,9 +5973,10 @@ async function shareResultImage() {
         Object.assign(el.style, {
           display: "block",
           color: metal.dark,
-          fontSize: "13px",
+          fontSize: "12px",
           fontWeight: "900",
-          marginBottom: "5px"
+          marginBottom: "5px",
+          letterSpacing: ".2px"
         });
       });
 
@@ -5898,7 +5986,7 @@ async function shareResultImage() {
           display: "flex",
           flexWrap: "wrap",
           gap: "5px",
-          margin: "5px 0 10px"
+          margin: "5px 0 9px"
         });
       });
 
@@ -5907,29 +5995,33 @@ async function shareResultImage() {
           display: "inline-block",
           padding: "5px 8px",
           borderRadius: "20px",
-          background: metal.panel2,
-          border: `1px solid ${metal.border}`,
+          background: metal.panelSoft,
+          border: `1px solid ${metal.border}88`,
           color: metal.dark,
           fontSize: "11px",
           fontWeight: "800"
         });
       });
 
-      /* 公式サイトリンク */
+      /* 公式リンク */
       clone.querySelectorAll(".official-link").forEach(el => {
         Object.assign(el.style, {
           display: "block",
-          marginTop: "auto",
+          width: "100%",
+          maxWidth: "none",
+          margin: "auto 0 0",
           padding: "10px 7px",
           borderRadius: "9px",
           border: `1px solid ${metal.border}`,
           background: metal.panel,
           color: metal.dark,
-          fontSize: "13px",
-          fontWeight: "800",
+          fontSize: "12px",
+          fontWeight: "900",
+          lineHeight: "1.4",
           textAlign: "center",
           textDecoration: "none",
-          pointerEvents: "none"
+          pointerEvents: "none",
+          boxShadow: "0 2px 5px rgba(50,40,20,.07)"
         });
       });
 
@@ -5943,16 +6035,16 @@ async function shareResultImage() {
 
     stage.appendChild(cardsWrap);
 
-    /* 下部ロゴ・URL */
+    /* 下部ロゴとURL */
     const footer = document.createElement("div");
 
     Object.assign(footer.style, {
       flex: "0 0 auto",
-      marginTop: "20px",
-      paddingTop: "13px",
+      marginTop: "17px",
+      paddingTop: "12px",
       borderTop: "1px solid rgba(166,133,70,.4)",
       textAlign: "center",
-      lineHeight: "1.5"
+      lineHeight: "1.4"
     });
 
     const brand = document.createElement("div");
@@ -5962,7 +6054,7 @@ async function shareResultImage() {
       alignItems: "center",
       justifyContent: "center",
       gap: "8px",
-      marginBottom: "5px"
+      marginBottom: "4px"
     });
 
     const logo = document.createElement("img");
@@ -5970,8 +6062,8 @@ async function shareResultImage() {
     logo.alt = "MyPinto";
 
     Object.assign(logo.style, {
-      width: "32px",
-      height: "32px",
+      width: "30px",
+      height: "30px",
       objectFit: "contain"
     });
 
@@ -5980,8 +6072,9 @@ async function shareResultImage() {
 
     Object.assign(brandName.style, {
       color: "#202820",
-      fontSize: "26px",
-      fontWeight: "900"
+      fontSize: "25px",
+      fontWeight: "900",
+      letterSpacing: "-.5px"
     });
 
     brand.append(logo, brandName);
@@ -5991,7 +6084,7 @@ async function shareResultImage() {
 
     Object.assign(urls.style, {
       color: "#6c604b",
-      fontSize: "13px",
+      fontSize: "12px",
       overflowWrap: "anywhere"
     });
 
@@ -6020,7 +6113,7 @@ async function shareResultImage() {
       windowWidth: 1600
     });
 
-    /* JPEGに圧縮。容量が大きければ画質を段階調整 */
+    /* JPEG圧縮 */
     const makeJpeg = (source, quality) =>
       new Promise(resolve => {
         source.toBlob(resolve, "image/jpeg", quality);
@@ -6038,14 +6131,14 @@ async function shareResultImage() {
 
     let blob = null;
 
-    for (const quality of [0.84, 0.78, 0.72, 0.66, 0.60]) {
+    for (const quality of [0.84, 0.79, 0.74, 0.69, 0.64]) {
       blob = await makeJpeg(outputCanvas, quality);
 
-      if (blob && blob.size <= 1500000) break;
+      if (blob && blob.size <= 1300000) break;
     }
 
-    /* まだ重い場合は1400×1050に縮小 */
-    if (blob && blob.size > 1500000) {
+    /* 容量が大きい場合は縮小 */
+    if (blob && blob.size > 1300000) {
       const smaller = document.createElement("canvas");
       const smallerContext = smaller.getContext("2d");
 
@@ -6056,7 +6149,8 @@ async function shareResultImage() {
       smallerContext.fillRect(0, 0, 1400, 1050);
       smallerContext.drawImage(canvas, 0, 0, 1400, 1050);
 
-      blob = await makeJpeg(smaller, 0.68);
+      blob = await makeJpeg(smaller, 0.66);
+
       smaller.width = 0;
       smaller.height = 0;
     }
@@ -6071,7 +6165,7 @@ async function shareResultImage() {
       { type: "image/jpeg" }
     );
 
-    /* 画像とコメントを共有 */
+    /* 共有 */
     if (
       navigator.share &&
       navigator.canShare &&
@@ -6097,7 +6191,7 @@ async function shareResultImage() {
 
       try {
         await navigator.clipboard.writeText(message);
-        alert("軽量版のBEST3画像を保存しました。共有コメントとURLもコピーしました。");
+        alert("BEST3画像を保存しました。共有コメントとURLもコピーしました。");
       } catch (error) {
         window.prompt("共有時に使用する文章です。", message);
       }
