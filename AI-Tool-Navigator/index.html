@@ -1292,90 +1292,150 @@ a:focus-visible {
     height: 24px;
   }
 }
-/* BEST3 IMAGE SHARE - SQUISH DESIGN */
+
+/* BEST3 IMAGE SHARE - TRANSLUCENT GEL SPHERE */
 
 .result-image-share-button {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-
-  display: flex;
+  box-sizing: border-box;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-
-  width: fit-content;
+  gap: 9px;
+  width: max-content;
   max-width: 100%;
-  min-height: 58px;
+  min-height: 60px;
   margin: 0 auto 22px;
-  padding: 14px 22px;
-
-  border: 1px solid #69B82D;
+  padding: 15px 27px;
+  border: 1px solid rgba(255,255,255,.88);
   border-radius: 999px;
 
   background:
-    linear-gradient(
-      180deg,
-      #E7FFB8 0%,
-      #BDF477 22%,
-      #91DE45 58%,
-      #69BE2B 100%
-    );
+    radial-gradient(ellipse at 25% 13%, rgba(255,255,255,.94), rgba(255,255,255,.43) 17%, transparent 43%),
+    radial-gradient(ellipse at 76% 88%, rgba(86,190,34,.27), transparent 48%),
+    linear-gradient(145deg, rgba(237,255,217,.60), rgba(159,231,107,.30) 48%, rgba(104,194,54,.42));
 
-  color: #24500E;
+  color: #285D17;
   font-size: 14px;
-  font-weight: 900;
+  font-weight: 850;
   letter-spacing: -.035em;
   white-space: nowrap;
 
   box-shadow:
-    0 7px 0 #4F9C20,
-    0 10px 18px rgba(76,150,31,.23),
-    inset 0 3px 5px rgba(255,255,255,.85),
-    inset 0 -3px 5px rgba(54,125,17,.17);
+    0 12px 25px rgba(75,155,39,.17),
+    0 3px 8px rgba(56,120,29,.12),
+    inset 0 3px 7px rgba(255,255,255,.96),
+    inset 0 -5px 10px rgba(64,151,30,.18),
+    inset 2px 0 5px rgba(255,255,255,.55);
+
+  backdrop-filter: blur(12px) saturate(1.35);
+  -webkit-backdrop-filter: blur(12px) saturate(1.35);
 
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-
-  transition:
-    transform .16s ease,
-    box-shadow .16s ease;
+  transform-origin: center;
+  animation: gel-puff 3.2s ease-in-out infinite;
+  transition: transform .22s ease, box-shadow .22s ease, filter .22s ease;
 }
 
+/* 球面のハイライト */
 .result-image-share-button::before {
   content: "";
   position: absolute;
-  z-index: -1;
-  top: 4px;
-  left: 9%;
-  width: 60%;
-  height: 35%;
-  border-radius: 999px;
-  background: rgba(255,255,255,.55);
-  filter: blur(2px);
+  z-index: 0;
+  inset: 2px 3px 48%;
+  border-radius: 999px 999px 55% 55%;
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,.88),
+    rgba(255,255,255,.28) 42%,
+    transparent
+  );
+  filter: blur(1.5px);
   pointer-events: none;
 }
 
-.result-image-share-button:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 9px 0 #4F9C20,
-    0 13px 22px rgba(76,150,31,.26),
-    inset 0 3px 5px rgba(255,255,255,.85),
-    inset 0 -3px 5px rgba(54,125,17,.17);
+/* 流れる反射光 */
+.result-image-share-button::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  top: -55%;
+  left: -42%;
+  width: 28%;
+  height: 210%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.12) 22%,
+    rgba(255,255,255,.78) 50%,
+    rgba(255,255,255,.18) 78%,
+    transparent
+  );
+  filter: blur(2px);
+  transform: rotate(22deg);
+  pointer-events: none;
+  animation: gel-reflection 4.8s ease-in-out infinite;
 }
 
-.result-image-share-button:active {
-  transform: translateY(5px);
+.result-image-share-button > span {
+  position: relative;
+  z-index: 3;
+  color: #4B9D25;
+  text-shadow: 0 1px 3px rgba(255,255,255,.95);
+}
+
+/* ぷくっ、ぷくっとした動き */
+@keyframes gel-puff {
+  0%, 100% { transform: scale(1, 1); }
+  18% { transform: scale(1.012, .992); }
+  36% { transform: scale(.997, 1.012); }
+  54% { transform: scale(1.008, .997); }
+  72% { transform: scale(.999, 1.006); }
+}
+
+/* 光が表面を横切る */
+@keyframes gel-reflection {
+  0%, 12% { left: -42%; opacity: 0; }
+  22% { opacity: .9; }
+  54% { left: 118%; opacity: .72; }
+  65%, 100% { left: 118%; opacity: 0; }
+}
+
+.result-image-share-button:hover {
+  filter: saturate(1.12) brightness(1.035);
+  transform: translateY(-2px) scale(1.025);
   box-shadow:
-    0 2px 0 #4F9C20,
-    0 4px 9px rgba(76,150,31,.18),
-    inset 0 3px 7px rgba(54,125,17,.16);
+    0 16px 28px rgba(75,155,39,.22),
+    0 4px 9px rgba(56,120,29,.14),
+    inset 0 4px 9px rgba(255,255,255,.98),
+    inset 0 -6px 12px rgba(64,151,30,.20);
+}
+
+/* 押すとむにゅっと沈む */
+.result-image-share-button:active {
+  animation: gel-press .42s ease-out;
+  transform: scale(.94, .90);
+  box-shadow:
+    0 5px 12px rgba(75,155,39,.16),
+    inset 0 5px 12px rgba(64,151,30,.20),
+    inset 0 -2px 5px rgba(255,255,255,.70);
+}
+
+@keyframes gel-press {
+  0% { transform: scale(1, 1); }
+  35% { transform: scale(.92, .88); }
+  70% { transform: scale(1.035, 1.045); }
+  100% { transform: scale(.94, .90); }
 }
 
 .result-image-share-button:disabled {
   opacity: .65;
   cursor: wait;
+  animation: none;
   transform: none;
 }
 
@@ -1388,18 +1448,28 @@ a:focus-visible {
 }
 
 /* MOBILE BUTTON */
-
 @media (max-width: 600px) {
   .result-image-share-button {
+    display: flex;
     width: 100%;
     max-width: 100%;
-    min-height: 55px;
-    padding: 12px 9px;
-    gap: 5px;
+    min-height: 58px;
+    padding: 13px 8px;
+    gap: 6px;
     font-size: clamp(10px, 3.25vw, 13px);
     letter-spacing: -.045em;
   }
 }
+
+/* 動きを控える設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .result-image-share-button,
+  .result-image-share-button::after {
+    animation: none;
+    transition: none;
+  }
+}
+
 /* RESTART */
 
 .restart-button {
