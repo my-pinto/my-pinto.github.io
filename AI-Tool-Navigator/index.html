@@ -5582,6 +5582,7 @@ function buildResultShareMessage(pageUrl) {
   ].join("\n");
 }
 
+
 async function shareResultImage() {
   const button = document.getElementById("result-image-share-button");
   if (!button) return;
@@ -5600,7 +5601,7 @@ async function shareResultImage() {
 
   try {
     button.disabled = true;
-    button.textContent = "高画質の共有画像を作成しています…";
+    button.textContent = "共有画像を作成しています…";
 
     const html2canvas = await loadHtml2Canvas();
 
@@ -5611,45 +5612,49 @@ async function shareResultImage() {
     const pageUrl = location.origin + location.pathname;
     const message = buildResultShareMessage(pageUrl);
 
-    /* 画像全体のベース */
+    /* 横長4:3の画像ステージ */
     stage = document.createElement("div");
 
     Object.assign(stage.style, {
       position: "fixed",
-      left: "-15000px",
+      left: "-16000px",
       top: "0",
-      width: "1200px",
-      padding: "76px 78px 58px",
+      width: "1600px",
+      height: "1200px",
+      padding: "48px 54px 35px",
       boxSizing: "border-box",
       overflow: "hidden",
-      color: "#242018",
+      display: "flex",
+      flexDirection: "column",
+      color: "#29251e",
       fontFamily: '"LINE Seed JP","Noto Sans JP",sans-serif',
       background: `
-        radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 55%),
-        linear-gradient(145deg,#fffdf7 0%,#f7f2e7 48%,#fffefa 100%)
+        radial-gradient(ellipse at 50% 0%, #ffffff 0%, transparent 60%),
+        linear-gradient(135deg,#fffdf8,#f2ecdf 55%,#fffefa)
       `,
-      border: "10px solid #b99a59",
-      outline: "2px solid #e8d8ad",
-      outlineOffset: "-20px"
+      border: "9px solid #b99a59",
+      outline: "2px solid #ead9ae",
+      outlineOffset: "-17px"
     });
 
-    /* 上部タイトル */
+    /* タイトル */
     const header = document.createElement("div");
 
     Object.assign(header.style, {
+      flex: "0 0 auto",
       textAlign: "center",
-      marginBottom: "46px",
-      paddingBottom: "34px",
-      borderBottom: "1px solid rgba(166,133,70,.42)"
+      marginBottom: "27px",
+      paddingBottom: "22px",
+      borderBottom: "1px solid rgba(166,133,70,.4)"
     });
 
     const eyebrow = document.createElement("div");
     eyebrow.textContent = "MY PINTO  /  PERSONALIZED RESULT";
 
     Object.assign(eyebrow.style, {
-      marginBottom: "17px",
-      color: "#9a7b42",
-      fontSize: "17px",
+      marginBottom: "8px",
+      color: "#96763d",
+      fontSize: "15px",
       fontWeight: "700",
       letterSpacing: "5px"
     });
@@ -5659,203 +5664,278 @@ async function shareResultImage() {
 
     Object.assign(title.style, {
       color: "#29251e",
-      fontSize: "52px",
+      fontSize: "43px",
       fontWeight: "900",
       letterSpacing: "2px",
-      lineHeight: "1.35"
+      lineHeight: "1.3"
     });
 
     const subtitle = document.createElement("div");
     subtitle.textContent = "あなたにおすすめの AIツール BEST 3";
 
     Object.assign(subtitle.style, {
-      marginTop: "13px",
+      marginTop: "5px",
       color: "#8b6b32",
-      fontSize: "27px",
-      fontWeight: "800",
-      letterSpacing: "1px"
+      fontSize: "22px",
+      fontWeight: "800"
     });
 
     header.append(eyebrow, title, subtitle);
     stage.appendChild(header);
 
-    /* 金・銀・銅のメタリック配色 */
-    const metalStyles = [
+    /* 金・銀・銅のカード内装 */
+    const metals = [
       {
-        name: "GOLD",
-        background: `
-          repeating-linear-gradient(
-            92deg,
-            rgba(255,255,255,.22) 0px,
-            rgba(255,255,255,.04) 2px,
-            rgba(112,73,15,.07) 4px,
-            rgba(255,255,255,.12) 6px
-          ),
-          linear-gradient(
-            112deg,
-            #fff4c4 0%,
-            #e8c66e 13%,
-            #fff1b0 25%,
-            #bd8d32 43%,
-            #f9e5a0 59%,
-            #d1a343 76%,
-            #fff0b6 100%
-          )
-        `,
-        border: "#b88a32",
-        badgeText: "#563b0c",
-        shadow: "rgba(151,105,28,.25)"
+        border: "#bd9138",
+        dark: "#735018",
+        pale: "#fff4d7",
+        panel: "#fffaf0",
+        panel2: "#f7e9c9",
+        accent: "#a87922",
+        badge: "linear-gradient(135deg,#fff1b6,#d9ad50,#fff0b0,#bd8d32)",
+        surface: `
+          repeating-linear-gradient(100deg,rgba(255,255,255,.18) 0 2px,transparent 2px 5px),
+          linear-gradient(135deg,#fff0c0,#e6c16e 35%,#f8e5ad 65%,#d2a64b)
+        `
       },
       {
-        name: "SILVER",
-        background: `
-          repeating-linear-gradient(
-            92deg,
-            rgba(255,255,255,.55) 0px,
-            rgba(255,255,255,.08) 2px,
-            rgba(80,91,105,.08) 4px,
-            rgba(255,255,255,.25) 6px
-          ),
-          linear-gradient(
-            112deg,
-            #ffffff 0%,
-            #cbd1d8 15%,
-            #f9fbff 28%,
-            #9ea8b4 45%,
-            #f4f6f8 61%,
-            #b7c0ca 79%,
-            #ffffff 100%
-          )
-        `,
-        border: "#929ca8",
-        badgeText: "#35404b",
-        shadow: "rgba(91,105,120,.22)"
+        border: "#9da7b2",
+        dark: "#465361",
+        pale: "#edf1f5",
+        panel: "#fbfcfe",
+        panel2: "#e5eaf0",
+        accent: "#637384",
+        badge: "linear-gradient(135deg,#ffffff,#c5cdd6,#f9fbff,#9da8b5)",
+        surface: `
+          repeating-linear-gradient(100deg,rgba(255,255,255,.4) 0 2px,transparent 2px 5px),
+          linear-gradient(135deg,#f7f9fc,#c6ced8 35%,#eef1f5 65%,#aeb8c4)
+        `
       },
       {
-        name: "BRONZE",
-        background: `
-          repeating-linear-gradient(
-            92deg,
-            rgba(255,255,255,.25) 0px,
-            rgba(255,255,255,.04) 2px,
-            rgba(82,37,17,.10) 4px,
-            rgba(255,255,255,.12) 6px
-          ),
-          linear-gradient(
-            112deg,
-            #f5d0ad 0%,
-            #b86f45 16%,
-            #f2c19a 30%,
-            #87492e 46%,
-            #e8ad82 63%,
-            #a85d39 80%,
-            #f4c8a4 100%
-          )
-        `,
-        border: "#985a39",
-        badgeText: "#512b1b",
-        shadow: "rgba(123,65,38,.22)"
+        border: "#a66a49",
+        dark: "#673b28",
+        pale: "#f6e3d5",
+        panel: "#fff9f5",
+        panel2: "#f0ddd0",
+        accent: "#985b3c",
+        badge: "linear-gradient(135deg,#f8d1ad,#b8734d,#f4c7a5,#995634)",
+        surface: `
+          repeating-linear-gradient(100deg,rgba(255,255,255,.2) 0 2px,transparent 2px 5px),
+          linear-gradient(135deg,#f4c8a8,#bd805c 35%,#e9b99a 65%,#a86645)
+        `
       }
     ];
 
-    /* BEST3カード */
+    /* BEST3を横3列に配置 */
     const cardsWrap = document.createElement("div");
 
     Object.assign(cardsWrap.style, {
-      display: "flex",
-      flexDirection: "column",
-      gap: "28px"
+      flex: "1 1 auto",
+      minHeight: "0",
+      display: "grid",
+      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+      gap: "20px",
+      alignItems: "stretch"
     });
 
     sourceCards.forEach((sourceCard, index) => {
-      const metal = metalStyles[index] || metalStyles[2];
+      const metal = metals[index] || metals[2];
       const clone = sourceCard.cloneNode(true);
 
       Object.assign(clone.style, {
-        position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        alignItems: "stretch",
         width: "100%",
+        height: "100%",
+        minWidth: "0",
+        minHeight: "0",
         boxSizing: "border-box",
         margin: "0",
-        padding: "28px",
+        padding: "20px",
         overflow: "hidden",
-        border: `3px solid ${metal.border}`,
-        borderRadius: "22px",
-        background: metal.background,
+        border: `4px solid ${metal.border}`,
+        borderRadius: "19px",
+        background: metal.surface,
         boxShadow: `
-          0 10px 24px ${metal.shadow},
-          inset 0 2px 3px rgba(255,255,255,.95),
-          inset 0 -3px 7px rgba(70,50,25,.16)
+          0 8px 18px rgba(65,48,25,.16),
+          inset 0 2px 4px rgba(255,255,255,.95),
+          inset 0 -3px 7px rgba(70,50,25,.14)
         `,
         animation: "none",
         transform: "none",
         filter: "none"
       });
 
-      /* カード内の文字・リンクを画像用に調整 */
-      clone.querySelectorAll("a").forEach(link => {
-        link.style.pointerEvents = "none";
-        link.style.textDecoration = "none";
-      });
-
-      clone.querySelectorAll(
-        ".tool-name,.score,.score-note,.tool-description," +
-        ".detail-label,.matched-tags,.tag-chip"
-      ).forEach(el => {
-        el.style.color = "#252525";
+      /* カード内の動きを停止 */
+      clone.querySelectorAll("*").forEach(el => {
+        el.style.animation = "none";
+        el.style.transition = "none";
+        el.style.transform = "none";
         el.style.textShadow = "none";
+        el.style.maxWidth = "100%";
+        el.style.boxSizing = "border-box";
       });
 
-      clone.querySelectorAll(
-        ".tool-description,.reason-box,.caution-box"
-      ).forEach(el => {
-        el.style.background = "rgba(255,255,255,.88)";
-        el.style.borderColor = "rgba(95,78,49,.18)";
-        el.style.borderRadius = "12px";
-        el.style.color = "#292929";
-        el.style.boxShadow = "inset 0 1px 2px rgba(255,255,255,.9)";
-      });
-
-      clone.querySelectorAll(".rank").forEach(rank => {
-        Object.assign(rank.style, {
-          display: "inline-flex",
+      /* 順位バッジ */
+      clone.querySelectorAll(".rank").forEach(el => {
+        Object.assign(el.style, {
+          display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          minWidth: "112px",
-          minHeight: "58px",
-          padding: "8px 20px",
-          boxSizing: "border-box",
-          borderRadius: "12px",
-          background: metal.background,
+          alignSelf: "flex-start",
+          minWidth: "100px",
+          minHeight: "49px",
+          padding: "7px 16px",
+          marginBottom: "9px",
           border: `2px solid ${metal.border}`,
-          color: metal.badgeText,
+          borderRadius: "11px",
+          background: metal.badge,
+          color: metal.dark,
+          fontSize: "23px",
           fontWeight: "900",
-          textShadow: "0 1px 0 rgba(255,255,255,.7)",
           boxShadow: `
-            0 4px 9px ${metal.shadow},
-            inset 0 2px 3px rgba(255,255,255,.95),
-            inset 0 -2px 4px rgba(50,40,20,.15)
+            0 4px 8px rgba(60,45,20,.16),
+            inset 0 2px 3px rgba(255,255,255,.95)
           `
         });
       });
 
+      /* 順位の説明 */
       clone.querySelectorAll(".rank-caption").forEach(el => {
-        el.style.color = "#51432c";
-        el.style.fontWeight = "800";
+        Object.assign(el.style, {
+          color: metal.dark,
+          fontSize: "14px",
+          fontWeight: "800",
+          marginBottom: "5px"
+        });
       });
 
+      /* ツール名 */
+      clone.querySelectorAll(".tool-name").forEach(el => {
+        Object.assign(el.style, {
+          color: "#28251f",
+          fontSize: "23px",
+          fontWeight: "900",
+          lineHeight: "1.35",
+          overflowWrap: "anywhere"
+        });
+      });
+
+      /* 相性スコア */
+      clone.querySelectorAll(".score").forEach(el => {
+        Object.assign(el.style, {
+          color: metal.dark,
+          fontSize: "18px",
+          fontWeight: "900",
+          margin: "8px 0 11px"
+        });
+      });
+
+      clone.querySelectorAll(".score-note").forEach(el => {
+        el.style.color = "#68645c";
+        el.style.fontSize = "11px";
+      });
+
+      /* 説明文 */
+      clone.querySelectorAll(".tool-description").forEach(el => {
+        Object.assign(el.style, {
+          padding: "12px",
+          margin: "0 0 12px",
+          borderRadius: "10px",
+          background: metal.panel,
+          border: `1px solid ${metal.border}66`,
+          color: "#34312b",
+          fontSize: "15px",
+          lineHeight: "1.6",
+          overflowWrap: "anywhere"
+        });
+      });
+
+      /* おすすめ理由・確認事項 */
+      clone.querySelectorAll(".reason-box").forEach(el => {
+        Object.assign(el.style, {
+          padding: "12px",
+          margin: "0 0 10px",
+          borderRadius: "10px",
+          background: metal.panel2,
+          border: `1px solid ${metal.border}88`,
+          color: "#302c25",
+          fontSize: "14px",
+          lineHeight: "1.55",
+          overflowWrap: "anywhere"
+        });
+      });
+
+      clone.querySelectorAll(".caution-box").forEach(el => {
+        Object.assign(el.style, {
+          padding: "11px",
+          margin: "0 0 10px",
+          borderRadius: "10px",
+          background: metal.panel,
+          border: `1px solid ${metal.border}66`,
+          color: "#34312b",
+          fontSize: "13px",
+          lineHeight: "1.5",
+          overflowWrap: "anywhere"
+        });
+      });
+
+      clone.querySelectorAll(".detail-label").forEach(el => {
+        Object.assign(el.style, {
+          display: "block",
+          color: metal.dark,
+          fontSize: "13px",
+          fontWeight: "900",
+          marginBottom: "5px"
+        });
+      });
+
+      /* タグ */
+      clone.querySelectorAll(".matched-tags").forEach(el => {
+        Object.assign(el.style, {
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "5px",
+          margin: "5px 0 10px"
+        });
+      });
+
+      clone.querySelectorAll(".tag-chip").forEach(el => {
+        Object.assign(el.style, {
+          display: "inline-block",
+          padding: "5px 8px",
+          borderRadius: "20px",
+          background: metal.panel2,
+          border: `1px solid ${metal.border}`,
+          color: metal.dark,
+          fontSize: "11px",
+          fontWeight: "800"
+        });
+      });
+
+      /* 公式サイトリンク */
       clone.querySelectorAll(".official-link").forEach(el => {
-        el.style.background = "rgba(255,255,255,.92)";
-        el.style.color = "#315b25";
-        el.style.borderColor = "rgba(70,110,45,.3)";
+        Object.assign(el.style, {
+          display: "block",
+          marginTop: "auto",
+          padding: "10px 7px",
+          borderRadius: "9px",
+          border: `1px solid ${metal.border}`,
+          background: metal.panel,
+          color: metal.dark,
+          fontSize: "13px",
+          fontWeight: "800",
+          textAlign: "center",
+          textDecoration: "none",
+          pointerEvents: "none"
+        });
       });
 
-      /* 元カードのアニメーションや疑似的な装飾を無効化 */
-      clone.querySelectorAll("*").forEach(el => {
-        el.style.animation = "none";
-        el.style.transition = "none";
-        el.style.textShadow = el.classList.contains("rank")
-          ? "0 1px 0 rgba(255,255,255,.7)"
-          : "none";
+      clone.querySelectorAll("a").forEach(el => {
+        el.style.pointerEvents = "none";
+        el.style.textDecoration = "none";
       });
 
       cardsWrap.appendChild(clone);
@@ -5863,15 +5943,16 @@ async function shareResultImage() {
 
     stage.appendChild(cardsWrap);
 
-    /* 下部ロゴとURL */
+    /* 下部ロゴ・URL */
     const footer = document.createElement("div");
 
     Object.assign(footer.style, {
-      marginTop: "48px",
-      paddingTop: "30px",
-      borderTop: "1px solid rgba(166,133,70,.42)",
+      flex: "0 0 auto",
+      marginTop: "20px",
+      paddingTop: "13px",
+      borderTop: "1px solid rgba(166,133,70,.4)",
       textAlign: "center",
-      lineHeight: "1.8"
+      lineHeight: "1.5"
     });
 
     const brand = document.createElement("div");
@@ -5880,8 +5961,8 @@ async function shareResultImage() {
       display: "flex",
       alignItems: "center",
       justifyContent: "center",
-      gap: "12px",
-      marginBottom: "16px"
+      gap: "8px",
+      marginBottom: "5px"
     });
 
     const logo = document.createElement("img");
@@ -5889,8 +5970,8 @@ async function shareResultImage() {
     logo.alt = "MyPinto";
 
     Object.assign(logo.style, {
-      width: "54px",
-      height: "54px",
+      width: "32px",
+      height: "32px",
       objectFit: "contain"
     });
 
@@ -5899,76 +5980,95 @@ async function shareResultImage() {
 
     Object.assign(brandName.style, {
       color: "#202820",
-      fontSize: "39px",
-      fontWeight: "900",
-      letterSpacing: "-1px"
+      fontSize: "26px",
+      fontWeight: "900"
     });
 
     brand.append(logo, brandName);
 
-    const diagnosisUrl = document.createElement("div");
-    diagnosisUrl.textContent = pageUrl;
+    const urls = document.createElement("div");
+    urls.textContent = pageUrl + "  |  https://my-pinto.github.io/";
 
-    Object.assign(diagnosisUrl.style, {
-      color: "#64583f",
-      fontSize: "17px",
+    Object.assign(urls.style, {
+      color: "#6c604b",
+      fontSize: "13px",
       overflowWrap: "anywhere"
     });
 
-    const homeUrl = document.createElement("div");
-    homeUrl.textContent = "https://my-pinto.github.io/";
-
-    Object.assign(homeUrl.style, {
-      marginTop: "5px",
-      color: "#8a6b35",
-      fontSize: "17px",
-      fontWeight: "700"
-    });
-
-    footer.append(brand, diagnosisUrl, homeUrl);
+    footer.append(brand, urls);
     stage.appendChild(footer);
 
     document.body.appendChild(stage);
 
-    /* ロゴ読み込み完了を待つ */
-    if (logo.complete === false) {
+    /* ロゴの読み込みを待つ */
+    if (!logo.complete) {
       await new Promise(resolve => {
         logo.onload = resolve;
         logo.onerror = resolve;
       });
     }
 
-    /* 高解像度PNG出力。最大4倍・約3,000万画素を上限に調整 */
-    const stageWidth = 1200;
-    const stageHeight = stage.scrollHeight;
-    const scale = Math.min(
-      4,
-      Math.sqrt(30000000 / (stageWidth * stageHeight))
-    );
-
+    /* 描画 */
     const canvas = await html2canvas(stage, {
       backgroundColor: "#fffdf8",
-      scale: scale,
+      scale: 1.5,
       useCORS: true,
       allowTaint: false,
       logging: false,
-      width: stageWidth,
-      height: stageHeight,
-      windowWidth: stageWidth
+      width: 1600,
+      height: 1200,
+      windowWidth: 1600
     });
 
-    const blob = await new Promise(resolve => {
-      canvas.toBlob(resolve, "image/png");
-    });
+    /* JPEGに圧縮。容量が大きければ画質を段階調整 */
+    const makeJpeg = (source, quality) =>
+      new Promise(resolve => {
+        source.toBlob(resolve, "image/jpeg", quality);
+      });
+
+    let outputCanvas = document.createElement("canvas");
+    let outputContext = outputCanvas.getContext("2d");
+
+    outputCanvas.width = 1600;
+    outputCanvas.height = 1200;
+
+    outputContext.fillStyle = "#fffdf8";
+    outputContext.fillRect(0, 0, 1600, 1200);
+    outputContext.drawImage(canvas, 0, 0, 1600, 1200);
+
+    let blob = null;
+
+    for (const quality of [0.84, 0.78, 0.72, 0.66, 0.60]) {
+      blob = await makeJpeg(outputCanvas, quality);
+
+      if (blob && blob.size <= 1500000) break;
+    }
+
+    /* まだ重い場合は1400×1050に縮小 */
+    if (blob && blob.size > 1500000) {
+      const smaller = document.createElement("canvas");
+      const smallerContext = smaller.getContext("2d");
+
+      smaller.width = 1400;
+      smaller.height = 1050;
+
+      smallerContext.fillStyle = "#fffdf8";
+      smallerContext.fillRect(0, 0, 1400, 1050);
+      smallerContext.drawImage(canvas, 0, 0, 1400, 1050);
+
+      blob = await makeJpeg(smaller, 0.68);
+      smaller.width = 0;
+      smaller.height = 0;
+    }
 
     if (!blob) {
-      throw new Error("PNG画像を作成できませんでした。");
+      throw new Error("画像を作成できませんでした。");
     }
 
     const file = new File(
       [blob],
-      "MyPinto-BEST3.png",
-      { type: "image/png" }
+      "MyPinto-BEST3.jpg",
+      { type: "image/jpeg" }
     );
 
     /* 画像とコメントを共有 */
@@ -5987,7 +6087,7 @@ async function shareResultImage() {
       const link = document.createElement("a");
 
       link.href = downloadUrl;
-      link.download = "MyPinto-BEST3.png";
+      link.download = "MyPinto-BEST3.jpg";
 
       document.body.appendChild(link);
       link.click();
@@ -5997,9 +6097,7 @@ async function shareResultImage() {
 
       try {
         await navigator.clipboard.writeText(message);
-        alert(
-          "BEST3画像を保存しました。共有コメントとURLもコピーしました。"
-        );
+        alert("軽量版のBEST3画像を保存しました。共有コメントとURLもコピーしました。");
       } catch (error) {
         window.prompt("共有時に使用する文章です。", message);
       }
@@ -6009,9 +6107,7 @@ async function shareResultImage() {
     console.error(error);
 
     if (error.name !== "AbortError") {
-      alert(
-        "画像の作成・共有ができませんでした。もう一度お試しください。"
-      );
+      alert("画像の作成・共有ができませんでした。もう一度お試しください。");
     }
 
   } finally {
@@ -6021,6 +6117,7 @@ async function shareResultImage() {
     button.innerHTML = originalLabel;
   }
 }
+
 /* =========================
    SNS共有
 ========================= */
