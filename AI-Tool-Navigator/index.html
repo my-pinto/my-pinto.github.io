@@ -5653,14 +5653,31 @@ async function shareResultImage() {
 
     const bubbles = [];
 
-    for (let i = 0; i < 84; i++) {
-      const x = 38 + ((i * 197 + 71) % 1524);
-      const y = 35 + ((i * 137 + 55) % 1015);
-      const r = 9 + ((i * 17) % 35);
+// 全体に配置
+for (let i = 0; i < 84; i++) {
+  const x = 38 + ((i * 197 + 71) % 1524);
+  const y = 35 + ((i * 137 + 55) % 1015);
+  const r = 9 + ((i * 17) % 35);
 
-      bubbles.push([x, y, r]);
-    }
+  bubbles.push([x, y, r]);
+}
 
+// 左上に追加のシャボン玉
+[
+  [28, 45, 27],
+  [82, 105, 42],
+  [155, 42, 19],
+  [205, 125, 31],
+  [275, 55, 23],
+  [335, 145, 38],
+  [410, 55, 17],
+  [465, 125, 25],
+  [535, 45, 20],
+  [590, 115, 32],
+  [120, 205, 18],
+  [255, 235, 22],
+  [390, 205, 16]
+].forEach(bubble => bubbles.push(bubble));
     const bubbleMarkup = bubbles.map((b, index) => {
       const [x, y, r] = b;
       const opacity = index % 4 === 0 ? 0.92 : 0.76;
