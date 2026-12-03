@@ -1292,39 +1292,91 @@ a:focus-visible {
     height: 24px;
   }
 }
-/* BEST3 IMAGE SHARE */
+/* BEST3 IMAGE SHARE - SQUISH DESIGN */
 
 .result-image-share-button {
-  display: inline-flex;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-height: 50px;
+  gap: 8px;
+
+  width: fit-content;
+  max-width: 100%;
+  min-height: 58px;
   margin: 0 auto 22px;
-  padding: 13px 25px;
-  border: 1px solid #B88B20;
+  padding: 14px 22px;
+
+  border: 1px solid #69B82D;
   border-radius: 999px;
-  background: linear-gradient(
-    135deg,
-    #fff8df 0%,
-    #e8c66a 42%,
-    #fff1bd 68%,
-    #c18b20 100%
-  );
-  color: #3d2a08;
+
+  background:
+    linear-gradient(
+      180deg,
+      #E7FFB8 0%,
+      #BDF477 22%,
+      #91DE45 58%,
+      #69BE2B 100%
+    );
+
+  color: #24500E;
   font-size: 14px;
-  font-weight: 800;
+  font-weight: 900;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+
+  box-shadow:
+    0 7px 0 #4F9C20,
+    0 10px 18px rgba(76,150,31,.23),
+    inset 0 3px 5px rgba(255,255,255,.85),
+    inset 0 -3px 5px rgba(54,125,17,.17);
+
   cursor: pointer;
-  box-shadow: 0 7px 18px rgba(154,111,18,.2);
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform .16s ease,
+    box-shadow .16s ease;
+}
+
+.result-image-share-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 4px;
+  left: 9%;
+  width: 60%;
+  height: 35%;
+  border-radius: 999px;
+  background: rgba(255,255,255,.55);
+  filter: blur(2px);
+  pointer-events: none;
 }
 
 .result-image-share-button:hover {
   transform: translateY(-2px);
+  box-shadow:
+    0 9px 0 #4F9C20,
+    0 13px 22px rgba(76,150,31,.26),
+    inset 0 3px 5px rgba(255,255,255,.85),
+    inset 0 -3px 5px rgba(54,125,17,.17);
+}
+
+.result-image-share-button:active {
+  transform: translateY(5px);
+  box-shadow:
+    0 2px 0 #4F9C20,
+    0 4px 9px rgba(76,150,31,.18),
+    inset 0 3px 7px rgba(54,125,17,.16);
 }
 
 .result-image-share-button:disabled {
   opacity: .65;
   cursor: wait;
+  transform: none;
 }
 
 .result-image-share-note {
@@ -1333,6 +1385,20 @@ a:focus-visible {
   font-size: 11px;
   line-height: 1.7;
   text-align: center;
+}
+
+/* MOBILE BUTTON */
+
+@media (max-width: 600px) {
+  .result-image-share-button {
+    width: 100%;
+    max-width: 100%;
+    min-height: 55px;
+    padding: 12px 9px;
+    gap: 5px;
+    font-size: clamp(10px, 3.25vw, 13px);
+    letter-spacing: -.045em;
+  }
 }
 /* RESTART */
 
