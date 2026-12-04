@@ -1200,40 +1200,79 @@ a:focus-visible {
   line-height: 1.8;
 }
 
-/* SNS SHARE */
+/* SNS SHARE - MyPinto 共通デザイン */
+
 .share-section {
   margin: 30px auto 0;
   text-align: center;
 }
 
-/* SNSシェア専用パネル */
+/* 共通パールホワイトパネル */
 .share-social-panel {
+  position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   max-width: 860px;
   margin: 0 auto 6px;
   padding: 22px 22px 18px;
-  border: 1px solid #BCEEEE;
+  border: 1px solid #E5E9EC;
   border-radius: 18px;
-  background: #E9FFFF;
-  box-shadow: 0 8px 22px rgba(0,160,160,.07);
+  background: #FAFBFC;
+  box-shadow:
+    0 8px 22px rgba(35,45,50,.055),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* ② パネルを流れる柔らかな光 */
+.share-social-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,0) 38%,
+    rgba(255,255,255,.85) 48%,
+    rgba(255,255,255,.25) 54%,
+    transparent 68%
+  );
+  background-size: 230% 100%;
+  background-position: 100% 0;
+  animation: shareLightSweep 7s ease-in-out infinite;
+}
+
+/* ④ 小さなきらめき */
+.share-social-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.5px, transparent 2.5px) 12% 28% / 35px 35px no-repeat,
+    radial-gradient(circle, rgba(220,228,232,.9) 0 1.5px, transparent 2.5px) 88% 22% / 40px 40px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,.95) 0 1.5px, transparent 2.5px) 76% 82% / 38px 38px no-repeat,
+    radial-gradient(circle, rgba(220,228,232,.8) 0 1.5px, transparent 2.5px) 24% 78% / 42px 42px no-repeat;
+  animation: shareSparkle 4.5s ease-in-out infinite;
 }
 
 .share-heading {
+  position: relative;
+  z-index: 1;
   margin: 0 0 17px;
-  color: #143D40;
+  color: #30383D;
   font-size: 17px;
   font-weight: 800;
   letter-spacing: .02em;
 }
 
-@media (max-width: 600px) {
-  .share-social-panel {
-    padding: 19px 10px 16px;
-    border-radius: 16px;
-  }
-}
-
 .share-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
   gap: 13px;
@@ -1250,23 +1289,56 @@ a:focus-visible {
   min-width: 0;
   padding: 5px 2px;
   border: 0;
+  border-radius: 10px;
   background: transparent;
-  color: #30383B;
+  color: #30383D;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
+/* SNSアイコン共通デザイン */
 .share-icon {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 46px;
   height: 46px;
-  border: 1px solid #E8ECEE;
-  border-radius: 13px;
+  border: 1px solid #E5E9EC;
+  border-radius: 14px;
   background: #FFFFFF;
-  box-shadow: 0 3px 9px rgba(20,35,38,.07);
-  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow:
+    0 4px 10px rgba(30,40,45,.07),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  transition:
+    transform .25s cubic-bezier(.2,.8,.2,1),
+    box-shadow .25s ease;
+  animation: shareFloat 3.6s ease-in-out infinite;
+}
+
+/* アイコンごとに浮遊タイミングをずらす */
+.share-button:nth-child(2) .share-icon {
+  animation-delay: -.5s;
+}
+.share-button:nth-child(3) .share-icon {
+  animation-delay: -1s;
+}
+.share-button:nth-child(4) .share-icon {
+  animation-delay: -1.5s;
+}
+.share-button:nth-child(5) .share-icon {
+  animation-delay: -2s;
+}
+.share-button:nth-child(6) .share-icon {
+  animation-delay: -2.5s;
+}
+.share-button:nth-child(7) .share-icon {
+  animation-delay: -3s;
+}
+.share-button:nth-child(8) .share-icon {
+  animation-delay: -1.8s;
+}
+.share-button:nth-child(9) .share-icon {
+  animation-delay: -.8s;
 }
 
 .share-icon img {
@@ -1276,13 +1348,22 @@ a:focus-visible {
   object-fit: contain;
 }
 
+/* マウスを乗せたとき */
 .share-button:hover .share-icon {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 14px rgba(20,35,38,.12);
+  animation-play-state: paused;
+  transform: translateY(-4px) scale(1.06);
+  box-shadow:
+    0 8px 17px rgba(30,40,45,.13),
+    inset 0 1px 0 rgba(255,255,255,.95);
+}
+
+/* ③ タップしたときのぷにっと反応 */
+.share-button:active .share-icon {
+  animation: shareTap .38s ease;
 }
 
 .share-button:focus-visible {
-  outline: 2px solid #008F94;
+  outline: 2px solid #89969D;
   outline-offset: 4px;
   border-radius: 8px;
 }
@@ -1292,9 +1373,65 @@ a:focus-visible {
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
+  color: #465057;
 }
 
+/* ① 浮遊アニメーション */
+@keyframes shareFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+/* ② 光の反射 */
+@keyframes shareLightSweep {
+  0%, 55% {
+    background-position: 100% 0;
+  }
+  85%, 100% {
+    background-position: -100% 0;
+  }
+}
+
+/* ④ きらめき */
+@keyframes shareSparkle {
+  0%, 65%, 100% {
+    opacity: .12;
+  }
+  78% {
+    opacity: .75;
+  }
+  88% {
+    opacity: .3;
+  }
+}
+
+/* ③ タップ時の弾む動き */
+@keyframes shareTap {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(.88);
+  }
+  70% {
+    transform: scale(1.09);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* スマートフォン */
 @media (max-width: 600px) {
+  .share-social-panel {
+    padding: 19px 10px 16px;
+    border-radius: 16px;
+  }
+
   .share-grid {
     display: flex;
     flex-wrap: wrap;
@@ -1317,7 +1454,18 @@ a:focus-visible {
   }
 }
 
+/* 動きを抑える設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .share-social-panel::before,
+  .share-social-panel::after,
+  .share-icon {
+    animation: none !important;
+  }
 
+  .share-icon {
+    transition: none;
+  }
+}
 /* BEST3 IMAGE SHARE - CLEAR LIME GEL */
 
 .result-image-share-button {
