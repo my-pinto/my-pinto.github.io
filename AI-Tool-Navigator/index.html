@@ -6271,7 +6271,14 @@ async function shareTo(platform) {
       `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`
   };
 
-  // URL共有に対応するSNS
+  // LINEは公式URLスキームで共有画面を開く
+  if (platform === "line") {
+    window.location.href =
+      `https://line.me/R/share?text=${encodedText}`;
+    return;
+  }
+
+  // その他のURL共有に対応するSNS
   if (shareUrls[platform]) {
     window.open(
       shareUrls[platform],
