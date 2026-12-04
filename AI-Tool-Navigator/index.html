@@ -3065,6 +3065,101 @@ b {
   opacity: 0 !important;
   content: none !important;
 }
+
+/* BEST123保存ボタンの文字を大きく */
+.result-image-share-button {
+  font-size: 19px;
+}
+
+.result-image-share-note span {
+  display: block;
+}
+
+/* シェアパネルの背景演出を強化 */
+.share-social-panel {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255,255,255,.98), transparent 43%),
+    radial-gradient(ellipse at 92% 100%, rgba(222,241,244,.78), transparent 48%),
+    linear-gradient(125deg, #FFFFFF, #F2F7F8 48%, #FFFFFF);
+  border-color: #DCE5E9;
+  animation: sharePanelGlow 5.8s ease-in-out infinite;
+}
+
+.share-social-panel::before {
+  content: "";
+  position: absolute;
+  inset: -20% -45%;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255,255,255,.08) 41%,
+    rgba(255,255,255,.98) 49%,
+    rgba(225,250,255,.55) 53%,
+    rgba(255,255,255,.08) 60%,
+    transparent 68%
+  );
+  transform: translateX(-65%) skewX(-12deg);
+  animation: shareLightSweepStrong 4.8s ease-in-out infinite;
+}
+
+.share-social-panel::after {
+  background:
+    radial-gradient(circle, #FFFFFF 0 2px, transparent 5px) 10% 25% / 44px 44px no-repeat,
+    radial-gradient(circle, rgba(181,225,232,.95) 0 2px, transparent 4px) 88% 20% / 48px 48px no-repeat,
+    radial-gradient(circle, #FFFFFF 0 2px, transparent 5px) 73% 78% / 42px 42px no-repeat,
+    radial-gradient(circle, rgba(190,225,231,.95) 0 2px, transparent 4px) 25% 82% / 46px 46px no-repeat,
+    radial-gradient(circle, #FFFFFF 0 1.5px, transparent 4px) 54% 12% / 38px 38px no-repeat;
+  animation: shareSparkleStrong 3.6s ease-in-out infinite;
+}
+
+@keyframes sharePanelGlow {
+  0%, 100% {
+    box-shadow: 0 12px 30px rgba(54,91,101,.10),
+                0 0 18px rgba(166,218,225,.16);
+  }
+  50% {
+    box-shadow: 0 16px 36px rgba(54,91,101,.16),
+                0 0 34px rgba(145,214,224,.38);
+  }
+}
+
+@keyframes shareLightSweepStrong {
+  0%, 12% {
+    transform: translateX(-65%) skewX(-12deg);
+    opacity: 0;
+  }
+  25% { opacity: 1; }
+  72%, 100% {
+    transform: translateX(65%) skewX(-12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shareSparkleStrong {
+  0%, 58%, 100% { opacity: .18; }
+  70% { opacity: .95; }
+  82% { opacity: .38; }
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  .result-image-share-button {
+    font-size: 16px;
+  }
+}
+
+/* 動きを抑える設定への配慮 */
+@media (prefers-reduced-motion: reduce) {
+  .share-social-panel,
+  .share-social-panel::before,
+  .share-social-panel::after {
+    animation: none !important;
+  }
+}
 </style>
 
 <link rel="icon" href="/favicon.ico">
