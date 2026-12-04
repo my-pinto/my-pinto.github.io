@@ -6209,30 +6209,51 @@ for (let i = 0; i < 84; i++) {
    SNS共有
 ========================= */
 
+
 async function shareTo(platform) {
 
   const results = calculateResults().slice(0, 3);
 
-  const pageUrl = location.href;
+  if (results.length !== 3) {
+    alert("BEST3の診断結果がそろってから共有してください。");
+    return;
+  }
 
+  // 診断ページとMyPintoトップページ
+  const pageUrl = location.origin + location.pathname;
+  const homeUrl = "https://my-pinto.github.io/";
+
+  // BEST3の結果を取得
   const resultNames = results.map((item, index) =>
     `${index + 1}. ${item.candidate.name}`
   ).join("\n");
 
-  const shareText =
-    "MyPinto AIツール診断の結果\n\n" +
-    "あなたにおすすめのAIツール BEST 3\n" +
-    resultNames +
-    "\n\nあなたも無料診断してみませんか？\n";
+  // 全SNS共通の共有コメント
+  const shareText = [
+    "MyPinto AIツール診断の結果",
+    "",
+    "あなたにおすすめのAIツール BEST 3",
+    resultNames,
+    "",
+    "あなたも無料診断してみませんか？",
+    "",
+    "#MyPinto #AIツール診断 #無料診断",
+    "",
+    "【診断結果はこちら】",
+    pageUrl,
+    "",
+    "【MyPintoトップページはこちら】",
+    homeUrl
+  ].join("\n");
 
-  const fullText = shareText + pageUrl;
-
-  const encodedText = encodeURIComponent(fullText);
+  const encodedText = encodeURIComponent(shareText);
   const encodedUrl = encodeURIComponent(pageUrl);
 
+  // SNSごとの共有先
   const shareUrls = {
+
     line:
-      `https://social-plugins.line.me/lineit/share?url=${encodedUrl}`,
+      `https://social-plugins.line.me/lineit/share?url=${encodedUrl}&text=${encodedText}`,
 
     x:
       `https://x.com/intent/tweet?text=${encodedText}`,
@@ -6241,15 +6262,16 @@ async function shareTo(platform) {
       `https://www.threads.net/intent/post?text=${encodedText}`,
 
     facebook:
-      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
+      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,
 
     note:
-  `https://note.com/intent/post?url=${encodedUrl}`,
+      `https://note.com/intent/post?url=${encodedUrl}&text=${encodedText}`,
 
     pinterest:
       `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`
   };
 
+  // URL共有に対応するSNS
   if (shareUrls[platform]) {
     window.open(
       shareUrls[platform],
@@ -6259,14 +6281,13 @@ async function shareTo(platform) {
     return;
   }
 
-  /* Instagram・TikTok・YouTubeは共有メニューを利用 */
-
+  // Instagram・TikTok・YouTubeなど
+  // 端末の共有メニューを利用
   if (navigator.share) {
     try {
       await navigator.share({
         title: "AIツール診断の結果｜MyPinto",
-        text: shareText,
-        url: pageUrl
+        text: shareText
       });
       return;
     } catch (error) {
@@ -6274,18 +6295,23 @@ async function shareTo(platform) {
     }
   }
 
-  /* 共有メニュー非対応の場合 */
-
+  // 共有メニューが利用できない場合
   try {
-    await navigator.clipboard.writeText(fullText);
-    alert("診断結果とURLをコピーしました。共有先のアプリに貼り付けてください。");
+    await navigator.clipboard.writeText(shareText);
+
+    alert(
+      "診断結果・BEST3・診断ページURL・トップページURLをコピーしました。\n共有先のアプリに貼り付けてください。"
+    );
+
   } catch (error) {
+
     window.prompt(
-      "以下の診断結果をコピーしてください。",
-      fullText
+      "以下の診断結果をコピーして共有してください。",
+      shareText
     );
   }
 }
+
 /* =========================
    もう一度診断
 ========================= */
