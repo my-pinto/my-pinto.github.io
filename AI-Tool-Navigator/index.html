@@ -3373,86 +3373,95 @@ b {
     </div>
     
 <div class="share-section">
-  <p class="share-heading">診断結果を共有・保存する</p>
-<button
-  class="result-image-share-button"
-  type="button"
-  onclick="saveResultImage()"
-  id="result-image-save-button"
->
 
-  BEST123を画像で保存
-</button>
+  <!-- ① BEST123画像を端末に保存 -->
+  <button
+    class="result-image-share-button"
+    type="button"
+    onclick="saveResultImage()"
+    id="result-image-save-button"
+  >
+    BEST123を画像で保存
+  </button>
 
-<p class="result-image-share-note">
-  BEST1・BEST2・BEST3を1枚の画像にして端末に保存します。SNSには投稿されません。
-</p>
-  <div class="share-grid">
+  <p class="result-image-share-note">
+    BEST1・BEST2・BEST3を1枚の画像にして端末に保存します。SNSには投稿されません。
+  </p>
 
-    <button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/line/06C755" alt="LINE">
-      </span>
-      <span class="share-name">LINE</span>
-    </button>
+  <!-- ② SNSシェア -->
+  <div class="share-social-panel">
 
-    <button class="share-button" type="button" onclick="shareTo('youtube')" aria-label="YouTubeで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube">
-      </span>
-      <span class="share-name">YouTube</span>
-    </button>
+    <p class="share-heading">診断結果をシェア</p>
 
-    <button class="share-button" type="button" onclick="shareTo('x')" aria-label="Xで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/x/000000" alt="X">
-      </span>
-      <span class="share-name">X</span>
-    </button>
+    <div class="share-grid">
 
-    <button class="share-button" type="button" onclick="shareTo('instagram')" aria-label="Instagramで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
-      </span>
-      <span class="share-name">Instagram</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/line/06C755" alt="LINE">
+        </span>
+        <span class="share-name">LINE</span>
+      </button>
 
-    <button class="share-button" type="button" onclick="shareTo('tiktok')" aria-label="TikTokで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
-      </span>
-      <span class="share-name">TikTok</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('youtube')" aria-label="YouTubeで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube">
+        </span>
+        <span class="share-name">YouTube</span>
+      </button>
 
-    <button class="share-button" type="button" onclick="shareTo('facebook')" aria-label="Facebookで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
-      </span>
-      <span class="share-name">Facebook</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('x')" aria-label="Xで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/x/000000" alt="X">
+        </span>
+        <span class="share-name">X</span>
+      </button>
 
-    <button class="share-button" type="button" onclick="shareTo('threads')" aria-label="Threadsで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/threads/000000" alt="Threads">
-      </span>
-      <span class="share-name">Threads</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('instagram')" aria-label="Instagramで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram">
+        </span>
+        <span class="share-name">Instagram</span>
+      </button>
 
-    <button class="share-button" type="button" onclick="shareTo('pinterest')" aria-label="Pinterestで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest">
-      </span>
-      <span class="share-name">Pinterest</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('tiktok')" aria-label="TikTokで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok">
+        </span>
+        <span class="share-name">TikTok</span>
+      </button>
 
-    <button class="share-button" type="button" onclick="shareTo('note')" aria-label="noteで共有">
-      <span class="share-icon">
-        <img src="https://cdn.simpleicons.org/note/41C9A2" alt="note">
-      </span>
-      <span class="share-name">note</span>
-    </button>
+      <button class="share-button" type="button" onclick="shareTo('facebook')" aria-label="Facebookで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook">
+        </span>
+        <span class="share-name">Facebook</span>
+      </button>
 
+      <button class="share-button" type="button" onclick="shareTo('threads')" aria-label="Threadsで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/threads/000000" alt="Threads">
+        </span>
+        <span class="share-name">Threads</span>
+      </button>
+
+      <button class="share-button" type="button" onclick="shareTo('pinterest')" aria-label="Pinterestで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest">
+        </span>
+        <span class="share-name">Pinterest</span>
+      </button>
+
+      <button class="share-button" type="button" onclick="shareTo('note')" aria-label="noteで共有">
+        <span class="share-icon">
+          <img src="https://cdn.simpleicons.org/note/41C9A2" alt="note">
+        </span>
+        <span class="share-name">note</span>
+      </button>
+
+    </div>
   </div>
+
+</div>
 </div>
 
     <button class="button restart-button" onclick="restartDiagnosis()">
