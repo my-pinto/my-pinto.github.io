@@ -3373,19 +3373,19 @@ b {
     </div>
     
 <div class="share-section">
-  <p class="share-heading">診断結果をシェアする</p>
+  <p class="share-heading">診断結果を共有・保存する</p>
 <button
   class="result-image-share-button"
   type="button"
-  onclick="shareResultImage()"
-  id="result-image-share-button"
+  onclick="saveResultImage()"
+  id="result-image-save-button"
 >
 
-  診断結果をまとめてシェア
+  BEST123を画像で保存
 </button>
 
 <p class="result-image-share-note">
-  画像・共通コメント・診断ページURL・MyPintoトップページURLをまとめて共有します
+  BEST1・BEST2・BEST3を1枚の画像にして端末に保存します。SNSには投稿されません。
 </p>
   <div class="share-grid">
 
@@ -5528,7 +5528,7 @@ block:"start"
 
 }
 /* =========================
-   BEST3画像共有
+   BEST123画像保存
 ========================= */
 
 let html2canvasLoader = null;
@@ -5565,26 +5565,8 @@ function loadHtml2Canvas() {
 }
 
 
-function buildResultShareMessage(pageUrl) {
-  return [
-    "MyPintoで無料診断してみました！",
-    "",
-    "私におすすめのBEST3はこちら。",
-    "あなたも自分に合う答えを見つけてみませんか？",
-    "",
-    "#MyPinto #無料診断",
-    "",
-    "【診断結果はこちら】",
-    pageUrl,
-    "",
-    "【MyPintoトップページ】",
-    "https://my-pinto.github.io/"
-  ].join("\n");
-}
-
-
-async function shareResultImage() {
-  const button = document.getElementById("result-image-share-button");
+async function saveResultImage() {
+  const button = document.getElementById("result-image-save-button");
   if (!button) return;
 
   const originalLabel = button.innerHTML;
@@ -5595,13 +5577,13 @@ async function shareResultImage() {
   ].slice(0, 3);
 
   if (sourceCards.length !== 3) {
-    alert("BEST3の診断結果がそろってから共有してください。");
+    alert("BEST3の診断結果がそろってから保存してください。");
     return;
   }
 
   try {
     button.disabled = true;
-    button.textContent = "共有画像を作成しています…";
+    button.textContent = "保存用画像を作成しています…";
 
     const html2canvas = await loadHtml2Canvas();
 
@@ -5610,10 +5592,8 @@ async function shareResultImage() {
       await document.fonts.ready;
     }
 
-    const pageUrl = location.origin + location.pathname;
-    const message = buildResultShareMessage(pageUrl);
 
-    /* 1. 白背景の共有画像 */
+    /* 1. 白背景の保存画像 */
     stage = document.createElement("div");
 
     Object.assign(stage.style, {
@@ -5854,7 +5834,7 @@ for (let i = 0; i < 84; i++) {
       zIndex: "2",
       display: "grid",
       gridTemplateColumns: "repeat(3,minmax(0,1fr))",
-      gap: "18px",
+      gap: "0",
       flex: "1 1 auto",
       minHeight: "0",
       alignItems: "stretch",
@@ -6005,7 +5985,7 @@ for (let i = 0; i < 84; i++) {
 
     stage.appendChild(cardsWrap);
 
-    /* 5. 下部：ロゴとURL。装飾を重ねない */
+    /* 5. 下部：MyPintoロゴ */
     const footer = document.createElement("div");
 
     Object.assign(footer.style, {
@@ -6017,7 +5997,7 @@ for (let i = 0; i < 84; i++) {
       flexDirection: "row",
       alignItems: "center",
       justifyContent: "center",
-      gap: "18px",
+      gap: "0",
       borderTop: "1px solid rgba(110,190,115,.25)",
       paddingTop: "7px",
       boxSizing: "border-box",
@@ -6041,17 +6021,7 @@ for (let i = 0; i < 84; i++) {
       flex: "0 0 auto"
     });
 
-    const footerUrl = document.createElement("div");
-    footerUrl.textContent = pageUrl;
-
-    Object.assign(footerUrl.style, {
-      color: "#52685A",
-      fontSize: "16px",
-      fontWeight: "700",
-      whiteSpace: "nowrap"
-    });
-
-    footer.append(logo, footerUrl);
+    footer.append(logo);
     stage.appendChild(footer);
 
     document.body.appendChild(stage);
@@ -6095,7 +6065,7 @@ for (let i = 0; i < 84; i++) {
       );
     }
 
-    /* 8. 画像化 */
+    /* 8. 保存画像を生成 */
     const canvas = await html2canvas(stage, {
       backgroundColor: "#FFFFFF",
       scale: 1.5,
@@ -6149,50 +6119,32 @@ for (let i = 0; i < 84; i++) {
       throw new Error("画像を作成できませんでした。");
     }
 
-    const file = new File(
-      [blob],
-      "MyPinto-BEST3.jpg",
-      { type: "image/jpeg" }
+    /* 10. 画像を端末へ保存（SNS共有は行わない） */
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = downloadUrl;
+    link.download = "MyPinto-BEST123.jpg";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // ダウンロード処理の完了を待ってURLを解放
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 30000);
+
+    alert(
+      "BEST123の画像を作成しました。\n" +
+      "端末のダウンロードまたはファイル保存先をご確認ください。"
     );
-
-    /* 10. 共有 */
-    if (
-      navigator.share &&
-      navigator.canShare &&
-      navigator.canShare({ files: [file] })
-    ) {
-      await navigator.share({
-        title: "MyPinto 診断結果 BEST3",
-        text: message,
-        files: [file]
-      });
-    } else {
-      const downloadUrl = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = downloadUrl;
-      link.download = "MyPinto-BEST3.jpg";
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-
-      try {
-        await navigator.clipboard.writeText(message);
-        alert("BEST3画像を保存しました。共有コメントとURLもコピーしました。");
-      } catch (error) {
-        window.prompt("共有時に使用する文章です。", message);
-      }
-    }
 
   } catch (error) {
     console.error(error);
 
     if (error.name !== "AbortError") {
       alert(
-        "画像の作成・共有ができませんでした。\n" +
+        "画像の作成・保存ができませんでした。\n" +
         (error.message || "もう一度お試しください。")
       );
     }
@@ -6212,48 +6164,28 @@ for (let i = 0; i < 84; i++) {
 
 async function shareTo(platform) {
 
-  const results = calculateResults().slice(0, 3);
-
-  if (results.length !== 3) {
-    alert("BEST3の診断結果がそろってから共有してください。");
-    return;
-  }
-
-  // 診断ページとMyPintoトップページ
-  const pageUrl = location.origin + location.pathname;
   const homeUrl = "https://my-pinto.github.io/";
 
-  // BEST3の結果を取得
-  const resultNames = results.map((item, index) =>
-    `${index + 1}. ${item.candidate.name}`
-  ).join("\n");
-
-  // 全SNS共通の共有コメント
+  // 個人の診断結果・BEST3は共有せず、MyPintoの紹介だけを共有
   const shareText = [
-    "MyPinto AIツール診断の結果",
+    "MyPintoで無料診断してみました！",
     "",
-    "あなたにおすすめのAIツール BEST 3",
-    resultNames,
+    "自分に合う答えや新しい発見が見つかるかもしれません。",
     "",
-    "あなたも無料診断してみませんか？",
+    "あなたもぜひ試してみてください！",
     "",
-    "#MyPinto #AIツール診断 #無料診断",
+    "#MyPinto #無料診断",
     "",
-    "【診断結果はこちら】",
-    pageUrl,
-    "",
-    "【MyPintoトップページはこちら】",
+    "▼ MyPintoの無料診断はこちら",
     homeUrl
   ].join("\n");
 
   const encodedText = encodeURIComponent(shareText);
-  const encodedUrl = encodeURIComponent(pageUrl);
+  const encodedHomeUrl = encodeURIComponent(homeUrl);
 
-  // SNSごとの共有先
   const shareUrls = {
-
     line:
-      `https://social-plugins.line.me/lineit/share?url=${encodedUrl}&text=${encodedText}`,
+      `https://line.me/R/share?text=${encodedText}`,
 
     x:
       `https://x.com/intent/tweet?text=${encodedText}`,
@@ -6262,38 +6194,34 @@ async function shareTo(platform) {
       `https://www.threads.net/intent/post?text=${encodedText}`,
 
     facebook:
-      `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,
+      `https://www.facebook.com/sharer/sharer.php?u=${encodedHomeUrl}&quote=${encodedText}`,
 
     note:
-      `https://note.com/intent/post?url=${encodedUrl}&text=${encodedText}`,
+      `https://note.com/intent/post?url=${encodedHomeUrl}&text=${encodedText}`,
 
     pinterest:
-      `https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`
+      `https://www.pinterest.com/pin/create/button/?url=${encodedHomeUrl}&description=${encodedText}`
   };
 
-  // LINEは公式URLスキームで共有画面を開く
-  if (platform === "line") {
-    window.location.href =
-      `https://line.me/R/share?text=${encodedText}`;
-    return;
-  }
-
-  // その他のURL共有に対応するSNS
+  // URL共有に対応するSNS
   if (shareUrls[platform]) {
-    window.open(
-      shareUrls[platform],
-      "_blank",
-      "noopener,noreferrer"
-    );
+    if (platform === "line") {
+      window.location.href = shareUrls[platform];
+    } else {
+      window.open(
+        shareUrls[platform],
+        "_blank",
+        "noopener,noreferrer"
+      );
+    }
     return;
   }
 
-  // Instagram・TikTok・YouTubeなど
-  // 端末の共有メニューを利用
+  // Instagram・TikTok・YouTubeなどは端末の共有メニューを利用
   if (navigator.share) {
     try {
       await navigator.share({
-        title: "AIツール診断の結果｜MyPinto",
+        title: "MyPinto｜無料診断",
         text: shareText
       });
       return;
@@ -6302,18 +6230,15 @@ async function shareTo(platform) {
     }
   }
 
-  // 共有メニューが利用できない場合
+  // 共有メニューが利用できない場合は紹介文だけをコピー
   try {
     await navigator.clipboard.writeText(shareText);
-
     alert(
-      "診断結果・BEST3・診断ページURL・トップページURLをコピーしました。\n共有先のアプリに貼り付けてください。"
+      "MyPintoの紹介文とトップページURLをコピーしました。\n共有先のアプリに貼り付けてください。"
     );
-
   } catch (error) {
-
     window.prompt(
-      "以下の診断結果をコピーして共有してください。",
+      "以下の紹介文をコピーして共有してください。",
       shareText
     );
   }
