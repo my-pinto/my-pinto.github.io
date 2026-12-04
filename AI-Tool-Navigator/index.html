@@ -1202,6 +1202,32 @@ a:focus-visible {
   text-align: center;
 }
 
+/* SNSシェア専用パネル */
+.share-social-panel {
+  box-sizing: border-box;
+  max-width: 860px;
+  margin: 0 auto 25px;
+  padding: 22px 22px 18px;
+  border: 1px solid #BCEEEE;
+  border-radius: 18px;
+  background: #E9FFFF;
+  box-shadow: 0 8px 22px rgba(0,160,160,.07);
+}
+
+.share-heading {
+  margin: 0 0 17px;
+  color: #143D40;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+@media (max-width: 600px) {
+  .share-social-panel {
+    padding: 19px 10px 16px;
+    border-radius: 16px;
+  }
+}
 .share-heading {
   margin-bottom: 17px;
   color: #202426;
