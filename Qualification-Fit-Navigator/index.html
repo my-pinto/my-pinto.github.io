@@ -2054,6 +2054,22 @@ $("retryButton").addEventListener("click",startDiagnosis);
   .qp-share-bubble {animation:none!important}
   .qp-share-icon {transition:none}
 }
+
+ /* SNSアイコンを3列×3行に固定 */
+.qp-share-grid {
+  display:grid !important;
+  grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+  width:100%;
+  max-width:390px;
+  margin:0 auto;
+  gap:13px 8px;
+}
+
+.qp-share-button {
+  width:100% !important;
+  min-width:0;
+  flex:none !important;
+}
 </style>
 
 <script>
