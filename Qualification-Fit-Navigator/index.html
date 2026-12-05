@@ -2305,9 +2305,31 @@ $("retryButton").addEventListener("click",startDiagnosis);
     </div>
   `;
 
-  /* 結果カードの直後、診断結果の注意書きの前に配置 */
-  resultList.insertAdjacentElement("afterend",section);
+    /* BEST3 → PR広告 → 診断結果について → 画像保存・SNS共有 */
+  const resultPanel=resultList.closest(".result-panel");
+  const affiliate=resultPanel.querySelector(".affiliate-pr");
+  const affiliateTracking=affiliate ? affiliate.nextElementSibling : null;
+  const resultNote=resultPanel.querySelector(".result-footnote");
 
+  if(affiliate && resultNote){
+    resultList.insertAdjacentElement("afterend",affiliate);
+
+    if(
+      affiliateTracking &&
+      affiliateTracking.matches('div[aria-hidden="true"]')
+    ){
+      affiliate.insertAdjacentElement("afterend",affiliateTracking);
+      affiliateTracking.insertAdjacentElement("afterend",resultNote);
+    }else{
+      affiliate.insertAdjacentElement("afterend",resultNote);
+    }
+
+    resultNote.insertAdjacentElement("afterend",section);
+  }else if(resultNote){
+    resultNote.insertAdjacentElement("afterend",section);
+  }else{
+    resultList.insertAdjacentElement("afterend",section);
+  }
   document.getElementById("result-image-save-button")
     .addEventListener("click",saveQualificationResultImage);
 
