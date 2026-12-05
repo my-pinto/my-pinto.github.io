@@ -2031,11 +2031,22 @@ $("retryButton").addEventListener("click",startDiagnosis);
   100% {transform:translate3d(20px,-260px,0) scale(.82);opacity:0}
 }
 @media(max-width:600px) {
-  .qp-share-panel {padding:19px 10px 16px;border-radius:16px}
-  .qp-share-grid {gap:13px 5px}
-  .qp-share-button {flex:0 0 calc((100% - 20px)/5)}
-  .qp-share-icon {width:42px;height:42px}
-  .qp-share-icon img {width:24px;height:24px}
+  .qp-share-panel {
+    padding:19px 10px 16px;
+    border-radius:16px;
+  }
+  .qp-share-grid {
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:13px 5px;
+  }
+  .qp-share-icon {
+    width:42px;
+    height:42px;
+  }
+  .qp-share-icon img {
+    width:24px;
+    height:24px;
+  }
 }
 @media(prefers-reduced-motion:reduce) {
   .qp-share-panel::before,
