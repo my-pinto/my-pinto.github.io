@@ -1923,13 +1923,20 @@ $("retryButton").addEventListener("click",startDiagnosis);
   font-size:17px;
   font-weight:800;
 }
-.qp-share-grid {
-  position:relative;
-  z-index:2;
+.qp-share-button {
+  width:100%;
+  min-width:0;
   display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:13px 8px;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#46515A;
+  font:inherit;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
 }
 .qp-share-button {
   flex:0 0 82px;
