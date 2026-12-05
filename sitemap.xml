@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
@@ -21,5 +20,17 @@
   </url>
   <url>
     <loc>https://my-pinto.github.io/Qualification-Fit-Navigator/</loc>
+  </url>
+  <url>
+    <loc>https://my-pinto.github.io/Health-Diet-Navigator/</loc>
+  </url>
+  <url>
+    <loc>https://my-pinto.github.io/Side-Hustle-Fit-Navigator/</loc>
+  </url>
+  <url>
+    <loc>https://my-pinto.github.io/Career-Fit-Navigator/</loc>
+  </url>
+  <url>
+    <loc>https://my-pinto.github.io/Personality-Strength-Navigator/</loc>
   </url>
 </urlset>
