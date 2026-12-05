@@ -1742,5 +1742,527 @@ window.addEventListener("resize",()=>{
  updatePintoPosition(percent);
 });
 </script>
+# 職業適性診断：共有・BEST3画像保存の追加コード
+
+対象ファイル：`Career-Fit-Navigator/index.html`
+
+## 追加位置
+
+既存のHTMLの一番下にある `</body>`
+の**直前**へ、このファイル内のコード全体を1回だけ貼り付けてください。既存コードの削除・置換は不要です。
+
+``` html
+<style>
+/* 職業適性診断：BEST3保存ボタン（AIツール診断と同じぷっくり演出） */
+.career-save-button{
+  position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
+  display:inline-flex;align-items:center;justify-content:center;
+  width:max-content;max-width:100%;min-height:64px;margin:0 auto 22px;
+  padding:16px 30px;border:1px solid rgba(255,255,255,.95);border-radius:999px;
+  background:
+    radial-gradient(ellipse at 24% 12%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.36) 19%,transparent 43%),
+    radial-gradient(ellipse at 78% 88%,rgba(102,255,35,.66) 0%,rgba(102,255,35,.12) 47%,transparent 70%),
+    linear-gradient(135deg,rgba(176,255,92,.66) 0%,rgba(130,245,48,.52) 42%,rgba(91,218,28,.60) 100%);
+  color:#174D08;font-size:16px;font-weight:850;letter-spacing:-.025em;white-space:nowrap;
+  box-shadow:0 13px 27px rgba(72,170,25,.20),0 3px 8px rgba(47,132,16,.16),
+    inset 0 4px 9px rgba(255,255,255,.98),inset 0 -7px 13px rgba(47,151,12,.24),
+    inset 3px 0 8px rgba(255,255,255,.48);
+  backdrop-filter:blur(15px) saturate(1.8);-webkit-backdrop-filter:blur(15px) saturate(1.8);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:center;
+  animation:career-gel-puff 2.35s ease-in-out infinite;
+  transition:box-shadow .2s ease,filter .2s ease;
+}
+.career-save-button::before{
+  content:"";position:absolute;z-index:1;inset:2px 3px 43%;border-radius:999px 999px 58% 58%;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.36) 48%,transparent);
+  filter:blur(1.2px);pointer-events:none;
+}
+.career-save-button::after{
+  content:"";position:absolute;z-index:2;top:-65%;left:-48%;width:34%;height:230%;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.24) 25%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.30) 75%,transparent);
+  filter:blur(1.5px);transform:rotate(22deg);pointer-events:none;
+  animation:career-gel-reflection 3.6s ease-in-out infinite;
+}
+@keyframes career-gel-puff{
+  0%,100%{transform:scale(1,1)}14%{transform:scale(1.055,.965)}
+  28%{transform:scale(.965,1.065)}43%{transform:scale(1.045,.975)}
+  58%{transform:scale(.975,1.045)}74%{transform:scale(1.025,.985)}
+  88%{transform:scale(.99,1.02)}
+}
+@keyframes career-gel-reflection{
+  0%,10%{left:-48%;opacity:0}20%{opacity:1}
+  58%{left:118%;opacity:.88}68%,100%{left:118%;opacity:0}
+}
+.career-save-button:hover{filter:saturate(1.2) brightness(1.06)}
+.career-save-button:active{animation:career-gel-press .48s ease-out;transform:scale(.91,.86)}
+@keyframes career-gel-press{
+  0%{transform:scale(1,1)}30%{transform:scale(.90,.84)}
+  66%{transform:scale(1.07,1.10)}100%{transform:scale(.91,.86)}
+}
+.career-save-button:disabled{opacity:.65;cursor:wait;animation:none;transform:none}
+.career-save-note{margin:-10px 0 18px;color:#697477;font-size:11px;line-height:1.7}
+.career-save-note span{display:block}
+
+/* SNS共有パネル */
+.career-share-panel{
+  position:relative;isolation:isolate;box-sizing:border-box;max-width:860px;
+  margin:0 auto 6px;padding:22px 22px 18px;border:1px solid #E5E9EC;
+  border-radius:18px;background:#FAFBFC;
+  box-shadow:0 8px 22px rgba(35,45,50,.055),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.career-share-panel::before{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0) 38%,
+    rgba(255,255,255,.85) 48%,rgba(255,255,255,.25) 54%,transparent 68%);
+  background-size:230% 100%;background-position:100% 0;
+  animation:career-share-light 7s ease-in-out infinite;
+}
+.career-share-panel::after{
+  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 12% 28%/35px 35px no-repeat,
+    radial-gradient(circle,rgba(220,228,232,.9) 0 1.5px,transparent 2.5px) 88% 22%/40px 40px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 76% 82%/38px 38px no-repeat,
+    radial-gradient(circle,rgba(220,228,232,.8) 0 1.5px,transparent 2.5px) 24% 78%/42px 42px no-repeat;
+  animation:career-share-sparkle 4.5s ease-in-out infinite;
+}
+.career-share-heading{
+  position:relative;z-index:2;margin:0 0 17px;color:#30383D;
+  font-size:17px;font-weight:800;letter-spacing:.02em;
+}
+.career-share-grid{
+  position:relative;z-index:2;display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:13px 8px;width:100%;max-width:390px;margin:0 auto;
+}
+.career-share-button{
+  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:7px;padding:5px 2px;border:0;border-radius:10px;
+  background:transparent;color:#30383D;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.career-share-icon{
+  display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+  border:1px solid #E5E9EC;border-radius:14px;background:#fff;
+  box-shadow:0 4px 10px rgba(30,40,45,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;
+  animation:career-share-float 3.6s ease-in-out infinite;
+}
+.career-share-button:nth-child(2) .career-share-icon{animation-delay:-.5s}
+.career-share-button:nth-child(3) .career-share-icon{animation-delay:-1s}
+.career-share-button:nth-child(4) .career-share-icon{animation-delay:-1.5s}
+.career-share-button:nth-child(5) .career-share-icon{animation-delay:-2s}
+.career-share-button:nth-child(6) .career-share-icon{animation-delay:-2.5s}
+.career-share-button:nth-child(7) .career-share-icon{animation-delay:-3s}
+.career-share-button:nth-child(8) .career-share-icon{animation-delay:-1.8s}
+.career-share-button:nth-child(9) .career-share-icon{animation-delay:-.8s}
+.career-share-icon img{display:block;width:25px;height:25px;object-fit:contain}
+.career-share-button:hover .career-share-icon{
+  animation-play-state:paused;transform:translateY(-4px) scale(1.06);
+  box-shadow:0 8px 17px rgba(30,40,45,.13),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.career-share-button:active .career-share-icon{animation:career-share-tap .38s ease}
+.career-share-button:focus-visible{outline:2px solid #89969D;outline-offset:4px;border-radius:8px}
+.career-share-name{font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap;color:#465057}
+.career-share-bubble{
+  position:absolute;z-index:1;bottom:-100px;border-radius:50%;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 20%,rgba(255,255,255,.95),rgba(255,255,255,.1) 25%,transparent 50%),
+    conic-gradient(from 25deg,rgba(255,174,207,.48),rgba(255,226,165,.42),
+    rgba(178,239,211,.42),rgba(157,216,255,.48),rgba(202,180,255,.46),rgba(255,174,207,.48));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 3px 3px 9px rgba(255,255,255,.95),0 3px 10px rgba(160,180,210,.08);
+  animation:career-bubble-float 16s ease-in-out infinite;
+}
+.career-share-bubble::before{
+  content:"";position:absolute;width:24%;height:11%;top:17%;left:19%;border-radius:50%;
+  background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-35deg);
+}
+.career-bubble-1{width:25px;height:25px}.career-bubble-2{width:36px;height:36px}
+.career-bubble-3{width:50px;height:50px}.career-bubble-4{width:68px;height:68px}
+.career-bubble-5{width:88px;height:88px}
+.career-share-bubble:nth-of-type(1){left:5%;animation-duration:13s}
+.career-share-bubble:nth-of-type(2){left:15%;animation-duration:18s;animation-delay:-2s}
+.career-share-bubble:nth-of-type(3){left:26%;animation-duration:16s;animation-delay:-11s}
+.career-share-bubble:nth-of-type(4){left:38%;animation-duration:12s;animation-delay:-4s}
+.career-share-bubble:nth-of-type(5){left:49%;animation-duration:21s;animation-delay:-15s}
+.career-share-bubble:nth-of-type(6){left:61%;animation-duration:15s;animation-delay:-9s}
+.career-share-bubble:nth-of-type(7){left:72%;animation-duration:19s;animation-delay:-5s}
+.career-share-bubble:nth-of-type(8){left:84%;animation-duration:14s;animation-delay:-12s}
+.career-share-bubble:nth-of-type(9){left:94%;animation-duration:22s;animation-delay:-3s}
+.career-share-bubble:nth-of-type(10){left:10%;animation-duration:17s;animation-delay:-14s}
+.career-share-bubble:nth-of-type(11){left:33%;animation-duration:20s;animation-delay:-8s}
+.career-share-bubble:nth-of-type(12){left:55%;animation-duration:13s;animation-delay:-6s}
+.career-share-bubble:nth-of-type(13){left:68%;animation-duration:23s;animation-delay:-17s}
+.career-share-bubble:nth-of-type(14){left:79%;animation-duration:16s;animation-delay:-10s}
+.career-share-bubble:nth-of-type(15){left:90%;animation-duration:19s;animation-delay:-1s}
+@keyframes career-bubble-float{
+  0%{transform:translate3d(0,30px,0) scale(.72);opacity:0}
+  12%{opacity:.58}28%{transform:translate3d(-15px,-35px,0) scale(.94);opacity:.68}
+  52%{transform:translate3d(25px,-100px,0) scale(1.04);opacity:.56}
+  76%{transform:translate3d(-12px,-175px,0) scale(.96);opacity:.38}
+  100%{transform:translate3d(20px,-260px,0) scale(.82);opacity:0}
+}
+@keyframes career-share-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes career-share-light{0%,55%{background-position:100% 0}85%,100%{background-position:-100% 0}}
+@keyframes career-share-sparkle{0%,65%,100%{opacity:.12}78%{opacity:.75}88%{opacity:.3}}
+@keyframes career-share-tap{0%{transform:scale(1)}35%{transform:scale(.88)}70%{transform:scale(1.09)}100%{transform:scale(1)}}
+@media(max-width:600px){
+  .career-share-panel{padding:19px 10px 16px;border-radius:16px}
+  .career-share-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px 5px}
+  .career-share-icon{width:42px;height:42px}
+  .career-share-icon img{width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .career-save-button,.career-save-button::after,.career-share-panel::before,
+  .career-share-panel::after,.career-share-bubble,.career-share-icon{animation:none!important;transition:none!important}
+}
+</style>
+
+<script>
+(function(){
+  "use strict";
+
+  const resultList=document.getElementById("resultList");
+  if(!resultList || document.getElementById("career-share-section")) return;
+
+  /* 結果カードの直後、既存PRの前に共有・保存UIを一度だけ設置 */
+  const section=document.createElement("section");
+  section.id="career-share-section";
+  section.className="career-share-section";
+  section.style.cssText="margin:26px 0 30px;text-align:center;";
+
+  const saveButton=document.createElement("button");
+  saveButton.type="button";
+  saveButton.id="career-save-image-button";
+  saveButton.className="career-save-button";
+  saveButton.textContent="BEST3を画像で保存";
+  saveButton.addEventListener("click",saveCareerResultImage);
+
+  const note=document.createElement("p");
+  note.className="career-save-note";
+  note.innerHTML="<span>BEST3を1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span>";
+
+  const panel=document.createElement("div");
+  panel.className="career-share-panel";
+  for(let i=0;i<15;i++){
+    const bubble=document.createElement("span");
+    bubble.className="career-share-bubble career-bubble-"+([3,1,4,2,5][i%5]);
+    panel.appendChild(bubble);
+  }
+
+  const heading=document.createElement("p");
+  heading.className="career-share-heading";
+  heading.textContent="診断結果をシェア";
+  panel.appendChild(heading);
+
+  const grid=document.createElement("div");
+  grid.className="career-share-grid";
+  const socials=[
+    ["line","LINE","https://cdn.simpleicons.org/line/06C755"],
+    ["youtube","YouTube","https://cdn.simpleicons.org/youtube/FF0033"],
+    ["x","X","https://cdn.simpleicons.org/x/000000"],
+    ["instagram","Instagram","https://cdn.simpleicons.org/instagram/E4405F"],
+    ["tiktok","TikTok","https://cdn.simpleicons.org/tiktok/000000"],
+    ["facebook","Facebook","https://cdn.simpleicons.org/facebook/0866FF"],
+    ["threads","Threads","https://cdn.simpleicons.org/threads/000000"],
+    ["pinterest","Pinterest","https://cdn.simpleicons.org/pinterest/BD081C"],
+    ["note","note","https://cdn.simpleicons.org/note/41C9A2"]
+  ];
+  socials.forEach(([platform,label,src])=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="career-share-button";
+    button.setAttribute("aria-label",label+"で共有");
+    button.addEventListener("click",()=>shareCareerPage(platform));
+    const icon=document.createElement("span");
+    icon.className="career-share-icon";
+    const img=document.createElement("img");
+    img.src=src;img.alt=label;
+    icon.appendChild(img);
+    const name=document.createElement("span");
+    name.className="career-share-name";
+    name.textContent=label;
+    button.append(icon,name);
+    grid.appendChild(button);
+  });
+  panel.appendChild(grid);
+  section.append(saveButton,note,panel);
+  resultList.insertAdjacentElement("afterend",section);
+
+  function shareCareerPage(platform){
+    const homeUrl="https://my-pinto.github.io/";
+    const shareText=[
+      "MyPintoで無料診断してみました！","",
+      "自分に合う答えや新しい発見が見つかるかもしれません。","",
+      "あなたもぜひ試してみてください！","",
+      "#MyPinto #無料診断","",
+      "▼ MyPintoの無料診断はこちら",homeUrl
+    ].join("\n");
+    const encodedText=encodeURIComponent(shareText);
+    const encodedUrl=encodeURIComponent(homeUrl);
+    const noteBody=[
+      "MyPintoで無料診断してみました！","",
+      "自分に合う答えや新しい発見が見つかるかもしれません。","",
+      "あなたもぜひ試してみてください！"
+    ].join("\n");
+
+    if(platform==="note"){
+      const noteUrl="https://note.com/intent/post?url="+encodedUrl+
+        "&hashtags="+encodeURIComponent("MyPinto,無料診断");
+      window.open(noteUrl,"_blank","noopener,noreferrer");
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(noteBody).then(()=>{
+          alert("noteの投稿画面を開きました。\n\n紹介コメントをコピーしました。\nnoteの本文欄に貼り付けて投稿してください。");
+        }).catch(()=>{
+          window.prompt("noteの本文欄に貼り付ける紹介コメントです。",noteBody);
+        });
+      }else{
+        window.prompt("noteの本文欄に貼り付ける紹介コメントです。",noteBody);
+      }
+      return;
+    }
+
+    const shareUrls={
+      line:"https://line.me/R/share?text="+encodedText,
+      x:"https://x.com/intent/tweet?text="+encodedText,
+      threads:"https://www.threads.net/intent/post?text="+encodedText,
+      facebook:"https://www.facebook.com/sharer/sharer.php?u="+encodedUrl+"&quote="+encodedText,
+      pinterest:"https://www.pinterest.com/pin/create/button/?url="+encodedUrl+"&description="+encodedText
+    };
+    if(shareUrls[platform]){
+      if(platform==="line") window.location.href=shareUrls[platform];
+      else window.open(shareUrls[platform],"_blank","noopener,noreferrer");
+      return;
+    }
+    if(navigator.share){
+      navigator.share({title:"MyPinto｜無料診断",text:shareText,url:homeUrl}).catch(error=>{
+        if(error.name!=="AbortError") copyShareText(shareText);
+      });
+    }else{
+      copyShareText(shareText);
+    }
+  }
+
+  function copyShareText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(()=>{
+        alert("MyPintoの紹介文とトップページURLをコピーしました。\n共有先のアプリに貼り付けてください。");
+      }).catch(()=>window.prompt("以下の紹介文をコピーして共有してください。",text));
+    }else{
+      window.prompt("以下の紹介文をコピーして共有してください。",text);
+    }
+  }
+
+  let careerHtml2CanvasPromise=null;
+  function loadCareerHtml2Canvas(){
+    if(window.html2canvas) return Promise.resolve(window.html2canvas);
+    if(careerHtml2CanvasPromise) return careerHtml2CanvasPromise;
+    careerHtml2CanvasPromise=new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+      script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error("画像変換ライブラリを読み込めませんでした。"));
+      script.onerror=()=>reject(new Error("画像変換ライブラリの読み込みに失敗しました。"));
+      document.head.appendChild(script);
+    });
+    return careerHtml2CanvasPromise;
+  }
+
+  async function saveCareerResultImage(){
+    const button=document.getElementById("career-save-image-button");
+    const sourceCards=[...document.querySelectorAll("#resultList .result-card")].slice(0,3);
+    if(sourceCards.length!==3){
+      alert("BEST3の診断結果がそろってから保存してください。");
+      return;
+    }
+    let stage=null;
+    const originalLabel=button.textContent;
+    try{
+      button.disabled=true;
+      button.textContent="保存用画像を作成しています…";
+      const html2canvas=await loadCareerHtml2Canvas();
+      if(document.fonts) await document.fonts.ready;
+
+      const W=1600,H=1400;
+      stage=document.createElement("div");
+      Object.assign(stage.style,{
+        position:"fixed",left:"-20000px",top:"0",width:W+"px",height:H+"px",
+        padding:"22px 30px 16px",boxSizing:"border-box",overflow:"hidden",
+        display:"flex",flexDirection:"column",
+        fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',
+        color:"#26352A",background:"#FFFFFF"
+      });
+
+      const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+      svg.setAttribute("width",W);svg.setAttribute("height",H);
+      Object.assign(svg.style,{position:"absolute",inset:"0",width:W+"px",height:H+"px",zIndex:"0",pointerEvents:"none"});
+      const bubbleMarkup=[];
+      for(let i=0;i<97;i++){
+        const x=25+((i*193+53)%(W-50));
+        const y=25+((i*137+71)%(H-50));
+        const r=8+((i*17)%32);
+        bubbleMarkup.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#careerBubbleFilm)" stroke="url(#careerBubbleRainbow)" stroke-width="${Math.max(2,r*.09)}" opacity="${i%4===0?.9:.7}"/><path d="M ${x-r*.58} ${y-r*.3} Q ${x-r*.3} ${y-r*.8} ${x+r*.2} ${y-r*.68}" fill="none" stroke="#fff" stroke-width="${Math.max(2,r*.14)}" stroke-linecap="round"/>`);
+      }
+      svg.innerHTML=`<defs>
+        <radialGradient id="careerBubbleFilm" cx="28%" cy="22%" r="82%">
+          <stop offset="0%" stop-color="#fff" stop-opacity=".96"/>
+          <stop offset="22%" stop-color="#A8F4FF" stop-opacity=".4"/>
+          <stop offset="42%" stop-color="#C7B1FF" stop-opacity=".34"/>
+          <stop offset="62%" stop-color="#FFB6E1" stop-opacity=".36"/>
+          <stop offset="82%" stop-color="#FFE7A0" stop-opacity=".38"/>
+          <stop offset="100%" stop-color="#A9F4D0" stop-opacity=".2"/>
+        </radialGradient>
+        <linearGradient id="careerBubbleRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7DEBC0"/><stop offset="18%" stop-color="#83E8FF"/>
+          <stop offset="38%" stop-color="#AFA0FF"/><stop offset="57%" stop-color="#F5A5E2"/>
+          <stop offset="76%" stop-color="#FFD27F"/><stop offset="100%" stop-color="#8CE5B2"/>
+        </linearGradient>
+      </defs>${bubbleMarkup.join("")}`;
+      stage.appendChild(svg);
+
+      const header=document.createElement("div");
+      Object.assign(header.style,{
+        position:"relative",zIndex:"2",flex:"0 0 150px",height:"150px",
+        display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",
+        textAlign:"center",boxSizing:"border-box"
+      });
+      const title=document.createElement("div");
+      title.textContent="診断結果が出ました！";
+      Object.assign(title.style,{fontSize:"42px",fontWeight:"800",lineHeight:"1.25",color:"#26382A",marginBottom:"12px",textShadow:"0 2px 0 rgba(255,255,255,.95)"});
+      const ribbon=document.createElement("div");
+      ribbon.textContent="あなたにおすすめの 職業 BEST 3";
+      Object.assign(ribbon.style,{
+        display:"flex",alignItems:"center",justifyContent:"center",width:"760px",minHeight:"62px",
+        padding:"9px 30px",boxSizing:"border-box",borderRadius:"35px",
+        background:"linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)",
+        color:"#254638",fontSize:"27px",fontWeight:"900",letterSpacing:".4px",
+        border:"2px solid rgba(255,255,255,.98)",
+        boxShadow:"0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(130,140,180,.13)"
+      });
+      header.append(title,ribbon);stage.appendChild(header);
+
+      const cardsWrap=document.createElement("div");
+      Object.assign(cardsWrap.style,{
+        position:"relative",zIndex:"2",display:"grid",
+        gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:"12px",
+        flex:"1 1 auto",minHeight:"0",alignItems:"stretch",marginTop:"5px",marginBottom:"10px"
+      });
+      const outer={
+        1:"linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)",
+        2:"linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)",
+        3:"linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)"
+      };
+      const borders={1:"#C89520",2:"#9AA8B7",3:"#A9683F"};
+      const inner={1:"rgba(255,246,211,.9)",2:"rgba(245,248,251,.9)",3:"rgba(255,232,211,.9)"};
+
+      sourceCards.forEach((source,index)=>{
+        const rank=index+1;
+        const clone=source.cloneNode(true);
+        Object.assign(clone.style,{
+          position:"relative",width:"100%",height:"100%",minWidth:"0",minHeight:"0",
+          margin:"0",padding:"17px 15px",boxSizing:"border-box",overflow:"hidden",
+          background:outer[rank],border:`3px solid ${borders[rank]}`,borderRadius:"23px",
+          boxShadow:"0 12px 24px rgba(60,70,70,.14),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(90,65,25,.12)",
+          animation:"none",transform:"none",transition:"none",display:"flex",flexDirection:"column"
+        });
+        clone.querySelectorAll(".rank").forEach(el=>{el.style.flexShrink="0";});
+        clone.querySelectorAll(".job-name").forEach(el=>{
+          el.style.fontSize="21px";el.style.lineHeight="1.3";el.style.overflowWrap="anywhere";el.style.color="#28342E";
+        });
+        clone.querySelectorAll(".job-id").forEach(el=>{el.style.fontSize="9px";});
+        clone.querySelectorAll(".match-score").forEach(el=>{
+          el.style.fontSize="11px";el.style.padding="5px 8px";el.style.background=inner[rank];el.style.border="1px solid "+borders[rank];
+        });
+        clone.querySelectorAll(".job-brief").forEach(el=>{
+          el.style.fontSize="11px";el.style.lineHeight="1.45";el.style.margin="7px 0";el.style.color="#46534D";el.style.overflowWrap="anywhere";
+        });
+        clone.querySelectorAll(".reason-box,.value-data,.qualification-list").forEach(el=>{
+          el.style.background=inner[rank];el.style.borderColor=borders[rank];el.style.color="#35433E";
+          el.style.fontSize="10px";el.style.lineHeight="1.4";el.style.padding="8px 9px";el.style.marginTop="6px";
+          el.style.overflowWrap="anywhere";el.style.boxShadow="inset 0 1px 3px rgba(255,255,255,.8)";
+        });
+        clone.querySelectorAll(".detail-heading").forEach(el=>{el.style.fontSize="10px";el.style.marginBottom="3px";el.style.color="#35433E";});
+        clone.querySelectorAll(".interest-profile").forEach(el=>{
+          el.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";el.style.gap="5px";el.style.marginTop="7px";
+        });
+        clone.querySelectorAll(".interest-item").forEach(el=>{
+          el.style.padding="5px 6px";el.style.background=inner[rank];el.style.borderColor=borders[rank];
+        });
+        clone.querySelectorAll(".interest-label").forEach(el=>{el.style.fontSize="9px";});
+        clone.querySelectorAll(".interest-track").forEach(el=>{el.style.height="4px";el.style.marginTop="4px";});
+        clone.querySelectorAll(".value-chip").forEach(el=>{
+          el.style.fontSize="9px";el.style.padding="3px 5px";el.style.background=inner[rank];el.style.color="#35433E";
+        });
+        clone.querySelectorAll(".qualification-list ul").forEach(el=>{
+          el.style.gridTemplateColumns="repeat(2,minmax(0,1fr))";el.style.gap="2px 8px";el.style.marginLeft="13px";
+        });
+        clone.querySelectorAll(".official-link").forEach(el=>{
+          el.style.fontSize="10px";el.style.marginTop="7px";el.style.color="#35433E";el.style.textDecoration="none";
+        });
+        clone.querySelectorAll("a").forEach(el=>{el.style.pointerEvents="none";});
+        cardsWrap.appendChild(clone);
+      });
+      stage.appendChild(cardsWrap);
+
+      const footer=document.createElement("div");
+      Object.assign(footer.style,{
+        position:"relative",zIndex:"2",flex:"0 0 58px",height:"58px",
+        display:"flex",alignItems:"center",justifyContent:"center",
+        borderTop:"1px solid rgba(110,190,115,.25)",paddingTop:"5px",
+        boxSizing:"border-box",background:"#fff"
+      });
+      const logo=document.createElement("img");
+      logo.src=new URL("../MyPinto_Official_Logo_Transparent.png",location.href).href;
+      logo.alt="MyPinto";
+      Object.assign(logo.style,{width:"185px",height:"48px",objectFit:"contain",display:"block"});
+      footer.appendChild(logo);stage.appendChild(footer);
+      document.body.appendChild(stage);
+
+      await new Promise((resolve,reject)=>{
+        if(logo.complete){logo.naturalWidth>0?resolve():reject(new Error("MyPintoロゴを読み込めませんでした。"));return;}
+        logo.onload=resolve;logo.onerror=()=>reject(new Error("MyPintoロゴを読み込めませんでした。"));
+      });
+      if(document.fonts) await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+
+      const canvas=await html2canvas(stage,{
+        backgroundColor:"#FFFFFF",scale:1,useCORS:true,allowTaint:false,
+        logging:false,width:W,height:H,windowWidth:W,windowHeight:H
+      });
+      const toJpeg=(source,quality)=>new Promise(resolve=>source.toBlob(resolve,"image/jpeg",quality));
+      let blob=null;
+      for(const quality of [.86,.80,.74,.68,.62]){
+        blob=await toJpeg(canvas,quality);
+        if(blob&&blob.size<=1300000) break;
+      }
+      if(!blob) throw new Error("画像を作成できませんでした。");
+      if(blob.size>1300000){
+        const smaller=document.createElement("canvas");
+        smaller.width=1400;smaller.height=1225;
+        const ctx=smaller.getContext("2d");
+        ctx.fillStyle="#fff";ctx.fillRect(0,0,1400,1225);
+        ctx.drawImage(canvas,0,0,1400,1225);
+        blob=await toJpeg(smaller,.66);
+        smaller.width=0;smaller.height=0;
+      }
+      if(!blob) throw new Error("画像を作成できませんでした。");
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");
+      link.href=url;link.download="MyPinto-Career-BEST3.jpg";
+      link.style.display="none";document.body.appendChild(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+      alert("職業適性診断のBEST3画像を作成しました。\n端末のダウンロードまたはファイル保存先をご確認ください。");
+    }catch(error){
+      console.error(error);
+      alert("画像の作成・保存ができませんでした。\n"+(error.message||"もう一度お試しください。"));
+    }finally{
+      if(stage) stage.remove();
+      button.disabled=false;
+      button.textContent=originalLabel;
+    }
+  }
+})();
+</script>
 </body>
 </html>
