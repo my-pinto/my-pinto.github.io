@@ -1795,22 +1795,53 @@ window.addEventListener("resize",()=>{
 .career-save-note{margin:-10px 0 18px;color:#697477;font-size:11px;line-height:1.7}
 .career-save-note span{display:block}
 
-/* SNS共有パネル */
+
+/* SNS共有パネル：シャボン玉をパネル内に完全に収める */
 .career-share-panel{
-  position:relative;isolation:isolate;box-sizing:border-box;max-width:860px;
-  margin:0 auto 6px;padding:22px 22px 18px;border:1px solid #E5E9EC;
-  border-radius:18px;background:#FAFBFC;
-  box-shadow:0 8px 22px rgba(35,45,50,.055),inset 0 1px 0 rgba(255,255,255,.95);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  max-width:860px;
+  margin:0 auto 6px;
+  padding:22px 22px 18px;
+  border:1px solid #E5E9EC;
+  border-radius:18px;
+  background:#FAFBFC;
+  box-shadow:
+    0 8px 22px rgba(35,45,50,.055),
+    inset 0 1px 0 rgba(255,255,255,.95);
 }
+
+/* パネル内の光の演出 */
 .career-share-panel::before{
-  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0) 38%,
-    rgba(255,255,255,.85) 48%,rgba(255,255,255,.25) 54%,transparent 68%);
-  background-size:230% 100%;background-position:100% 0;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255,255,255,0) 38%,
+    rgba(255,255,255,.85) 48%,
+    rgba(255,255,255,.25) 54%,
+    transparent 68%
+  );
+  background-size:230% 100%;
+  background-position:100% 0;
   animation:career-share-light 7s ease-in-out infinite;
 }
+
+/* 小さなきらめき */
 .career-share-panel::after{
-  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
   background:
     radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 12% 28%/35px 35px no-repeat,
     radial-gradient(circle,rgba(220,228,232,.9) 0 1.5px,transparent 2.5px) 88% 22%/40px 40px no-repeat,
@@ -1818,60 +1849,88 @@ window.addEventListener("resize",()=>{
     radial-gradient(circle,rgba(220,228,232,.8) 0 1.5px,transparent 2.5px) 24% 78%/42px 42px no-repeat;
   animation:career-share-sparkle 4.5s ease-in-out infinite;
 }
+
+/* 見出し・SNSアイコンはシャボン玉より手前 */
 .career-share-heading{
-  position:relative;z-index:2;margin:0 0 17px;color:#30383D;
-  font-size:17px;font-weight:800;letter-spacing:.02em;
+  position:relative;
+  z-index:2;
+  margin:0 0 17px;
+  color:#30383D;
+  font-size:17px;
+  font-weight:800;
+  letter-spacing:.02em;
 }
+
 .career-share-grid{
-  position:relative;z-index:2;display:grid!important;
+  position:relative;
+  z-index:2;
+  display:grid!important;
   grid-template-columns:repeat(3,minmax(0,1fr))!important;
-  gap:13px 8px;width:100%;max-width:390px;margin:0 auto;
+  gap:13px 8px;
+  width:100%;
+  max-width:390px;
+  margin:0 auto;
 }
-.career-share-button{
-  width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:7px;padding:5px 2px;border:0;border-radius:10px;
-  background:transparent;color:#30383D;cursor:pointer;-webkit-tap-highlight-color:transparent;
-}
-.career-share-icon{
-  display:flex;align-items:center;justify-content:center;width:46px;height:46px;
-  border:1px solid #E5E9EC;border-radius:14px;background:#fff;
-  box-shadow:0 4px 10px rgba(30,40,45,.07),inset 0 1px 0 rgba(255,255,255,.95);
-  transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease;
-  animation:career-share-float 3.6s ease-in-out infinite;
-}
-.career-share-button:nth-child(2) .career-share-icon{animation-delay:-.5s}
-.career-share-button:nth-child(3) .career-share-icon{animation-delay:-1s}
-.career-share-button:nth-child(4) .career-share-icon{animation-delay:-1.5s}
-.career-share-button:nth-child(5) .career-share-icon{animation-delay:-2s}
-.career-share-button:nth-child(6) .career-share-icon{animation-delay:-2.5s}
-.career-share-button:nth-child(7) .career-share-icon{animation-delay:-3s}
-.career-share-button:nth-child(8) .career-share-icon{animation-delay:-1.8s}
-.career-share-button:nth-child(9) .career-share-icon{animation-delay:-.8s}
-.career-share-icon img{display:block;width:25px;height:25px;object-fit:contain}
-.career-share-button:hover .career-share-icon{
-  animation-play-state:paused;transform:translateY(-4px) scale(1.06);
-  box-shadow:0 8px 17px rgba(30,40,45,.13),inset 0 1px 0 rgba(255,255,255,.95);
-}
-.career-share-button:active .career-share-icon{animation:career-share-tap .38s ease}
-.career-share-button:focus-visible{outline:2px solid #89969D;outline-offset:4px;border-radius:8px}
-.career-share-name{font-size:10px;font-weight:700;line-height:1.3;white-space:nowrap;color:#465057}
+
+/* シャボン玉：パネルの内側だけに表示 */
 .career-share-bubble{
-  position:absolute;z-index:1;bottom:-100px;border-radius:50%;pointer-events:none;
+  position:absolute;
+  z-index:1;
+  bottom:-100px;
+  display:block;
+  border-radius:50%;
+  pointer-events:none;
   background:
-    radial-gradient(ellipse at 28% 20%,rgba(255,255,255,.95),rgba(255,255,255,.1) 25%,transparent 50%),
-    conic-gradient(from 25deg,rgba(255,174,207,.48),rgba(255,226,165,.42),
-    rgba(178,239,211,.42),rgba(157,216,255,.48),rgba(202,180,255,.46),rgba(255,174,207,.48));
-  border:1px solid rgba(255,255,255,.9);
-  box-shadow:inset 3px 3px 9px rgba(255,255,255,.95),0 3px 10px rgba(160,180,210,.08);
+    radial-gradient(
+      ellipse at 27% 23%,
+      rgba(255,255,255,.98) 0%,
+      rgba(255,255,255,.65) 5%,
+      transparent 17%
+    ),
+    radial-gradient(
+      ellipse at 70% 78%,
+      rgba(255,255,255,0) 35%,
+      rgba(255,255,255,.48) 65%,
+      transparent 72%
+    ),
+    conic-gradient(
+      from 25deg,
+      rgba(255,174,207,.48),
+      rgba(255,226,165,.42),
+      rgba(178,239,211,.42),
+      rgba(157,216,255,.48),
+      rgba(202,180,255,.46),
+      rgba(255,174,207,.48)
+    );
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:
+    inset -4px -5px 10px rgba(150,170,210,.08),
+    inset 3px 3px 9px rgba(255,255,255,.95),
+    0 3px 10px rgba(160,180,210,.08);
   animation:career-bubble-float 16s ease-in-out infinite;
 }
+
 .career-share-bubble::before{
-  content:"";position:absolute;width:24%;height:11%;top:17%;left:19%;border-radius:50%;
-  background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-35deg);
+  content:"";
+  position:absolute;
+  width:24%;
+  height:11%;
+  top:17%;
+  left:19%;
+  border-radius:50%;
+  background:rgba(255,255,255,.88);
+  filter:blur(1px);
+  transform:rotate(-35deg);
 }
-.career-bubble-1{width:25px;height:25px}.career-bubble-2{width:36px;height:36px}
-.career-bubble-3{width:50px;height:50px}.career-bubble-4{width:68px;height:68px}
+
+/* シャボン玉の大きさ */
+.career-bubble-1{width:25px;height:25px}
+.career-bubble-2{width:36px;height:36px}
+.career-bubble-3{width:50px;height:50px}
+.career-bubble-4{width:68px;height:68px}
 .career-bubble-5{width:88px;height:88px}
+
+/* 発生位置・速度 */
 .career-share-bubble:nth-of-type(1){left:5%;animation-duration:13s}
 .career-share-bubble:nth-of-type(2){left:15%;animation-duration:18s;animation-delay:-2s}
 .career-share-bubble:nth-of-type(3){left:26%;animation-duration:16s;animation-delay:-11s}
@@ -1887,27 +1946,27 @@ window.addEventListener("resize",()=>{
 .career-share-bubble:nth-of-type(13){left:68%;animation-duration:23s;animation-delay:-17s}
 .career-share-bubble:nth-of-type(14){left:79%;animation-duration:16s;animation-delay:-10s}
 .career-share-bubble:nth-of-type(15){left:90%;animation-duration:19s;animation-delay:-1s}
-@keyframes career-bubble-float{
-  0%{transform:translate3d(0,30px,0) scale(.72);opacity:0}
-  12%{opacity:.58}28%{transform:translate3d(-15px,-35px,0) scale(.94);opacity:.68}
-  52%{transform:translate3d(25px,-100px,0) scale(1.04);opacity:.56}
-  76%{transform:translate3d(-12px,-175px,0) scale(.96);opacity:.38}
-  100%{transform:translate3d(20px,-260px,0) scale(.82);opacity:0}
-}
-@keyframes career-share-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes career-share-light{0%,55%{background-position:100% 0}85%,100%{background-position:-100% 0}}
-@keyframes career-share-sparkle{0%,65%,100%{opacity:.12}78%{opacity:.75}88%{opacity:.3}}
-@keyframes career-share-tap{0%{transform:scale(1)}35%{transform:scale(.88)}70%{transform:scale(1.09)}100%{transform:scale(1)}}
+
 @media(max-width:600px){
-  .career-share-panel{padding:19px 10px 16px;border-radius:16px}
-  .career-share-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px 5px}
-  .career-share-icon{width:42px;height:42px}
-  .career-share-icon img{width:24px;height:24px}
+  .career-share-panel{
+    padding:19px 10px 16px;
+    border-radius:16px;
+  }
+  .career-share-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr))!important;
+    gap:13px 5px;
+  }
 }
+
 @media(prefers-reduced-motion:reduce){
-  .career-save-button,.career-save-button::after,.career-share-panel::before,
-  .career-share-panel::after,.career-share-bubble,.career-share-icon{animation:none!important;transition:none!important}
+  .career-share-panel::before,
+  .career-share-panel::after,
+  .career-share-bubble{
+    animation:none!important;
+    transition:none!important;
+  }
 }
+
 </style>
 
 <script>
