@@ -1722,5 +1722,889 @@ $("retryButton").addEventListener("click",startDiagnosis);
  }
 })();
 </script>
+ 
+<style>
+/* =========================================
+   資格診断：BEST123画像保存ボタン
+   AI-Tool-Navigatorの演出を再現
+========================================= */
+.result-image-share-button {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:max-content;
+  max-width:100%;
+  min-height:64px;
+  margin:0 auto 22px;
+  padding:16px 30px;
+  border:1px solid rgba(255,255,255,.95);
+  border-radius:999px;
+  background:
+    radial-gradient(ellipse at 24% 12%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.36) 19%,transparent 43%),
+    radial-gradient(ellipse at 78% 88%,rgba(102,255,35,.66) 0%,rgba(102,255,35,.12) 47%,transparent 70%),
+    linear-gradient(135deg,rgba(176,255,92,.66) 0%,rgba(130,245,48,.52) 42%,rgba(91,218,28,.60) 100%);
+  color:#174D08;
+  font-family:inherit;
+  font-size:19px;
+  font-weight:850;
+  letter-spacing:-.025em;
+  white-space:nowrap;
+  box-shadow:
+    0 13px 27px rgba(72,170,25,.20),
+    0 3px 8px rgba(47,132,16,.16),
+    inset 0 4px 9px rgba(255,255,255,.98),
+    inset 0 -7px 13px rgba(47,151,12,.24),
+    inset 3px 0 8px rgba(255,255,255,.48);
+  backdrop-filter:blur(15px) saturate(1.8);
+  -webkit-backdrop-filter:blur(15px) saturate(1.8);
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transform-origin:center;
+  animation:gel-puff 2.35s ease-in-out infinite;
+  transition:box-shadow .2s ease,filter .2s ease;
+}
+.result-image-share-button::before {
+  content:"";
+  position:absolute;
+  z-index:1;
+  inset:2px 3px 43%;
+  border-radius:999px 999px 58% 58%;
+  background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.36) 48%,transparent);
+  filter:blur(1.2px);
+  pointer-events:none;
+}
+.result-image-share-button::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:-65%;
+  left:-48%;
+  width:34%;
+  height:230%;
+  border-radius:999px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.24) 25%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.30) 75%,transparent);
+  filter:blur(1.5px);
+  transform:rotate(22deg);
+  pointer-events:none;
+  animation:gel-reflection 3.6s ease-in-out infinite;
+}
+@keyframes gel-puff {
+  0%,100% {transform:scale(1,1)}
+  14% {transform:scale(1.055,.965)}
+  28% {transform:scale(.965,1.065)}
+  43% {transform:scale(1.045,.975)}
+  58% {transform:scale(.975,1.045)}
+  74% {transform:scale(1.025,.985)}
+  88% {transform:scale(.99,1.02)}
+}
+@keyframes gel-reflection {
+  0%,10% {left:-48%;opacity:0}
+  20% {opacity:1}
+  58% {left:118%;opacity:.88}
+  68%,100% {left:118%;opacity:0}
+}
+.result-image-share-button:hover {
+  filter:saturate(1.2) brightness(1.06);
+  box-shadow:
+    0 17px 32px rgba(72,170,25,.26),
+    0 4px 10px rgba(47,132,16,.18),
+    inset 0 5px 10px rgba(255,255,255,1),
+    inset 0 -8px 15px rgba(47,151,12,.27);
+}
+.result-image-share-button:active {
+  animation:gel-press .48s ease-out;
+  transform:scale(.91,.86);
+  box-shadow:
+    0 5px 12px rgba(72,170,25,.16),
+    inset 0 7px 15px rgba(47,151,12,.28),
+    inset 0 -2px 5px rgba(255,255,255,.82);
+}
+@keyframes gel-press {
+  0% {transform:scale(1,1)}
+  30% {transform:scale(.90,.84)}
+  66% {transform:scale(1.07,1.10)}
+  100% {transform:scale(.91,.86)}
+}
+.result-image-share-button:disabled {
+  opacity:.65;
+  cursor:wait;
+  animation:none;
+  transform:none;
+}
+.result-image-share-note {
+  margin:-10px 0 18px;
+  color:#697477;
+  font-size:11px;
+  line-height:1.7;
+  text-align:center;
+}
+@media(max-width:600px) {
+  .result-image-share-button {
+    display:flex;
+    width:100%;
+    max-width:100%;
+    min-height:60px;
+    padding:13px 8px;
+    font-size:clamp(12px,3.8vw,15px);
+    letter-spacing:-.04em;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .result-image-share-button,
+  .result-image-share-button::after {
+    animation:none;
+    transition:none;
+  }
+}
+
+/* =========================================
+   資格診断：SNS共有パネル
+========================================= */
+.qp-share-section {
+  margin:30px auto 22px;
+  text-align:center;
+}
+.qp-share-panel {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  box-sizing:border-box;
+  max-width:860px;
+  margin:0 auto 6px;
+  padding:22px 22px 18px;
+  border:1px solid #E5E9EC;
+  border-radius:18px;
+  background:linear-gradient(145deg,#FFFFFF 0%,#FAFBFE 52%,#F8FCFD 100%);
+  box-shadow:0 8px 22px rgba(35,45,50,.055),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.qp-share-panel::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0) 38%,rgba(255,255,255,.85) 48%,rgba(255,255,255,.25) 54%,transparent 68%);
+  background-size:230% 100%;
+  background-position:100% 0;
+  animation:qp-share-light 7s ease-in-out infinite;
+}
+.qp-share-panel::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 12% 28% / 35px 35px no-repeat,
+    radial-gradient(circle,rgba(220,228,232,.9) 0 1.5px,transparent 2.5px) 88% 22% / 40px 40px no-repeat,
+    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 76% 82% / 38px 38px no-repeat,
+    radial-gradient(circle,rgba(220,228,232,.8) 0 1.5px,transparent 2.5px) 24% 78% / 42px 42px no-repeat;
+  animation:qp-share-sparkle 4.5s ease-in-out infinite;
+}
+@keyframes qp-share-light {
+  0%,100% {background-position:100% 0}
+  50% {background-position:-100% 0}
+}
+@keyframes qp-share-sparkle {
+  0%,100% {opacity:.35}
+  50% {opacity:.9}
+}
+.qp-share-heading {
+  position:relative;
+  z-index:2;
+  margin:0 0 17px;
+  color:#30383D;
+  font-size:17px;
+  font-weight:800;
+}
+.qp-share-grid {
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:13px 8px;
+}
+.qp-share-button {
+  flex:0 0 82px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#46515A;
+  font:inherit;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.qp-share-icon {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(238,244,248,.78));
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 5px 13px rgba(80,100,120,.12),inset 0 3px 6px rgba(255,255,255,.95),inset 0 -3px 6px rgba(100,120,140,.08);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.qp-share-button:active .qp-share-icon {
+  transform:scale(.91);
+}
+.qp-share-icon img {
+  display:block;
+  width:27px;
+  height:27px;
+  object-fit:contain;
+}
+.qp-share-name {
+  font-size:11px;
+  font-weight:700;
+}
+.qp-share-bubble {
+  position:absolute;
+  z-index:1;
+  bottom:-100px;
+  border-radius:50%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 28% 20%,rgba(255,255,255,.95),rgba(255,255,255,.1) 25%,transparent 50%),
+    conic-gradient(from 25deg,rgba(255,174,207,.48),rgba(255,226,165,.42),rgba(178,239,211,.42),rgba(157,216,255,.48),rgba(202,180,255,.46),rgba(255,174,207,.48));
+  border:1px solid rgba(255,255,255,.9);
+  box-shadow:inset 3px 3px 9px rgba(255,255,255,.95),0 3px 10px rgba(160,180,210,.08);
+  animation:qp-bubble-float 16s ease-in-out infinite;
+}
+.qp-share-bubble::before {
+  content:"";
+  position:absolute;
+  width:24%;
+  height:11%;
+  top:17%;
+  left:19%;
+  border-radius:50%;
+  background:rgba(255,255,255,.88);
+  filter:blur(1px);
+  transform:rotate(-35deg);
+}
+.qp-bubble-1 {width:25px;height:25px}
+.qp-bubble-2 {width:36px;height:36px}
+.qp-bubble-3 {width:50px;height:50px}
+.qp-bubble-4 {width:68px;height:68px}
+.qp-bubble-5 {width:88px;height:88px}
+.qp-share-bubble:nth-child(1) {left:5%;animation-duration:13s}
+.qp-share-bubble:nth-child(2) {left:15%;animation-duration:18s;animation-delay:-2s}
+.qp-share-bubble:nth-child(3) {left:26%;animation-duration:16s;animation-delay:-11s}
+.qp-share-bubble:nth-child(4) {left:38%;animation-duration:12s;animation-delay:-4s}
+.qp-share-bubble:nth-child(5) {left:49%;animation-duration:21s;animation-delay:-15s}
+.qp-share-bubble:nth-child(6) {left:61%;animation-duration:15s;animation-delay:-9s}
+.qp-share-bubble:nth-child(7) {left:72%;animation-duration:19s;animation-delay:-5s}
+.qp-share-bubble:nth-child(8) {left:84%;animation-duration:14s;animation-delay:-12s}
+.qp-share-bubble:nth-child(9) {left:94%;animation-duration:22s;animation-delay:-3s}
+.qp-share-bubble:nth-child(10) {left:10%;animation-duration:17s;animation-delay:-14s}
+.qp-share-bubble:nth-child(11) {left:33%;animation-duration:20s;animation-delay:-8s}
+.qp-share-bubble:nth-child(12) {left:55%;animation-duration:13s;animation-delay:-6s}
+.qp-share-bubble:nth-child(13) {left:68%;animation-duration:23s;animation-delay:-17s}
+.qp-share-bubble:nth-child(14) {left:79%;animation-duration:16s;animation-delay:-10s}
+.qp-share-bubble:nth-child(15) {left:90%;animation-duration:19s;animation-delay:-1s}
+@keyframes qp-bubble-float {
+  0% {transform:translate3d(0,30px,0) scale(.72);opacity:0}
+  12% {opacity:.58}
+  28% {transform:translate3d(-15px,-35px,0) scale(.94);opacity:.68}
+  52% {transform:translate3d(25px,-100px,0) scale(1.04);opacity:.56}
+  76% {transform:translate3d(-12px,-175px,0) scale(.96);opacity:.38}
+  100% {transform:translate3d(20px,-260px,0) scale(.82);opacity:0}
+}
+@media(max-width:600px) {
+  .qp-share-panel {padding:19px 10px 16px;border-radius:16px}
+  .qp-share-grid {gap:13px 5px}
+  .qp-share-button {flex:0 0 calc((100% - 20px)/5)}
+  .qp-share-icon {width:42px;height:42px}
+  .qp-share-icon img {width:24px;height:24px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .qp-share-panel::before,
+  .qp-share-panel::after,
+  .qp-share-bubble {animation:none!important}
+  .qp-share-icon {transition:none}
+}
+</style>
+
+<script>
+/* =========================================
+   資格診断：共有UIを自動設置
+========================================= */
+(function(){
+  "use strict";
+
+  const resultList=document.getElementById("resultList");
+  if(!resultList || document.getElementById("qualification-share-section")) return;
+
+  const section=document.createElement("section");
+  section.id="qualification-share-section";
+  section.className="qp-share-section";
+
+  section.innerHTML=`
+    <button
+      class="result-image-share-button"
+      type="button"
+      id="result-image-save-button">
+      BEST123を画像で保存
+    </button>
+
+    <p class="result-image-share-note">
+      <span>BEST123を1枚の画像にして端末に保存します。</span>
+      <span>SNSには投稿されません。</span>
+    </p>
+
+    <div class="qp-share-panel">
+      <span class="qp-share-bubble qp-bubble-3"></span>
+      <span class="qp-share-bubble qp-bubble-1"></span>
+      <span class="qp-share-bubble qp-bubble-4"></span>
+      <span class="qp-share-bubble qp-bubble-2"></span>
+      <span class="qp-share-bubble qp-bubble-5"></span>
+      <span class="qp-share-bubble qp-bubble-1"></span>
+      <span class="qp-share-bubble qp-bubble-3"></span>
+      <span class="qp-share-bubble qp-bubble-2"></span>
+      <span class="qp-share-bubble qp-bubble-4"></span>
+      <span class="qp-share-bubble qp-bubble-1"></span>
+      <span class="qp-share-bubble qp-bubble-5"></span>
+      <span class="qp-share-bubble qp-bubble-2"></span>
+      <span class="qp-share-bubble qp-bubble-3"></span>
+      <span class="qp-share-bubble qp-bubble-1"></span>
+      <span class="qp-share-bubble qp-bubble-4"></span>
+
+      <p class="qp-share-heading">診断結果をシェア</p>
+
+      <div class="qp-share-grid">
+        <button class="qp-share-button" data-platform="line" type="button" aria-label="LINEで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span>
+          <span class="qp-share-name">LINE</span>
+        </button>
+        <button class="qp-share-button" data-platform="youtube" type="button" aria-label="YouTubeで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span>
+          <span class="qp-share-name">YouTube</span>
+        </button>
+        <button class="qp-share-button" data-platform="x" type="button" aria-label="Xで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/x/000000" alt="X"></span>
+          <span class="qp-share-name">X</span>
+        </button>
+        <button class="qp-share-button" data-platform="instagram" type="button" aria-label="Instagramで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></span>
+          <span class="qp-share-name">Instagram</span>
+        </button>
+        <button class="qp-share-button" data-platform="tiktok" type="button" aria-label="TikTokで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok"></span>
+          <span class="qp-share-name">TikTok</span>
+        </button>
+        <button class="qp-share-button" data-platform="facebook" type="button" aria-label="Facebookで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></span>
+          <span class="qp-share-name">Facebook</span>
+        </button>
+        <button class="qp-share-button" data-platform="threads" type="button" aria-label="Threadsで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/threads/000000" alt="Threads"></span>
+          <span class="qp-share-name">Threads</span>
+        </button>
+        <button class="qp-share-button" data-platform="pinterest" type="button" aria-label="Pinterestで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest"></span>
+          <span class="qp-share-name">Pinterest</span>
+        </button>
+        <button class="qp-share-button" data-platform="note" type="button" aria-label="noteで共有">
+          <span class="qp-share-icon"><img src="https://cdn.simpleicons.org/note/41C9B4" alt="note"></span>
+          <span class="qp-share-name">note</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+  /* 結果カードの直後、診断結果の注意書きの前に配置 */
+  resultList.insertAdjacentElement("afterend",section);
+
+  document.getElementById("result-image-save-button")
+    .addEventListener("click",saveQualificationResultImage);
+
+  section.querySelectorAll("[data-platform]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      shareQualificationPage(button.dataset.platform);
+    });
+  });
+})();
+
+/* =========================================
+   SNS共有：BEST3の個人結果は送らず、
+   MyPintoトップページを紹介する
+========================================= */
+async function shareQualificationPage(platform){
+  const homeUrl="https://my-pinto.github.io/";
+  const shareText=[
+    "MyPintoで無料診断してみました！",
+    "",
+    "自分に合う答えや新しい発見が見つかるかもしれません。",
+    "",
+    "あなたもぜひ試してみてください！",
+    "",
+    "#MyPinto #無料診断",
+    "",
+    "▼ MyPintoの無料診断はこちら",
+    homeUrl
+  ].join("\n");
+
+  const encodedText=encodeURIComponent(shareText);
+  const encodedUrl=encodeURIComponent(homeUrl);
+
+  if(platform==="note"){
+    const noteUrl="https://note.com/intent/post?url="+encodedUrl+
+      "&hashtags="+encodeURIComponent("MyPinto,無料診断");
+    window.open(noteUrl,"_blank","noopener,noreferrer");
+    try{
+      await navigator.clipboard.writeText(
+        "MyPintoで無料診断してみました！\n\n"+
+        "自分に合う答えや新しい発見が見つかるかもしれません。\n\n"+
+        "あなたもぜひ試してみてください！"
+      );
+      alert("noteの投稿画面を開きました。\n紹介コメントをコピーしました。本文欄に貼り付けてください。");
+    }catch(error){
+      window.prompt("noteの本文欄に貼り付ける紹介コメントです。",shareText);
+    }
+    return;
+  }
+
+  const urls={
+    line:"https://line.me/R/share?text="+encodedText,
+    x:"https://x.com/intent/tweet?text="+encodedText,
+    threads:"https://www.threads.net/intent/post?text="+encodedText,
+    facebook:"https://www.facebook.com/sharer/sharer.php?u="+encodedUrl+"&quote="+encodedText,
+    pinterest:"https://www.pinterest.com/pin/create/button/?url="+encodedUrl+"&description="+encodedText
+  };
+
+  if(urls[platform]){
+    if(platform==="line") window.location.href=urls[platform];
+    else window.open(urls[platform],"_blank","noopener,noreferrer");
+    return;
+  }
+
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title:"MyPinto｜無料診断",
+        text:shareText,
+        url:homeUrl
+      });
+      return;
+    }catch(error){
+      if(error && error.name==="AbortError") return;
+    }
+  }
+
+  try{
+    await navigator.clipboard.writeText(shareText);
+    alert("MyPintoの紹介文とトップページURLをコピーしました。共有先のアプリに貼り付けてください。");
+  }catch(error){
+    window.prompt("以下の紹介文をコピーして共有してください。",shareText);
+  }
+}
+
+/* =========================================
+   html2canvas読み込み
+========================================= */
+let qualificationHtml2CanvasLoader=null;
+
+function loadQualificationHtml2Canvas(){
+  if(window.html2canvas) return Promise.resolve(window.html2canvas);
+  if(qualificationHtml2CanvasLoader) return qualificationHtml2CanvasLoader;
+
+  qualificationHtml2CanvasLoader=new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js";
+    script.onload=()=>{
+      if(window.html2canvas) resolve(window.html2canvas);
+      else reject(new Error("画像変換ライブラリを読み込めませんでした。"));
+    };
+    script.onerror=()=>reject(new Error("画像変換ライブラリの読み込みに失敗しました。"));
+    document.head.appendChild(script);
+  });
+  return qualificationHtml2CanvasLoader;
+}
+
+/* =========================================
+   資格BEST123画像保存
+========================================= */
+async function saveQualificationResultImage(){
+  const button=document.getElementById("result-image-save-button");
+  if(!button || button.disabled) return;
+
+  const originalLabel=button.innerHTML;
+  let stage=null;
+
+  const sourceCards=[
+    ...document.querySelectorAll("#resultList .result-card")
+  ].slice(0,3);
+
+  if(sourceCards.length!==3){
+    alert("BEST3の診断結果がそろってから保存してください。");
+    return;
+  }
+
+  try{
+    button.disabled=true;
+    button.textContent="保存用画像を作成しています…";
+
+    const html2canvas=await loadQualificationHtml2Canvas();
+
+    if(document.fonts) await document.fonts.ready;
+
+    stage=document.createElement("div");
+    Object.assign(stage.style,{
+      position:"fixed",
+      left:"-18000px",
+      top:"0",
+      width:"1600px",
+      height:"1200px",
+      padding:"24px 38px 18px",
+      boxSizing:"border-box",
+      overflow:"hidden",
+      display:"flex",
+      flexDirection:"column",
+      fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',
+      color:"#26352A",
+      background:"#FFFFFF"
+    });
+
+    /* AIページと同系統の虹色シャボン玉 */
+    const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 1600 1200");
+    svg.setAttribute("width","1600");
+    svg.setAttribute("height","1200");
+    Object.assign(svg.style,{
+      position:"absolute",
+      inset:"0",
+      width:"1600px",
+      height:"1200px",
+      zIndex:"0",
+      pointerEvents:"none"
+    });
+
+    const bubbles=[];
+    for(let i=0;i<84;i++){
+      const x=38+((i*197+71)%1524);
+      const y=35+((i*137+55)%1015);
+      const r=9+((i*17)%35);
+      bubbles.push([x,y,r]);
+    }
+    [
+      [28,45,27],[82,105,42],[155,42,19],[205,125,31],
+      [275,55,23],[335,145,38],[410,55,17],[465,125,25],
+      [535,45,20],[590,115,32],[120,205,18],[255,235,22],
+      [390,205,16]
+    ].forEach(b=>bubbles.push(b));
+
+    const bubbleMarkup=bubbles.map((b,index)=>{
+      const [x,y,r]=b;
+      const opacity=index%4===0?.92:.76;
+      const sw=Math.max(2,r*.09);
+      return `
+        <g opacity="${opacity}">
+          <circle cx="${x}" cy="${y}" r="${r}" fill="url(#bubbleFilm)" stroke="url(#bubbleRainbow)" stroke-width="${sw}"/>
+          <circle cx="${x}" cy="${y}" r="${r*.82}" fill="none" stroke="url(#bubbleInner)" stroke-width="${Math.max(1.5,r*.055)}" opacity=".85"/>
+          <path d="M ${x-r*.62} ${y-r*.30} Q ${x-r*.36} ${y-r*.83} ${x+r*.22} ${y-r*.70}" fill="none" stroke="#FFFFFF" stroke-width="${Math.max(2.5,r*.15)}" stroke-linecap="round" opacity=".98"/>
+          <path d="M ${x-r*.48} ${y+r*.48} Q ${x} ${y+r*.82} ${x+r*.55} ${y+r*.38}" fill="none" stroke="url(#bubbleRainbow)" stroke-width="${Math.max(2,r*.10)}" stroke-linecap="round" opacity=".95"/>
+          <circle cx="${x+r*.48}" cy="${y-r*.46}" r="${Math.max(2.5,r*.15)}" fill="#FFFFFF" opacity=".98"/>
+        </g>`;
+    }).join("");
+
+    svg.innerHTML=`
+      <defs>
+        <radialGradient id="bubbleFilm" cx="28%" cy="22%" r="82%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>
+          <stop offset="18%" stop-color="#A8F4FF" stop-opacity=".42"/>
+          <stop offset="36%" stop-color="#C7B1FF" stop-opacity=".36"/>
+          <stop offset="53%" stop-color="#FFB6E1" stop-opacity=".38"/>
+          <stop offset="70%" stop-color="#FFE7A0" stop-opacity=".40"/>
+          <stop offset="86%" stop-color="#A9F4D0" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".12"/>
+        </radialGradient>
+        <linearGradient id="bubbleRainbow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7DEBC0"/>
+          <stop offset="18%" stop-color="#83E8FF"/>
+          <stop offset="38%" stop-color="#AFA0FF"/>
+          <stop offset="57%" stop-color="#F5A5E2"/>
+          <stop offset="76%" stop-color="#FFD27F"/>
+          <stop offset="100%" stop-color="#8CE5B2"/>
+        </linearGradient>
+        <linearGradient id="bubbleInner" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="25%" stop-color="#A5EFFF"/>
+          <stop offset="50%" stop-color="#E6AFFF"/>
+          <stop offset="75%" stop-color="#FFBBD9"/>
+          <stop offset="100%" stop-color="#FFF0A8"/>
+        </linearGradient>
+      </defs>${bubbleMarkup}`;
+
+    stage.appendChild(svg);
+
+    /* タイトル */
+    const header=document.createElement("div");
+    Object.assign(header.style,{
+      position:"relative",
+      zIndex:"2",
+      flex:"0 0 190px",
+      height:"190px",
+      display:"flex",
+      flexDirection:"column",
+      alignItems:"center",
+      justifyContent:"center",
+      textAlign:"center"
+    });
+
+    const title=document.createElement("div");
+    title.textContent="診断結果が出ました！";
+    Object.assign(title.style,{
+      width:"100%",
+      fontSize:"42px",
+      fontWeight:"800",
+      lineHeight:"1.25",
+      color:"#26382A",
+      marginBottom:"14px",
+      textShadow:"0 2px 0 rgba(255,255,255,.95)"
+    });
+
+    const ribbon=document.createElement("div");
+    ribbon.textContent="あなたにおすすめの 資格・検定 BEST 3";
+    Object.assign(ribbon.style,{
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center",
+      width:"760px",
+      minHeight:"66px",
+      padding:"10px 30px",
+      boxSizing:"border-box",
+      borderRadius:"35px",
+      background:"linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)",
+      color:"#254638",
+      fontSize:"27px",
+      fontWeight:"900",
+      whiteSpace:"nowrap",
+      border:"2px solid rgba(255,255,255,.98)",
+      boxShadow:"0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(130,140,180,.13)"
+    });
+    header.append(title,ribbon);
+    stage.appendChild(header);
+
+    /* BEST1・2・3カード */
+    const cardsWrap=document.createElement("div");
+    Object.assign(cardsWrap.style,{
+      position:"relative",
+      zIndex:"2",
+      display:"grid",
+      gridTemplateColumns:"repeat(3,minmax(0,1fr))",
+      gap:"14px",
+      flex:"1 1 auto",
+      minHeight:"0",
+      alignItems:"stretch",
+      marginTop:"8px",
+      marginBottom:"12px"
+    });
+
+    const cardBackgrounds={
+      1:"linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)",
+      2:"linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)",
+      3:"linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)"
+    };
+    const cardBorders={1:"#C89520",2:"#9AA8B7",3:"#A9683F"};
+    const innerBackgrounds={1:"rgba(255,246,211,.88)",2:"rgba(245,248,251,.88)",3:"rgba(255,232,211,.88)"};
+    const innerBorders={1:"#D8AF42",2:"#AAB6C3",3:"#C48A5F"};
+
+    sourceCards.forEach((sourceCard,index)=>{
+      const rank=index+1;
+      const clone=sourceCard.cloneNode(true);
+
+      /* 詳細情報の長文は画像内でカードを押し広げないよう、
+         詳細欄は見出しのみを表示 */
+      clone.querySelectorAll(".qualification-detail-body").forEach(el=>el.remove());
+      clone.querySelectorAll("details").forEach(el=>el.open=false);
+
+      Object.assign(clone.style,{
+        position:"relative",
+        width:"100%",
+        height:"100%",
+        minWidth:"0",
+        minHeight:"0",
+        margin:"0",
+        padding:"20px 18px",
+        boxSizing:"border-box",
+        overflow:"hidden",
+        background:cardBackgrounds[rank],
+        border:`3px solid ${cardBorders[rank]}`,
+        borderRadius:"23px",
+        boxShadow:"0 16px 28px rgba(60,70,70,.16),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 10px rgba(90,65,25,.15)",
+        animation:"none",
+        transform:"none",
+        transition:"none",
+        display:"flex",
+        flexDirection:"column",
+        gap:"5px"
+      });
+
+      clone.querySelectorAll(".result-meta,.result-reason,.eligibility-note,.qualification-details").forEach(el=>{
+        el.style.background=innerBackgrounds[rank];
+        el.style.borderColor=innerBorders[rank];
+        el.style.color="#35433E";
+        el.style.boxShadow="inset 0 1px 3px rgba(255,255,255,.8)";
+        el.style.fontSize="12px";
+        el.style.lineHeight="1.45";
+        el.style.padding="8px 10px";
+        el.style.marginTop="6px";
+        el.style.overflowWrap="anywhere";
+      });
+
+      clone.querySelectorAll("h3").forEach(el=>{
+        el.style.fontSize="21px";
+        el.style.lineHeight="1.35";
+        el.style.color="#28342E";
+        el.style.overflowWrap="anywhere";
+      });
+
+      clone.querySelectorAll(".rank").forEach(el=>{
+        el.style.flexShrink="0";
+      });
+
+      clone.querySelectorAll(".trait").forEach(el=>{
+        el.style.fontSize="11px";
+        el.style.padding="4px 7px";
+      });
+
+      clone.querySelectorAll("a").forEach(el=>{
+        el.style.pointerEvents="none";
+        el.style.fontSize="11px";
+      });
+
+      cardsWrap.appendChild(clone);
+    });
+
+    stage.appendChild(cardsWrap);
+
+    /* MyPinto公式ロゴ */
+    const footer=document.createElement("div");
+    Object.assign(footer.style,{
+      position:"relative",
+      zIndex:"2",
+      flex:"0 0 64px",
+      height:"64px",
+      display:"flex",
+      alignItems:"center",
+      justifyContent:"center",
+      borderTop:"1px solid rgba(110,190,115,.25)",
+      paddingTop:"7px",
+      boxSizing:"border-box",
+      background:"#FFFFFF"
+    });
+
+    const logo=document.createElement("img");
+    logo.src=new URL("../MyPinto_Official_Logo_Transparent.png",location.href).href;
+    logo.alt="MyPinto";
+    Object.assign(logo.style,{
+      width:"190px",
+      height:"48px",
+      objectFit:"contain",
+      display:"block"
+    });
+    footer.appendChild(logo);
+    stage.appendChild(footer);
+
+    document.body.appendChild(stage);
+
+    await new Promise((resolve,reject)=>{
+      if(logo.complete){
+        if(logo.naturalWidth>0) resolve();
+        else reject(new Error("MyPinto公式ロゴを読み込めませんでした。"));
+        return;
+      }
+      logo.onload=resolve;
+      logo.onerror=()=>reject(new Error("MyPinto公式ロゴを読み込めませんでした。"));
+    });
+
+    if(document.fonts) await document.fonts.ready;
+
+    await new Promise(resolve=>{
+      requestAnimationFrame(()=>requestAnimationFrame(resolve));
+    });
+
+    const canvas=await html2canvas(stage,{
+      backgroundColor:"#FFFFFF",
+      scale:1.5,
+      useCORS:true,
+      allowTaint:false,
+      logging:false,
+      width:1600,
+      height:1200,
+      windowWidth:1600
+    });
+
+    const output=document.createElement("canvas");
+    output.width=1600;
+    output.height=1200;
+    const context=output.getContext("2d");
+    context.fillStyle="#FFFFFF";
+    context.fillRect(0,0,1600,1200);
+    context.drawImage(canvas,0,0,1600,1200);
+
+    const makeJpeg=(source,quality)=>new Promise(resolve=>{
+      source.toBlob(resolve,"image/jpeg",quality);
+    });
+
+    let blob=null;
+    for(const quality of [.86,.80,.74,.68,.62]){
+      blob=await makeJpeg(output,quality);
+      if(blob && blob.size<=1300000) break;
+    }
+
+    if(!blob) throw new Error("画像を作成できませんでした。");
+
+    if(blob.size>1300000){
+      const smaller=document.createElement("canvas");
+      smaller.width=1400;
+      smaller.height=1050;
+      const ctx=smaller.getContext("2d");
+      ctx.fillStyle="#FFFFFF";
+      ctx.fillRect(0,0,1400,1050);
+      ctx.drawImage(canvas,0,0,1400,1050);
+      blob=await makeJpeg(smaller,.66);
+      smaller.width=0;
+      smaller.height=0;
+    }
+
+    if(!blob) throw new Error("画像を作成できませんでした。");
+
+    const downloadUrl=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=downloadUrl;
+    link.download="MyPinto-Qualification-BEST123.jpg";
+    link.style.display="none";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(downloadUrl),30000);
+
+    alert("資格診断のBEST123画像を作成しました。\n端末のダウンロードまたはファイル保存先をご確認ください。");
+
+  }catch(error){
+    console.error(error);
+    alert("画像の作成・保存ができませんでした。\n"+(error.message||"もう一度お試しください。"));
+  }finally{
+    if(stage) stage.remove();
+    button.disabled=false;
+    button.innerHTML=originalLabel;
+  }
+}
+</script>
+
 </body>
 </html>
