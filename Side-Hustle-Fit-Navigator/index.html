@@ -5690,38 +5690,51 @@ prSection.appendChild(prCard);
 resultList.appendChild(prSection);
 
 }
-/* 固定PR：OPCフードクリエイター */
-resultList.insertAdjacentHTML("beforeend", `
-<section class="pr-section" aria-label="広告・PR">
-  <div class="pr-section-header">
-    <div class="pr-section-badge">PR</div>
-    <div class="pr-section-title">副業の選択肢を広げるおすすめサービス</div>
-    <div class="pr-section-description">
-      料理や食の知識を仕事につなげたい方に。
-    </div>
-  </div>
 
-  <div class="pr-card">
-    <div class="pr-label">料理を仕事にしたい方へ</div>
-    <div class="pr-text">
-      オレンジページの「OPCフードクリエイター」。
-      料理・食に関する知識やスキルを学び、仕事につなげる選択肢を確認できます。
-    </div>
-    <a class="pr-link"
-       href="https://px.a8.net/svt/ejp?a8mat=4BIGB1+BK61EI+5UUA+5YJRM"
-       target="_blank"
-       rel="nofollow sponsored noopener noreferrer">
-      講座内容を確認する ↗
-    </a>
-    <img
-      src="https://www14.a8.net/0.gif?a8mat=4BIGB1+BK61EI+5UUA+5YJRM"
-      width="1"
-      height="1"
-      alt=""
-      aria-hidden="true">
-  </div>
-</section>
-`);
+/* 回答条件に合う場合のみ表示：ウェブマスター検定 */
+const hasWebMarketingInterest =
+  (profile.marketing || 0) >= 0.25 &&
+  (
+    (profile.business || 0) >= 0.20 ||
+    (profile.content || 0) >= 0.25 ||
+    (profile.sns || 0) >= 0.25
+  );
+
+if (hasWebMarketingInterest) {
+  resultList.insertAdjacentHTML("beforeend", `
+    <section class="pr-section" aria-label="広告・PR">
+      <div class="pr-section-header">
+        <div class="pr-section-badge">PR</div>
+        <div class="pr-section-title">あなたの回答に関連する学習サービス</div>
+        <div class="pr-section-description">
+          Webサイト運営・集客や情報発信に関心がある方へ。
+        </div>
+      </div>
+
+      <div class="pr-card">
+        <div class="pr-label">Webサイト運営・集客を学びたい方へ</div>
+        <div class="pr-text">
+          ウェブマスター検定は、ウェブサイトの運営や集客に関する知識を学べる資格です。
+          副業や事業づくりで、Webサイトを活用した情報発信・集客に関心がある方は、
+          内容をご確認ください。
+        </div>
+        <a class="pr-link"
+           href="https://px.a8.net/svt/ejp?a8mat=4BIGB9+DD2ACA+3T6C+BWVTE"
+           target="_blank"
+           rel="nofollow sponsored noopener noreferrer">
+          検定内容を確認する ↗
+        </a>
+        <img
+          src="https://www17.a8.net/0.gif?a8mat=4BIGB9+DD2ACA+3T6C+BWVTE"
+          width="1"
+          height="1"
+          alt=""
+          aria-hidden="true">
+      </div>
+    </section>
+  `);
+}
+
 /* 結果位置へスクロール */
 
 document.getElementById("result").scrollIntoView({
