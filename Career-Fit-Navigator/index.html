@@ -123,18 +123,18 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-botto
  line-height:1.4;
 }
 .hero p{
- max-width:730px;
- margin:0 auto 27px;
- color:#505a5e;
- font-size:16px;
- line-height:1.95;
- text-align:left;
+ max-width:720px;
+ margin:0 auto 31px;
+ color:#505A5E;
+ font-size:17px;
+ line-height:1.9;
+ text-align:center;
 }
 .sub-text{margin-top:15px;color:#737d81;font-size:13px;font-weight:600;letter-spacing:.035em}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:55px;padding:13px 32px;border:1px solid var(--accent-dark);border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:600;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,90,.12);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,90,.14)}
-.button:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,0,90,.12)}
-.button:focus-visible,.answer-button:focus-visible,.back-button:focus-visible,.value-option:focus-visible,a:focus-visible{outline:2px solid #5965bd;outline-offset:3px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid #00BFC2;border-radius:8px;background:#00FFFF;color:#101819;font-size:16px;font-weight:800;letter-spacing:.025em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(0,160,160,.13);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,190,190,.18);filter:saturate(.92)}
+.button:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,160,160,.13)}
+.button:focus-visible,.answer-button:focus-visible,.back-button:focus-visible,.value-option:focus-visible,a:focus-visible{outline:3px solid #008F94;outline-offset:3px}
 .container{max-width:1040px;margin:0 auto;padding:56px 22px}
 .section-title{
  text-align:center;
@@ -605,7 +605,7 @@ footer{border-top:1px solid var(--line);background:#fff}
 }
 @media(max-width:700px){
  .header-inner{min-height:64px;padding:9px 15px}.header-category{font-size:12px}
- .hero{padding:55px 17px 59px}.hero p{font-size:14px}.container{padding:40px 14px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:17px}
+ .hero{padding:55px 17px 59px}.hero p{font-size:14px;line-height:1.85}.container{padding:40px 14px}.steps{grid-template-columns:1fr;gap:10px}.step{padding:17px}
  .panel{padding:21px 15px 22px}.progress-area{height:105px;margin-bottom:10px}.progress-track{top:58px;left:38px;right:38px}.pinto-guide{top:27px}
  .question{min-height:0;margin-bottom:15px;font-size:19px}.answers{gap:8px}.answer-button{min-height:47px;padding:9px 12px;font-size:13px}
  .value-grid{grid-template-columns:1fr}.values-heading{font-size:19px}
@@ -661,6 +661,9 @@ text-align:center;
  .seo-inner p{font-size:12px}
 }
   .career-pr-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   margin: 24px 0;
   padding: 20px;
   border: 1px solid #e5e8e8;
@@ -1933,11 +1936,11 @@ window.addEventListener("resize",()=>{
   66%{transform:scale(1.07,1.10)}100%{transform:scale(.91,.86)}
 }
 .career-save-button:disabled{opacity:.65;cursor:wait;animation:none;transform:none}
-.career-save-note{margin:-10px 0 18px;color:#697477;font-size:11px;line-height:1.7}
+.career-save-note{margin:-10px 0 18px;color:#697477;font-size:12px;line-height:1.7;text-align:center}
 .career-save-note span{display:block}
 
 
-/* SNS共有パネル：シャボン玉をパネル内に完全に収める */
+/* SNS共有パネル：光の演出。シャボン玉はPR欄に配置 */
 .career-share-panel{
   position:relative;
   isolation:isolate;
@@ -1954,7 +1957,7 @@ window.addEventListener("resize",()=>{
     inset 0 1px 0 rgba(255,255,255,.95);
 }
 
-/* パネル内の光の演出 */
+/* SNSパネル内の光の演出 */
 .career-share-panel::before{
   content:"";
   position:absolute;
@@ -2013,14 +2016,91 @@ window.addEventListener("resize",()=>{
   margin:0 auto;
 }
 
-/* シャボン玉：パネルの内側だけに表示 */
-.career-share-bubble{
+/* SNSボタン：アイコン枠46px・ロゴ25px。3列×3行を維持 */
+.career-share-button{
+  appearance:none;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  min-width:0;
+  min-height:76px;
+  padding:0 2px;
+  border:0;
+  border-radius:10px;
+  background:transparent;
+  color:#273033;
+  font:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.career-share-icon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 46px;
+  width:46px;
+  height:46px;
+  border:1px solid #E5E9EC;
+  border-radius:13px;
+  background:#fff;
+  box-shadow:0 4px 12px rgba(35,45,50,.09),inset 0 1px 0 rgba(255,255,255,.95);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.career-share-icon img{
+  display:block;
+  width:25px;
+  height:25px;
+  max-width:25px;
+  max-height:25px;
+  object-fit:contain;
+}
+.career-share-name{
+  display:block;
+  max-width:100%;
+  color:#465255;
+  font-size:10px;
+  font-weight:700;
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  text-align:center;
+}
+@media(hover:hover) and (pointer:fine){
+  .career-share-button:hover .career-share-icon{
+    transform:translateY(-3px);
+    border-color:#9ADFE0;
+    box-shadow:0 8px 16px rgba(0,170,175,.15);
+  }
+}
+.career-share-button:active .career-share-icon{transform:scale(.94)}
+.career-share-button:focus-visible{outline:3px solid rgba(0,143,148,.3);outline-offset:3px}
+
+/* PR欄の背景レイヤー。広告カードや説明文より後ろに固定 */
+.career-pr-section > :not(.career-pr-bubble-layer){
+  position:relative;
+  z-index:1;
+}
+.career-pr-bubble-layer{
+  position:absolute;
+  z-index:0;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  border-radius:inherit;
+}
+
+/* シャボン玉：PR欄の内側に表示 */
+.career-pr-bubble{
   position:absolute;
   z-index:1;
   bottom:-100px;
   display:block;
   border-radius:50%;
   pointer-events:none;
+  opacity:0;
+  will-change:transform,opacity;
   background:
     radial-gradient(
       ellipse at 27% 23%,
@@ -2051,7 +2131,7 @@ window.addEventListener("resize",()=>{
   animation:career-bubble-float 16s ease-in-out infinite;
 }
 
-.career-share-bubble::before{
+.career-pr-bubble::before{
   content:"";
   position:absolute;
   width:24%;
@@ -2071,22 +2151,37 @@ window.addEventListener("resize",()=>{
 .career-bubble-4{width:68px;height:68px}
 .career-bubble-5{width:88px;height:88px}
 
-/* 発生位置・速度 */
-.career-share-bubble:nth-of-type(1){left:5%;animation-duration:13s}
-.career-share-bubble:nth-of-type(2){left:15%;animation-duration:18s;animation-delay:-2s}
-.career-share-bubble:nth-of-type(3){left:26%;animation-duration:16s;animation-delay:-11s}
-.career-share-bubble:nth-of-type(4){left:38%;animation-duration:12s;animation-delay:-4s}
-.career-share-bubble:nth-of-type(5){left:49%;animation-duration:21s;animation-delay:-15s}
-.career-share-bubble:nth-of-type(6){left:61%;animation-duration:15s;animation-delay:-9s}
-.career-share-bubble:nth-of-type(7){left:72%;animation-duration:19s;animation-delay:-5s}
-.career-share-bubble:nth-of-type(8){left:84%;animation-duration:14s;animation-delay:-12s}
-.career-share-bubble:nth-of-type(9){left:94%;animation-duration:22s;animation-delay:-3s}
-.career-share-bubble:nth-of-type(10){left:10%;animation-duration:17s;animation-delay:-14s}
-.career-share-bubble:nth-of-type(11){left:33%;animation-duration:20s;animation-delay:-8s}
-.career-share-bubble:nth-of-type(12){left:55%;animation-duration:13s;animation-delay:-6s}
-.career-share-bubble:nth-of-type(13){left:68%;animation-duration:23s;animation-delay:-17s}
-.career-share-bubble:nth-of-type(14){left:79%;animation-duration:16s;animation-delay:-10s}
-.career-share-bubble:nth-of-type(15){left:90%;animation-duration:19s;animation-delay:-1s}
+/* PR欄での発生位置・速度 */
+.career-pr-bubble:nth-child(1){left:5%;animation-duration:13s}
+.career-pr-bubble:nth-child(2){left:15%;animation-duration:18s;animation-delay:-2s}
+.career-pr-bubble:nth-child(3){left:26%;animation-duration:16s;animation-delay:-11s}
+.career-pr-bubble:nth-child(4){left:38%;animation-duration:12s;animation-delay:-4s}
+.career-pr-bubble:nth-child(5){left:49%;animation-duration:21s;animation-delay:-15s}
+.career-pr-bubble:nth-child(6){left:61%;animation-duration:15s;animation-delay:-9s}
+.career-pr-bubble:nth-child(7){left:72%;animation-duration:19s;animation-delay:-5s}
+.career-pr-bubble:nth-child(8){left:84%;animation-duration:14s;animation-delay:-12s}
+.career-pr-bubble:nth-child(9){left:94%;animation-duration:22s;animation-delay:-3s}
+.career-pr-bubble:nth-child(10){left:10%;animation-duration:17s;animation-delay:-14s}
+.career-pr-bubble:nth-child(11){left:33%;animation-duration:20s;animation-delay:-8s}
+.career-pr-bubble:nth-child(12){left:55%;animation-duration:13s;animation-delay:-6s}
+.career-pr-bubble:nth-child(13){left:68%;animation-duration:23s;animation-delay:-17s}
+.career-pr-bubble:nth-child(14){left:79%;animation-duration:16s;animation-delay:-10s}
+.career-pr-bubble:nth-child(15){left:90%;animation-duration:19s;animation-delay:-1s}
+
+@keyframes career-bubble-float{
+  0%{transform:translate3d(0,0,0) scale(.78);opacity:0}
+  12%{opacity:.56}
+  72%{opacity:.42}
+  100%{transform:translate3d(22px,-520px,0) scale(1.08);opacity:0}
+}
+@keyframes career-share-light{
+  0%,100%{background-position:100% 0;opacity:.45}
+  50%{background-position:0 0;opacity:.9}
+}
+@keyframes career-share-sparkle{
+  0%,100%{opacity:.45}
+  50%{opacity:1}
+}
 
 @media(max-width:600px){
   .career-share-panel{
@@ -2102,10 +2197,13 @@ window.addEventListener("resize",()=>{
 @media(prefers-reduced-motion:reduce){
   .career-share-panel::before,
   .career-share-panel::after,
-  .career-share-bubble{
+  .career-pr-bubble{
     animation:none!important;
     transition:none!important;
+    opacity:.16;
+    transform:none;
   }
+  .career-share-button,.career-share-icon{transition:none!important}
 }
 
 </style>
@@ -2136,10 +2234,19 @@ window.addEventListener("resize",()=>{
 
   const panel=document.createElement("div");
   panel.className="career-share-panel";
-  for(let i=0;i<15;i++){
-    const bubble=document.createElement("span");
-    bubble.className="career-share-bubble career-bubble-"+([3,1,4,2,5][i%5]);
-    panel.appendChild(bubble);
+
+  /* シャボン玉はSNS欄ではなく、既存のPR欄の背景に配置 */
+  const prSection=document.querySelector(".career-pr-section");
+  if(prSection && !prSection.querySelector(".career-pr-bubble-layer")){
+    const bubbleLayer=document.createElement("div");
+    bubbleLayer.className="career-pr-bubble-layer";
+    bubbleLayer.setAttribute("aria-hidden","true");
+    for(let i=0;i<15;i++){
+      const bubble=document.createElement("span");
+      bubble.className="career-pr-bubble career-bubble-"+([3,1,4,2,5][i%5]);
+      bubbleLayer.appendChild(bubble);
+    }
+    prSection.prepend(bubbleLayer);
   }
 
   const heading=document.createElement("p");
