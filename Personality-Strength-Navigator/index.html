@@ -1785,9 +1785,13 @@ rank.textContent=["🥇 BEST 1","🥈 BEST 2","🥉 BEST 3"][index];
   const caution=document.createElement("p");caution.innerHTML="<strong>意識したいこと：</strong>";caution.append(document.createTextNode(item.caution));
   card.append(rank,caption,title,score,track,description,strength,use,caution);list.appendChild(card);
  });
- $("result").scrollIntoView({behavior:"smooth",block:"start"});
- $("result-title").focus({preventScroll:true});
-}
+   $("result").scrollIntoView({behavior:"smooth",block:"start"});
+  $("result-title").focus({preventScroll:true});
+
+  trackDiagnosisEvent("diagnosis_complete",{
+    question_count:questions.length
+  });
+ }
 
 /* =========================
    BEST123画像保存・SNS共有
