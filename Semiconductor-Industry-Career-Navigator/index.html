@@ -1614,7 +1614,21 @@ function showQuestion(){
   q.o.forEach(([label,value])=>{const b=document.createElement("button");b.className="option";b.textContent=label;b.onclick=()=>choose(value);box.appendChild(b)});
   document.getElementById("backButton").classList.toggle("hidden",current===0);
 }
-function choose(v){answers[current]=v;if(current<questions.length-1){current++;showQuestion();window.scrollTo({top:0,behavior:"smooth"})}else showResult()}
+function choose(v){
+  answers[current]=v;
+
+  trackDiagnosisEvent("question_answer",{
+    question_number:current+1
+  });
+
+  if(current<questions.length-1){
+    current++;
+    showQuestion();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }else{
+    showResult();
+  }
+}
 function goBack(){if(current>0){current--;showQuestion()}}
 function scoreProfile(){let s={device:0,equipment:0,production:0,software:0,quality:0,explore:0};const add=(k,n)=>s[k]+=n;
 const map={math:["device",2],chem:["device",2],info:["software",3],mech:["equipment",3],broad:["explore",2],machine:["equipment",3],electric:["equipment",2],material:["device",3],code:["software",3],hands:["production",3],analysis:["device",2],fix:["equipment",2],data:["software",3],team:["quality",2],trial:["production",2],device:["device",4],equipment:["equipment",4],factory:["production",4],digital:["software",4],explore:["explore",3],theory:["device",2],practice:["production",2],research:["device",3],skill:["production",2],mix:["explore",1],strong:["device",1],okay:["equipment",1],weak:["explore",1],relearn:["explore",2],advanced:["device",3],degree:["equipment",1],practical:["production",3],worklearn:["production",2],open:["explore",1],solo:["device",1],teamwork:["quality",2],field:["production",2],variety:["explore",1],researchjob:["device",4],design:["equipment",4],production:["production",4],quality:["quality",4],software:["software",4],undecided:["explore",3],lab:["device",2],plant:["production",2],office:["software",1],customer:["equipment",1],any:["explore",1],expert:["device",2],make:["production",2],reliable:["quality",2],innovation:["software",2],broadcareer:["explore",2],basics:["device",1],technical:["equipment",2],programming:["software",2],experience:["production",2],knowledge:["explore",2]};
