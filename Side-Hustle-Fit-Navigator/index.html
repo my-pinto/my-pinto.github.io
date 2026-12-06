@@ -5683,16 +5683,13 @@ pixel.alt="";
 
 prCard.appendChild(pixel);
 
-
 prSection.appendChild(prCard);
 
 });
 
-
 resultList.appendChild(prSection);
 
 }
-
 
 /* 結果位置へスクロール */
 
@@ -5701,8 +5698,11 @@ behavior:"smooth",
 block:"start"
 });
 
-}
+trackDiagnosisEvent("diagnosis_complete",{
+  question_count:questions.length
+});
 
+}
 
 /* =========================
    もう一度診断
