@@ -4533,6 +4533,7 @@ async function shareDiagnosisResult(){
 }
 
 function restartDiagnosis(){
+trackDiagnosisEvent("restart");
 startDiagnosis();
 }
 
