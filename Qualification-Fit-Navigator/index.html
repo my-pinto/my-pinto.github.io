@@ -1742,8 +1742,18 @@ $("backButton").style.display=state.index===0?"none":"";
  void $("questionWrap").offsetWidth;
  $("questionWrap").style.animation="";
 }
+function trackDiagnosisEvent(name, params={}){
+  if(typeof window.gtag!=="function")return;
 
+  window.gtag("event",name,{
+    event_category:"diagnosis",
+    diagnosis_type:"qualification",
+    ...params
+  });
+}
 function startDiagnosis(){
+ trackDiagnosisEvent("diagnosis_start");
+
  state.index=0;state.answers=[];state.completed=false;state.isTransitioning=false;
  $("nextButton").hidden=true;
  $("hero").classList.add("hidden");
