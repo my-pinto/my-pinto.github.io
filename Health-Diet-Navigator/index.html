@@ -3738,6 +3738,9 @@ function showQuestion(){
       button.classList.add("is-pressed");
       button.setAttribute("aria-pressed","true");
       selectedAnswers[currentQuestion]=index;
+      trackDiagnosisEvent("question_answer",{
+  question_number:currentQuestion+1
+});
 
       setTimeout(()=>{
 
