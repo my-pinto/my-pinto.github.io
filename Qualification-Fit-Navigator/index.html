@@ -1871,7 +1871,10 @@ $("nextButton").addEventListener("click",()=>{
  if(state.index<questions.length-1){state.index++;renderQuestion();}
  else showResults();
 });
-$("retryButton").addEventListener("click",startDiagnosis);
+$("retryButton").addEventListener("click",()=>{
+ trackDiagnosisEvent("restart");
+ startDiagnosis();
+});
 
 /* 初期設定の検証：質問・選択肢・候補・公式URLが欠ける場合は診断を開始しない。 */
 (function validateConfig(){
