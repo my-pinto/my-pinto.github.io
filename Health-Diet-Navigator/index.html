@@ -3389,7 +3389,137 @@ const diagnosisConfig = {
     rankLabels:["🥇 BEST 1","🥈 BEST 2","🥉 BEST 3"],
     captions:["今の回答との相性が高い方法","次に比較したい取り組み方","組み合わせて検討したい方法"]
   },
-  affiliate:{enabled:false,maxItems:1,relevance:{coverageWeight:0.65,strongestWeight:0.35,minPrimarySignal:0.12,dominantIntentShare:0.35,minStrongestMatch:0.1,minScore:0.1,scoreTieTolerance:0.015},items:[]},
+  
+  affiliate: {
+    enabled: true,
+    maxItems: 2,
+
+    relevance: {
+      coverageWeight: 0.65,
+      strongestWeight: 0.35,
+      minPrimarySignal: 0.12,
+      dominantIntentShare: 0.35,
+      minStrongestMatch: 0.10,
+      minScore: 0.10,
+      scoreTieTolerance: 0.015
+    },
+
+    items: [
+      {
+        id: "herbal-food",
+        category: "nutrition",
+        label: "薬膳・食材について学びたい方へ",
+        text: "薬膳・アーユルヴェーダ・スパイスなど、食事や食材について学べる資格取得講座です。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB9+DGMVYY+4N8K+BWVTE",
+        primaryTags: ["foodBalance", "mealPlanning"],
+        matchTags: {
+          foodBalance: 1,
+          mealPlanning: 1,
+          mindfulEating: 0.8,
+          integrated: 0.25
+        }
+      },
+      {
+        id: "nutrition-longevity",
+        category: "nutrition",
+        label: "栄養について詳しく学びたい方へ",
+        text: "健康長寿栄養学に関する学習サービスです。栄養や食事の知識を深めたい方は、内容をご確認ください。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB4+FWR1I2+4N8K+1ZG8B6",
+        primaryTags: ["foodBalance", "mealPlanning"],
+        matchTags: {
+          foodBalance: 1,
+          mealPlanning: 0.9,
+          mindfulEating: 0.8,
+          integrated: 0.25
+        }
+      },
+      {
+        id: "food-education",
+        category: "nutrition",
+        label: "食育・食生活を学びたい方へ",
+        text: "食育や栄養に関する知識を学べる講座です。日々の食事や食生活について学びたい方へ。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB1+BSI3VE+4N8K+15OK2A",
+        primaryTags: ["foodBalance", "mealPlanning"],
+        matchTags: {
+          foodBalance: 1,
+          mealPlanning: 0.9,
+          mindfulEating: 0.8,
+          integrated: 0.25
+        }
+      },
+      {
+        id: "fermented-food",
+        category: "nutrition",
+        label: "発酵食品について学びたい方へ",
+        text: "発酵食に関する知識を学べる資格取得講座です。発酵食品や食生活への関心がある方へ。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB1+BRWO9M+4N8K+1BMW42",
+        primaryTags: ["foodBalance", "mealPlanning"],
+        matchTags: {
+          foodBalance: 0.9,
+          mealPlanning: 0.9,
+          mindfulEating: 0.8,
+          integrated: 0.25
+        }
+      },
+      {
+        id: "edible-oil",
+        category: "nutrition",
+        label: "食材や油の選び方を学びたい方へ",
+        text: "食用オイルについて学べる講座です。食材の選び方や食生活への関心がある方へ。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB1+B8USWQ+4N8K+1HL85U",
+        primaryTags: ["foodBalance", "mealPlanning"],
+        matchTags: {
+          foodBalance: 1,
+          mealPlanning: 0.8,
+          mindfulEating: 0.7,
+          integrated: 0.2
+        }
+      },
+      {
+        id: "pilates-dep",
+        category: "exercise",
+        label: "運動習慣や体力づくりに取り組みたい方へ",
+        text: "Pilates Studio DEPは、ピラティスを通じて体を動かす習慣づくりに取り組めるスタジオです。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB9+C7DXZU+5IM0+5YJRM",
+        pixel: "https://www13.a8.net/0.gif?a8mat=4BIGB9+C7DXZU+5IM0+5YJRM",
+        primaryTags: ["dailyMovement", "cardio", "strength"],
+        matchTags: {
+          dailyMovement: 1,
+          cardio: 0.9,
+          strength: 1,
+          lowImpact: 0.6,
+          groupMotivation: 0.5
+        }
+      },
+      {
+        id: "hand-therapist",
+        category: "selfcare",
+        label: "ハンドセラピーについて学びたい方へ",
+        text: "ハンドセラピスト・リフレセラピストの資格に対応した講座です。休養やセルフケアへの関心がある方は、講座内容をご確認ください。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB9+D1R1UI+4N8K+NTRMQ",
+        primaryTags: ["recovery"],
+        matchTags: {
+          recovery: 1,
+          sleepRhythm: 0.35,
+          habitSupport: 0.2
+        }
+      },
+      {
+        id: "medical-aroma",
+        category: "selfcare",
+        label: "メディカルアロマについて学びたい方へ",
+        text: "メディカルアロマ検定に関する学習案内です。休養や生活リズムを見直したい方は、検定内容をご確認ください。",
+        href: "https://px.a8.net/svt/ejp?a8mat=4BIGB1+BOXI8Q+4N8K+5YRHE",
+        primaryTags: ["sleepRhythm", "recovery"],
+        matchTags: {
+          sleepRhythm: 1,
+          recovery: 1,
+          habitSupport: 0.2
+        }
+      }
+    ]
+  },
+
   pinto:{milestones:[
     {id:"conversation",start:6,end:6,classes:["pinto-talking"]},
     {id:"rainbow-hologram",start:9,end:11,classes:["pinto-q15-glow"]},
