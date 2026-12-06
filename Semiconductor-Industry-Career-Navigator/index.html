@@ -2125,8 +2125,14 @@ document.getElementById("jobRanking").innerHTML=jobs.map((j,i)=>`<article class=
 let strengths=[];if(answers[6]==="analysis")strengths.push("原因を分析して考える志向");if(answers[6]==="fix"||answers[5]==="hands")strengths.push("実物を扱い改善する志向");if(answers[11]==="teamwork"||answers[11]==="field")strengths.push("周囲と連携して進める志向");if(answers[9]==="strong")strengths.push("数学・物理など基礎科目への自信");if(answers[8]==="research"||answers[10]==="advanced")strengths.push("専門性を深め、探究する志向");if(!strengths.length)strengths.push("複数の選択肢を比較しながら、自分に合う環境を探す姿勢");document.getElementById("strengths").innerHTML=`<p><b>回答から読み取れる傾向：</b>${strengths.map(esc).join("、")}。</p><p><b>確認しておきたい点：</b>${answers[9]==="weak"||answers[9]==="relearn"?"数学・物理に不安がある場合も、基礎から学び直せるカリキュラムや補習体制を学校選びの条件に加えましょう。":"専門分野を選ぶ前に、授業・実験・仕事体験を通じて「興味が続くか」「必要な基礎を学べるか」を確認しましょう。"} ${answers[3]==="local"?"通学・転居条件を優先して、無理のない候補に絞ることも重要です.":""}</p>`;
 let steps=answers[0]==="career"?["経験・得意な作業・使える知識を棚卸しし、半導体業界の職種に対応づける。","候補企業の中途採用ページで応募条件・勤務地・研修制度を確認する。","不足する基礎知識をオンライン講座や職業訓練等で補い、職務経歴書に具体的な経験を書く。","複数社の仕事内容・働き方・条件を比較して応募先を決める。"]:["第一候補の職種を一つ選び、仕事内容と必要な専攻・知識を確認する。","学校ランキング上位3校の学科ページ、カリキュラム、研究室、実習設備を比較する。","学費・入試科目・奨学金・通学や住居条件を確認し、現実的な候補を2〜3校に絞る。","数学・物理・化学・情報の基礎を補強し、オープンキャンパスや学校説明会に参加する。","企業ランキング上位3社の職種・採用要件を読み、学校で学ぶ内容と結び付ける。","学校・学科の第一候補と第二候補を決め、受験・就職準備の年間計画を作る。"];document.getElementById("roadmap").innerHTML=steps.map(x=>`<li>${esc(x)}</li>`).join("");
 let bestSchool=schoolList[0],bestCompany=compList[0];document.getElementById("finalRecommendation").textContent=`現時点の第一候補は「${labels[top]}」です。学校候補のベスト1は${bestSchool.name}、企業候補のベスト1は${bestCompany.name}です。まずはこの3つ（職種・学校・企業）を起点に、学科内容と実際の募集職種がつながっているかを確認してください。学校は入試・学費・所在地、企業は勤務地・募集職種・応募条件を確認したうえで、ベスト2・3も含めて比較し、最終決定することをおすすめします。`;
-window.scrollTo({top:0,behavior:"smooth"})}
-function restartQuiz(){current=0;answers=[];document.getElementById("resultScreen").classList.add("hidden");document.getElementById("resultScreen").classList.remove("mp-result-reveal");document.getElementById("quizScreen").classList.add("hidden");document.getElementById("startScreen").classList.remove("hidden");document.body.classList.remove("mp-world-active");window.scrollTo(0,0)}
+window.scrollTo({top:0,behavior:"smooth"});
+
+trackDiagnosisEvent("diagnosis_complete",{
+  question_count:questions.length
+});
+}
+
+function restartQuiz(){
 </script>
 </body>
 </html>
