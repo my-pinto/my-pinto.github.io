@@ -3651,9 +3651,20 @@ function updatePintoPosition(percent){
 
   guide.style.left=left+"px";
 }
+function trackDiagnosisEvent(name, params={}){
+  if(typeof window.gtag!=="function")return;
 
+  window.gtag("event",name,{
+    event_category:"diagnosis",
+    diagnosis_type:"health_diet",
+    ...params
+  });
+}
 async function startDiagnosis(){
 if(!diagnosisConfigStatus.valid)return;
+
+trackDiagnosisEvent("diagnosis_start");
+
 currentQuestion=0;
 selectedAnswers=[];
 isTransitioning=true;
