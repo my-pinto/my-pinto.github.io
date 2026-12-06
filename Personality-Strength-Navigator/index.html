@@ -1670,8 +1670,18 @@ const answerOptions=[
 ];
 let currentQuestion=0,answers=[],transitioning=false;
 const $=id=>document.getElementById(id);
+function trackDiagnosisEvent(name, params={}){
+  if(typeof window.gtag!=="function")return;
 
+  window.gtag("event",name,{
+    event_category:"diagnosis",
+    diagnosis_type:"personality_strength",
+    ...params
+  });
+}
 function startDiagnosis(){
+ trackDiagnosisEvent("diagnosis_start");
+
  currentQuestion=0;answers=[];transitioning=false;
  $("hero").style.display="none";
  $("steps-section").style.display="none";
