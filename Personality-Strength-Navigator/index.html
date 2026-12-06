@@ -1986,8 +1986,9 @@ async function shareTo(platform){
   catch(error){window.prompt("以下の紹介文をコピーして共有してください。",shareText);}
 }
 
-
 function restartDiagnosis(){
+ trackDiagnosisEvent("restart");
+
  currentQuestion=0;answers=[];transitioning=false;
  $("result").style.display="none";$("diagnosis").style.display="none";
  $("hero").style.display="block";$("steps-section").style.display="block";
