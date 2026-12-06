@@ -4981,7 +4981,15 @@ function updatePintoPosition(percent){
 
   guide.style.left=left+"px";
 }
+function trackDiagnosisEvent(name, params={}){
+  if(typeof window.gtag!=="function")return;
 
+  window.gtag("event",name,{
+    event_category:"diagnosis",
+    diagnosis_type:"ai_tool",
+    ...params
+  });
+}
 async function startDiagnosis(){
 if(!diagnosisConfigStatus.valid)return;
 currentQuestion=0;
