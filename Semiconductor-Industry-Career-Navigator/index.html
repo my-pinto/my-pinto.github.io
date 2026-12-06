@@ -2133,6 +2133,20 @@ trackDiagnosisEvent("diagnosis_complete",{
 }
 
 function restartQuiz(){
+  trackDiagnosisEvent("restart");
+
+  current=0;
+  answers=[];
+
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("mp-result-reveal");
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+
+  document.body.classList.remove("mp-world-active");
+
+  window.scrollTo(0,0);
+}
 </script>
 </body>
 </html>
