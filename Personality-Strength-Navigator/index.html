@@ -801,7 +801,93 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.96);border-botto
 }
 .result-subtitle span{display:block;white-space:nowrap}
 .result-list{display:grid;gap:16px}
-
+/* Kimochi PRカード */
+.kimochi-pr-section{
+  margin:30px 0 26px;
+  padding:24px 20px;
+  border:1px solid #DCE4E5;
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 8px 26px rgba(20,35,38,.045);
+}
+.kimochi-pr-header{
+  margin-bottom:18px;
+  text-align:center;
+}
+.kimochi-pr-badge{
+  display:inline-block;
+  margin-bottom:10px;
+  padding:4px 12px;
+  border-radius:3px;
+  background:#222B2D;
+  color:#fff;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.1em;
+}
+.kimochi-pr-title{
+  color:#111;
+  font-size:20px;
+  font-weight:900;
+  line-height:1.5;
+}
+.kimochi-pr-description{
+  margin-top:7px;
+  color:#707070;
+  font-size:13px;
+  line-height:1.7;
+}
+.kimochi-pr-card{
+  padding:21px;
+  border:3px solid transparent;
+  border-radius:20px;
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(120deg,#f5c84b,#d89aff,#55eaff,#ff91d2,#f5c34b) border-box;
+  box-shadow:0 8px 22px rgba(40,35,75,.10);
+}
+.kimochi-pr-label{
+  display:inline-block;
+  margin-bottom:12px;
+  padding:6px 12px;
+  border:1px solid #d8e0e8;
+  border-radius:6px;
+  background:#f1f5f9;
+  color:#263445;
+  font-size:12px;
+  font-weight:700;
+}
+.kimochi-pr-text{
+  margin-bottom:16px;
+  color:#293235;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.8;
+}
+.kimochi-pr-link{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  min-height:48px;
+  padding:10px 15px;
+  border:1px solid #007f83;
+  border-radius:7px;
+  background:#dffafa;
+  color:#111b1c;
+  font-size:14px;
+  font-weight:900;
+  text-align:center;
+  text-decoration:none;
+}
+.kimochi-pr-link:hover{
+  transform:translateY(-2px);
+}
+@media(max-width:700px){
+  .kimochi-pr-section{padding:19px 13px}
+  .kimochi-pr-card{padding:17px 14px}
+  .kimochi-pr-title{font-size:18px}
+}
 
 /* BEST3 cards — AI Tool Navigator master alignment */
 .result-card{
