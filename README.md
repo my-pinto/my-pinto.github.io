@@ -15,22 +15,6 @@ MyPinto（マイピント）は、さまざまな分野の診断と情報を通�
 
 ────────────────────
 
-【主なコンテンツ】
-
-■ AI・デジタル
-
-AIツールの特徴や用途を整理し、自分の目的や使い方に合ったツールを見つけるための診断コンテンツです。
-
-https://my-pinto.github.io/AI-Tool-Navigator/
-
-■ 進路・キャリア
-
-半導体業界に関する情報をもとに、進路やキャリアの方向性を考えるための診断コンテンツです。
-
-https://my-pinto.github.io/Semiconductor-Industry-Career-Navigator/
-
-────────────────────
-
 【公式サイトのページ構成】
 
 トップページ
@@ -44,12 +28,6 @@ https://my-pinto.github.io/contact.html
 
 プライバシーポリシー
 https://my-pinto.github.io/privacy.html
-
-AIツール診断
-https://my-pinto.github.io/AI-Tool-Navigator/
-
-半導体キャリア診断
-https://my-pinto.github.io/Semiconductor-Industry-Career-Navigator/
 
 ────────────────────
 
