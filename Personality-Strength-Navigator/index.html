@@ -1092,14 +1092,14 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
 .share-bubble:nth-child(14){left:79%;bottom:-100px;animation-duration:22s;animation-delay:-10s;--drift:-38px;--tilt:-20deg}
 .share-bubble:nth-child(15){left:90%;bottom:-100px;animation-duration:25s;animation-delay:-1s;--drift:32px;--tilt:13deg}
 @keyframes mp-bubble-float{
-  /* 下端から現れ、カードの上端を越えるまで透明化しない */
+  /* シャボン玉全体がシェアカード最上部の約20px手前で消える */
   0%{transform:translate3d(0,35px,0) scale(.72) rotate(0);opacity:0}
   10%{opacity:.58}
   30%{transform:translate3d(calc(var(--drift)*-.35),-110px,0) scale(.94) rotate(calc(var(--tilt)*.35));opacity:.68}
   55%{transform:translate3d(var(--drift),-250px,0) scale(1.04) rotate(var(--tilt));opacity:.62}
-  82%{transform:translate3d(calc(var(--drift)*-.45),-430px,0) scale(.96) rotate(calc(var(--tilt)*-.5));opacity:.52}
-  94%{transform:translate3d(calc(var(--drift)*.25),-510px,0) scale(.90) rotate(calc(var(--tilt)*-.75));opacity:.30}
-  100%{transform:translate3d(calc(var(--drift)*.7),-560px,0) scale(.82) rotate(calc(var(--tilt)*-1));opacity:0}
+  82%{transform:translate3d(calc(var(--drift)*-.45),calc(-100% - 300px),0) scale(.96) rotate(calc(var(--tilt)*-.5));opacity:.52}
+  94%{transform:translate3d(calc(var(--drift)*.25),calc(-100% - 360px),0) scale(.90) rotate(calc(var(--tilt)*-.75));opacity:.30}
+  100%{transform:translate3d(calc(var(--drift)*.7),calc(-100% - 400px),0) scale(.82) rotate(calc(var(--tilt)*-1));opacity:0}
 }
 @media(max-width:600px){
   .result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:15px;letter-spacing:-.04em}
