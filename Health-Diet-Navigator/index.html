@@ -4573,26 +4573,20 @@ prLink.textContent=
 
 prCard.appendChild(prLink);
 
+/* A8計測用ピクセル：設定されている広告だけ追加 */
 
-/* A8計測用ピクセル */
+if (affiliate.pixel) {
+  const pixel = document.createElement("img");
 
-const pixel=
-document.createElement("img");
+  pixel.src = affiliate.pixel;
+  pixel.width = 1;
+  pixel.height = 1;
+  pixel.border = 0;
+  pixel.alt = "";
+  pixel.setAttribute("aria-hidden", "true");
 
-pixel.src=
-affiliate.pixel;
-
-pixel.width=1;
-
-pixel.height=1;
-
-pixel.border=0;
-
-pixel.alt="";
-
-prCard.appendChild(pixel);
-
-
+  prCard.appendChild(pixel);
+}
 prSection.appendChild(prCard);
 
 });
