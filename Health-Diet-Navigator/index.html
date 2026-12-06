@@ -4495,7 +4495,6 @@ resultList.appendChild(prSection);
 
 }
 
-
 /* 結果位置へスクロール */
 
 document.getElementById("result").scrollIntoView({
@@ -4503,8 +4502,11 @@ behavior:"smooth",
 block:"start"
 });
 
-}
+trackDiagnosisEvent("diagnosis_complete",{
+  question_count:questions.length
+});
 
+}
 
 /* =========================
    もう一度診断
