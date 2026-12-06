@@ -2064,7 +2064,9 @@ window.addEventListener("resize",()=>{
   font-size:10px;
   font-weight:700;
   line-height:1.3;
-  overflow-wrap:anywhere;
+  white-space:nowrap;
+  overflow-wrap:normal;
+  word-break:keep-all;
   text-align:center;
 }
 @media(hover:hover) and (pointer:fine){
@@ -2215,7 +2217,7 @@ window.addEventListener("resize",()=>{
   const resultList=document.getElementById("resultList");
   if(!resultList || document.getElementById("career-share-section")) return;
 
-  /* 結果カードの直後、既存PRの前に共有・保存UIを一度だけ設置 */
+  /* 診断結果についての説明の直後に、画像保存・SNS共有UIを一度だけ設置 */
   const section=document.createElement("section");
   section.id="career-share-section";
   section.className="career-share-section";
@@ -2283,7 +2285,12 @@ window.addEventListener("resize",()=>{
   });
   panel.appendChild(grid);
   section.append(saveButton,note,panel);
-  resultList.insertAdjacentElement("afterend",section);
+  const methodNote=document.querySelector("#result .method-note");
+  if(methodNote){
+    methodNote.insertAdjacentElement("afterend",section);
+  }else{
+    resultList.insertAdjacentElement("afterend",section);
+  }
 
   function shareCareerPage(platform){
     const homeUrl="https://my-pinto.github.io/";
