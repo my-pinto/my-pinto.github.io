@@ -4179,11 +4179,54 @@ function makeCaution(item){
   return cautions[item.candidate.id]||"体調や生活環境には個人差があります。無理のない範囲で試し、必要に応じて専門家へ相談してください。";
 }
 
+
 function getRelevantAffiliateItems(profile){
   const config=diagnosisConfig.affiliate;
   if(!config.enabled||!Array.isArray(config.items)||config.items.length===0)return [];
 
   const rules=config.relevance;
+
+  /* Q1とQ12から診断の中心テーマを判定 */
+  const focusScores={
+    nutrition:0,
+    exercise:0,
+    selfcare:0
+  };
+
+  const focusTags={
+    nutrition:["foodBalance","mealPlanning","mindfulEating"],
+    exercise:["dailyMovement","cardio","strength","lowImpact"],
+    selfcare:["sleepRhythm","recovery"]
+  };
+
+  [0,questions.length-1].forEach(qi=>{
+    const selectedIndex=selectedAnswers[qi];
+    if(selectedIndex===undefined)return;
+
+    const answer=questions[qi].answers[selectedIndex];
+    if(!answer||!answer.scores)return;
+
+    Object.entries(focusTags).forEach(([category,tags])=>{
+      tags.forEach(tag=>{
+        focusScores[category]+=(answer.scores[tag]||0);
+      });
+    });
+  });
+
+  const focusRanking=Object.entries(focusScores)
+    .sort((a,b)=>b[1]-a[1]);
+
+  const topFocus=focusRanking[0];
+  const secondFocus=focusRanking[1];
+
+  /* Q1・Q12で明確な中心テーマが一致した場合だけ広告分野を限定 */
+  const focusCategory=
+    topFocus&&
+    topFocus[1]>=8&&
+    topFocus[1]>=secondFocus[1]*1.25
+      ? topFocus[0]
+      : null;
+
   const scoredAds=affiliateItems.map((ad,sourceIndex)=>{
     let totalSignal=0;
     let matchedSignal=0;
@@ -4192,9 +4235,11 @@ function getRelevantAffiliateItems(profile){
 
     Object.entries(profile).forEach(([tag,level])=>{
       if(level<=0)return;
+
       const importance=tagImportance[tag]??0.5;
       const signal=level*importance;
       totalSignal+=signal;
+
       const adWeight=ad.matchTags[tag]||0;
       if(adWeight>0){
         const match=signal*Math.min(1,adWeight);
@@ -4205,7 +4250,10 @@ function getRelevantAffiliateItems(profile){
     });
 
     const coverage=totalSignal>0?matchedSignal/totalSignal:0;
-    const score=(coverage*rules.coverageWeight)+(Math.min(1,strongestMatch)*rules.strongestWeight);
+    const score=
+      (coverage*rules.coverageWeight)+
+      (Math.min(1,strongestMatch)*rules.strongestWeight);
+
     const primarySignal=(ad.primaryTags||[]).reduce((max,tag)=>{
       const level=profile[tag]||0;
       return Math.max(max,level*(tagImportance[tag]??0.5));
@@ -4214,16 +4262,24 @@ function getRelevantAffiliateItems(profile){
     return {ad,score,strongestMatch,primarySignal,matchedTags,sourceIndex};
   });
 
-  const dominantIntentSignal=Math.max(0,...diagnosisConfig.scoring.intentTags.map(tag=>
-    (profile[tag]||0)*(tagImportance[tag]??0.5)
-  ));
-
-  const candidates=scoredAds.filter(item=>
-    item.primarySignal>=rules.minPrimarySignal&&
-    item.primarySignal>=dominantIntentSignal*rules.dominantIntentShare&&
-    item.strongestMatch>=rules.minStrongestMatch&&
-    item.score>=rules.minScore
+  const dominantIntentSignal=Math.max(
+    0,
+    ...diagnosisConfig.scoring.intentTags.map(tag=>
+      (profile[tag]||0)*(tagImportance[tag]??0.5)
+    )
   );
+
+  const candidates=scoredAds.filter(item=>{
+    /* 中心テーマが明確な場合は異なる分野の広告を除外 */
+    if(focusCategory&&item.ad.category!==focusCategory)return false;
+
+    return (
+      item.primarySignal>=rules.minPrimarySignal&&
+      item.primarySignal>=dominantIntentSignal*rules.dominantIntentShare&&
+      item.strongestMatch>=rules.minStrongestMatch&&
+      item.score>=rules.minScore
+    );
+  });
 
   candidates.sort((a,b)=>{
     if(Math.abs(a.score-b.score)>rules.scoreTieTolerance)return b.score-a.score;
@@ -4232,7 +4288,7 @@ function getRelevantAffiliateItems(profile){
     return a.sourceIndex-b.sourceIndex;
   });
 
-    const selected=[];
+  const selected=[];
   const categoryCounts=new Map();
 
   candidates.forEach(item=>{
