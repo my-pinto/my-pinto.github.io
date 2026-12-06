@@ -1563,7 +1563,17 @@ const companies=[
 const categoryNames={device:"デバイス・材料・プロセス研究型",equipment:"製造装置・機械電気設計型",production:"製造・生産技術・現場実践型",software:"ソフトウェア・AI・データ活用型",quality:"品質・工程改善型",explore:"幅広く比較して進路を決める探索型"};
 let current=0,answers=[];
 let currentProfile={};
+function trackDiagnosisEvent(name,params={}){
+  if(typeof window.gtag!=="function")return;
+
+  window.gtag("event",name,{
+    event_category:"diagnosis",
+    diagnosis_type:"semiconductor_career",
+    ...params
+  });
+}
 function startQuiz(){
+  trackDiagnosisEvent("diagnosis_start");
   current=0; answers=[];
   document.getElementById("startScreen").classList.add("hidden");
   document.getElementById("resultScreen").classList.add("hidden");
