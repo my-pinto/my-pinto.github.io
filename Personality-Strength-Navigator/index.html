@@ -1734,6 +1734,10 @@ function showQuestion(){
   button.addEventListener("click",()=>{
    if(transitioning)return;
    transitioning=true;answers[currentQuestion]=option.value;button.classList.add("is-pressed");button.setAttribute("aria-pressed","true");
+
+trackDiagnosisEvent("question_answer",{
+  question_number:currentQuestion+1
+});
    setTimeout(()=>{
     wrap.classList.add("leaving");
     setTimeout(()=>{
