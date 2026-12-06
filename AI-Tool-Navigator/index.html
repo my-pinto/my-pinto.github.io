@@ -4992,6 +4992,9 @@ function trackDiagnosisEvent(name, params={}){
 }
 async function startDiagnosis(){
 if(!diagnosisConfigStatus.valid)return;
+
+trackDiagnosisEvent("diagnosis_start");
+
 currentQuestion=0;
 selectedAnswers=[];
 isTransitioning=true;
