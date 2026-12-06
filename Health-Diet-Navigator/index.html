@@ -3606,7 +3606,7 @@ function validateDiagnosisConfig(config) {
     const adIds=(config.affiliate.items||[]).map(item=>item.id);
     if(new Set(adIds).size!==adIds.length||adIds.some(id=>!id))errors.push('PR案件IDが未設定または重複しています');
     (config.affiliate.items||[]).forEach(item=>{
-      if(!item.href||!item.pixel||!item.matchTags||!Array.isArray(item.primaryTags)||!item.category)errors.push('PR案件「'+(item.name||item.id)+'」のリンク・関連タグ設定を確認してください');
+      if(!item.href||!item.matchTags||!Array.isArray(item.primaryTags)||!item.category)errors.push('PR案件「'+(item.name||item.id)+'」のリンク・関連タグ設定を確認してください');
       if(item.href&&!/^https:\/\//i.test(item.href))errors.push('PR案件「'+item.name+'」のリンクはHTTPSで指定してください');
       if(item.pixel&&!/^https:\/\//i.test(item.pixel))errors.push('PR案件「'+item.name+'」の計測URLはHTTPSで指定してください');
     });
