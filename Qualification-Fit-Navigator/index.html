@@ -1712,6 +1712,9 @@ function renderQuestion(){
 
    button.classList.add("is-pressed");
    state.answers[state.index]=answerIndex;
+trackDiagnosisEvent("question_answer",{
+  question_number:state.index+1
+});
 
    window.setTimeout(()=>{
     clearAnswerSelection();
