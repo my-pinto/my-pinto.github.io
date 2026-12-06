@@ -131,9 +131,9 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-botto
  text-align:center;
 }
 .sub-text{margin-top:15px;color:#737d81;font-size:13px;font-weight:600;letter-spacing:.035em}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid #00BFC2;border-radius:8px;background:#00FFFF;color:#101819;font-size:16px;font-weight:800;letter-spacing:.025em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(0,160,160,.13);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
-.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,190,190,.18);filter:saturate(.92)}
-.button:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,160,160,.13)}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;letter-spacing:.025em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,80,.18);transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,80,.20);filter:brightness(1.12)}
+.button:active{transform:translateY(0);box-shadow:0 2px 0 rgba(0,0,80,.18)}
 .button:focus-visible,.answer-button:focus-visible,.back-button:focus-visible,.value-option:focus-visible,a:focus-visible{outline:3px solid #008F94;outline-offset:3px}
 .container{max-width:1040px;margin:0 auto;padding:56px 22px}
 .section-title{
@@ -2077,12 +2077,12 @@ window.addEventListener("resize",()=>{
 .career-share-button:active .career-share-icon{transform:scale(.94)}
 .career-share-button:focus-visible{outline:3px solid rgba(0,143,148,.3);outline-offset:3px}
 
-/* PR欄の背景レイヤー。広告カードや説明文より後ろに固定 */
-.career-pr-section > :not(.career-pr-bubble-layer){
+/* SNS欄の背景レイヤー。見出し・アイコンより後ろに固定 */
+.career-share-panel > :not(.career-share-bubble-layer){
   position:relative;
-  z-index:1;
+  z-index:2;
 }
-.career-pr-bubble-layer{
+.career-share-bubble-layer{
   position:absolute;
   z-index:0;
   inset:0;
@@ -2091,8 +2091,8 @@ window.addEventListener("resize",()=>{
   border-radius:inherit;
 }
 
-/* シャボン玉：PR欄の内側に表示 */
-.career-pr-bubble{
+/* シャボン玉：SNS欄の内側に表示 */
+.career-share-bubble{
   position:absolute;
   z-index:1;
   bottom:-100px;
@@ -2131,7 +2131,7 @@ window.addEventListener("resize",()=>{
   animation:career-bubble-float 16s ease-in-out infinite;
 }
 
-.career-pr-bubble::before{
+.career-share-bubble::before{
   content:"";
   position:absolute;
   width:24%;
@@ -2151,22 +2151,22 @@ window.addEventListener("resize",()=>{
 .career-bubble-4{width:68px;height:68px}
 .career-bubble-5{width:88px;height:88px}
 
-/* PR欄での発生位置・速度 */
-.career-pr-bubble:nth-child(1){left:5%;animation-duration:13s}
-.career-pr-bubble:nth-child(2){left:15%;animation-duration:18s;animation-delay:-2s}
-.career-pr-bubble:nth-child(3){left:26%;animation-duration:16s;animation-delay:-11s}
-.career-pr-bubble:nth-child(4){left:38%;animation-duration:12s;animation-delay:-4s}
-.career-pr-bubble:nth-child(5){left:49%;animation-duration:21s;animation-delay:-15s}
-.career-pr-bubble:nth-child(6){left:61%;animation-duration:15s;animation-delay:-9s}
-.career-pr-bubble:nth-child(7){left:72%;animation-duration:19s;animation-delay:-5s}
-.career-pr-bubble:nth-child(8){left:84%;animation-duration:14s;animation-delay:-12s}
-.career-pr-bubble:nth-child(9){left:94%;animation-duration:22s;animation-delay:-3s}
-.career-pr-bubble:nth-child(10){left:10%;animation-duration:17s;animation-delay:-14s}
-.career-pr-bubble:nth-child(11){left:33%;animation-duration:20s;animation-delay:-8s}
-.career-pr-bubble:nth-child(12){left:55%;animation-duration:13s;animation-delay:-6s}
-.career-pr-bubble:nth-child(13){left:68%;animation-duration:23s;animation-delay:-17s}
-.career-pr-bubble:nth-child(14){left:79%;animation-duration:16s;animation-delay:-10s}
-.career-pr-bubble:nth-child(15){left:90%;animation-duration:19s;animation-delay:-1s}
+/* SNS欄での発生位置・速度 */
+.career-share-bubble:nth-child(1){left:5%;animation-duration:13s}
+.career-share-bubble:nth-child(2){left:15%;animation-duration:18s;animation-delay:-2s}
+.career-share-bubble:nth-child(3){left:26%;animation-duration:16s;animation-delay:-11s}
+.career-share-bubble:nth-child(4){left:38%;animation-duration:12s;animation-delay:-4s}
+.career-share-bubble:nth-child(5){left:49%;animation-duration:21s;animation-delay:-15s}
+.career-share-bubble:nth-child(6){left:61%;animation-duration:15s;animation-delay:-9s}
+.career-share-bubble:nth-child(7){left:72%;animation-duration:19s;animation-delay:-5s}
+.career-share-bubble:nth-child(8){left:84%;animation-duration:14s;animation-delay:-12s}
+.career-share-bubble:nth-child(9){left:94%;animation-duration:22s;animation-delay:-3s}
+.career-share-bubble:nth-child(10){left:10%;animation-duration:17s;animation-delay:-14s}
+.career-share-bubble:nth-child(11){left:33%;animation-duration:20s;animation-delay:-8s}
+.career-share-bubble:nth-child(12){left:55%;animation-duration:13s;animation-delay:-6s}
+.career-share-bubble:nth-child(13){left:68%;animation-duration:23s;animation-delay:-17s}
+.career-share-bubble:nth-child(14){left:79%;animation-duration:16s;animation-delay:-10s}
+.career-share-bubble:nth-child(15){left:90%;animation-duration:19s;animation-delay:-1s}
 
 @keyframes career-bubble-float{
   0%{transform:translate3d(0,0,0) scale(.78);opacity:0}
@@ -2197,7 +2197,7 @@ window.addEventListener("resize",()=>{
 @media(prefers-reduced-motion:reduce){
   .career-share-panel::before,
   .career-share-panel::after,
-  .career-pr-bubble{
+  .career-share-bubble{
     animation:none!important;
     transition:none!important;
     opacity:.16;
@@ -2225,29 +2225,26 @@ window.addEventListener("resize",()=>{
   saveButton.type="button";
   saveButton.id="career-save-image-button";
   saveButton.className="career-save-button";
-  saveButton.textContent="BEST3を画像で保存";
+  saveButton.textContent="BEST123を画像で保存";
   saveButton.addEventListener("click",saveCareerResultImage);
 
   const note=document.createElement("p");
   note.className="career-save-note";
-  note.innerHTML="<span>BEST3を1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span>";
+  note.innerHTML="<span>BEST123を1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span>";
 
   const panel=document.createElement("div");
   panel.className="career-share-panel";
 
-  /* シャボン玉はSNS欄ではなく、既存のPR欄の背景に配置 */
-  const prSection=document.querySelector(".career-pr-section");
-  if(prSection && !prSection.querySelector(".career-pr-bubble-layer")){
-    const bubbleLayer=document.createElement("div");
-    bubbleLayer.className="career-pr-bubble-layer";
-    bubbleLayer.setAttribute("aria-hidden","true");
-    for(let i=0;i<15;i++){
-      const bubble=document.createElement("span");
-      bubble.className="career-pr-bubble career-bubble-"+([3,1,4,2,5][i%5]);
-      bubbleLayer.appendChild(bubble);
-    }
-    prSection.prepend(bubbleLayer);
+  /* シャボン玉をSNS共有パネルの背景に配置 */
+  const bubbleLayer=document.createElement("div");
+  bubbleLayer.className="career-share-bubble-layer";
+  bubbleLayer.setAttribute("aria-hidden","true");
+  for(let i=0;i<15;i++){
+    const bubble=document.createElement("span");
+    bubble.className="career-share-bubble career-bubble-"+([3,1,4,2,5][i%5]);
+    bubbleLayer.appendChild(bubble);
   }
+  panel.appendChild(bubbleLayer);
 
   const heading=document.createElement("p");
   heading.className="career-share-heading";
@@ -2547,10 +2544,10 @@ window.addEventListener("resize",()=>{
       if(!blob) throw new Error("画像を作成できませんでした。");
       const url=URL.createObjectURL(blob);
       const link=document.createElement("a");
-      link.href=url;link.download="MyPinto-Career-BEST3.jpg";
+      link.href=url;link.download="MyPinto-Career-BEST123.jpg";
       link.style.display="none";document.body.appendChild(link);link.click();link.remove();
       setTimeout(()=>URL.revokeObjectURL(url),30000);
-      alert("職業適性診断のBEST3画像を作成しました。\n端末のダウンロードまたはファイル保存先をご確認ください。");
+      alert("職業適性診断のBEST123画像を作成しました。\n端末のダウンロードまたはファイル保存先をご確認ください。");
     }catch(error){
       console.error(error);
       alert("画像の作成・保存ができませんでした。\n"+(error.message||"もう一度お試しください。"));
