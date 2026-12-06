@@ -1847,6 +1847,10 @@ function showResults(){
  const list=$("resultList");list.replaceChildren();
  calculateResults().forEach((candidate,index)=>list.append(createResultCard(candidate,index)));
  $("resultSection").scrollIntoView({behavior:reducedMotion?"auto":"smooth",block:"start"});
+
+ trackDiagnosisEvent("diagnosis_complete",{
+  question_count:questions.length
+ });
 }
 
 function resetDiagnosis(){
