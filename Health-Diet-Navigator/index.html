@@ -2897,9 +2897,11 @@ b {
   content:"";position:absolute;width:35%;height:9%;right:16%;bottom:19%;border-radius:50%;
   background:rgba(255,255,255,.48);filter:blur(2px);transform:rotate(-35deg)
 }
-.bubble-size-1{width:25px;height:25px}.bubble-size-2{width:36px;height:36px}
-.bubble-size-3{width:50px;height:50px}.bubble-size-4{width:68px;height:68px}
-.bubble-size-5{width:88px;height:88px}
+.bubble-size-1{--bubble-size:25px;width:var(--bubble-size);height:var(--bubble-size)}
+.bubble-size-2{--bubble-size:36px;width:var(--bubble-size);height:var(--bubble-size)}
+.bubble-size-3{--bubble-size:50px;width:var(--bubble-size);height:var(--bubble-size)}
+.bubble-size-4{--bubble-size:68px;width:var(--bubble-size);height:var(--bubble-size)}
+.bubble-size-5{--bubble-size:88px;width:var(--bubble-size);height:var(--bubble-size)}
 .share-bubble:nth-child(1){left:5%;bottom:-100px;animation-duration:19s;animation-delay:-7s;--drift:24px;--tilt:12deg}
 .share-bubble:nth-child(2){left:15%;bottom:-100px;animation-duration:24s;animation-delay:-2s;--drift:-32px;--tilt:-15deg}
 .share-bubble:nth-child(3){left:26%;bottom:-100px;animation-duration:22s;animation-delay:-11s;--drift:38px;--tilt:18deg}
