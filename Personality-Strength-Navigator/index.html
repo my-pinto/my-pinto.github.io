@@ -996,7 +996,7 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
 .result-image-share-button:hover{filter:saturate(1.2) brightness(1.06)}
 .result-image-share-button:active{transform:scale(.91,.86)}
 .result-image-share-button:disabled{opacity:.65;cursor:wait;animation:none;transform:none}
-.result-image-share-note{margin:0;color:#697477;font-size:11px;line-height:1.7}
+.result-image-share-note{display:flex;flex-direction:column;gap:0;margin:0;color:#697477;font-size:11px;line-height:1.7}
 .share-section{margin:28px auto 0;text-align:center}
 .share-social-panel{
   position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;
@@ -1010,15 +1010,7 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
   rgba(255,255,255,.25) 54%,transparent 68%);background-size:230% 100%;
   background-position:100% 0;animation:mp-share-light 7s ease-in-out infinite;
 }
-.share-social-panel::after{
-  content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 12% 28%/35px 35px no-repeat,
-  radial-gradient(circle,rgba(220,228,232,.9) 0 1.5px,transparent 2.5px) 88% 22%/40px 40px no-repeat,
-  radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 76% 82%/38px 38px no-repeat;
-  animation:mp-share-sparkle 4.5s ease-in-out infinite;
-}
-@keyframes mp-share-light{0%,55%{background-position:100% 0}85%,100%{background-position:-100% 0}}
-@keyframes mp-share-sparkle{0%,65%,100%{opacity:.12}78%{opacity:.75}88%{opacity:.3}}
+@keyframes mp-share-light{0%,55%{background-position:100% 0}85%,100%{background-position:-100% 0}}78%{opacity:.75}88%{opacity:.3}}
 .share-heading{position:relative;z-index:2;margin:0 0 17px;color:#30383D;font-size:17px;font-weight:800;letter-spacing:.02em}
 .share-grid{
   position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -1091,14 +1083,14 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
 .share-bubble:nth-child(14){left:79%;bottom:-100px;animation-duration:22s;animation-delay:-10s;--drift:-38px;--tilt:-20deg}
 .share-bubble:nth-child(15){left:90%;bottom:-100px;animation-duration:25s;animation-delay:-1s;--drift:32px;--tilt:13deg}
 @keyframes mp-bubble-float{
-  /* シャボン玉全体がシェアカード最上部の約20px手前で消える */
-  0%{transform:translate3d(0,35px,0) scale(.72) rotate(0);opacity:0}
+  /* bottomは親カード基準。泡全体がカード上端から約20px上へ抜けるまで移動 */
+  0%{bottom:-100px;transform:translate3d(0,35px,0) scale(.72) rotate(0);opacity:0}
   10%{opacity:.58}
-  30%{transform:translate3d(calc(var(--drift)*-.35),-110px,0) scale(.94) rotate(calc(var(--tilt)*.35));opacity:.68}
-  55%{transform:translate3d(var(--drift),-250px,0) scale(1.04) rotate(var(--tilt));opacity:.62}
-  82%{transform:translate3d(calc(var(--drift)*-.45),calc(-100% - 300px),0) scale(.96) rotate(calc(var(--tilt)*-.5));opacity:.52}
-  94%{transform:translate3d(calc(var(--drift)*.25),calc(-100% - 360px),0) scale(.90) rotate(calc(var(--tilt)*-.75));opacity:.30}
-  100%{transform:translate3d(calc(var(--drift)*.7),calc(-100% - 400px),0) scale(.82) rotate(calc(var(--tilt)*-1));opacity:0}
+  30%{bottom:28%;transform:translate3d(calc(var(--drift)*-.35),0,0) scale(.94) rotate(calc(var(--tilt)*.35));opacity:.68}
+  55%{bottom:55%;transform:translate3d(var(--drift),0,0) scale(1.04) rotate(var(--tilt));opacity:.62}
+  82%{bottom:calc(100% - 4px);transform:translate3d(calc(var(--drift)*-.45),0,0) scale(.96) rotate(calc(var(--tilt)*-.5));opacity:.52}
+  94%{bottom:calc(100% + 8px);transform:translate3d(calc(var(--drift)*.25),0,0) scale(.90) rotate(calc(var(--tilt)*-.75));opacity:.30}
+  100%{bottom:calc(100% + 20px);transform:translate3d(calc(var(--drift)*.7),0,0) scale(.82) rotate(calc(var(--tilt)*-1));opacity:0}
 }
 @media(max-width:600px){
   .result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:15px;letter-spacing:-.04em}
@@ -1107,8 +1099,7 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
   .share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}
 }
 @media(prefers-reduced-motion:reduce){
-  .result-image-share-button,.result-image-share-button::after,.share-social-panel::before,
-  .share-social-panel::after,.share-icon,.share-bubble{animation:none!important;transition:none!important}
+  .result-image-share-button,.result-image-share-button::after,.share-social-panel::before,.share-icon,.share-bubble{animation:none!important;transition:none!important}
   .share-bubble{opacity:.12}
 }
 
@@ -1566,8 +1557,8 @@ footer{padding:38px 20px 25px;border-top:1px solid #E5E9EA;background:#fff;text-
   </div>
 
   <div class="result-image-share-wrap">
-   <button type="button" id="result-image-save-button" class="result-image-share-button" onclick="saveResultImage()">BEST123を画像で保存する</button>
-   <p class="result-image-share-note">あなたの診断結果を、画像として保存できます。</p>
+   <button type="button" id="result-image-save-button" class="result-image-share-button" onclick="saveResultImage()">BEST123を画像で保存</button>
+   <p class="result-image-share-note"><span>BEST123を1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
   </div>
   <section class="share-section" aria-label="診断結果のシェア">
    <div class="share-social-panel">
@@ -1918,12 +1909,18 @@ async function saveResultImage(){
     stage.appendChild(cardsWrap);
 
     const footer=document.createElement("div");
-    Object.assign(footer.style,{position:"relative",zIndex:"2",flex:"0 0 62px",height:"62px",display:"flex",alignItems:"center",justifyContent:"center",borderTop:"1px solid rgba(110,190,115,.25)",background:"#fff"});
-    const brand=document.createElement("div");
-    brand.textContent="MyPinto";
-    Object.assign(brand.style,{fontSize:"34px",fontWeight:"900",letterSpacing:"-.05em",color:"#26352A"});
-    footer.appendChild(brand);stage.appendChild(footer);
+    Object.assign(footer.style,{position:"relative",zIndex:"2",flex:"0 0 62px",height:"62px",display:"flex",flexDirection:"row",alignItems:"center",justifyContent:"center",gap:"18px",borderTop:"1px solid rgba(110,190,115,.25)",background:"#fff"});
+    const brand=document.createElement("img");
+    brand.src=new URL("../MyPinto_Official_Logo_Transparent.png",location.href).href;
+    brand.alt="MyPinto";
+    Object.assign(brand.style,{width:"178px",height:"46px",objectFit:"contain",display:"block"});
+    const homeLabel=document.createElement("div");
+    homeLabel.textContent="my-pinto.github.io";
+    Object.assign(homeLabel.style,{fontSize:"22px",fontWeight:"700",letterSpacing:".01em",color:"#405047"});
+    footer.append(brand,homeLabel);stage.appendChild(footer);
     document.body.appendChild(stage);
+    if(!brand.complete)await new Promise((resolve,reject)=>{brand.onload=resolve;brand.onerror=()=>reject(new Error("MyPintoロゴを読み込めませんでした。"));});
+    if(!brand.naturalWidth)throw new Error("MyPintoロゴを読み込めませんでした。");
     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
 
     const overflow=[...cardsWrap.children].filter(card=>card.scrollHeight>card.clientHeight+4);
