@@ -1783,14 +1783,20 @@ footer > .container {
 (() => {
   const field = document.querySelector(".bubble-field");
 
-  if (!field || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    !field ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
     return;
   }
 
   const isMobile = window.matchMedia("(max-width: 650px)").matches;
-  const count = isMobile ? 18 : 30;
 
-  const random = (min, max) => Math.random() * (max - min) + min;
+  // iPhoneでは20個、PCでは28個を同時に表示
+  const count = isMobile ? 20 : 28;
+
+  const random = (min, max) =>
+    Math.random() * (max - min) + min;
 
   const style = document.createElement("style");
   let keyframes = "";
@@ -1799,36 +1805,40 @@ footer > .container {
     const bubble = document.createElement("span");
     bubble.className = "soap-bubble";
 
-    const size = random(13, isMobile ? 39 : 55);
+    // 大きさ・色・透明度を個別にランダム設定
+    const size = random(13, isMobile ? 40 : 55);
     const hue = random(0, 360);
-    const saturation = random(38, 88);
-    const lightness = random(62, 91);
-    const opacity = random(0.18, 0.48);
-    const duration = random(55, 105);
+    const saturation = random(38, 90);
+    const lightness = random(60, 92);
+    const opacity = random(0.22, 0.48);
+
+    // 泡ごとに上昇速度を変える
+    const duration = random(38, 78);
     const delay = -random(0, duration);
-    const drift = random(-110, 110);
+
+    // 横揺れ・回転も個別に変える
+    const drift = random(-100, 100);
     const rotation = random(-180, 180);
-    const blur = random(0, 0.8);
+    const blur = random(0, 0.7);
+    const left = random(1, 99);
 
     const color =
       `hsla(${hue}, ${saturation}%, ${lightness}%, 0.34)`;
 
     const border =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.58)`;
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.62)`;
 
     const glow =
       `hsla(${hue}, ${saturation}%, ${lightness}%, 0.22)`;
 
-    const left = random(0, 100);
+    // 約3割は途中で消えず、上端まで上昇して繰り返す
+    const persistent = Math.random() < 0.30;
 
-    // 一部は途中で消えず、上端まで漂い続ける
-    const persistent = Math.random() < 0.28;
-
-    // 消える泡は、それぞれ異なる位置・速度で消える
-    const fadeStart = random(28, 88);
+    // 消える泡も、消える位置を個別に変える
+    const fadeStart = random(42, 88);
     const fadeEnd = Math.min(
       99,
-      fadeStart + random(4, 12)
+      fadeStart + random(5, 12)
     );
 
     const name = `soapBubbleRise${i}`;
@@ -1845,52 +1855,71 @@ footer > .container {
     bubble.style.animation =
       `${name} ${duration}s linear ${delay}s infinite`;
 
+    // 泡ごとに異なる上昇軌道
     let fadeFrames = "";
 
     if (persistent) {
       fadeFrames = `
-        100% { opacity: ${opacity}; }
+        100% {
+          opacity: ${opacity};
+        }
       `;
     } else {
       fadeFrames = `
-        ${fadeStart}% { opacity: ${opacity}; }
-        ${fadeEnd}% { opacity: 0; }
-        100% { opacity: 0; }
+        ${fadeStart}% {
+          opacity: ${opacity};
+        }
+
+        ${fadeEnd}% {
+          opacity: 0;
+        }
+
+        100% {
+          opacity: 0;
+        }
       `;
     }
 
     keyframes += `
       @keyframes ${name} {
         0% {
-          top: 100%;
           opacity: 0;
-          transform: translateX(0) rotate(${rotation}deg);
+          transform:
+            translate3d(0, 0, 0)
+            rotate(${rotation}deg);
         }
 
         8% {
           opacity: ${opacity};
+          transform:
+            translate3d(${drift * 0.08}px, -9.6vh, 0)
+            rotate(${rotation + 35}deg);
         }
 
         30% {
-          top: 70%;
-          transform: translateX(${drift * 0.28}px) rotate(${rotation + 70}deg);
+          transform:
+            translate3d(${drift * 0.28}px, -36vh, 0)
+            rotate(${rotation + 100}deg);
         }
 
         55% {
-          top: 45%;
-          transform: translateX(${drift * 0.62}px) rotate(${rotation + 155}deg);
+          transform:
+            translate3d(${drift * 0.58}px, -66vh, 0)
+            rotate(${rotation + 190}deg);
         }
 
         78% {
-          top: 22%;
-          transform: translateX(${drift * 0.88}px) rotate(${rotation + 260}deg);
+          transform:
+            translate3d(${drift * 0.82}px, -93.6vh, 0)
+            rotate(${rotation + 280}deg);
         }
 
         ${fadeFrames}
 
         100% {
-          top: -70px;
-          transform: translateX(${drift}px) rotate(${rotation + 360}deg);
+          transform:
+            translate3d(${drift}px, -120vh, 0)
+            rotate(${rotation + 360}deg);
         }
       }
     `;
@@ -1902,6 +1931,5 @@ footer > .container {
   document.head.appendChild(style);
 })();
 </script>
-
 </body>
 </html>
