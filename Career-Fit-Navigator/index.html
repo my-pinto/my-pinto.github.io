@@ -2207,16 +2207,22 @@ window.addEventListener("resize",()=>{
 
 @media(prefers-reduced-motion:reduce){
   .career-share-panel::before,
-  .career-share-panel::after,
   .career-share-bubble{
     animation:none!important;
     transition:none!important;
-    opacity:.16;
+  }
+
+  .career-share-bubble{
+    bottom:12%;
+    opacity:.12;
     transform:none;
   }
-  .career-share-button,.career-share-icon{transition:none!important}
-}
 
+  .career-share-button,
+  .career-share-icon{
+    transition:none!important;
+  }
+}
 </style>
 
 <script>
