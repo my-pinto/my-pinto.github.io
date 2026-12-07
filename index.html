@@ -1771,5 +1771,129 @@ footer > .container {
 
   </footer>
 
+<script>
+(() => {
+  const field = document.querySelector(".bubble-field");
+
+  if (!field || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  const isMobile = window.matchMedia("(max-width: 650px)").matches;
+  const count = isMobile ? 18 : 30;
+
+  const random = (min, max) => Math.random() * (max - min) + min;
+
+  const style = document.createElement("style");
+  let keyframes = "";
+
+  for (let i = 0; i < count; i++) {
+    const bubble = document.createElement("span");
+    bubble.className = "soap-bubble";
+
+    const size = random(13, isMobile ? 39 : 55);
+    const hue = random(0, 360);
+    const saturation = random(38, 88);
+    const lightness = random(62, 91);
+    const opacity = random(0.18, 0.48);
+    const duration = random(55, 105);
+    const delay = -random(0, duration);
+    const drift = random(-110, 110);
+    const rotation = random(-180, 180);
+    const blur = random(0, 0.8);
+
+    const color =
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.34)`;
+
+    const border =
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.58)`;
+
+    const glow =
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.22)`;
+
+    const left = random(0, 100);
+
+    // 一部は途中で消えず、上端まで漂い続ける
+    const persistent = Math.random() < 0.28;
+
+    // 消える泡は、それぞれ異なる位置・速度で消える
+    const fadeStart = random(28, 88);
+    const fadeEnd = Math.min(
+      99,
+      fadeStart + random(4, 12)
+    );
+
+    const name = `soapBubbleRise${i}`;
+
+    bubble.style.left = `${left}%`;
+    bubble.style.width = `${size}px`;
+    bubble.style.height = `${size}px`;
+
+    bubble.style.setProperty("--bubble-color", color);
+    bubble.style.setProperty("--bubble-border", border);
+    bubble.style.setProperty("--bubble-glow", glow);
+    bubble.style.setProperty("--bubble-blur", `${blur}px`);
+
+    bubble.style.animation =
+      `${name} ${duration}s linear ${delay}s infinite`;
+
+    let fadeFrames = "";
+
+    if (persistent) {
+      fadeFrames = `
+        100% { opacity: ${opacity}; }
+      `;
+    } else {
+      fadeFrames = `
+        ${fadeStart}% { opacity: ${opacity}; }
+        ${fadeEnd}% { opacity: 0; }
+        100% { opacity: 0; }
+      `;
+    }
+
+    keyframes += `
+      @keyframes ${name} {
+        0% {
+          top: 100%;
+          opacity: 0;
+          transform: translateX(0) rotate(${rotation}deg);
+        }
+
+        8% {
+          opacity: ${opacity};
+        }
+
+        30% {
+          top: 70%;
+          transform: translateX(${drift * 0.28}px) rotate(${rotation + 70}deg);
+        }
+
+        55% {
+          top: 45%;
+          transform: translateX(${drift * 0.62}px) rotate(${rotation + 155}deg);
+        }
+
+        78% {
+          top: 22%;
+          transform: translateX(${drift * 0.88}px) rotate(${rotation + 260}deg);
+        }
+
+        ${fadeFrames}
+
+        100% {
+          top: -70px;
+          transform: translateX(${drift}px) rotate(${rotation + 360}deg);
+        }
+      }
+    `;
+
+    field.appendChild(bubble);
+  }
+
+  style.textContent = keyframes;
+  document.head.appendChild(style);
+})();
+</script>
+
 </body>
 </html>
