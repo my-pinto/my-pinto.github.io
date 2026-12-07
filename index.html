@@ -1181,32 +1181,38 @@ body {
   isolation: isolate;
 }
 
+/* ヘッダー越しにも泡がほんのり見えるようにする */
 header {
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.92);
 }
 
+/* 画面全体に固定する泡のレイヤー */
 .bubble-field {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
   pointer-events: none;
 }
 
+/* 文字・カードなどは泡より手前に配置 */
 .hero-content,
 .categories > .container,
 .brand-message > .container,
 footer > .container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
+/* シャボン玉本体 */
 .bubble-field .soap-bubble {
   position: absolute;
+  top: 100%;
   display: block;
   border-radius: 50%;
   pointer-events: none;
   border: 1px solid var(--bubble-border);
+
   background:
     radial-gradient(
       circle at 28% 24%,
@@ -1220,20 +1226,22 @@ footer > .container {
       transparent 70%
     ),
     rgba(255,255,255,0.08);
+
   box-shadow:
     inset -3px -4px 9px rgba(255,255,255,0.25),
     inset 2px 2px 7px rgba(255,255,255,0.5),
     0 0 9px var(--bubble-glow);
+
   filter: blur(var(--bubble-blur));
-  will-change: top, transform, opacity;
+  will-change: transform, opacity;
 }
 
+/* 動きを減らす設定の端末では非表示 */
 @media (prefers-reduced-motion: reduce) {
   .bubble-field {
     display: none !important;
   }
 }
-
   </style>
   
 <script type="application/ld+json">
