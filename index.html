@@ -1202,7 +1202,7 @@ footer > .container {
   z-index: 3;
 }
 
-/* リアルな石けん膜の虹色シャボン玉 */
+/* 写真素材を使ったリアルなシャボン玉 */
 .bubble-field .soap-bubble {
   position: absolute;
   top: 100%;
@@ -1211,85 +1211,16 @@ footer > .container {
   pointer-events: none;
   overflow: hidden;
 
-  /* ごく薄い外周 */
-  border: 0.4px solid rgba(255,255,255,0.28);
+  /* 透明背景のリアルなシャボン玉画像 */
+  background-image: url("./mypinto_real_soap_bubble_texture.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-color: transparent;
 
-  background:
-    /* 上部の強い点状反射 */
-    radial-gradient(
-      ellipse 17% 7% at 29% 18%,
-      rgba(255,255,255,0.98) 0%,
-      rgba(255,255,255,0.62) 38%,
-      transparent 100%
-    ),
-
-    /* 上部の弧状の反射 */
-    radial-gradient(
-      ellipse 39% 17% at 34% 21%,
-      transparent 42%,
-      rgba(255,255,255,0.48) 47%,
-      rgba(255,255,255,0.16) 53%,
-      transparent 66%
-    ),
-
-    /* 左側の淡い反射 */
-    radial-gradient(
-      ellipse 18% 38% at 10% 43%,
-      rgba(255,255,255,0.22),
-      transparent 100%
-    ),
-
-    /* ピンク・紫の薄膜干渉色 */
-    radial-gradient(
-      ellipse 52% 27% at 78% 29%,
-      rgba(247,135,210,0.22),
-      transparent 100%
-    ),
-
-    /* 青・水色の干渉色 */
-    radial-gradient(
-      ellipse 47% 35% at 75% 73%,
-      rgba(105,195,255,0.23),
-      transparent 100%
-    ),
-
-    /* 緑・黄色の干渉色 */
-    radial-gradient(
-      ellipse 43% 29% at 22% 75%,
-      rgba(165,235,165,0.19),
-      transparent 100%
-    ),
-
-    /* 中央付近の淡い黄金色 */
-    radial-gradient(
-      ellipse 32% 22% at 43% 49%,
-      rgba(255,220,145,0.13),
-      transparent 100%
-    ),
-
-    /* 外周の虹色の膜 */
-    radial-gradient(
-      circle,
-      transparent 59%,
-      rgba(255,255,255,0.05) 63%,
-      rgba(255,155,210,0.17) 67%,
-      rgba(255,225,155,0.15) 70%,
-      rgba(140,235,190,0.15) 73%,
-      rgba(110,205,255,0.19) 76%,
-      rgba(190,155,255,0.16) 79%,
-      rgba(255,255,255,0.06) 82%,
-      transparent 88%
-    ),
-
-    /* 透明な膜 */
-    rgba(255,255,255,0.025);
-
-  /* 膜の内側に生まれる自然な明暗 */
-  box-shadow:
-    inset 1px 1px 5px rgba(255,255,255,0.52),
-    inset -2px -3px 8px rgba(125,165,220,0.13),
-    inset 0 0 12px rgba(255,255,255,0.08),
-    0 0 3px rgba(255,255,255,0.07);
+  /* 元画像の光沢を生かす */
+  border: none;
+  box-shadow: none;
 
   filter: blur(var(--bubble-blur));
   will-change: transform, opacity;
