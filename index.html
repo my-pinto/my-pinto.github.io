@@ -1857,25 +1857,27 @@ footer > .container {
     // サイズを7段階からランダム選択
     const size = chooseSize();
 
-    // 色を豊富にランダム設定
-    const hue = random(0, 360);
-    const saturation = random(72, 100);
-    const lightness = random(48, 78);
+    // 虹色の透明なシャボン玉
+const hue = random(0, 360);
+const saturation = random(55, 85);
+const lightness = random(72, 90);
 
-    const opacity = random(0.38, 0.72);
+const opacity = random(0.42, 0.68);
 
-    const color =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.62)`;
+// 泡ごとに異なる虹色の角度
+const rainbowAngle = random(0, 360);
 
-    const secondary =
-      `hsla(${(hue + random(35, 100)) % 360}, ${random(65, 100)}%, ${random(55, 82)}%, 0.48)`;
+const color =
+  `hsla(${hue}, ${saturation}%, ${lightness}%, 0.20)`;
 
-    const border =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.88)`;
+const secondary =
+  `hsla(${(hue + 120) % 360}, 65%, 88%, 0.16)`;
 
-    const glow =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.42)`;
+const border =
+  `hsla(${hue}, 55%, 98%, 0.38)`;
 
+const glow =
+  `hsla(${hue}, 65%, 90%, 0.14)`;
     // 泡ごとに速度を変える
     const duration = random(30, 72);
     const delay = -random(0, duration);
