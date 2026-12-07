@@ -4891,85 +4891,598 @@ function loadHtml2Canvas(){
   return html2canvasLoader;
 }
 
-async function saveResultImage(){
-  const button=document.getElementById("result-image-save-button");
-  if(!button)return;
-  const originalLabel=button.textContent;
-  let stage=null;
-  const sourceCards=[...document.querySelectorAll("#result-list .result-card")].slice(0,3);
-  if(sourceCards.length!==3){alert("BEST3の診断結果がそろってから保存してください。");return;}
-  try{
-    button.disabled=true;
-    button.textContent="保存用画像を作成しています…";
-    const html2canvas=await loadHtml2Canvas();
-    if(document.fonts)await document.fonts.ready;
+async function saveResultImage() {
+  const button = document.getElementById("result-image-save-button");
+  if (!button) return;
 
-    stage=document.createElement("div");
-    Object.assign(stage.style,{position:"fixed",left:"-18000px",top:"0",width:"1600px",height:"1200px",padding:"28px 34px 18px",boxSizing:"border-box",overflow:"hidden",display:"flex",flexDirection:"column",fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',color:"#26352A",background:"#FFFFFF"});
+  const originalLabel = button.innerHTML;
+  let stage = null;
 
-    const header=document.createElement("div");
-    Object.assign(header.style,{position:"relative",zIndex:"2",flex:"0 0 150px",height:"150px",display:"flex",flexDirection:"column",alignItems:"center",justifyContent:"center",textAlign:"center"});
-    const title=document.createElement("div");
-    title.textContent="診断結果が出ました！";
-    Object.assign(title.style,{fontSize:"40px",fontWeight:"800",lineHeight:"1.2",color:"#26382A",marginBottom:"14px"});
-    const ribbon=document.createElement("div");
-    ribbon.textContent="あなたにおすすめの 健康習慣 BEST 3";
-    Object.assign(ribbon.style,{display:"flex",alignItems:"center",justifyContent:"center",width:"850px",minHeight:"62px",padding:"8px 28px",boxSizing:"border-box",borderRadius:"35px",background:"linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)",color:"#254638",fontSize:"27px",fontWeight:"900",border:"2px solid #fff",boxShadow:"0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95)"});
-    header.append(title,ribbon);stage.appendChild(header);
+  const sourceCards = [
+    ...document.querySelectorAll("#result-list .result-card")
+  ].slice(0, 3);
 
-    const cardsWrap=document.createElement("div");
-    Object.assign(cardsWrap.style,{position:"relative",zIndex:"2",display:"grid",gridTemplateColumns:"repeat(3,minmax(0,1fr))",gap:"13px",flex:"1 1 auto",minHeight:"0",margin:"5px 0 12px"});
-    const backgrounds=["linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)","linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)","linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)"];
-    const borders=["#C89520","#9AA8B7","#A9683F"];
-    sourceCards.forEach((source,index)=>{
-      const card=document.createElement("div");
-      Object.assign(card.style,{boxSizing:"border-box",minWidth:"0",height:"100%",overflow:"hidden",padding:"17px 16px",border:`3px solid ${borders[index]}`,borderRadius:"22px",background:backgrounds[index],boxShadow:"0 12px 24px rgba(60,70,70,.14),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 10px rgba(90,65,25,.12)",display:"flex",flexDirection:"column",gap:"8px",color:"#35433E"});
-      const rank=document.createElement("div");rank.textContent=["🥇 BEST 1","🥈 BEST 2","🥉 BEST 3"][index];
-      Object.assign(rank.style,{fontSize:"20px",fontWeight:"900",textAlign:"center",padding:"4px",borderRadius:"14px",background:"rgba(255,255,255,.48)"});
-      const name=document.createElement("div");name.textContent=source.querySelector(".tool-name")?.textContent||"";
-      Object.assign(name.style,{fontSize:"22px",fontWeight:"900",lineHeight:"1.25",textAlign:"center",overflowWrap:"anywhere",color:"#28342E",margin:"3px 0"});
-      const score=document.createElement("div");score.textContent=source.querySelector(".score")?.innerText||"";
-      Object.assign(score.style,{fontSize:"15px",fontWeight:"800",textAlign:"center",lineHeight:"1.4"});
-      const addText=(label,selector,fontSize)=>{
-        const sourceEl=source.querySelector(selector);if(!sourceEl)return;
-        const item=document.createElement("div");
-        const strong=document.createElement("strong");strong.textContent=label;
-        const body=document.createElement("span");body.textContent=" "+(sourceEl.innerText||sourceEl.textContent||"").replace(/^.*?\n/,"").trim();
-        Object.assign(item.style,{fontSize:fontSize+"px",lineHeight:"1.42",padding:"8px 9px",borderRadius:"10px",background:"rgba(255,255,255,.68)",border:"1px solid rgba(255,255,255,.8)",overflowWrap:"anywhere"});
-        item.append(strong,body);card.appendChild(item);
-      };
-      card.append(rank,name,score);
-      addText("おすすめ内容", ".tool-description", 12);
-      addText("おすすめ理由", ".reason-box", 13);
-      addText("確認したい点", ".caution-box", 12);
-      const tags=source.querySelector(".matched-tags");
-      if(tags){const tagLine=document.createElement("div");tagLine.textContent=tags.innerText||tags.textContent;Object.assign(tagLine.style,{fontSize:"11px",lineHeight:"1.4",padding:"5px 8px",borderRadius:"9px",background:"rgba(255,255,255,.55)"});card.appendChild(tagLine);}
-      cardsWrap.appendChild(card);
+  if (sourceCards.length !== 3) {
+    alert("BEST3の診断結果がそろってから保存してください。");
+    return;
+  }
+
+  try {
+    button.disabled = true;
+    button.textContent = "保存用画像を作成しています…";
+
+    const html2canvas = await loadHtml2Canvas();
+
+    if (document.fonts) {
+      await document.fonts.load('700 24px "LINE Seed JP"');
+      await document.fonts.ready;
+    }
+
+
+    /* 1. 白背景の保存画像 */
+    stage = document.createElement("div");
+
+    Object.assign(stage.style, {
+      position: "fixed",
+      left: "-18000px",
+      top: "0",
+      width: "1600px",
+      height: "1200px",
+      padding: "24px 38px 18px",
+      boxSizing: "border-box",
+      overflow: "hidden",
+      display: "flex",
+      flexDirection: "column",
+      fontFamily: '"LINE Seed JP","Noto Sans JP",sans-serif',
+      color: "#26352A",
+      background: "#FFFFFF"
     });
+
+    /* 2. 虹色のシャボン玉：約3倍の数 */
+    const svg = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 1600 1200");
+    svg.setAttribute("width", "1600");
+    svg.setAttribute("height", "1200");
+
+    Object.assign(svg.style, {
+      position: "absolute",
+      inset: "0",
+      width: "1600px",
+      height: "1200px",
+      zIndex: "0",
+      pointerEvents: "none"
+    });
+
+    const bubbles = [];
+
+// 全体に配置
+for (let i = 0; i < 84; i++) {
+  const x = 38 + ((i * 197 + 71) % 1524);
+  const y = 35 + ((i * 137 + 55) % 1015);
+  const r = 9 + ((i * 17) % 35);
+
+  bubbles.push([x, y, r]);
+}
+
+// 左上に追加のシャボン玉
+[
+  [28, 45, 27],
+  [82, 105, 42],
+  [155, 42, 19],
+  [205, 125, 31],
+  [275, 55, 23],
+  [335, 145, 38],
+  [410, 55, 17],
+  [465, 125, 25],
+  [535, 45, 20],
+  [590, 115, 32],
+  [120, 205, 18],
+  [255, 235, 22],
+  [390, 205, 16]
+].forEach(bubble => bubbles.push(bubble));
+    const bubbleMarkup = bubbles.map((b, index) => {
+      const [x, y, r] = b;
+      const opacity = index % 4 === 0 ? 0.92 : 0.76;
+      const strokeWidth = Math.max(2, r * 0.09);
+
+      return `
+        <g opacity="${opacity}">
+          <circle
+            cx="${x}" cy="${y}" r="${r}"
+            fill="url(#bubbleFilm)"
+            stroke="url(#bubbleRainbow)"
+            stroke-width="${strokeWidth}"
+          />
+
+          <circle
+            cx="${x}" cy="${y}" r="${r * 0.82}"
+            fill="none"
+            stroke="url(#bubbleInner)"
+            stroke-width="${Math.max(1.5, r * 0.055)}"
+            opacity=".85"
+          />
+
+          <path
+            d="M ${x-r*.62} ${y-r*.30}
+               Q ${x-r*.36} ${y-r*.83}
+                 ${x+r*.22} ${y-r*.70}"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="${Math.max(2.5, r*.15)}"
+            stroke-linecap="round"
+            opacity=".98"
+          />
+
+          <path
+            d="M ${x-r*.48} ${y+r*.48}
+               Q ${x} ${y+r*.82}
+                 ${x+r*.55} ${y+r*.38}"
+            fill="none"
+            stroke="url(#bubbleRainbow)"
+            stroke-width="${Math.max(2, r*.10)}"
+            stroke-linecap="round"
+            opacity=".95"
+          />
+
+          <circle
+            cx="${x+r*.48}"
+            cy="${y-r*.46}"
+            r="${Math.max(2.5, r*.15)}"
+            fill="#FFFFFF"
+            opacity=".98"
+          />
+        </g>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="bubbleFilm" cx="28%" cy="22%" r="82%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>
+          <stop offset="18%" stop-color="#A8F4FF" stop-opacity=".42"/>
+          <stop offset="36%" stop-color="#C7B1FF" stop-opacity=".36"/>
+          <stop offset="53%" stop-color="#FFB6E1" stop-opacity=".38"/>
+          <stop offset="70%" stop-color="#FFE7A0" stop-opacity=".40"/>
+          <stop offset="86%" stop-color="#A9F4D0" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".12"/>
+        </radialGradient>
+
+        <linearGradient id="bubbleRainbow"
+          x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7DEBC0"/>
+          <stop offset="18%" stop-color="#83E8FF"/>
+          <stop offset="38%" stop-color="#AFA0FF"/>
+          <stop offset="57%" stop-color="#F5A5E2"/>
+          <stop offset="76%" stop-color="#FFD27F"/>
+          <stop offset="100%" stop-color="#8CE5B2"/>
+        </linearGradient>
+
+        <linearGradient id="bubbleInner"
+          x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="25%" stop-color="#A5EFFF"/>
+          <stop offset="50%" stop-color="#E6AFFF"/>
+          <stop offset="75%" stop-color="#FFBBD9"/>
+          <stop offset="100%" stop-color="#FFF0A8"/>
+        </linearGradient>
+      </defs>
+
+      ${bubbleMarkup}
+    `;
+
+    stage.appendChild(svg);
+
+    /* 3. 上部タイトル：2段とも中央揃え */
+    const header = document.createElement("div");
+
+    Object.assign(header.style, {
+      position: "relative",
+      zIndex: "2",
+      flex: "0 0 190px",
+      height: "190px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "0",
+      boxSizing: "border-box",
+      textAlign: "center"
+    });
+
+    const title = document.createElement("div");
+    title.textContent = "診断結果が出ました！";
+
+    Object.assign(title.style, {
+      width: "100%",
+      fontSize: "42px",
+      fontWeight: "800",
+      lineHeight: "1.25",
+      color: "#26382A",
+      textAlign: "center",
+      textShadow: "0 2px 0 rgba(255,255,255,.95)",
+      marginBottom: "14px"
+    });
+
+    const ribbon = document.createElement("div");
+    ribbon.textContent = "あなたにおすすめの 健康習慣 BEST 3";
+
+    Object.assign(ribbon.style, {
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "760px",
+      minHeight: "66px",
+      padding: "10px 38px",
+      boxSizing: "border-box",
+      borderRadius: "35px",
+      background: `
+        linear-gradient(
+          105deg,
+          #B8F2D5 0%,
+          #B5F0F5 19%,
+          #C9D7FF 38%,
+          #E9C8F4 57%,
+          #FFD6DF 75%,
+          #FFE6B7 90%,
+          #D8F0C1 100%
+        )
+      `,
+      color: "#254638",
+      fontSize: "27px",
+      fontWeight: "900",
+      letterSpacing: ".4px",
+      textAlign: "center",
+      whiteSpace: "nowrap",
+      textShadow: "0 1px 0 rgba(255,255,255,.95)",
+      border: "2px solid rgba(255,255,255,.98)",
+      boxShadow: `
+        0 8px 16px rgba(128,157,173,.18),
+        inset 0 4px 7px rgba(255,255,255,.95),
+        inset 0 -5px 8px rgba(130,140,180,.13)
+      `
+    });
+
+    header.append(title, ribbon);
+    stage.appendChild(header);
+
+    /* ピントキャラは配置しない */
+
+    /* 4. BEST1・2・3カード */
+    const cardsWrap = document.createElement("div");
+
+    Object.assign(cardsWrap.style, {
+      position: "relative",
+      zIndex: "2",
+      display: "grid",
+      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+      gap: "0",
+      flex: "1 1 auto",
+      minHeight: "0",
+      alignItems: "stretch",
+      marginTop: "8px",
+      marginBottom: "12px"
+    });
+
+    const cardBackgrounds = {
+      1: `
+        linear-gradient(135deg,
+          #FFF4C4 0%,
+          #F6D66F 17%,
+          #FFF0AC 34%,
+          #E8BC45 52%,
+          #FFF5C9 70%,
+          #DDAA32 86%,
+          #FFF0B0 100%)
+      `,
+      2: `
+        linear-gradient(135deg,
+          #F5F7FA 0%,
+          #C7D0DA 17%,
+          #F4F7FA 34%,
+          #AEBBC9 52%,
+          #F9FBFD 70%,
+          #B7C2CE 86%,
+          #EDF1F5 100%)
+      `,
+      3: `
+        linear-gradient(135deg,
+          #FFE4CB 0%,
+          #D99B6B 17%,
+          #FFE0BE 34%,
+          #B97549 52%,
+          #F8D0AD 70%,
+          #C78355 86%,
+          #FFE6CE 100%)
+      `
+    };
+
+    const innerBackgrounds = {
+      1: "rgba(255,246,211,.88)",
+      2: "rgba(245,248,251,.88)",
+      3: "rgba(255,232,211,.88)"
+    };
+
+    const innerBorders = {
+      1: "#D8AF42",
+      2: "#AAB6C3",
+      3: "#C48A5F"
+    };
+
+    const cardBorders = {
+      1: "#C89520",
+      2: "#9AA8B7",
+      3: "#A9683F"
+    };
+
+    sourceCards.forEach((sourceCard, index) => {
+      const rank = index + 1;
+      const clone = sourceCard.cloneNode(true);
+
+      Object.assign(clone.style, {
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        minWidth: "0",
+        minHeight: "0",
+        margin: "0",
+        padding: "20px 18px",
+        boxSizing: "border-box",
+        overflow: "hidden",
+        background: cardBackgrounds[rank],
+        border: `3px solid ${cardBorders[rank]}`,
+        borderRadius: "23px",
+        boxShadow: `
+          0 16px 28px rgba(60,70,70,.16),
+          inset 0 4px 7px rgba(255,255,255,.95),
+          inset 0 -5px 10px rgba(90,65,25,.15)
+        `,
+        animation: "none",
+        transform: "none",
+        transition: "none",
+        display: "flex",
+        flexDirection: "column"
+      });
+
+      /* 白い四角を残さず、金銀銅の淡い色に統一 */
+      clone.querySelectorAll(
+        ".reason-box,.caution-box,.tag-chip,.official-link"
+      ).forEach(el => {
+        el.style.background = innerBackgrounds[rank];
+        el.style.borderColor = innerBorders[rank];
+        el.style.color = "#35433E";
+        el.style.boxShadow = "inset 0 1px 3px rgba(255,255,255,.8)";
+      });
+
+      clone.querySelectorAll(".rank").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      clone.querySelectorAll(".tool-name").forEach(el => {
+        el.style.fontSize = "21px";
+        el.style.lineHeight = "1.35";
+        el.style.overflowWrap = "anywhere";
+        el.style.color = "#28342E";
+      });
+
+      clone.querySelectorAll(".score,.score-note").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      clone.querySelectorAll(".tool-description").forEach(el => {
+        el.style.fontSize = "12px";
+        el.style.lineHeight = "1.45";
+        el.style.overflowWrap = "anywhere";
+        el.style.color = "#46534D";
+      });
+
+      clone.querySelectorAll(".reason-box,.caution-box").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.lineHeight = "1.4";
+        el.style.padding = "8px 10px";
+        el.style.marginTop = "7px";
+        el.style.overflowWrap = "anywhere";
+      });
+
+      clone.querySelectorAll(".matched-tags").forEach(el => {
+        el.style.marginTop = "6px";
+      });
+
+      clone.querySelectorAll(".tag-chip").forEach(el => {
+        el.style.fontSize = "10px";
+        el.style.padding = "3px 7px";
+      });
+
+      clone.querySelectorAll(".official-link").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.marginTop = "7px";
+      });
+
+      clone.querySelectorAll("a").forEach(el => {
+        el.style.pointerEvents = "none";
+      });
+
+      cardsWrap.appendChild(clone);
+    });
+
     stage.appendChild(cardsWrap);
-    const footer=document.createElement("div");
-    Object.assign(footer.style,{position:"relative",zIndex:"2",flex:"0 0 62px",height:"62px",display:"flex",alignItems:"center",justifyContent:"center",gap:"24px",borderTop:"1px solid rgba(110,190,115,.25)",background:"#fff"});
-    const brand=document.createElement("div");brand.textContent="MyPinto";
-    Object.assign(brand.style,{fontSize:"34px",fontWeight:"900",letterSpacing:"-.05em",color:"#26352A"});
-    const url=document.createElement("div");url.textContent="https://my-pinto.github.io/";Object.assign(url.style,{fontSize:"18px",fontWeight:"700",color:"#65736A"});
-    footer.append(brand,url);stage.appendChild(footer);
+
+    /* 5. 下部：MyPintoロゴ */
+    const footer = document.createElement("div");
+
+    Object.assign(footer.style, {
+      position: "relative",
+      zIndex: "2",
+      flex: "0 0 64px",
+      height: "64px",
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "0",
+      borderTop: "1px solid rgba(110,190,115,.25)",
+      paddingTop: "7px",
+      boxSizing: "border-box",
+      background: "#FFFFFF"
+    });
+
+    const logo = document.createElement("img");
+
+    logo.src = new URL(
+      "../MyPinto_Official_Logo_Transparent.png",
+      location.href
+    ).href;
+
+    logo.alt = "MyPinto";
+
+    Object.assign(logo.style, {
+      width: "190px",
+      height: "48px",
+      objectFit: "contain",
+      display: "block",
+      flex: "0 0 auto"
+    });
+
+    footer.append(logo);
+    stage.appendChild(footer);
+
     document.body.appendChild(stage);
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    const canvas=await html2canvas(stage,{backgroundColor:"#FFFFFF",scale:1,useCORS:true,allowTaint:false,logging:false,width:1600,height:1200,windowWidth:1600});
-    const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/jpeg",.88));
-    if(!blob)throw new Error("画像データを作成できませんでした。");
-    const urlObject=URL.createObjectURL(blob);
-    const link=document.createElement("a");link.href=urlObject;link.download="MyPinto-Health-Diet-BEST123.jpg";link.style.display="none";
-    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(urlObject),30000);
-    alert("BEST123の画像を作成しました。端末のダウンロードまたはファイル保存先をご確認ください。");
-  }catch(error){
+
+    /* 6. ロゴ画像の読み込み確認 */
+    const waitForImage = img => new Promise((resolve, reject) => {
+      if (img.complete) {
+        if (img.naturalWidth > 0) resolve();
+        else reject(new Error("画像を読み込めません：" + img.src));
+        return;
+      }
+
+      img.onload = resolve;
+      img.onerror = () => reject(
+        new Error("画像を読み込めません：" + img.src)
+      );
+    });
+
+    await waitForImage(logo);
+
+    if (document.fonts) {
+      await document.fonts.ready;
+    }
+
+    await new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+
+    /* 7. カードの見切れを検査 */
+    const overflowCards = [...cardsWrap.children].filter(card => {
+      return (
+        card.scrollHeight > card.clientHeight + 3 ||
+        card.scrollWidth > card.clientWidth + 3
+      );
+    });
+
+    if (overflowCards.length) {
+      console.warn(
+        "共有画像のカード内に見切れの可能性があります。",
+        overflowCards
+      );
+    }
+
+    /* 8. 保存画像を生成 */
+    const canvas = await html2canvas(stage, {
+      backgroundColor: "#FFFFFF",
+      scale: 1.5,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      width: 1600,
+      height: 1200,
+      windowWidth: 1600
+    });
+
+    /* 9. JPEG圧縮 */
+    const makeJpeg = (source, quality) =>
+      new Promise(resolve => {
+        source.toBlob(resolve, "image/jpeg", quality);
+      });
+
+    const outputCanvas = document.createElement("canvas");
+    outputCanvas.width = 1600;
+    outputCanvas.height = 1200;
+
+    const outputContext = outputCanvas.getContext("2d");
+    outputContext.fillStyle = "#FFFFFF";
+    outputContext.fillRect(0, 0, 1600, 1200);
+    outputContext.drawImage(canvas, 0, 0, 1600, 1200);
+
+    let blob = null;
+
+    for (const quality of [0.86, 0.80, 0.74, 0.68, 0.62]) {
+      blob = await makeJpeg(outputCanvas, quality);
+      if (blob && blob.size <= 1300000) break;
+    }
+
+    if (blob && blob.size > 1300000) {
+      const smaller = document.createElement("canvas");
+      smaller.width = 1400;
+      smaller.height = 1050;
+
+      const ctx = smaller.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 1400, 1050);
+      ctx.drawImage(canvas, 0, 0, 1400, 1050);
+
+      blob = await makeJpeg(smaller, 0.66);
+
+      smaller.width = 0;
+      smaller.height = 0;
+    }
+
+    if (!blob) {
+      throw new Error("画像を作成できませんでした。");
+    }
+
+    /* 10. 画像を端末へ保存（SNS共有は行わない） */
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = downloadUrl;
+    link.download = "MyPinto-Health-Diet-BEST123.jpg";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // ダウンロード処理の完了を待ってURLを解放
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 30000);
+
+    alert(
+      "BEST123の画像を作成しました。\n" +
+      "端末のダウンロードまたはファイル保存先をご確認ください。"
+    );
+
+  } catch (error) {
     console.error(error);
-    alert("画像の作成・保存ができませんでした。\n"+(error.message||"時間をおいて再度お試しください。"));
-  }finally{
-    if(stage)stage.remove();
-    button.disabled=false;button.textContent=originalLabel;
+
+    if (error.name !== "AbortError") {
+      alert(
+        "画像の作成・保存ができませんでした。\n" +
+        (error.message || "もう一度お試しください。")
+      );
+    }
+
+  } finally {
+    if (stage) stage.remove();
+
+    button.disabled = false;
+    button.innerHTML = originalLabel;
   }
 }
+
 
 async function shareTo(platform){
   const homeUrl="https://my-pinto.github.io/";
