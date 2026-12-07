@@ -1174,6 +1174,7 @@ footer {
       }
     }
     
+
 /* TOP PAGE FLOATING SOAP BUBBLES */
 
 body {
@@ -1181,12 +1182,10 @@ body {
   isolation: isolate;
 }
 
-/* ヘッダー越しにも泡がほんのり見えるようにする */
 header {
   background: rgba(255, 255, 255, 0.92);
 }
 
-/* 画面全体に固定する泡のレイヤー */
 .bubble-field {
   position: fixed;
   inset: 0;
@@ -1195,7 +1194,6 @@ header {
   pointer-events: none;
 }
 
-/* 文字・カードなどは泡より手前に配置 */
 .hero-content,
 .categories > .container,
 .brand-message > .container,
@@ -1211,37 +1209,43 @@ footer > .container {
   display: block;
   border-radius: 50%;
   pointer-events: none;
-  border: 1px solid var(--bubble-border);
+  border: 1.5px solid var(--bubble-border);
 
   background:
     radial-gradient(
-      circle at 28% 24%,
-      rgba(255,255,255,0.95) 0%,
-      rgba(255,255,255,0.28) 13%,
-      transparent 32%
+      circle at 27% 23%,
+      rgba(255,255,255,0.98) 0%,
+      rgba(255,255,255,0.58) 9%,
+      transparent 27%
     ),
     radial-gradient(
-      circle at 72% 76%,
-      var(--bubble-color),
+      circle at 72% 75%,
+      var(--bubble-color) 0%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle at 35% 65%,
+      var(--bubble-secondary),
       transparent 70%
     ),
-    rgba(255,255,255,0.08);
+    rgba(255,255,255,0.12);
 
   box-shadow:
-    inset -3px -4px 9px rgba(255,255,255,0.25),
-    inset 2px 2px 7px rgba(255,255,255,0.5),
-    0 0 9px var(--bubble-glow);
+    inset -4px -5px 12px rgba(255,255,255,0.32),
+    inset 3px 3px 10px rgba(255,255,255,0.68),
+    0 0 12px var(--bubble-glow),
+    0 0 22px var(--bubble-glow);
 
   filter: blur(var(--bubble-blur));
   will-change: transform, opacity;
 }
 
-/* 動きを減らす設定の端末では非表示 */
 @media (prefers-reduced-motion: reduce) {
   .bubble-field {
     display: none !important;
   }
 }
+
   </style>
   
 <script type="application/ld+json">
@@ -1779,6 +1783,7 @@ footer > .container {
 
   </footer>
 
+
 <script>
 (() => {
   const field = document.querySelector(".bubble-field");
@@ -1792,11 +1797,41 @@ footer > .container {
 
   const isMobile = window.matchMedia("(max-width: 650px)").matches;
 
-  // iPhoneでは20個、PCでは28個を同時に表示
-  const count = isMobile ? 20 : 28;
+  // 泡の数を増量
+  const count = isMobile ? 34 : 48;
 
   const random = (min, max) =>
     Math.random() * (max - min) + min;
+
+  // 7段階の大きさ
+  const sizeTypes = [
+    { name: "特大", min: 72, max: 90, weight: 5 },
+    { name: "大", min: 55, max: 70, weight: 10 },
+    { name: "中大", min: 42, max: 54, weight: 15 },
+    { name: "中", min: 30, max: 41, weight: 22 },
+    { name: "中小", min: 22, max: 29, weight: 19 },
+    { name: "小", min: 15, max: 21, weight: 17 },
+    { name: "極小", min: 8, max: 14, weight: 12 }
+  ];
+
+  const totalWeight = sizeTypes.reduce(
+    (sum, item) => sum + item.weight,
+    0
+  );
+
+  function chooseSize() {
+    let value = random(0, totalWeight);
+
+    for (const item of sizeTypes) {
+      value -= item.weight;
+
+      if (value <= 0) {
+        return random(item.min, item.max);
+      }
+    }
+
+    return 25;
+  }
 
   const style = document.createElement("style");
   let keyframes = "";
@@ -1805,122 +1840,138 @@ footer > .container {
     const bubble = document.createElement("span");
     bubble.className = "soap-bubble";
 
-    // 大きさ・色・透明度を個別にランダム設定
-    const size = random(13, isMobile ? 40 : 55);
+    // サイズを7段階からランダム選択
+    const size = chooseSize();
+
+    // 色を豊富にランダム設定
     const hue = random(0, 360);
-    const saturation = random(38, 90);
-    const lightness = random(60, 92);
-    const opacity = random(0.22, 0.48);
+    const saturation = random(72, 100);
+    const lightness = random(48, 78);
 
-    // 泡ごとに上昇速度を変える
-    const duration = random(38, 78);
-    const delay = -random(0, duration);
-
-    // 横揺れ・回転も個別に変える
-    const drift = random(-100, 100);
-    const rotation = random(-180, 180);
-    const blur = random(0, 0.7);
-    const left = random(1, 99);
+    const opacity = random(0.38, 0.72);
 
     const color =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.34)`;
-
-    const border =
       `hsla(${hue}, ${saturation}%, ${lightness}%, 0.62)`;
 
-    const glow =
-      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.22)`;
+    const secondary =
+      `hsla(${(hue + random(35, 100)) % 360}, ${random(65, 100)}%, ${random(55, 82)}%, 0.48)`;
 
-    // 約3割は途中で消えず、上端まで上昇して繰り返す
+    const border =
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.88)`;
+
+    const glow =
+      `hsla(${hue}, ${saturation}%, ${lightness}%, 0.42)`;
+
+    // 泡ごとに速度を変える
+    const duration = random(30, 72);
+    const delay = -random(0, duration);
+
+    // 出発位置
+    const left = random(0, 100);
+
+    // 横方向の移動をランダムに変える
+    let drift = 0;
+    const positions = [];
+
+    for (let p = 0; p < 7; p++) {
+      drift += random(-42, 42);
+      drift = Math.max(-155, Math.min(155, drift));
+
+      positions.push(drift);
+    }
+
+    // 上昇の仕方も個別に変える
+    const heights = [
+      0,
+      -random(7, 17),
+      -random(22, 38),
+      -random(43, 60),
+      -random(65, 80),
+      -random(88, 105),
+      -random(115, 135)
+    ];
+
+    // ふわふわした揺れ・回転
+    const rotation = random(-180, 180);
+    const rotationRange = random(35, 240);
+    const blur = random(0, 0.45);
+
+    // 約3割は途中で消えずに上端まで進む
     const persistent = Math.random() < 0.30;
 
-    // 消える泡も、消える位置を個別に変える
-    const fadeStart = random(42, 88);
-    const fadeEnd = Math.min(
-      99,
-      fadeStart + random(5, 12)
-    );
+    // 消える泡は上の方で個別に消える
+    const fadeStart = random(88, 96);
+    const fadeEnd = random(98, 100);
 
-    const name = `soapBubbleRise${i}`;
+    const name = `soapBubbleFlow${i}`;
 
     bubble.style.left = `${left}%`;
     bubble.style.width = `${size}px`;
     bubble.style.height = `${size}px`;
 
     bubble.style.setProperty("--bubble-color", color);
+    bubble.style.setProperty("--bubble-secondary", secondary);
     bubble.style.setProperty("--bubble-border", border);
     bubble.style.setProperty("--bubble-glow", glow);
     bubble.style.setProperty("--bubble-blur", `${blur}px`);
 
     bubble.style.animation =
-      `${name} ${duration}s linear ${delay}s infinite`;
+      `${name} ${duration}s ease-in-out ${delay}s infinite`;
 
-    // 泡ごとに異なる上昇軌道
-    let fadeFrames = "";
+    // ランダムな移動軌道を作成
+    const frames = [
+      { p: 0, y: heights[0], x: 0, opacity: 0 },
+      { p: 8, y: heights[1], x: positions[0], opacity },
+      { p: 22, y: heights[2], x: positions[1], opacity },
+      { p: 38, y: heights[3], x: positions[2], opacity },
+      { p: 55, y: heights[4], x: positions[3], opacity },
+      { p: 72, y: heights[5], x: positions[4], opacity },
+      { p: 88, y: heights[6], x: positions[5], opacity }
+    ];
 
-    if (persistent) {
-      fadeFrames = `
-        100% {
-          opacity: ${opacity};
-        }
-      `;
-    } else {
-      fadeFrames = `
-        ${fadeStart}% {
-          opacity: ${opacity};
-        }
+    if (!persistent) {
+      frames.push({
+        p: fadeStart,
+        y: heights[6],
+        x: positions[5],
+        opacity
+      });
 
-        ${fadeEnd}% {
-          opacity: 0;
-        }
-
-        100% {
-          opacity: 0;
-        }
-      `;
+      frames.push({
+        p: fadeEnd,
+        y: heights[6] - 8,
+        x: positions[6],
+        opacity: 0
+      });
     }
+
+    frames.push({
+      p: 100,
+      y: heights[6] - 12,
+      x: positions[6],
+      opacity: persistent ? opacity : 0
+    });
+
+    frames.sort((a, b) => a.p - b.p);
+
+    const frameText = frames.map((frame, index) => {
+      const scale = random(0.91, 1.09);
+      const rotate = rotation + rotationRange * (index / frames.length);
+
+      return `
+        ${frame.p}% {
+          opacity: ${frame.opacity};
+          transform:
+            translate3d(${frame.x}px, ${frame.y}vh, 0)
+            rotate(${rotate}deg)
+            scale(${scale});
+        }
+      `;
+    }).join("\n");
 
     keyframes += `
       @keyframes ${name} {
-        0% {
-          opacity: 0;
-          transform:
-            translate3d(0, 0, 0)
-            rotate(${rotation}deg);
-        }
-
-        8% {
-          opacity: ${opacity};
-          transform:
-            translate3d(${drift * 0.08}px, -9.6vh, 0)
-            rotate(${rotation + 35}deg);
-        }
-
-        30% {
-          transform:
-            translate3d(${drift * 0.28}px, -36vh, 0)
-            rotate(${rotation + 100}deg);
-        }
-
-        55% {
-          transform:
-            translate3d(${drift * 0.58}px, -66vh, 0)
-            rotate(${rotation + 190}deg);
-        }
-
-        78% {
-          transform:
-            translate3d(${drift * 0.82}px, -93.6vh, 0)
-            rotate(${rotation + 280}deg);
-        }
-
-        ${fadeFrames}
-
-        100% {
-          transform:
-            translate3d(${drift}px, -120vh, 0)
-            rotate(${rotation + 360}deg);
-        }
+        ${frameText}
       }
     `;
 
@@ -1931,5 +1982,6 @@ footer > .container {
   document.head.appendChild(style);
 })();
 </script>
+
 </body>
 </html>
