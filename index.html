@@ -1202,81 +1202,94 @@ footer > .container {
   z-index: 3;
 }
 
-/* よりリアルな虹色シャボン玉 */
+/* リアルな石けん膜の虹色シャボン玉 */
 .bubble-field .soap-bubble {
   position: absolute;
   top: 100%;
   display: block;
   border-radius: 50%;
   pointer-events: none;
+  overflow: hidden;
 
-  /* 輪郭はほとんど見えない薄さに */
-  border: 0.45px solid rgba(255, 255, 255, 0.32);
+  /* ごく薄い外周 */
+  border: 0.4px solid rgba(255,255,255,0.28);
 
-  /* 透明な膜に浮かぶ不規則な虹色の干渉模様 */
   background:
-    /* 上部の白い光の反射 */
+    /* 上部の強い点状反射 */
     radial-gradient(
-      ellipse 20% 9% at 27% 19%,
+      ellipse 17% 7% at 29% 18%,
       rgba(255,255,255,0.98) 0%,
-      rgba(255,255,255,0.48) 38%,
+      rgba(255,255,255,0.62) 38%,
       transparent 100%
     ),
 
-    /* 上部に伸びる柔らかな反射 */
+    /* 上部の弧状の反射 */
     radial-gradient(
-      ellipse 34% 15% at 34% 24%,
-      rgba(255,255,255,0.22) 0%,
+      ellipse 39% 17% at 34% 21%,
+      transparent 42%,
+      rgba(255,255,255,0.48) 47%,
+      rgba(255,255,255,0.16) 53%,
+      transparent 66%
+    ),
+
+    /* 左側の淡い反射 */
+    radial-gradient(
+      ellipse 18% 38% at 10% 43%,
+      rgba(255,255,255,0.22),
       transparent 100%
     ),
 
-    /* ピンク・紫の干渉色 */
+    /* ピンク・紫の薄膜干渉色 */
     radial-gradient(
-      ellipse 48% 32% at 76% 30%,
-      rgba(245,150,220,0.18) 0%,
+      ellipse 52% 27% at 78% 29%,
+      rgba(247,135,210,0.22),
       transparent 100%
     ),
 
-    /* 水色・青の干渉色 */
+    /* 青・水色の干渉色 */
     radial-gradient(
-      ellipse 52% 34% at 72% 76%,
-      rgba(105,205,255,0.19) 0%,
+      ellipse 47% 35% at 75% 73%,
+      rgba(105,195,255,0.23),
       transparent 100%
     ),
 
     /* 緑・黄色の干渉色 */
     radial-gradient(
-      ellipse 48% 30% at 25% 72%,
-      rgba(165,235,170,0.16) 0%,
+      ellipse 43% 29% at 22% 75%,
+      rgba(165,235,165,0.19),
       transparent 100%
     ),
 
+    /* 中央付近の淡い黄金色 */
     radial-gradient(
-      ellipse 38% 24% at 43% 48%,
-      rgba(255,220,135,0.12) 0%,
+      ellipse 32% 22% at 43% 49%,
+      rgba(255,220,145,0.13),
       transparent 100%
     ),
 
-    /* 外周に浮かぶ薄い虹色の膜 */
+    /* 外周の虹色の膜 */
     radial-gradient(
       circle,
-      transparent 54%,
-      rgba(255,255,255,0.04) 61%,
-      rgba(255,155,205,0.15) 66%,
-      rgba(255,225,150,0.12) 70%,
-      rgba(130,225,255,0.16) 74%,
-      rgba(190,155,255,0.12) 78%,
-      transparent 86%
+      transparent 59%,
+      rgba(255,255,255,0.05) 63%,
+      rgba(255,155,210,0.17) 67%,
+      rgba(255,225,155,0.15) 70%,
+      rgba(140,235,190,0.15) 73%,
+      rgba(110,205,255,0.19) 76%,
+      rgba(190,155,255,0.16) 79%,
+      rgba(255,255,255,0.06) 82%,
+      transparent 88%
     ),
 
-    /* 中央は透明感を保つ */
-    rgba(255,255,255,0.035);
+    /* 透明な膜 */
+    rgba(255,255,255,0.025);
 
-  /* 自然な膜の光沢 */
+  /* 膜の内側に生まれる自然な明暗 */
   box-shadow:
     inset 1px 1px 5px rgba(255,255,255,0.52),
-    inset -3px -4px 9px rgba(175,205,255,0.10),
-    0 0 4px rgba(255,255,255,0.08);
+    inset -2px -3px 8px rgba(125,165,220,0.13),
+    inset 0 0 12px rgba(255,255,255,0.08),
+    0 0 3px rgba(255,255,255,0.07);
 
   filter: blur(var(--bubble-blur));
   will-change: transform, opacity;
