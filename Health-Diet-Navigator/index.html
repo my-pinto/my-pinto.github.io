@@ -4335,35 +4335,25 @@ function calculateResults(){
 
 function makeReason(item){
 
-const p=item.profile;
-const candidate=item.candidate;
-const intentTagSet=intentTags;
+  const strongest=item.matched
+    .filter(x=>intentTags.has(x.tag))
+    .sort((a,b)=>(b.weight*b.capability)-(a.weight*a.capability))[0];
 
-/* 回答との一致が強い目的を1つ選び、説明文は各ツール固有の紹介文を使う */
-const strongest=item.matched
-.filter(x=>intentTagSet.has(x.tag))
-.sort((a,b)=>(b.weight*b.capability)-(a.weight*a.capability))[0];
+  const focusLabel=strongest
+    ? tagLabels[strongest.tag]
+    : "日々の健康習慣";
 
-const focusLabel=strongest?tagLabels[strongest.tag]:"利用条件や使い方";
-let detail=candidate.description;
+  const detail=item.candidate.description;
 
-/* 文章校正・英語添削は、該当能力を持つ候補に限って目的を明示する */
-if((p.proofreading||0)>=0.18&&(candidate.tags.proofreading||0)>=7){
-  detail="文章の誤字脱字や表現の見直し、文章の推敲にも活用できるAIです。";
+  if(!strongest){
+    return detail+" 回答全体との相性から、おすすめ候補になりました。";
+  }
+
+  return "あなたの回答では「"+focusLabel+
+    "」が重視されていました。"+
+    detail+
+    " この特徴が回答内容と合うため、おすすめ候補になりました。";
 }
-
-if((p.englishCorrection||0)>=0.18&&(candidate.tags.englishCorrection||0)>=7){
-  detail="英文の表現確認や修正案づくりなど、英語の文章の添削・校正にも活用できるAIです。";
-}
-
-if(!strongest){
-  return detail+" 利用条件や使い方を含めた回答との相性から、おすすめ候補になりました。";
-}
-
-return "あなたの回答では「"+focusLabel+"」が重視されていました。"+detail+" 特にこの目的との一致度から、おすすめ候補になりました。";
-
-}
-
 
 /* =========================
    注意点
