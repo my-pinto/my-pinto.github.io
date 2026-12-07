@@ -2960,8 +2960,15 @@ b {
 }
 @media(prefers-reduced-motion:reduce){
   .result-image-share-button,.result-image-share-button::after,.share-social-panel::before,
-  .share-icon,.share-bubble{animation:none!important;transition:none!important}
-  .share-bubble{opacity:.12}
+  .share-icon,.share-bubble{
+    animation:none!important;
+    transition:none!important;
+  }
+
+  .share-bubble{
+    bottom:12%;
+    opacity:.12;
+  }
 }
 
 /* 健康・ダイエット診断：保存説明文 */
