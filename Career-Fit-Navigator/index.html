@@ -775,11 +775,44 @@ text-align:center;
 }
 
 .career-pr-card span {
-  color: #426b66;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 36px;
+  margin-top: 5px;
+  padding: 8px 14px;
+  border: 1px solid #C5D1E0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #EDF2F8 0%, #DCE5F0 100%);
+  color: #405875;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .01em;
+  text-align: center;
+  box-shadow:
+    0 3px 7px rgba(54, 76, 105, .10),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  transition:
+    background .2s ease,
+    box-shadow .2s ease,
+    transform .2s ease;
 }
 
+@media (hover: hover) {
+  .career-pr-card:hover span {
+    background: linear-gradient(180deg, #E4EBF5 0%, #CFDCEC 100%);
+    box-shadow: 0 5px 11px rgba(54, 76, 105, .16);
+    transform: translateY(-1px);
+  }
+}
+
+.career-pr-card:active span {
+  transform: scale(.97);
+}
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .career-pr-card:hover {
     transform: translateY(-3px);
