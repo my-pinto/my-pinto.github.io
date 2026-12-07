@@ -2003,22 +2003,6 @@ window.addEventListener("resize",()=>{
   animation:career-share-light 7s ease-in-out infinite;
 }
 
-/* 小さなきらめき */
-.career-share-panel::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  border-radius:inherit;
-  pointer-events:none;
-  background:
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 12% 28%/35px 35px no-repeat,
-    radial-gradient(circle,rgba(220,228,232,.9) 0 1.5px,transparent 2.5px) 88% 22%/40px 40px no-repeat,
-    radial-gradient(circle,rgba(255,255,255,.95) 0 1.5px,transparent 2.5px) 76% 82%/38px 38px no-repeat,
-    radial-gradient(circle,rgba(220,228,232,.8) 0 1.5px,transparent 2.5px) 24% 78%/42px 42px no-repeat;
-  animation:career-share-sparkle 4.5s ease-in-out infinite;
-}
-
 /* 見出し・SNSアイコンはシャボン玉より手前 */
 .career-share-heading{
   position:relative;
@@ -2208,10 +2192,6 @@ window.addEventListener("resize",()=>{
 @keyframes career-share-light{
   0%,100%{background-position:100% 0;opacity:.45}
   50%{background-position:0 0;opacity:.9}
-}
-@keyframes career-share-sparkle{
-  0%,100%{opacity:.45}
-  50%{opacity:1}
 }
 
 @media(max-width:600px){
