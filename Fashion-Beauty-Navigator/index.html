@@ -1190,16 +1190,41 @@ for (let i = 0; i < 84; i++) {
       3: "#A9683F"
     };
 
+    /*
+      AIツール診断の保存画像と同じ保存専用カード外観を強制する。
+      ファッションページ側の !important 付きメダルCSSが複製カードに
+      混入して白い外枠へ戻る問題を、保存ステージ内だけで遮断する。
+    */
+    stage.id = "mypinto-fashion-save-stage";
     const metallicFrameStyle = document.createElement("style");
     metallicFrameStyle.textContent = `
-      #mypinto-fashion-save-stage .result-card.rank-1{border-color:#C89520!important}
-      #mypinto-fashion-save-stage .result-card.rank-2{border-color:#9AA8B7!important}
-      #mypinto-fashion-save-stage .result-card.rank-3{border-color:#A9683F!important}
+      #mypinto-fashion-save-stage .result-card{
+        border:3px solid!important;
+        border-radius:23px!important;
+        box-sizing:border-box!important;
+        box-shadow:0 16px 28px rgba(60,70,70,.16),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 10px rgba(90,65,25,.15)!important;
+      }
+      #mypinto-fashion-save-stage .result-card.rank-1{
+        background:linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)!important;
+        border-color:#C89520!important;
+      }
+      #mypinto-fashion-save-stage .result-card.rank-2{
+        background:linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)!important;
+        border-color:#9AA8B7!important;
+      }
+      #mypinto-fashion-save-stage .result-card.rank-3{
+        background:linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)!important;
+        border-color:#A9683F!important;
+      }
       #mypinto-fashion-save-stage .result-card.rank-1::after{border-color:#C89520!important}
       #mypinto-fashion-save-stage .result-card.rank-2::after{border-color:#9AA8B7!important}
       #mypinto-fashion-save-stage .result-card.rank-3::after{border-color:#A9683F!important}
+      #mypinto-fashion-save-stage .result-card.rank-1::before,
+      #mypinto-fashion-save-stage .result-card.rank-2::before,
+      #mypinto-fashion-save-stage .result-card.rank-3::before{
+        background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 17%,rgba(255,255,255,.08) 27%,transparent 38%,transparent 62%,rgba(255,255,255,.30) 75%,transparent 88%)!important;
+      }
     `;
-    stage.id = "mypinto-fashion-save-stage";
     stage.appendChild(metallicFrameStyle);
 
     sourceCards.forEach((sourceCard, index) => {
@@ -1236,8 +1261,12 @@ for (let i = 0; i < 84; i++) {
       });
 
       /* 保存画像：BEST表示を含む全要素を左・上基準に固定 */
+      clone.style.setProperty("text-align", "left", "important");
+      clone.style.setProperty("justify-content", "flex-start", "important");
+      clone.style.setProperty("align-items", "stretch", "important");
       clone.querySelectorAll("*").forEach(el => {
-        el.style.textAlign = "left";
+        el.style.setProperty("text-align", "left", "important");
+        el.style.setProperty("align-self", "flex-start", "important");
       });
       clone.style.setProperty("--save-card-content-align", "flex-start");
 
