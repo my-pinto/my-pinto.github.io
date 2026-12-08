@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="application-name" content="MyPinto">
 <meta name="author" content="MyPinto">
-<meta name="robots" content="index,follow">
 <meta name="google-site-verification" content="1B-ELIGLOp3Eul42iTiSyrpurEPXrkN448ia5Ef31Q8">
 <title>美容・ファッション診断｜無料25問であなたに合うファッションスタイルBEST3｜MyPinto</title>
 <meta name="description" content="好みの服装・シルエット・素材・色・着こなし方など25問から、あなたに合うファッションスタイルBEST3とコーディネート・美容のヒントを無料診断。性別にかかわらず、好みの服装表現に合わせて提案します。">
@@ -39,65 +38,63 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGW3VX2RE"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGW3VX2RE');</script>
 <style>
-:root{--accent:#E66B9A;--accent-deep:#B84D78;--accent-soft:#FFF2F7;--accent-pale:#FCE2EC;--ink:#111111;--text:#25292B;--muted:#626B70;--line:#E5E9EA;--surface:#FFFFFF;--surface-soft:#F7F9F9;--gold:#D4AF37;--gold-dark:#96751B;--gold-pale:#FFF9E8;--silver:#AEB7C2;--silver-dark:#687482;--silver-pale:#F3F5F7;--bronze:#B8794A;--bronze-dark:#87502D;--bronze-pale:#FBF2EC}
+:root{--accent:#FEDCBD;--accent-deep:#B8794A;--accent-soft:#FFF5EA;--accent-pale:#FCE8D6;--ink:#111111;--text:#25292B;--muted:#626B70;--line:#E5E9EA;--surface:#FFFFFF;--surface-soft:#F7F9F9;--gold:#D4AF37;--gold-dark:#96751B;--gold-pale:#FFF9E8;--silver:#AEB7C2;--silver-dark:#687482;--silver-pale:#F3F5F7;--bronze:#B8794A;--bronze-dark:#87502D;--bronze-pale:#FBF2EC}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{font-family:"LINE Seed JP","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--text);background:#fff;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-button,a{font:inherit}button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #9A3D68;outline-offset:3px}
+body{font-family:"LINE Seed JP",sans-serif;color:var(--text);background:#fff;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+*{font-family:inherit}button,a,input,select,textarea{font:inherit}button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #9A3D68;outline-offset:3px}
 header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
 .header-inner{max-width:1120px;min-height:72px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.logo{color:var(--ink);font-size:26px;font-weight:800;letter-spacing:-.055em;text-decoration:none;line-height:1}
-.header-category{color:#333B3E;font-size:13px;font-weight:700;letter-spacing:.06em}
-.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:82px 22px 84px;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.10),transparent 48%),linear-gradient(180deg,#fff 0%,#FFFCFD 100%);border-bottom:1px solid #EDF2F2}
-.hero::before{content:"";position:absolute;z-index:-1;width:330px;height:330px;left:50%;top:50%;transform:translate(-50%,-45%);border:1px solid rgba(230,107,154,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(230,107,154,.025),0 0 0 58px rgba(230,107,154,.018);pointer-events:none}
-.hero h1{max-width:900px;margin:0 auto 19px;color:var(--ink);font-size:clamp(32px,5.4vw,55px);font-weight:800;letter-spacing:-.045em;line-height:1.35}
+.logo{color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.055em;text-decoration:none;line-height:1}
+.header-category{color:#333B3E;font-size:13px;font-weight:500;letter-spacing:.06em}
+.hero{position:relative;overflow:hidden;text-align:center;padding:82px 22px 84px;background:#FFFFFF;border-bottom:1px solid #EEEEEE}
+.hero h1{max-width:900px;margin:0 auto 19px;color:var(--ink);font-size:clamp(32px,5.4vw,55px);font-weight:600;letter-spacing:-.025em;line-height:1.4}
 .hero-line{display:block}.hero-line-emphasis{color:var(--accent-deep)}.hero-mobile-break{display:inline}
 .hero p{max-width:760px;margin:0 auto 24px;color:var(--muted);font-size:15px;line-height:1.9}
-.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(184,77,120,.18);transition:transform .18s ease,box-shadow .18s ease}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#333;font-size:16px;font-weight:600;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(184,77,120,.18);transition:transform .18s ease,box-shadow .18s ease}
 .button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(184,77,120,.18)}.button:active{transform:translateY(0)}
 .sub-text{margin-top:15px;color:#6E787C;font-size:13px;font-weight:600}.privacy-note{margin:10px auto 0!important;color:#879094!important;font-size:11px!important;line-height:1.6!important}
 .container{max-width:1080px;margin:auto;padding:68px 24px}
-.section-title{color:var(--ink);text-align:center;font-size:clamp(24px,3.3vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.45;margin-bottom:13px}
+.section-title{color:var(--ink);text-align:center;font-size:clamp(24px,3.3vw,32px);font-weight:600;letter-spacing:-.035em;line-height:1.45;margin-bottom:13px}
 .section-description{max-width:720px;margin:0 auto 35px;color:var(--muted);text-align:center;font-size:15px;line-height:1.85}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step-card{position:relative;min-height:176px;padding:25px 23px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,35,38,.045)}
 .step-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
-.step-number{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-bottom:13px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-weight:900}
-.step-card h3{margin-bottom:7px;color:var(--ink);font-size:17px;font-weight:800}.step-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.step-number{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-bottom:13px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-weight:600}
+.step-card h3{margin-bottom:7px;color:var(--ink);font-size:17px;font-weight:600}.step-card p{color:var(--muted);font-size:13px;line-height:1.8}
 .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .feature-card{padding:20px 17px;border:1px solid var(--line);border-radius:12px;background:#fff}
-.feature-card h3{margin-bottom:7px;color:var(--ink);font-size:15px;font-weight:800}.feature-card p{color:var(--muted);font-size:13px;line-height:1.75}
+.feature-card h3{margin-bottom:7px;color:var(--ink);font-size:15px;font-weight:600}.feature-card p{color:var(--muted);font-size:13px;line-height:1.75}
 .seo-content{background:#FAFBFB;border-top:1px solid #EEF1F1;border-bottom:1px solid #EEF1F1}
-.seo-content h2{margin-bottom:14px;color:var(--ink);font-size:22px}.seo-content p{margin:0 0 13px;color:#566064;font-size:14px;line-height:1.9}
-#diagnosis{display:none;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.07),transparent 46%),#F7F9F9;scroll-margin-top:12px}
-.diagnosis-box{max-width:790px;margin:auto;padding:38px 40px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 42px rgba(20,35,38,.07)}
-.progress-area{position:relative;margin-bottom:28px;padding-bottom:44px}
+.seo-content h2{margin-bottom:14px;color:var(--ink);font-size:22px;font-weight:600}.seo-content p{margin:0 0 13px;color:#566064;font-size:14px;line-height:1.9}
+#diagnosis{display:none;background:#FFFFFF;scroll-margin-top:0}
+.diagnosis-box{max-width:790px;margin:auto;padding:30px 40px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 42px rgba(20,35,38,.07)}
+.progress-area{position:relative;margin-bottom:25px;padding-bottom:48px;min-height:88px}
 .progress-text{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#293235;font-size:13px;font-weight:800}
 .progress-bar{width:100%;height:8px;overflow:visible;background:#E9EEEE;border-radius:20px;position:relative}
 .progress{width:0;height:100%;background:linear-gradient(90deg,#D987A8,var(--accent));border-radius:20px;transition:width .32s ease}
-.pinto-guide{position:absolute;top:31px;left:0;z-index:4;width:58px;height:54px;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:left .35s ease}
-.pinto-art{display:block;width:58px;height:54px;overflow:visible;filter:drop-shadow(0 5px 10px rgba(58,174,118,.22));animation:pintoBob 3.6s ease-in-out infinite}
+.pinto-guide{position:absolute;top:0;left:0;z-index:4;width:58px;height:54px;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:left .35s ease}
+.pinto-art{display:block;width:58px;height:54px;overflow:visible;filter:drop-shadow(0 5px 10px rgba(58,174,118,.22));animation:pintoBob 3.6s ease-in-out infinite}.pinto-aura{transform-origin:50% 50%;animation:pintoAura 3.2s ease-in-out infinite}@keyframes pintoAura{0%,100%{stroke:#8BE7B5;opacity:.58;stroke-width:2}25%{stroke:#8ADFF2;opacity:.9;stroke-width:3}50%{stroke:#D8A8F2;opacity:.85;stroke-width:3}75%{stroke:#F5B5D4;opacity:.9;stroke-width:3}}
 .pinto-eye{transform-origin:center;animation:pintoBlink 5.2s infinite}
 @keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}} 
 .question-content{animation:questionIn .28s ease both}@keyframes questionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.question{margin-bottom:9px;color:var(--ink);font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:-.025em;line-height:1.55}
+.question{margin-bottom:9px;color:var(--ink);font-size:clamp(21px,3vw,26px);font-weight:600;letter-spacing:-.025em;line-height:1.55}
 .question-hint{margin-bottom:18px;color:var(--muted);font-size:13px;line-height:1.7}
 .answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.answer-button{position:relative;width:100%;min-height:58px;padding:13px 16px;background:#fff;border:1px solid #DCE3E4;border-radius:9px;color:#273033;text-align:left;font-size:14px;font-weight:600;line-height:1.55;cursor:pointer;touch-action:manipulation;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
-.answer-button:hover{border-color:#D987A8;background:#FFFAFC}.answer-button[aria-pressed="true"]{border-color:var(--accent-deep);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-deep) inset;color:#6F2C49}
-.answer-button[aria-pressed="true"]::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:900;color:var(--accent-deep)}
-.navigation-area{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:22px}
-.back-button,.next-button{min-height:48px;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;touch-action:manipulation}
-.back-button{border:1px solid #D9E1E2;background:#fff;color:#394346}.skip-button{min-height:44px;padding:9px 12px;border:0;background:transparent;color:#687477;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.answer-button:disabled{opacity:.42;cursor:not-allowed;background:#F5F6F6}.next-button{border:1px solid var(--accent-deep);background:var(--accent);color:#fff;min-width:130px;box-shadow:0 4px 0 rgba(184,77,120,.15)}.next-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
-#result{display:none;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.06),transparent 46%),#F7F9F9}
-.result-header{margin-bottom:32px;text-align:center}.result-header h2{color:var(--ink);font-size:clamp(30px,5vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.35}
-.result-subtitle{display:inline-block;margin-top:16px;padding:10px 24px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%);color:#35433E;font-size:18px;font-weight:900;line-height:1.55;box-shadow:0 8px 16px rgba(128,157,173,.14),inset 0 3px 6px rgba(255,255,255,.9)}
+.answer-button{position:relative;width:100%;min-height:58px;padding:13px 17px 13px 20px;background:#fff;border:1px solid #DCE3E4;border-radius:9px;color:#273033;text-align:left;font-size:14px;font-weight:500;line-height:1.55;cursor:pointer;appearance:none;touch-action:manipulation;transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}.answer-button::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 4px 4px 0;background:transparent;transition:background .18s ease}.answer-button.is-pressed{border-color:var(--accent-deep);background:var(--accent-soft);box-shadow:0 0 0 2px rgba(184,121,74,.12);animation:answerPop .25s ease;pointer-events:auto}.answer-button.is-pressed::before{background:var(--accent-deep)}@keyframes answerPop{0%{transform:scale(1)}45%{transform:scale(1.012)}100%{transform:scale(1)}}@media(hover:hover) and (pointer:fine){.answer-button:hover{border-color:var(--accent-deep);background:#FFFAF4;transform:translateX(2px)}}
+.answer-button[aria-pressed="true"]{border-color:var(--accent-deep);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-deep) inset;color:#704B35}
+.answer-button[aria-pressed="true"]::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:600;color:var(--accent-deep)}
+.navigation-area{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:48px;margin-top:18px}.back-button,.multi-done-button{min-height:46px;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}.back-button{border:1px solid #D9E1E2;background:#fff;color:#394346}.multi-done-button{margin-left:auto;border:1px solid var(--accent-deep);background:var(--accent);color:#49321F}
+.back-button{min-height:46px;padding:10px 18px;border:1px solid #D9E1E2;border-radius:8px;background:#fff;color:#394346;font-size:14px;font-weight:500;cursor:pointer;touch-action:manipulation}
+#result{display:none;background:#FFFFFF}
+.result-header{margin-bottom:34px;text-align:center}.completion-icon{display:flex;align-items:center;justify-content:center;width:228px;height:228px;margin:0 auto 13px}.completion-icon img{display:block;width:228px;height:228px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 0 5px rgba(90,255,25,.25)) drop-shadow(0 0 10px rgba(90,255,25,.15))}.result-header h2{color:var(--ink);font-size:clamp(30px,5vw,42px);font-weight:600;letter-spacing:-.025em;line-height:1.35}
+.result-subtitle{display:inline-block;margin-top:16px;padding:8px 18px;border:1px solid #E8C8A8;border-radius:5px;background:linear-gradient(105deg,#FFF1DD 0%,#FCE4D1 22%,#F8E2E8 48%,#F8E8D8 72%,#FFF4E4 100%);color:#684A35;font-size:16px;font-weight:600;line-height:1.6;box-shadow:0 6px 14px rgba(140,100,65,.10),inset 0 2px 5px rgba(255,255,255,.9)}
 .result-subtitle span{display:block}
-.result-card{position:relative;margin-bottom:18px;padding:28px 29px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(20,35,38,.05);animation:cardIn .4s ease both}
+.result-card{position:relative;margin-bottom:20px;padding:29px;overflow:hidden;background:#FFFFFF;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(20,35,38,.05);animation:cardIn .45s ease both}
 @keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.result-card.rank-1{border:2px solid var(--gold);background:linear-gradient(145deg,#fff 0%,var(--gold-pale) 100%);box-shadow:0 12px 30px rgba(173,137,35,.11)}
-.result-card.rank-2{border:1.5px solid var(--silver);background:linear-gradient(145deg,#fff 0%,var(--silver-pale) 100%)}
-.result-card.rank-3{border:1.5px solid var(--bronze);background:linear-gradient(145deg,#fff 0%,var(--bronze-pale) 100%)}
+.result-card.rank-1{padding:34px 31px;border:2px solid var(--gold);background:linear-gradient(145deg,#FFFFFF 0%,var(--gold-pale) 100%);box-shadow:0 12px 30px rgba(173,137,35,.11)}
+.result-card.rank-2{border:1.5px solid var(--silver);background:linear-gradient(145deg,#FFFFFF 0%,var(--silver-pale) 100%)}
+.result-card.rank-3{border:1.5px solid var(--bronze);background:linear-gradient(145deg,#FFFFFF 0%,var(--bronze-pale) 100%)}
 .result-card.rank-1::before,.result-card.rank-2::before,.result-card.rank-3::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
 .result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)}.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)}.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)}
 .rank{display:inline-flex;align-items:center;min-height:34px;margin-bottom:12px;padding:6px 15px;border-radius:5px;background:#F0F2F2;color:#30383B;font-size:13px;font-weight:900;letter-spacing:.035em}
@@ -128,9 +125,40 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-botto
 @keyframes bubbleFloat{0%{transform:translate3d(0,30px,0) scale(.72);opacity:0}12%{opacity:.62}35%{transform:translate3d(calc(var(--drift)*-.35),-80px,0) scale(.94);opacity:.68}68%{transform:translate3d(var(--drift),-190px,0) scale(1.04);opacity:.64}92%{transform:translate3d(calc(var(--drift)*-.45),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.96);opacity:.62}97%{transform:translate3d(calc(var(--drift)*.35),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.92);opacity:.62}100%{transform:translate3d(calc(var(--drift)*.5),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.9);opacity:0}}
 .restart-wrap{margin:32px auto 0;text-align:center}.restart-button{min-height:54px;padding:13px 30px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(184,77,120,.16)}
 footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;text-align:center}.footer-brand{color:var(--ink);font-size:23px;font-weight:800;letter-spacing:-.05em}.footer-description{margin-top:5px;color:#7A8588;font-size:12px}.footer-links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}.footer-links a{color:#465255;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--accent-deep);text-decoration:underline}.footer-copy{margin-top:22px;color:#929B9E;font-size:11px}
-@media(max-width:700px){.header-inner{min-height:64px;padding:12px 18px}.logo{font-size:24px}.header-category{font-size:11px}.hero{padding:60px 18px 64px}.hero::before{width:250px;height:250px}.hero h1{font-size:clamp(30px,8vw,39px)}.hero-mobile-break{display:block}.hero p{font-size:14px;line-height:1.85}.button{min-height:53px;padding:13px 25px;font-size:15px}.container{padding:52px 17px}.steps{grid-template-columns:1fr;gap:12px}.step-card{min-height:0;padding:20px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagnosis-box{padding:25px 18px;border-radius:12px}.progress-area{margin-bottom:19px;padding-bottom:46px}.pinto-guide{top:31px;width:54px;height:50px}.pinto-art{width:54px;height:50px}.answers{grid-template-columns:1fr;gap:9px}.answer-button{min-height:54px;padding:12px 15px;font-size:14px}.question{font-size:21px}.navigation-area{margin-top:18px}.back-button,.next-button{min-height:48px;padding:11px 15px}.result-card,.result-card.rank-1{padding:22px 18px}.tool-name{font-size:23px}.result-extra{padding:18px 16px}.result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:16px}.share-social-panel{padding:19px 10px 18px;border-radius:16px}.share-grid{max-width:300px;gap:12px 8px}.share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}}
+@media(max-width:700px){.header-inner{min-height:64px;padding:12px 18px}.logo{font-size:24px;font-weight:600}.header-category{font-size:11px}.hero{padding:60px 18px 64px;background:#fff}.hero::before{display:none}.hero h1{font-size:clamp(30px,8vw,39px)}.hero-mobile-break{display:block}.hero p{font-size:14px;line-height:1.85}.button{min-height:53px;padding:13px 25px;font-size:15px}.container{padding:52px 17px}.steps{grid-template-columns:1fr;gap:12px}.step-card{min-height:0;padding:20px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagnosis-box{padding:25px 18px;border-radius:12px}.progress-area{margin-bottom:19px;padding-bottom:46px}.pinto-guide{top:31px;width:54px;height:50px}.pinto-art{width:54px;height:50px}.answers{grid-template-columns:1fr;gap:9px}.answer-button{min-height:54px;padding:12px 15px;font-size:14px}.question{font-size:21px;font-weight:600}.navigation-area{margin-top:18px}.back-button{min-height:48px;padding:11px 15px}.result-card,.result-card.rank-1{padding:22px 18px}.tool-name{font-size:23px}.result-extra{padding:18px 16px}.result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:16px}.share-social-panel{padding:19px 10px 18px;border-radius:16px}.share-grid{max-width:340px;grid-template-columns:repeat(5,1fr);gap:12px 8px}.share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}}
 @media(max-width:380px){.feature-grid{grid-template-columns:1fr}.header-category{max-width:150px;text-align:right}.result-subtitle{font-size:15px;padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+/* FINAL MASTER ALIGNMENT — Fashion & Beauty */
+html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
+.hero{background:#fff!important;border-bottom:1px solid #eee!important}
+.hero::before,.hero::after{content:none!important;display:none!important}
+.hero h1,.section-title,.step-card h3,.feature-card h3,.seo-content h2,.result-header h2{font-weight:600!important;letter-spacing:-.02em}
+.logo{font-weight:600!important}
+#diagnosis{background:#fff!important;scroll-margin-top:0!important}
+#result{background:#fff!important}
+.diagnosis-box{scroll-margin-top:0!important}
+.progress-area{padding-top:0!important;min-height:92px!important}
+.pinto-guide{top:31px!important}
+.pinto-arm{display:none!important;opacity:0!important}
+.pinto-aura{animation:pintoAura 3.2s ease-in-out infinite!important}
+.pinto-guide.pinto-answer .pinto-mouth-smile{opacity:0!important}
+.pinto-guide.pinto-answer .pinto-mouth-open{opacity:1!important;animation:pintoTalk .28s ease-in-out infinite alternate}
+.pinto-guide.pinto-answer .pinto-aura{stroke:#E8A8C9!important;stroke-width:3!important;filter:drop-shadow(0 0 5px rgba(232,168,201,.65))}
+.pinto-guide.pinto-complete .pinto-eye{fill:#fff!important;stroke:#B8794A!important;stroke-width:1.2!important}
+.pinto-guide.pinto-complete .pinto-mouth-smile{opacity:1!important}
+.pinto-guide.pinto-complete .pinto-mouth-open{opacity:0!important}
+.pinto-guide.pinto-complete .pinto-aura{stroke:#FEDCBD!important;stroke-width:4!important;filter:drop-shadow(0 0 7px rgba(254,220,189,.9))}
+.answer-button.is-pressed{border-color:var(--accent-deep)!important;background:var(--accent-soft)!important;animation:answerPop .25s ease!important}
+.result-header{margin-bottom:34px!important}
+.result-card.rank-1{background:linear-gradient(145deg,#FFFFFF 0%,#FFF9E8 100%)!important;border:2px solid #D4AF37!important}
+.result-card.rank-2{background:linear-gradient(145deg,#FFFFFF 0%,#F3F5F7 100%)!important;border:1.5px solid #AEB7C2!important}
+.result-card.rank-3{background:linear-gradient(145deg,#FFFFFF 0%,#FBF2EC 100%)!important;border:1.5px solid #B8794A!important}
+.result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)!important}
+.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)!important}
+.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)!important}
+@media(max-width:700px){.diagnosis-box{padding:25px 18px!important}.completion-icon,.completion-icon img{width:180px!important;height:180px!important}.result-card.rank-1{padding:26px 19px!important}}
+@media(prefers-reduced-motion:reduce){.pinto-aura,.pinto-art,.question-content,.answer-button.is-pressed{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -139,7 +167,7 @@ footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;t
  <h1><span class="hero-line hero-line-first">あなたに合う<span class="hero-mobile-break">ファッションを</span></span><span class="hero-line hero-line-emphasis">25問で無料診断</span></h1>
  <p>好きな服の系統、シルエット、素材、色、着こなし方などから、あなたに近いファッションスタイルBEST3を提案します。性別で診断順位を分けず、選んだ服装表現に合わせてコーディネート例を調整します。</p>
  <button type="button" class="button" id="start-button">無料で診断をはじめる</button>
- <div class="sub-text">全25問｜無料｜登録不要</div><p class="privacy-note">回答内容はこのページ内で診断に使用し、個々の回答内容をアクセス解析へ送信しません。</p>
+ <div class="sub-text">回答目安 約5分｜無料｜登録不要</div><p class="privacy-note">回答内容はこのページ内で診断に使用し、個々の回答内容をアクセス解析へ送信しません。</p>
 </section>
 <section class="container" aria-labelledby="steps-title">
  <h2 class="section-title" id="steps-title">3ステップで自分らしいスタイルを見つける</h2>
@@ -259,7 +287,6 @@ footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;t
           <ellipse cx="50" cy="63" rx="2.1" ry="2.5" fill="#f6fff8" opacity="0" class="pinto-mouth-glint"/>
           <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
           <circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
-          <path class="pinto-arm" d="M73 70 Q81 71 87 66" fill="none" stroke="#72cfa0" stroke-width="4" stroke-linecap="round"/>
           <path class="pinto-celebration-spark" d="M24 29l2.5-5 2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5z"
                 fill="#ffffff" opacity="0"/>
           <path class="pinto-celebration-spark" d="M74 27l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"
@@ -370,7 +397,7 @@ footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;t
  </div></div>
 </section>
 <section id="result" aria-labelledby="result-title"><div class="container">
- <div class="result-header"><h2 id="result-title" tabindex="-1">あなたにおすすめの</h2><div class="result-subtitle"><span>ファッションスタイル BEST 3</span></div></div>
+ <div class="result-header"><div class="completion-icon" aria-hidden="true"><img src="../AI-Tool-Navigator/mypinto-symbol.png" alt="" width="228" height="228"></div><h2 id="result-title" tabindex="-1">診断完了！</h2><div class="result-subtitle"><span>あなたにおすすめの</span><span>ファッションスタイル BEST 3</span></div></div>
  <div id="result-list"></div>
  <div id="personal-summary"></div>
  <div class="method-note"><strong>診断結果について</strong><br>表示する一致度は、回答で選ばれた特徴と各スタイルプロフィールの特徴タグを照合した当サイト独自の目安です。一般に確立されたファッション分類や、第三者機関による評価・統計的に検証された診断精度を示すものではありません。体型・性別・年齢・肌質などから「似合う」ことを断定せず、服装や美容の効果を保証するものでもありません。季節・場面・好みの変化に応じて、気になる要素を自由に組み合わせてください。</div>
@@ -402,66 +429,50 @@ footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;t
 const APP=JSON.parse(document.getElementById('fashion-data').textContent);
 const QUESTION_ORDER=APP.questionOrder;
 const MULTI=new Set(['Q16','Q20','Q22','Q23','Q24']);
-const MAX_MULTI={Q16:3,Q20:5,Q22:3,Q23:4,Q24:3};
 const NON_SCORING=new Set(['Q1','Q2','Q16','Q17','Q18','Q19','Q20','Q21','Q23','Q25']);
 const FEATURE_LABELS={BSC:'ベーシックさ',NAT:'自然体・ナチュラル',MIN:'ミニマルさ',REL:'リラックス感',ELC:'上品さ',CLS:'クラシックさ',DEN:'デニム・アメリカン',LAY:'レイヤード',MOD:'モード・造形性',TRD:'トレンド感',VIN:'ヴィンテージ感',FUN:'機能性',QLT:'素材・品質',SOF:'柔らかさ',MON:'モノトーン',Y2K:'Y2K・遊び心',CULT:'カルチャー感',WORK:'ワーク要素',SPORT:'スポーティーさ',TRVL:'旅行・移動のしやすさ',MIX:'ミックス感',STC:'ストリート感',SKT:'スケーター要素',SPST:'スポーツストリート',URST:'アーバン感',IVY:'アイビー要素',SCH:'スクールトラッド',SPPR:'スポーティープレッピー',MPR:'モダンプレッピー'};
-let currentIndex=0;let answers={};let skippedQuestions=new Set();
+let currentIndex=0;let answers={};
 const $=id=>document.getElementById(id);
 const scrollToElement=(el)=>{if(!el)return;el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{event_category:'diagnosis',diagnosis_type:'fashion_beauty',...params});}
 function updatePintoPosition(percent){const guide=$('pinto-guide'),area=document.querySelector('.progress-area'),bar=document.querySelector('.progress-bar');if(!guide||!area||!bar)return;if(guide.parentElement!==area)area.appendChild(guide);const width=guide.offsetWidth||58;const max=Math.max(0,area.clientWidth-width);const x=bar.offsetLeft+bar.clientWidth*(percent/100)-width/2;guide.style.left=Math.max(0,Math.min(max,x))+'px';}
 function renderQuestion(){
- const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null),limit=MAX_MULTI[qid]||0;
+ const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null);
  $('progress-label').textContent=`質問 ${currentIndex+1} / ${QUESTION_ORDER.length}`;
  const percent=Math.round((currentIndex/QUESTION_ORDER.length)*100);$('progress-percent').textContent=percent+'%';$('progress').style.width=percent+'%';
- $('question').textContent=`Q${currentIndex+1}. ${APP.prompts[qid]}`;
- const baseHint=APP.meta[qid]?.[1]||(multi?'当てはまるものをすべて選んでください。':'最も近いものを1つ選んでください。');
- $('question-hint').textContent=baseHint+(multi&&limit?`（最大${limit}つまで選択できます）`:'');
+ $('question').textContent=APP.prompts[qid];
+ const hint=APP.meta[qid]?.[1]||(multi?'当てはまるものをすべて選んでください。選び終えたら「選択を完了」を押してください。':'最も近いものを1つ選んでください。');
+ $('question-hint').textContent=hint;
  const box=$('answers');box.replaceChildren();
- const syncButtons=(values)=>{
-  const selectedCount=Array.isArray(values)?values.length:0;
-  [...box.children].forEach((node,i)=>{
-   const key=Object.keys(q.choices)[i],active=multi?values.includes(key):values===key;
-   node.setAttribute('aria-pressed',String(active));
-   node.disabled=!!(multi&&limit&&selectedCount>=limit&&!active&&!q.choices[key].exclusive);
-  });
- };
  Object.entries(q.choices).forEach(([key,choice])=>{
   const b=document.createElement('button');b.type='button';b.className='answer-button';b.textContent=choice.label;
+  const active=multi?(chosen||[]).includes(key):chosen===key;b.setAttribute('aria-pressed',String(active));
   b.addEventListener('click',()=>{
-   let next;
+   const guide=$('pinto-guide');guide?.classList.remove('pinto-complete');guide?.classList.add('pinto-answer');
    if(multi){
     let values=[...(answers[qid]||[])];
     if(choice.exclusive)values=values.includes(key)?[]:[key];
-    else{
-     values=values.filter(v=>!q.choices[v]?.exclusive);
-     if(values.includes(key))values=values.filter(v=>v!==key);
-     else if(!limit||values.length<limit)values.push(key);
-    }
-    next=values;
-   }else next=key;
-   answers[qid]=next;skippedQuestions.delete(qid);syncButtons(next);
-   $('next-button').disabled=!canProceed(qid);
+    else{values=values.filter(v=>!APP.questions[qid].choices[v]?.exclusive);values=values.includes(key)?values.filter(v=>v!==key):[...values,key];}
+    answers[qid]=values;
+    const doneButton=nav.querySelector('.multi-done-button');if(doneButton)doneButton.disabled=values.length===0;
+    [...box.children].forEach((node,i)=>{const k=Object.keys(q.choices)[i],on=values.includes(k);node.setAttribute('aria-pressed',String(on));node.classList.toggle('is-pressed',on);});
+   }else{
+    answers[qid]=key;b.classList.add('is-pressed');b.setAttribute('aria-pressed','true');
+    [...box.children].filter(node=>node!==b).forEach(node=>node.setAttribute('aria-pressed','false'));
+    window.setTimeout(()=>advanceQuestion(),260);
+   }
   });
   box.appendChild(b);
  });
- syncButtons(chosen);
  const nav=$('navigation-area');nav.replaceChildren();
- if(currentIndex>0){const back=document.createElement('button');back.type='button';back.className='back-button';back.textContent='← 前の質問に戻る';back.addEventListener('click',()=>{const target=currentIndex-1;for(let i=target+1;i<QUESTION_ORDER.length;i++){delete answers[QUESTION_ORDER[i]];skippedQuestions.delete(QUESTION_ORDER[i]);}currentIndex=target;renderQuestion();scrollToElement($('diagnosis'));});nav.appendChild(back);}
- else nav.appendChild(document.createElement('span'));
- const skip=document.createElement('button');skip.type='button';skip.className='skip-button';skip.textContent='この質問はスキップ';skip.addEventListener('click',()=>{delete answers[qid];skippedQuestions.add(qid);advanceQuestion(true);});nav.appendChild(skip);
- const next=document.createElement('button');next.type='button';next.className='next-button';next.id='next-button';next.textContent=currentIndex===QUESTION_ORDER.length-1?'結果を見る':'次へ';next.disabled=!canProceed(qid);next.addEventListener('click',()=>{if(!canProceed(qid))return;advanceQuestion();});nav.appendChild(next);
+ if(currentIndex>0){const back=document.createElement('button');back.type='button';back.className='back-button';back.textContent='← 前の質問に戻る';back.addEventListener('click',()=>{const target=currentIndex-1;for(let i=target+1;i<QUESTION_ORDER.length;i++)delete answers[QUESTION_ORDER[i]];currentIndex=target;renderQuestion();scrollToElement(document.querySelector('.diagnosis-box'));});nav.appendChild(back);}
+ if(multi){const done=document.createElement('button');done.type='button';done.className='multi-done-button';done.textContent=currentIndex===QUESTION_ORDER.length-1?'結果を見る':'選択を完了';done.disabled=!hasAnswer(qid);done.addEventListener('click',()=>advanceQuestion());nav.appendChild(done);}
  updatePintoPosition(percent);$('question').focus({preventScroll:true});
 }
-function advanceQuestion(wasSkipped=false){
- const eventName=wasSkipped?'question_skip':'question_answer',answeredNumber=currentIndex+1;
- trackEvent(eventName,{question_number:answeredNumber});
- if(currentIndex<QUESTION_ORDER.length-1){currentIndex++;renderQuestion();scrollToElement($('diagnosis'));}
- else showResults();
-}
+function advanceQuestion(){const qid=QUESTION_ORDER[currentIndex];if(!hasAnswer(qid))return;trackEvent('question_answer',{question_number:currentIndex+1});if(currentIndex<QUESTION_ORDER.length-1){currentIndex++;renderQuestion();const guide=$('pinto-guide');guide?.classList.remove('pinto-answer');scrollToElement(document.querySelector('.diagnosis-box'));}else{showResults();}}
+
 function hasAnswer(qid){const v=answers[qid];return Array.isArray(v)?v.length>0:(v!==undefined&&v!==null&&v!=='');}
-function canProceed(qid){return hasAnswer(qid)||skippedQuestions.has(qid);}
-function startDiagnosis(){currentIndex=0;answers={};skippedQuestions=new Set();$('result').style.display='none';$('diagnosis').style.display='block';renderQuestion();trackEvent('diagnosis_start',{question_count:QUESTION_ORDER.length});scrollToElement($('diagnosis'));}
+function startDiagnosis(){currentIndex=0;answers={};$('result').style.display='none';$('diagnosis').style.display='block';renderQuestion();trackEvent('diagnosis_start',{question_count:QUESTION_ORDER.length});scrollToElement(document.querySelector('.diagnosis-box'));}
 function scoreAnswers(inputAnswers){
  const featureScores=Object.create(null);let denominator=0;const usedQuestions=[];
  for(const qid of QUESTION_ORDER){if(NON_SCORING.has(qid))continue;const q=APP.questions[qid];const raw=inputAnswers[qid];if(!q||!Number.isFinite(q.weight)||q.weight<=0||raw===undefined)continue;
@@ -479,7 +490,7 @@ function scoreAnswers(inputAnswers){
  return{denominator,featureScores,weightedScores:weighted,usedQuestions,allResults:all,results:all.slice(0,3)};
 }
 function getAvoidLabels(){const ids=answers.Q23||[];return ids.filter(id=>id!=='avoid_none').map(id=>APP.questions.Q23.choices[id]?.label).filter(Boolean);}
-function applyAvoids(text){let out=text;const ids=answers.Q23||[];const rules={avoid_feminine:[/フリル/g,/花柄/g,/フェミニン/g,/ガーリー/g,/甘め/g],avoid_bold:[/ビビッド/g,/大胆/g,/派手/g],avoid_tight:[/細身/g,/タイト/g,/ぴったり/g],avoid_oversize:[/オーバーサイズ/g,/ゆとりのある/g,/ゆったり/g],avoid_sport:[/スポーツ/g,/スポーティー/g,/ジョガー/g,/速乾/g],avoid_logo:[/ロゴ/g,/グラフィック/g]};for(const id of ids)for(const rx of (rules[id]||[]))out=out.replace(rx,'');return out.replace(/、\s*、/g,'、').replace(/。\s*。/g,'。').replace(/^[、・\s]+|[、・\s]+$/g,'').replace(/\s{2,}/g,' ').trim();}
+function applyAvoids(text){let out=text;const ids=answers.Q23||[];const rules={avoid_feminine:[/フリル/g,/花柄/g,/フェミニン/g,/ガーリー/g,/甘め/g],avoid_bold:[/ビビッド/g,/大胆/g,/派手/g],avoid_tight:[/細身/g,/タイト/g,/ぴったり/g],avoid_oversize:[/オーバーサイズ/g,/ゆとりのある/g,/ゆったり/g],avoid_sport:[/スポーツ/g,/スポーティー/g,/ジョガー/g,/速乾/g],avoid_logo:[/ロゴ/g,/グラフィック/g]};for(const id of ids)for(const rx of (rules[id]||[]))out=out.replace(rx,'');return out.replace(/、\s*、/g,'、').replace(/。\s*。/g,'。').replace(/\s(2,)/g,' ').trim();}
 function expressionNote(){const map={menswear:'アイテム例：シャツ・ジャケット・パンツ・スニーカー。',womenswear:'アイテム例：ブラウスやトップス・パンツ／スカート・ワンピース・シューズ。',genderless:'アイテム例：ユニセックスのシャツ・パンツ・アウター・シューズ。',mixed:'アイテム例：メンズ・レディース・ユニセックスを横断したトップス・ボトムス・アウター。',none:'アイテム例：売場区分に限定せず、シャツ・トップス・パンツ・スカート・アウターから好みで選択。'};return map[answers.Q2]||map.none;}
 function reasonFor(result){const profile=result.profile;const shared=Object.keys(profile).map(tag=>({tag,score:(result.weightedScores[tag]||0)*(profile[tag]||0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>FEATURE_LABELS[x.tag]||x.tag);return shared.length?`回答では「${shared.join('」「')}」の傾向が表れ、このスタイルの特徴と重なっています。`:'選択されたファッションの好みと、スタイルプロフィールの特徴を照合した結果です。';}
 function makeCard(result,index){const desc=APP.descriptions[result.type]||['回答傾向に近いスタイルです。','基本アイテムを好みに合わせて組み合わせてください。','色・素材・サイズ感を少しずつ調整しましょう。'];const card=document.createElement('article');card.className=`result-card rank-${index+1}`;const rank=document.createElement('div');rank.className='rank';rank.textContent=`BEST ${index+1}`;card.appendChild(rank);const group=document.createElement('div');group.className='rank-caption';group.textContent=APP.groups[result.type]||'ファッションスタイル';card.appendChild(group);const name=document.createElement('h3');name.className='tool-name';name.textContent=result.type;card.appendChild(name);const score=document.createElement('div');score.className='score';score.textContent=`回答傾向との一致度 ${(result.similarity*100).toFixed(1)}%`;const note=document.createElement('span');note.className='score-note';note.textContent='当サイト独自の計算上の目安です。';score.appendChild(note);card.appendChild(score);const descEl=document.createElement('p');descEl.className='tool-description';descEl.textContent=desc[0];card.appendChild(descEl);
@@ -502,8 +513,8 @@ function renderPersonalSummary(scored){const box=$('personal-summary');box.repla
  const beautyAreas=(answers.Q20||[]).filter(x=>x!=='none').map(x=>choiceLabel('Q20',x)).filter(Boolean);const q24Beauty=(answers.Q24||[]).filter(x=>['skincare','makeup','hair','grooming','habits'].includes(x)).map(x=>choiceLabel('Q24',x));const beautyUnique=[...new Set([...beautyAreas,...q24Beauty])].filter((label,i,all)=>!all.some((other,j)=>j!==i&&other.includes(label)&&other.length>label.length));const interest=choiceLabel('Q19',answers.Q19);const beautyTime=choiceLabel('Q21',answers.Q21);
  if(interest!=='ファッション中心でよい'||beautyUnique.length||answers.Q25==='beauty'){const b=document.createElement('section');b.className='result-extra';const h=document.createElement('h3');h.textContent='美容・身だしなみのヒント';b.appendChild(h);const p=document.createElement('p');if(beautyUnique.length)p.textContent='関心のある分野：'+beautyUnique.join('・')+'。一度に多くを変えず、気になることを一つ選んで無理のない範囲で試してみましょう。';else p.textContent='美容は必要だと感じる範囲で取り入れられます。まずは毎日の基本的なケアや身だしなみを、自分のペースで続けられる形に整えましょう。';b.appendChild(p);if(beautyTime){const p2=document.createElement('p');p2.style.marginTop='7px';p2.textContent='使える時間：'+beautyTime+'。生活リズムに合う負担の少ない方法から始めてください。';b.appendChild(p2);}box.appendChild(b);}
 }
-function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length,skipped_count:skippedQuestions.size});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
-function restartDiagnosis(){currentIndex=0;answers={};skippedQuestions=new Set();$('result').style.display='none';$('diagnosis').style.display='none';$('personal-summary').replaceChildren();scrollToElement($('top'));}
+function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';$('pinto-guide')?.classList.add('pinto-complete');const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
+function restartDiagnosis(){currentIndex=0;answers={};$('result').style.display='none';$('diagnosis').style.display='none';$('personal-summary').replaceChildren();scrollToElement($('top'));}
 let html2canvasLoader=null;function loadHtml2Canvas(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(html2canvasLoader)return html2canvasLoader;html2canvasLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('画像変換ライブラリを読み込めませんでした'));script.onerror=()=>reject(new Error('画像変換ライブラリの読み込みに失敗しました'));document.head.appendChild(script);});return html2canvasLoader;}
 async function saveResultImage(){const button=$('result-image-save-button');if(!button)return;const old=button.textContent;let stage=null;const cards=[...document.querySelectorAll('#result-list .result-card')].slice(0,3);if(cards.length!==3){alert('BEST3の診断結果がそろってから保存してください。');return;}try{button.disabled=true;button.textContent='保存用画像を作成しています…';const html2canvas=await loadHtml2Canvas();if(document.fonts)await document.fonts.ready;stage=document.createElement('div');Object.assign(stage.style,{position:'fixed',left:'-18000px',top:'0',width:'1600px',height:'1200px',padding:'24px 34px 18px',boxSizing:'border-box',overflow:'hidden',display:'flex',flexDirection:'column',fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',color:'#26352A',background:'#fff'});
  const header=document.createElement('div');Object.assign(header.style,{position:'relative',zIndex:'2',height:'160px',flex:'0 0 160px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center'});const title=document.createElement('div');title.textContent='診断結果が出ました！';Object.assign(title.style,{fontSize:'42px',fontWeight:'800',lineHeight:'1.2',color:'#26382A',marginBottom:'13px'});const ribbon=document.createElement('div');ribbon.textContent='あなたにおすすめの ファッションスタイル BEST 3';Object.assign(ribbon.style,{display:'flex',alignItems:'center',justifyContent:'center',width:'900px',minHeight:'66px',padding:'10px 30px',boxSizing:'border-box',borderRadius:'35px',background:'linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)',color:'#254638',fontSize:'27px',fontWeight:'900',textAlign:'center',whiteSpace:'nowrap',border:'2px solid rgba(255,255,255,.98)',boxShadow:'0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(130,140,180,.13)'});header.append(title,ribbon);stage.appendChild(header);
@@ -512,35 +523,8 @@ async function saveResultImage(){const button=$('result-image-save-button');if(!
  await new Promise((resolve,reject)=>{if(logo.complete)return logo.naturalWidth>0?resolve():reject(new Error('MyPinto公式ロゴを読み込めませんでした'));logo.onload=resolve;logo.onerror=()=>reject(new Error('MyPinto公式ロゴを読み込めませんでした'));});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const canvas=await html2canvas(stage,{backgroundColor:'#fff',scale:1,useCORS:true,allowTaint:false,logging:false,width:1600,height:1200,windowWidth:1600});let blob=null;for(const quality of [.84,.78,.72,.66,.60]){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=1300000)break;}if(!blob)throw new Error('画像を作成できませんでした。');if(blob.size>1300000){const small=document.createElement('canvas');small.width=1400;small.height=1050;const cx=small.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,1400,1050);cx.drawImage(canvas,0,0,1400,1050);blob=await new Promise(resolve=>small.toBlob(resolve,'image/jpeg',.64));small.width=0;small.height=0;}const urlBlob=URL.createObjectURL(blob);const a=document.createElement('a');a.href=urlBlob;a.download='MyPinto-Fashion-Beauty-BEST123.jpg';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(urlBlob),30000);alert('BEST123の画像を作成しました。端末のダウンロードまたはファイル保存先をご確認ください。');
  }catch(error){console.error(error);alert('画像の作成・保存ができませんでした。'+(error.message||'時間をおいて再度お試しください。'));}finally{if(stage)stage.remove();button.disabled=false;button.textContent=old;}}
 async function shareTo(platform){const home='https://my-pinto.github.io/';const text=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！','','#MyPinto #無料診断','','▼ MyPintoの無料診断はこちら',home].join('\n');const enc=encodeURIComponent(text),homeEnc=encodeURIComponent(home);const noteBody=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！'].join('\n');if(platform==='note'){window.open('https://note.com/intent/post?url='+homeEnc+'&hashtags='+encodeURIComponent('MyPinto,無料診断'),'_blank','noopener,noreferrer');try{await navigator.clipboard.writeText(noteBody);alert('noteの投稿画面を開きました。紹介コメントをコピーしました。本文欄に貼り付けて投稿してください。');}catch(e){window.prompt('noteの本文欄に貼り付ける紹介コメントです。',noteBody);}return;}const urls={line:'https://line.me/R/share?text='+enc,x:'https://x.com/intent/tweet?text='+enc,threads:'https://www.threads.net/intent/post?text='+enc,facebook:'https://www.facebook.com/sharer/sharer.php?u='+homeEnc+'&quote='+enc,pinterest:'https://www.pinterest.com/pin/create/button/?url='+homeEnc+'&description='+enc};if(urls[platform]){if(platform==='line')location.href=urls[platform];else window.open(urls[platform],'_blank','noopener,noreferrer');return;}if(navigator.share){try{await navigator.share({title:'MyPinto｜無料診断',text,url:home});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(text);alert('MyPintoの紹介文とトップページURLをコピーしました。共有先のアプリに貼り付けてください。');}catch(e){window.prompt('以下の紹介文をコピーして共有してください。',text);}}
-function setupShareBubbles(){const panel=$('share-social-panel');if(!panel)return;const bubbles=[...panel.querySelectorAll('.share-bubble')];const sizes=[24,34,46,60,76];bubbles.forEach((b,i)=>{const size=sizes[i%sizes.length];b.style.setProperty('--bubble-size',size+'px');b.style.setProperty('--left',(3+Math.random()*94)+'%');b.style.setProperty('--duration',(14+Math.random()*10)+'s');b.style.setProperty('--delay',(-Math.random()*20)+'s');b.style.setProperty('--drift',(-40+Math.random()*80)+'px');});const measure=()=>panel.style.setProperty('--panel-height',panel.getBoundingClientRect().height+'px');measure();if('ResizeObserver'in window)new ResizeObserver(measure).observe(panel);else window.addEventListener('resize',measure,{passive:true});}
-function validateConfig(){
- const issues=[],order=QUESTION_ORDER,questionIds=Object.keys(APP.questions||{}),profileEntries=Object.entries(APP.profiles||{});
- if(!order.length)issues.push('質問が登録されていません');
- if(new Set(order).size!==order.length)issues.push('質問ID重複');
- if(order.length!==questionIds.length||order.some(id=>!APP.questions[id]))issues.push('質問順と質問データの不一致');
- for(const qid of order){
-  const q=APP.questions[qid];
-  if(!q||!q.choices||!Object.keys(q.choices).length){issues.push(qid+'選択肢');continue;}
-  if(typeof APP.prompts[qid]!=='string'||!APP.prompts[qid].trim())issues.push(qid+'質問文');
-  if(!Array.isArray(APP.meta[qid])||!['single','multi'].includes(APP.meta[qid][0]))issues.push(qid+'回答形式');
-  if((APP.meta[qid][0]==='multi')!==MULTI.has(qid))issues.push(qid+'回答形式とUI設定');
-  if(!Number.isFinite(q.weight)||q.weight<0)issues.push(qid+'配点');
-  for(const c of Object.values(q.choices))if(!c.label)issues.push(qid+'選択肢ラベル');
-  if(MULTI.has(qid)&&MAX_MULTI[qid]&&MAX_MULTI[qid]>Object.keys(q.choices).length)issues.push(qid+'選択上限');
- }
- if(profileEntries.length!==40)issues.push('プロフィール数');
- if(Object.keys(APP.descriptions||{}).length!==profileEntries.length)issues.push('説明データ数');
- for(const [name,profile] of profileEntries){
-  if(!name||!profile||Object.keys(profile).length!==3||Object.values(profile).some(v=>!Number.isFinite(v)||v<=0)||Object.values(profile).reduce((a,b)=>a+b,0)!==10)issues.push(name+'プロフィール配点');
-  if(!APP.descriptions[name]||APP.descriptions[name].length!==3||APP.descriptions[name].some(v=>typeof v!=='string'||!v.trim()))issues.push(name+'説明');
- }
- const covered=new Set();for(const q of Object.values(APP.questions))for(const c of Object.values(q.choices))for(const tag of Object.keys(c.features||{}))covered.add(tag);
- for(const [name,profile] of profileEntries)for(const tag of Object.keys(profile))if(!covered.has(tag))issues.push(name+'未対応特徴タグ:'+tag);
- const total=order.reduce((sum,id)=>sum+(NON_SCORING.has(id)?0:APP.questions[id]?.weight||0),0);
- if(total!==100)issues.push('採点配点合計が100ではありません:'+total);
- for(const id of MULTI)if(!APP.questions[id])issues.push('複数選択設定の質問がありません:'+id);
- return [...new Set(issues)];
-}
+function setupShareBubbles(){const panel=$('share-social-panel');if(!panel)return;const bubbles=[...panel.querySelectorAll('.share-bubble')];const sizes=[24,34,46,60,76];bubbles.forEach((b,i)=>{const size=sizes[i%sizes.length];b.style.setProperty('--bubble-size',size+'px');b.style.setProperty('--left',(3+Math.random()*94)+'%');b.style.setProperty('--duration',(8+Math.random()*8)+'s');b.style.setProperty('--delay',(-Math.random()*12)+'s');b.style.setProperty('--drift',(-40+Math.random()*80)+'px');});const measure=()=>panel.style.setProperty('--panel-height',panel.getBoundingClientRect().height+'px');measure();if('ResizeObserver'in window)new ResizeObserver(measure).observe(panel);else window.addEventListener('resize',measure,{passive:true});}
+function validateConfig(){const issues=[];if(QUESTION_ORDER.length!==25)issues.push('質問数');if(new Set(QUESTION_ORDER).size!==QUESTION_ORDER.length)issues.push('質問ID重複');for(const qid of QUESTION_ORDER){const q=APP.questions[qid];if(!q||!q.choices||!Object.keys(q.choices).length)issues.push(qid+'選択肢');for(const c of Object.values(q?.choices||{}))if(!c.label)issues.push(qid+'ラベル');}if(Object.keys(APP.profiles).length!==40)issues.push('プロフィール数');if(Object.keys(APP.descriptions).length!==40)issues.push('説明データ数');for(const [name,p] of Object.entries(APP.profiles)){if(Object.keys(p).length!==3||Object.values(p).reduce((a,b)=>a+b,0)!==10)issues.push(name+'プロフィール配点');if(!APP.descriptions[name]||APP.descriptions[name].length!==3)issues.push(name+'説明');}const covered=new Set();for(const q of Object.values(APP.questions))for(const c of Object.values(q.choices))for(const tag of Object.keys(c.features||{}))covered.add(tag);for(const p of Object.values(APP.profiles))for(const tag of Object.keys(p))if(!covered.has(tag))issues.push('未対応特徴タグ:'+tag);const total=[3,4,5,6,7,8,9,10,11,12,13,14,15].reduce((s,n)=>s+APP.questions['Q'+n].weight,0)+APP.questions.Q22.weight+APP.questions.Q24.weight;if(total!==100)issues.push('配点合計');return issues;}
 const CONFIG_ISSUES=validateConfig();if(CONFIG_ISSUES.length){console.error('MyPinto diagnosis configuration error',CONFIG_ISSUES);$('start-button').disabled=true;$('start-button').textContent='診断を開始できません';}
 $('start-button').addEventListener('click',startDiagnosis);$('restart-button').addEventListener('click',restartDiagnosis);$('result-image-save-button').addEventListener('click',saveResultImage);document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>shareTo(b.dataset.share)));document.querySelectorAll('.share-icon img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('icon-fallback'),{once:true}));setupShareBubbles();window.addEventListener('resize',()=>{const p=$('progress-percent');if(p&&$('diagnosis').style.display==='block')updatePintoPosition(parseFloat(p.textContent)||0);},{passive:true});
 </script>
