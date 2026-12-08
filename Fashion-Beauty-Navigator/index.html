@@ -162,32 +162,25 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
 .multi-done-button:disabled{opacity:.48!important}
 .answer-button.is-pressed{background:#E9B98F!important;border-color:#B8794A!important;color:#49301D!important;box-shadow:0 0 0 2px rgba(184,121,74,.22),inset 0 1px 0 rgba(255,255,255,.45)!important}
 .answer-button.is-pressed::before{background:#9D6036!important}
-/* Pinto: use the master character's expression, milestone glow and aura/orbit effects. */
+/* Pinto: AIツール診断と同じ自然な表情・光の演出。 */
 .pinto-guide{width:58px!important;height:54px!important;overflow:visible!important}
-.pinto-art{width:58px!important;height:54px!important;overflow:visible!important;filter:drop-shadow(0 0 5px rgba(90,255,25,.28)) drop-shadow(0 7px 12px rgba(58,174,118,.24))!important;animation:pintoBob 3.6s ease-in-out infinite!important}
+.pinto-art{width:58px!important;height:54px!important;overflow:visible!important;filter:drop-shadow(0 7px 12px rgba(58,174,118,.22))!important;animation:pintoBob 3.6s ease-in-out infinite!important}
 .pinto-aura{animation:pintoAura 3.4s ease-in-out infinite!important;stroke:#9be9bd!important;stroke-width:2!important}
 .pinto-eye{transform-origin:center!important;animation:pintoBlink 5.2s infinite!important}
 .pinto-mouth-smile{opacity:1;transition:opacity .12s ease}
 .pinto-mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
 .pinto-mouth-glint{opacity:0}
 .pinto-good-hand{opacity:0;transform-box:view-box;transform-origin:96px 70px;transform:scale(.65) rotate(-18deg);transition:opacity .18s ease}
-.pinto-arm{opacity:0!important;display:initial!important}
+.pinto-arm{opacity:0!important;display:none!important}
 .pinto-guide.pinto-good .pinto-mouth-smile,.pinto-guide.pinto-talking .pinto-mouth-smile{opacity:0!important}
 .pinto-guide.pinto-good .pinto-mouth-open,.pinto-guide.pinto-talking .pinto-mouth-open{opacity:1!important;animation:pintoTalk .34s ease-in-out infinite alternate!important}
 .pinto-guide.pinto-good .pinto-good-hand{opacity:1!important;animation:pintoGood .72s cubic-bezier(.35,.05,.45,1) infinite alternate}
 .pinto-guide.pinto-good .pinto-arm{opacity:1!important}
-.pinto-guide.pinto-talking .pinto-aura{stroke:#5aff19!important;stroke-width:3.2!important;opacity:1!important;filter:drop-shadow(0 0 7px rgba(90,255,25,.95))!important}
-.pinto-guide.pinto-talking .pinto-art{filter:drop-shadow(0 0 7px rgba(90,255,25,.72)) drop-shadow(0 0 17px rgba(70,220,115,.48))!important}
-.pinto-guide.pinto-q15-glow .pinto-art{filter:drop-shadow(0 0 9px rgba(255,150,220,.72)) drop-shadow(0 0 18px rgba(100,220,255,.68)) drop-shadow(0 0 27px rgba(185,130,255,.48))!important}
+.pinto-guide.pinto-q15-glow .pinto-art{filter:drop-shadow(0 0 7px rgba(210,170,255,.55)) drop-shadow(0 0 15px rgba(110,220,255,.4)) drop-shadow(0 0 24px rgba(255,160,220,.3))!important}
 .pinto-guide.pinto-q15-glow .pinto-aura{opacity:0!important}
-.pinto-guide.pinto-q15-glow .pinto-holo-bubble{opacity:1!important;stroke-width:3.2!important;stroke-opacity:1!important;fill-opacity:.94!important}
-.pinto-guide.pinto-celebrate .pinto-eye{fill:#fff!important;stroke:#4eaf3e!important;stroke-width:1.4!important;filter:drop-shadow(0 0 4px rgba(90,255,25,.95))!important;animation:pintoEyeGlow .65s ease-in-out infinite alternate!important}
-.pinto-guide.pinto-celebrate .pinto-eye-spark,.pinto-guide.pinto-celebrate .pinto-celebration-spark{opacity:1!important;animation:pintoSparkle .85s ease-in-out infinite alternate!important}
-.pinto-guide.pinto-celebrate .pinto-aura{stroke:#5aff19!important;stroke-width:3!important;filter:drop-shadow(0 0 5px rgba(90,255,25,.9))!important}
-.pinto-guide.pinto-q20-ring .pinto-final-q20-only,.pinto-guide.pinto-q20-ring .pinto-final-bubbles,.pinto-guide.pinto-q20-ring .pinto-q20-orbit,.pinto-guide.pinto-q20-ring .pinto-final-orbit,.pinto-guide.pinto-q20-ring .pinto-final-light-trails{opacity:1!important}
+.pinto-guide.pinto-q15-glow .pinto-holo-bubble{opacity:1!important;stroke-width:2.5!important;stroke-opacity:.82!important;fill-opacity:.85!important;filter:drop-shadow(0 0 5px rgba(255,190,240,.45)) drop-shadow(0 0 12px rgba(120,210,255,.38)) drop-shadow(0 0 19px rgba(205,160,255,.25))!important}
 @keyframes pintoTalk{from{transform:scaleY(.72) scaleX(.9)}to{transform:scaleY(1.18) scaleX(1.08)}}
 @keyframes pintoGood{from{transform:scale(.88) rotate(-8deg)}to{transform:scale(1.08) rotate(8deg)}}
-@keyframes pintoEyeGlow{from{transform:scale(1)}to{transform:scale(1.32)}}
 @keyframes pintoSparkle{from{opacity:.45;transform:scale(.72) rotate(-8deg)}to{opacity:1;transform:scale(1.2) rotate(8deg)}}
 /* =========================================
    MyPinto BEST3 - Premium Metal Medal
@@ -398,20 +391,21 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
   stroke:#A77B54!important;
   filter:drop-shadow(0 0 4px rgba(255,236,195,.9))!important;
 }
-.pinto-guide.pinto-celebrate .pinto-eye-spark,
-.pinto-guide.pinto-celebrate .pinto-celebration-spark{opacity:1!important}
 
-/* BEST123内の説明：明るく薄いベージュのグラデーション */
-.reason-box,.caution-box{
-  background:linear-gradient(135deg,#FFF9ED 0%,#F8EEDC 52%,#FFF8EA 100%)!important;
-  border-color:#E9DCC7!important;
-  color:#554B3F!important;
+/* BEST123内の解説：白に近い、淡いベージュの3段グラデーション */
+#result-list .result-card .reason-box,
+#result-list .result-card .caution-box{
+  background-color:#FCF8F1!important;
+  background-image:linear-gradient(112deg,#FFFCF7 0%,#F8F0E5 48%,#FFFAF3 100%)!important;
+  border:1px solid #EDE2D3!important;
+  color:#554B43!important;
 }
-/* BEST123下の各解説パネル：薄く優しいベージュ */
-.result-extra{
-  background:linear-gradient(135deg,#FBF6ED 0%,#F6EEDF 55%,#FBF7EF 100%)!important;
-  border-color:#E9DFD0!important;
-  color:#554B3F!important;
+/* BEST123下の4種類の解説パネル：ピンク寄りの薄いベージュ */
+#personal-summary .result-extra{
+  background-color:#FCF5F1!important;
+  background-image:linear-gradient(118deg,#FFF9F6 0%,#F8EDE9 52%,#FFF7F2 100%)!important;
+  border-color:#EEDFD9!important;
+  color:#5B4D49!important;
 }
 /* 診断結果について：白背景 */
 .method-note{
@@ -460,6 +454,54 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
  .result-card:hover{transform:translateY(-7px) scale(1.012)!important}
 }
 @media(prefers-reduced-motion:reduce){.answer-button.is-pressed{animation:none!important}}
+
+
+/* AIツール診断20問目＝ファッション診断25問目：最終演出を同一化 */
+.pinto-guide.pinto-q20-ring .pinto-aura,
+.pinto-guide.pinto-q20-ring .pinto-q20-orbit,
+.pinto-guide.pinto-q20-ring .pinto-final-orbit,
+.pinto-guide.pinto-q20-ring .pinto-final-orbit-back,
+.pinto-guide.pinto-q20-ring .pinto-final-orbit-front,
+.pinto-guide.pinto-q20-ring .pinto-final-q20-only,
+.pinto-guide.pinto-q20-ring .pinto-final-bubbles,
+.pinto-guide.pinto-q20-ring .pinto-final-light-trails,
+.pinto-guide.pinto-q20-ring .pinto-holo-shine,
+.pinto-guide.pinto-q20-ring .pinto-holo-shine-secondary{
+  display:none!important;visibility:hidden!important;opacity:0!important;animation:none!important;filter:none!important;
+}
+.pinto-guide.pinto-q20-ring .pinto-art{
+  filter:drop-shadow(0 0 7px rgba(210,170,255,.42)) drop-shadow(0 0 15px rgba(110,220,255,.32)) drop-shadow(0 0 22px rgba(255,160,220,.24))!important;
+}
+.pinto-guide.pinto-q20-ring .pinto-holo-bubble{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  fill:url(#pintoHoloFill)!important;fill-opacity:.85!important;
+  stroke:url(#pintoHoloGradient)!important;stroke-width:2.5!important;stroke-opacity:.82!important;
+  filter:drop-shadow(0 0 5px rgba(255,190,240,.45)) drop-shadow(0 0 12px rgba(120,210,255,.38)) drop-shadow(0 0 19px rgba(205,160,255,.25))!important;
+  transform-box:view-box!important;transform-origin:50% 51%!important;animation:pintoHoloBubble 3.6s ease-in-out infinite!important;
+}
+.pinto-guide.pinto-q20-ring .pinto-eye,
+.pinto-guide.pinto-q20-ring.pinto-celebrate .pinto-eye{
+  fill:#172b22!important;stroke:none!important;stroke-width:0!important;filter:none!important;
+  transform-box:fill-box!important;transform-origin:center!important;transform:scale(1.65)!important;
+  animation:pintoEyeZoom 1.05s cubic-bezier(.35,.05,.25,1) infinite alternate!important;
+}
+.pinto-guide.pinto-q20-ring .pinto-eye-spark{opacity:.9!important;transform-box:fill-box!important;transform-origin:center!important;transform:scale(1.3)!important;animation:pintoEyeHighlight 1.05s ease-in-out infinite alternate!important}
+.pinto-guide.pinto-q20-ring .pinto-celebration-spark{opacity:0!important;animation:none!important}
+.pinto-guide.pinto-q20-ring .pinto-mouth-smile{opacity:0!important}
+.pinto-guide.pinto-q20-ring .pinto-mouth-open{
+  opacity:1!important;fill:#3c895f!important;stroke:#2f7952!important;stroke-width:.25!important;stroke-linejoin:round!important;
+  transform-box:fill-box!important;transform-origin:center!important;animation:pintoQ20MouthTalk .65s ease-in-out infinite!important;
+}
+.pinto-guide.pinto-q20-ring .pinto-mouth-glint{opacity:.9!important;transform-box:fill-box!important;transform-origin:center!important;animation:pintoQ20MouthGlint .65s ease-in-out infinite!important}
+@keyframes pintoEyeZoom{from{transform:scale(1)}to{transform:scale(1.75)}}
+@keyframes pintoEyeHighlight{from{opacity:.65}to{opacity:1}}
+@keyframes pintoQ20MouthTalk{0%,100%{transform:scale(1,.2)}50%{transform:scale(1.05,.55)}}
+@keyframes pintoQ20MouthGlint{0%,100%{opacity:0;transform:scale(.5)}50%{opacity:.9;transform:scale(1.15)}}
+@media(prefers-reduced-motion:reduce){
+ .pinto-guide.pinto-q20-ring .pinto-eye,.pinto-guide.pinto-q20-ring .pinto-eye-spark,
+ .pinto-guide.pinto-q20-ring .pinto-mouth-open,.pinto-guide.pinto-q20-ring .pinto-mouth-glint,
+ .pinto-guide.pinto-q20-ring .pinto-holo-bubble{animation:none!important}
+}
 
 </style>
 </head>
@@ -1150,6 +1192,9 @@ for (let i = 0; i < 84; i++) {
 
     const metallicFrameStyle = document.createElement("style");
     metallicFrameStyle.textContent = `
+      #mypinto-fashion-save-stage .result-card.rank-1{border-color:#C89520!important}
+      #mypinto-fashion-save-stage .result-card.rank-2{border-color:#9AA8B7!important}
+      #mypinto-fashion-save-stage .result-card.rank-3{border-color:#A9683F!important}
       #mypinto-fashion-save-stage .result-card.rank-1::after{border-color:#C89520!important}
       #mypinto-fashion-save-stage .result-card.rank-2::after{border-color:#9AA8B7!important}
       #mypinto-fashion-save-stage .result-card.rank-3::after{border-color:#A9683F!important}
@@ -1185,10 +1230,15 @@ for (let i = 0; i < 84; i++) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "flex-start",
-        alignItems: "stretch"
+        alignItems: "stretch",
+        alignContent: "flex-start",
+        textAlign: "left"
       });
 
-      /* 保存画像ではカード内の文字をAIツール診断と同じ上揃えにする */
+      /* 保存画像：BEST表示を含む全要素を左・上基準に固定 */
+      clone.querySelectorAll("*").forEach(el => {
+        el.style.textAlign = "left";
+      });
       clone.style.setProperty("--save-card-content-align", "flex-start");
 
       /* 白い四角を残さず、金銀銅の淡い色に統一 */
