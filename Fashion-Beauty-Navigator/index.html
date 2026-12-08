@@ -1,171 +1,547 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#ffffff"><title>美容・ファッション診断｜MyPinto</title><meta name="description" content="25問であなたのファッションタイプと美容・コーディネートのヒントを無料診断。"><style>
-:root{--accent:#e66b9a;--ink:#303039;--muted:#777783;--line:#ececf1;--soft:#fff4f8}*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font-family:"LINE Seed JP","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.7}.wrap{width:min(760px,100%);margin:auto;padding:18px 18px 56px}.brand{font-weight:800;letter-spacing:.04em;font-size:22px;color:#333;text-decoration:none}.brand span{color:var(--accent)}.hero{padding:38px 12px 28px;text-align:center}.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}.hero h1{font-size:clamp(27px,6vw,40px);line-height:1.35;margin:12px 0}.hero p{color:var(--muted);margin:8px auto;max-width:520px}.pill{display:inline-block;background:var(--soft);color:#b84d78;border-radius:99px;padding:5px 13px;font-size:12px;margin:4px}.start,.next,.restart,.save{border:0;border-radius:999px;padding:14px 28px;background:var(--accent);color:white;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 5px 0 #c95383}.start{margin-top:20px;min-width:230px}.progress{height:8px;background:#f0edf0;border-radius:99px;overflow:hidden;margin:18px 0 8px}.progress>i{display:block;height:100%;background:linear-gradient(90deg,#f2a6c3,#d86b9a);width:0;transition:width .2s}.step{font-size:12px;color:var(--muted);text-align:right}.question{padding:24px 0}.question h2{font-size:21px;line-height:1.45;margin:4px 0 8px}.hint{color:var(--muted);font-size:13px;margin:0 0 16px}.options{display:grid;gap:10px}.option{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:14px;padding:13px 14px;cursor:pointer;background:white;min-height:54px}.option:has(input:checked){border-color:var(--accent);background:var(--soft);box-shadow:0 0 0 1px var(--accent) inset}.option input{accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.back{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 22px;color:#555}.next{box-shadow:none;padding:12px 25px}.hidden{display:none!important}.result-head{text-align:center;padding:32px 8px}.result-head h1{font-size:30px;line-height:1.35}.rank{border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0;background:#fff}.rank.first{border-color:#e5c36a;background:linear-gradient(140deg,#fffdf6,#fff)}.rank small{color:var(--muted);font-weight:700}.rank h2{margin:4px 0 8px;font-size:22px}.rank p{margin:7px 0}.rank .tag{font-size:12px;color:#a64b70;background:var(--soft);display:inline-block;padding:3px 10px;border-radius:99px}.personalize{margin:10px 0 0;padding:11px 12px;border-radius:12px;background:#fff8fb;border:1px solid #f3e3eb;font-size:13px}.personalize b{color:#9e456b}.section{margin:28px 0}.section h2{font-size:20px}.muted{color:var(--muted);font-size:13px}.actions-center{text-align:center;margin:28px 0}.save,.restart{margin:6px}.footer{border-top:1px solid var(--line);margin-top:40px;padding-top:20px;text-align:center;font-size:12px;color:var(--muted)}.footer a{color:inherit;margin:0 8px}@media(min-width:600px){.options{grid-template-columns:1fr 1fr}.option:only-child{grid-column:1/-1}}
-</style></head><body><div class="wrap"><header><a class="brand" href="/">My<span>Pinto</span></a></header><section id="hero" class="hero"><div class="eyebrow">FASHION & BEAUTY NAVIGATOR</div><h1>あなたに合う<br>美容・ファッションを診断</h1><p>25問の質問から、あなたらしいファッションタイプとコーディネートのヒントを見つけます。</p><div><span class="pill">無料・登録不要</span><span class="pill">約4分</span><span class="pill">40タイプ</span></div><button class="start" id="begin">診断をはじめる</button></section><main id="quiz" class="hidden"><div class="progress"><i id="bar"></i></div><div class="step" id="step"></div><section class="question"><h2 id="prompt"></h2><p class="hint" id="hint"></p><div class="options" id="options"></div><div class="actions"><button class="back" id="back">戻る</button><button class="next" id="next">次へ</button></div></section></main><main id="result" class="hidden"><div class="result-head"><div class="eyebrow">YOUR FASHION PROFILE</div><h1>あなたにおすすめの<br>ファッションBEST3</h1><p class="muted">回答内容をもとに、好みの特徴に近いスタイルを選びました。</p></div><div id="ranks"></div><section class="section" id="beauty"></section><section class="section"><h2>診断結果について</h2><p class="muted">この結果は回答から見えるファッションの好みを整理した参考情報です。体型・性別・年齢などで着こなしを限定するものではありません。気になる要素を自由に組み合わせて楽しんでください。</p></section><div class="actions-center"><button class="save" id="save">BEST123を画像で保存</button><p class="muted">BEST123を1枚の画像にして端末に保存します。<br>SNSには投稿されません。</p><button class="restart" id="restart">もう一度診断する</button></div></main><footer class="footer"><a href="/">MyPintoトップ</a><a href="/about.html">このサイトについて</a><a href="/privacy.html">プライバシー</a><a href="/contact.html">お問い合わせ</a><p>© MyPinto</p></footer></div><script>
-const APP={"questions":{"Q3":{"weight":8,"choices":{"basic":{"label":"シンプル・ベーシック","features":{"BSC":5,"MIN":3}},"natural":{"label":"ナチュラル・リラックス","features":{"NAT":5,"REL":3}},"minimal":{"label":"ミニマル・洗練","features":{"MIN":5,"MON":3}},"refined":{"label":"きれいめ・上品","features":{"ELC":3,"BSC":5,"CLS":2}},"classic":{"label":"クラシック・トラッド","features":{"CLS":5,"QLT":3}},"quiet":{"label":"クワイエットラグジュアリー","features":{"QLT":5,"ELC":3}},"casual":{"label":"日常カジュアル","features":{"REL":5,"BSC":3}},"denim":{"label":"デニム・アメリカン","features":{"DEN":5,"CULT":3}},"layer":{"label":"レイヤード・ミックス","features":{"LAY":5,"MIX":3}},"kclean":{"label":"韓国クリーン","features":{"TRD":5,"MIN":3}},"kmodern":{"label":"韓国モダン","features":{"MON":3,"TRD":5,"MOD":2}},"y2k":{"label":"Y2K","features":{"Y2K":5,"TRD":3}},"trendmix":{"label":"トレンドミックス","features":{"MIX":5,"TRD":3}},"soft":{"label":"フェミニン・ソフト","features":{"SOF":5,"ELC":3}},"mode":{"label":"モード・アバンギャルド","features":{"MOD":5,"MON":3}},"vintage":{"label":"ヴィンテージ・レトロ","features":{"VIN":5,"CULT":3}},"work":{"label":"ワーク・ミリタリー","features":{"WORK":5,"DEN":3}},"rock":{"label":"ロック・パンク","features":{"CULT":5,"MOD":3}},"outdoor":{"label":"アウトドア・機能性","features":{"FUN":5,"TRVL":3}},"street":{"label":"ストリートカジュアル","features":{"STC":5,"REL":3}},"skate":{"label":"スケータースタイル","features":{"SKT":5,"SPORT":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"アーバンストリート","features":{"URST":5,"MOD":3}},"ivy":{"label":"アイビースタイル","features":{"IVY":5,"QLT":3}},"school":{"label":"スクールトラッド","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q4":{"weight":10,"choices":{"versatile":{"label":"着回し・長く使える","features":{"BSC":5,"CLS":3,"QLT":2}},"comfort":{"label":"着心地・動きやすさ","features":{"REL":5,"SPORT":3,"NAT":2}},"quality":{"label":"品質重視","features":{"QLT":5,"CLS":3,"ELC":2}},"elegant":{"label":"上品さ","features":{"ELC":5,"CLS":3,"QLT":2}},"trend":{"label":"トレンド感","features":{"TRD":5,"MON":3,"MOD":2}},"individual":{"label":"個性","features":{"MOD":5,"MIX":3,"CULT":2}},"natural":{"label":"自然体","features":{"NAT":5,"SOF":3,"REL":2}},"practical":{"label":"実用性","features":{"FUN":5,"WORK":3,"TRVL":2}},"travel":{"label":"旅行での使いやすさ","features":{"TRVL":5,"FUN":3,"BSC":2}},"mix":{"label":"ジャンルミックス","features":{"MIX":5,"LAY":3,"TRD":2}}}},"Q5":{"weight":8,"choices":{"slim":{"label":"細身ですっきり","features":{"BSC":5,"ELC":3}},"natural":{"label":"自然なゆとり","features":{"NAT":5,"REL":3}},"over":{"label":"オーバーサイズ","features":{"REL":5,"LAY":3}},"straight":{"label":"直線的でシャープ","features":{"MIN":5,"MOD":3}},"curve":{"label":"曲線的で柔らか","features":{"SOF":5,"ELC":3}},"compact":{"label":"コンパクト","features":{"Y2K":5,"TRD":3}},"sporty":{"label":"スポーティー","features":{"SPORT":5,"FUN":3}},"sculptural":{"label":"非対称・立体的","features":{"MOD":5,"LAY":3}}}},"Q6":{"weight":7,"choices":{"natural":{"label":"コットン・リネンなど自然素材","features":{"NAT":4,"SOF":3}},"soft":{"label":"柔らかく肌触りのよい素材","features":{"SOF":4,"REL":3}},"drape":{"label":"光沢・落ち感のある素材","features":{"ELC":4,"QLT":3}},"wool":{"label":"上質なウール・ニット","features":{"QLT":4,"CLS":3}},"denim":{"label":"デニム・レザー","features":{"DEN":4,"VIN":3}},"canvas":{"label":"厚手キャンバス・丈夫な生地","features":{"WORK":4,"DEN":3}},"quickdry":{"label":"軽量・速乾素材","features":{"FUN":4,"TRVL":3}},"waterproof":{"label":"撥水・高機能素材","features":{"FUN":4,"SPORT":3}},"leather":{"label":"ダメージレザー","features":{"CULT":4,"VIN":3}}}},"Q7":{"weight":8,"choices":{"simple":{"label":"シンプルにまとめる","features":{"BSC":5,"MIN":3}},"smart":{"label":"上品にまとめる","features":{"ELC":3,"BSC":5,"CLS":2}},"denim":{"label":"デニムを軸にする","features":{"DEN":5,"REL":3}},"layer":{"label":"重ね着を楽しむ","features":{"LAY":5,"MIX":3}},"length":{"label":"丈のバランスで遊ぶ","features":{"LAY":5,"MOD":3}},"streetmix":{"label":"きれいめ×ストリート","features":{"MIX":5,"CULT":3}},"oldnew":{"label":"古着×現代アイテム","features":{"MIX":5,"VIN":3}},"femcas":{"label":"フェミニン×カジュアル","features":{"MIX":5,"SOF":3}},"work":{"label":"ワークアイテム中心","features":{"WORK":5,"DEN":3}},"sport":{"label":"スポーツアイテムを日常に","features":{"SPORT":5,"FUN":3}},"street":{"label":"日常ストリート","features":{"STC":5,"REL":3}},"skate":{"label":"スケーター風","features":{"SKT":5,"LAY":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"都会的・シャープ","features":{"URST":5,"MON":3}},"ivy":{"label":"アイビー定番","features":{"IVY":5,"QLT":3}},"school":{"label":"スクールトラッド","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q8":{"weight":6,"choices":{"mono":{"label":"モノトーン","features":{"MON":3,"MIN":3}},"earth":{"label":"アースカラー","features":{"NAT":3,"REL":3}},"blue":{"label":"ネイビー・ブルー","features":{"CLS":3,"BSC":3}},"pastel":{"label":"パステル","features":{"SOF":3,"ELC":3}},"vivid":{"label":"ビビッドカラー","features":{"MIX":3,"MOD":3}},"deep":{"label":"深みのある色","features":{"VIN":3,"CLS":3}},"multi":{"label":"多色使い","features":{"MIX":3,"TRD":3}},"tone":{"label":"同系色で統一","features":{"MON":3,"QLT":3}}}},"Q9":{"weight":7,"choices":{"plain":{"label":"無地","features":{"MIN":4,"BSC":3}},"heritage":{"label":"伝統柄","features":{"CLS":4,"QLT":3}},"logo":{"label":"ロゴ・グラフィック","features":{"CULT":4,"TRD":3}},"flower":{"label":"花柄","features":{"SOF":4,"VIN":3}},"asym":{"label":"非対称デザイン","features":{"MOD":4,"LAY":3}},"y2k":{"label":"Y2K装飾","features":{"Y2K":4,"TRD":3}},"band":{"label":"バンドT・スタッズ","features":{"CULT":4,"MOD":3}},"cargo":{"label":"カーゴポケット","features":{"WORK":4,"FUN":3}},"tech":{"label":"テック素材・機能ディテール","features":{"FUN":4,"MOD":3}},"travel":{"label":"収納・旅行向けディテール","features":{"TRVL":4,"FUN":3}},"street":{"label":"ストリートロゴ","features":{"STC":4,"CULT":3}},"skate":{"label":"スケート由来のグラフィック","features":{"SKT":4,"WORK":3}},"sport":{"label":"スポーツロゴ","features":{"SPST":4,"SPORT":3}},"urban":{"label":"都会的な無地・直線","features":{"URST":4,"MON":3}},"ivy":{"label":"ワッペン・紋章","features":{"IVY":4,"QLT":3}},"school":{"label":"スクールモチーフ","features":{"SCH":4,"CLS":3}},"sportprep":{"label":"スポーツエンブレム","features":{"SPPR":4,"SPORT":3}},"modernprep":{"label":"伝統柄の現代アレンジ","features":{"MPR":4,"TRD":3}}}},"Q10":{"weight":5,"choices":{"simple":{"label":"シンプルな小物","features":{"BSC":3,"MIN":2}},"refined":{"label":"上品な小物","features":{"ELC":3,"CLS":2}},"quality":{"label":"素材・品質重視","features":{"QLT":3,"CLS":2}},"ornate":{"label":"華やかなアクセサリー","features":{"SOF":3,"ELC":2}},"unique":{"label":"個性的な小物","features":{"MOD":3,"MIX":2}},"utility":{"label":"実用的な小物","features":{"FUN":3,"WORK":2}},"culture":{"label":"音楽・アート由来","features":{"CULT":3,"VIN":2}},"street":{"label":"ストリート小物","features":{"STC":3,"SKT":2}},"sport":{"label":"スポーツ小物","features":{"SPST":3,"SPORT":2}},"urban":{"label":"都会的で統一感","features":{"URST":3,"MON":2}},"ivy":{"label":"革小物・腕時計","features":{"IVY":3,"QLT":2}},"school":{"label":"スクール風小物","features":{"SCH":3,"CLS":2}},"sportprep":{"label":"スポーツミックス小物","features":{"SPPR":3,"SPORT":2}},"modernprep":{"label":"現代的なトラッド小物","features":{"MPR":3,"TRD":2}}}},"Q11":{"weight":8,"choices":{"clean":{"label":"清潔感","features":{"BSC":5,"QLT":3}},"refined":{"label":"上品","features":{"ELC":3,"BSC":5,"CLS":2}},"friendly":{"label":"親しみやすい","features":{"NAT":5,"REL":3}},"urban":{"label":"都会的","features":{"MOD":5,"MIN":3}},"soft":{"label":"柔らかい","features":{"SOF":5,"NAT":3}},"unique":{"label":"個性的","features":{"MIX":5,"MOD":3}},"active":{"label":"活動的","features":{"SPORT":5,"FUN":3}},"free":{"label":"自由","features":{"CULT":5,"MIX":3}},"street":{"label":"自然体のストリート","features":{"STC":5,"REL":3}},"skate":{"label":"自由でアクティブ","features":{"SKT":5,"LAY":3}},"sportstreet":{"label":"スポーティー","features":{"SPST":5,"SPORT":3}},"sharp":{"label":"都会的でシャープ","features":{"URST":5,"MON":3}},"ivy":{"label":"知的で端正","features":{"IVY":5,"QLT":3}},"school":{"label":"きちんとした印象","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"爽やかで活動的","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"伝統的だが今っぽい","features":{"MPR":5,"TRD":3}}}},"Q12":{"weight":8,"choices":{"simple":{"label":"シンプル","features":{"MIN":5,"BSC":3}},"classic":{"label":"知的・クラシック","features":{"CLS":5,"QLT":3}},"natural":{"label":"自然体","features":{"NAT":5,"SOF":3}},"bright":{"label":"華やか","features":{"ELC":5,"SOF":3}},"sharp":{"label":"シャープ","features":{"MOD":5,"MON":3}},"relax":{"label":"リラックス","features":{"REL":5,"NAT":3}},"playful":{"label":"遊び心","features":{"MIX":5,"TRD":3}},"minimal":{"label":"静かなミニマル","features":{"MIN":5,"MON":3}},"quiet":{"label":"上質で控えめ","features":{"QLT":5,"ELC":3}},"korean":{"label":"韓国トレンド","features":{"MON":3,"TRD":5,"MOD":2}},"street":{"label":"ストリートカルチャー","features":{"CULT":5,"DEN":3}},"music":{"label":"音楽カルチャー","features":{"CULT":5,"MOD":3}},"outdoor":{"label":"アウトドア","features":{"FUN":5,"TRVL":3}},"future":{"label":"未来的・機能的","features":{"FUN":5,"MOD":3}},"oldnew":{"label":"古着と現代","features":{"VIN":5,"MIX":3}},"retro":{"label":"レトロ","features":{"VIN":5,"CLS":3}},"work":{"label":"ワーク","features":{"WORK":5,"DEN":3}},"sport":{"label":"スポーツ","features":{"SPORT":5,"FUN":3}},"travel":{"label":"旅","features":{"TRVL":5,"BSC":3}},"streetcas":{"label":"日常ストリート","features":{"STC":5,"REL":3}},"skate":{"label":"スケートカルチャー","features":{"SKT":5,"CULT":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"都会的ストリート","features":{"URST":5,"MON":3}},"ivy":{"label":"アイビー","features":{"IVY":5,"CLS":3}},"school":{"label":"スクール","features":{"SCH":5,"SOF":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q13":{"weight":5,"choices":{"confident":{"label":"自信が持てる","features":{"ELC":3,"MOD":2}},"proper":{"label":"きちんとする","features":{"CLS":3,"BSC":2}},"comfortable":{"label":"快適","features":{"REL":3,"NAT":2}},"new":{"label":"新しい自分","features":{"TRD":3,"MIX":2}},"myself":{"label":"自分らしさ","features":{"MIX":3,"CULT":2}},"light":{"label":"軽快","features":{"SPORT":3,"FUN":2}}}},"Q14":{"weight":5,"choices":{"long":{"label":"長く着られる定番","features":{"CLS":3,"QLT":2}},"watch":{"label":"気になる流行を取り入れる","features":{"TRD":3,"BSC":2}},"active":{"label":"積極的にトレンドを試す","features":{"TRD":3,"Y2K":2}},"challenge":{"label":"新しいスタイルに挑戦","features":{"MOD":3,"MIX":2}},"culture":{"label":"カルチャーを大切にする","features":{"CULT":3,"VIN":2}}}},"Q15":{"weight":5,"choices":{"subtle":{"label":"控えめに表現","features":{"NAT":3,"BSC":2}},"accessory":{"label":"小物でアクセント","features":{"MIX":3,"TRD":2}},"fusion":{"label":"ジャンルを融合","features":{"MIX":3,"LAY":2}},"bold":{"label":"強い個性","features":{"MOD":3,"CULT":2}},"situation":{"label":"場面によって変える","features":{}}}},"Q22":{"weight":5,"choices":{"basic":{"label":"ベーシック","features":{"BSC":3,"MIN":2}},"refined":{"label":"上品","features":{"ELC":3,"CLS":2}},"casual":{"label":"カジュアル","features":{"REL":3,"DEN":2}},"korean":{"label":"韓国トレンド","features":{"TRD":3,"MIN":2}},"soft":{"label":"フェミニン・ソフト","features":{"SOF":3,"ELC":2}},"mode":{"label":"モード","features":{"MOD":3,"MON":2}},"vintage":{"label":"ヴィンテージ","features":{"VIN":3,"CULT":2}},"outdoor":{"label":"アウトドア","features":{"FUN":3,"NAT":2}},"y2k":{"label":"Y2K","features":{"Y2K":3,"TRD":2}},"work":{"label":"ワーク","features":{"WORK":3,"DEN":2}},"rock":{"label":"ロック","features":{"CULT":3,"MOD":2}},"sport":{"label":"スポーツ","features":{"SPORT":3,"FUN":2}},"street":{"label":"ストリート","features":{"STC":3,"REL":2}},"skate":{"label":"スケーター","features":{"SKT":3,"LAY":2}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":3,"SPORT":2}},"urban":{"label":"アーバンストリート","features":{"URST":3,"MOD":2}},"ivy":{"label":"アイビー","features":{"IVY":3,"QLT":2}},"school":{"label":"スクールトラッド","features":{"SCH":3,"CLS":2}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":3,"SPORT":2}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":3,"TRD":2}}}},"Q24":{"weight":5,"choices":{"clothes":{"label":"服装を洗練させたい","features":{"ELC":3,"QLT":2}},"color":{"label":"色・デザインを変えたい","features":{"BSC":3,"MIX":2}},"coord":{"label":"コーディネートの幅を広げたい","features":{"MIX":3,"LAY":2}},"genre":{"label":"別ジャンルに挑戦したい","features":{"MIX":3,"TRD":2}},"skincare":{"label":"スキンケアを見直したい","features":{},"beautyOnly":true},"makeup":{"label":"メイクを楽しみたい","features":{},"beautyOnly":true},"hair":{"label":"ヘアスタイルを変えたい","features":{},"beautyOnly":true},"grooming":{"label":"眉・ひげ・ネイルなどを整えたい","features":{},"beautyOnly":true},"habits":{"label":"美容習慣を整えたい","features":{},"beautyOnly":true}}},"Q1":{"weight":0,"choices":{"male":{"label":"男性"},"female":{"label":"女性"},"nonbinary":{"label":"ノンバイナリー"},"other":{"label":"その他・別の性自認"},"skip":{"label":"回答しない"}}},"Q2":{"weight":0,"choices":{"menswear":{"label":"メンズファッション"},"womenswear":{"label":"レディースファッション"},"genderless":{"label":"ジェンダーレス"},"mixed":{"label":"ミックス"},"none":{"label":"こだわらない"}}},"Q16":{"weight":0,"choices":{"daily":{"label":"普段着","features":{}},"work":{"label":"仕事・学校","features":{}},"date":{"label":"デート・外出","features":{}},"event":{"label":"イベント","features":{}},"travel":{"label":"旅行","features":{}},"all":{"label":"幅広い場面","features":{}}}},"Q17":{"weight":0,"choices":{"short":{"label":"短時間で整えたい","features":{}},"medium":{"label":"少し時間をかけられる","features":{}},"long":{"label":"時間をかけて楽しみたい","features":{}}}},"Q18":{"weight":0,"choices":{"low":{"label":"プチプラ中心","features":{}},"mid":{"label":"手頃な価格と品質の両立","features":{}},"high":{"label":"品質重視で長く使う","features":{}},"flex":{"label":"アイテムによって変える","features":{}}}},"Q19":{"weight":0,"choices":{"yes":{"label":"美容にも関心がある","features":{}},"some":{"label":"必要な範囲で取り入れたい","features":{}},"no":{"label":"ファッション中心でよい","features":{}}}},"Q20":{"weight":0,"choices":{"skin":{"label":"スキンケア","features":{}},"makeup":{"label":"メイク","features":{}},"hair":{"label":"ヘア","features":{}},"grooming":{"label":"眉・ひげ・ネイル","features":{}},"body":{"label":"ボディケア","features":{}}}},"Q21":{"weight":0,"choices":{"short":{"label":"短時間","features":{}},"medium":{"label":"無理のない範囲","features":{}},"long":{"label":"じっくり取り組める","features":{}}}},"Q23":{"weight":0,"choices":{"avoid_feminine":{"label":"甘め・フェミニン","features":{}},"avoid_bold":{"label":"派手・大胆","features":{}},"avoid_tight":{"label":"体にぴったり","features":{}},"avoid_oversize":{"label":"オーバーサイズ","features":{}},"avoid_sport":{"label":"スポーティー","features":{}},"avoid_logo":{"label":"大きなロゴ","features":{}},"avoid_none":{"label":"特になし","features":{}}}},"Q25":{"weight":0,"choices":{"outfits":{"label":"具体的なコーデ例","features":{}},"shopping":{"label":"服選びのポイント","features":{}},"colors":{"label":"似合う色の方向性","features":{}},"beauty":{"label":"美容も含めた提案","features":{}},"simple":{"label":"簡潔な結果","features":{}}}}},"profiles":{"クリーンベーシック":{"BSC":5,"MIN":3,"QLT":2},"ナチュラルスタイル":{"NAT":5,"QLT":3,"REL":2},"ミニマルスタイル":{"MIN":5,"MON":3,"BSC":2},"リラックススタイル":{"REL":5,"NAT":3,"SPORT":2},"スマートカジュアル":{"BSC":5,"ELC":3,"CLS":2},"エレガントスタイル":{"ELC":5,"QLT":3,"CLS":2},"クラシック・トラッド":{"CLS":5,"QLT":3,"VIN":2},"クワイエットラグジュアリー":{"QLT":5,"MIN":3,"ELC":2},"デイリーカジュアル":{"REL":5,"BSC":3,"DEN":2},"デニムスタイル":{"DEN":5,"VIN":3,"BSC":2},"アメリカンカジュアル":{"CULT":5,"DEN":3,"WORK":2},"レイヤードスタイル":{"LAY":5,"VIN":3,"MIX":2},"韓国クリーン":{"TRD":5,"MIN":3,"BSC":2},"Y2Kスタイル":{"Y2K":5,"TRD":3,"MIX":2},"トレンドミックス":{"MIX":5,"TRD":3,"LAY":2},"韓国モダン":{"TRD":5,"MON":3,"MOD":2},"フェミニンエレガント":{"ELC":5,"SOF":3,"VIN":2},"クラシックフェミニン":{"SOF":5,"CLS":3,"ELC":2},"ソフトスタイル":{"SOF":5,"NAT":3,"REL":2},"ガーリーミックス":{"SOF":5,"MIX":3,"TRD":2},"モードスタイル":{"MOD":5,"MON":3,"MIN":2},"アバンギャルド":{"MOD":5,"LAY":3,"MIX":2},"エッジィスタイル":{"MOD":5,"CULT":3,"Y2K":2},"カラー・クリエイティブ":{"MIX":5,"MOD":3,"Y2K":2},"ヴィンテージミックス":{"VIN":5,"MIX":3,"CULT":2},"レトロスタイル":{"VIN":5,"CLS":3,"SOF":2},"ワークスタイル":{"WORK":5,"DEN":3,"FUN":2},"ロック・パンク":{"CULT":5,"VIN":3,"MOD":2},"アウトドアスタイル":{"FUN":5,"NAT":3,"TRVL":2},"テック・ユーティリティ":{"FUN":5,"WORK":3,"MOD":2},"アスレジャー":{"SPORT":5,"REL":3,"FUN":2},"トラベル機能派":{"TRVL":5,"BSC":3,"FUN":2},"ストリートカジュアル":{"STC":5,"REL":3,"DEN":2},"スケータースタイル":{"SKT":5,"LAY":3,"SPORT":2},"スポーツストリート":{"SPST":5,"SPORT":3,"TRD":2},"アーバンストリート":{"URST":5,"MOD":3,"MON":2},"アイビースタイル":{"IVY":5,"QLT":3,"DEN":2},"スクールトラッド":{"SCH":5,"CLS":3,"SOF":2},"スポーティープレッピー":{"SPPR":5,"SPORT":3,"CLS":2},"モダンプレッピー":{"MPR":5,"TRD":3,"ELC":2}},"descriptions":{"クリーンベーシック":["清潔感と着回しやすさを大切にする、無駄のないベーシックスタイル。","白・黒・ネイビーを軸に、形のきれいなシャツやパンツを。","色数を絞り、サイズ感と清潔感を整える。"],"ナチュラルスタイル":["自然素材と穏やかな色合いで、肩の力を抜いた装い。","コットンシャツ、リネン、柔らかなニットをアースカラーで。","素材の風合いを生かし、飾りすぎない。"],"ミニマルスタイル":["色と形を整理し、シンプルさの中に洗練を感じさせるスタイル。","無地のトップス、直線的なパンツ、モノトーンの重ね着。","装飾を増やすより、シルエットと質感を重視。"],"リラックススタイル":["快適さと自然なゆとりを大切にする、日常になじむスタイル。","柔らかな素材のトップス、ゆとりのあるパンツ、軽い羽織り。","窮屈さのないサイズ感と動きやすさを優先。"],"スマートカジュアル":["きちんと感と親しみやすさを両立する、上品な日常着。","襟付きシャツ、整ったパンツ、シンプルなジャケット。","カジュアルアイテムは一度に多く使わず、全体を整える。"],"エレガントスタイル":["上品な素材感と美しい落ち感を生かした、洗練された装い。","落ち感のあるトップス、端正なボトムス、控えめなアクセサリー。","光沢や装飾は一点に絞り、品よくまとめる。"],"クラシック・トラッド":["伝統的な柄や仕立てを取り入れた、時代に左右されにくいスタイル。","テーラードジャケット、シャツ、チェックや上質なニット。","伝統的なアイテムを現代的なサイズ感で取り入れる。"],"クワイエットラグジュアリー":["控えめなデザインと上質な素材で魅せる、静かな存在感。","上質なニット、端正なコート、同系色のセットアップ。","ロゴより素材・縫製・シルエットを重視。"],"デイリーカジュアル":["気負わず着られて、毎日の生活に取り入れやすいスタイル。","Tシャツ、デニム、スウェット、シンプルなスニーカー。","定番アイテムの清潔感とサイズ感を整える。"],"デニムスタイル":["デニムを中心に、気取らないアメリカンな雰囲気を楽しむスタイル。","デニムパンツ、デニムジャケット、無地Tシャツ。","デニムの色落ちやシルエットで変化をつける。"],"アメリカンカジュアル":["ワークやアメリカンカルチャーを感じる、タフで親しみやすい装い。","チェックシャツ、デニム、ワークジャケット、ブーツ。","素材の丈夫さと自然な経年感を生かす。"],"レイヤードスタイル":["重ね着と丈のバランスで、自分らしい奥行きをつくるスタイル。","シャツ＋ニット、長短のレイヤー、異素材の組み合わせ。","重ねる色数とボリュームを調整して重たさを避ける。"],"韓国クリーン":["すっきりしたシルエットと今らしいバランスを楽しむ韓国クリーンスタイル。","無地トップス、ワイドスラックス、短丈アウター。","色数を抑え、丈感と全体のバランスを整える。"],"Y2Kスタイル":["2000年代らしいコンパクトさや遊び心を現代的に取り入れるスタイル。","短丈トップス、ローライズ風ボトム、小物やメタリック素材。","トレンド要素は一点から取り入れて日常になじませる。"],"トレンドミックス":["異なるテイストを組み合わせ、今の気分を反映するミックススタイル。","定番アイテムに旬の色や形、小物を一点プラス。","主役を一つ決め、ほかは引き算してまとめる。"],"韓国モダン":["モノトーンとシャープなラインでつくる、都会的な韓国モダン。","構築的なトップス、ワイドパンツ、モノトーンの小物。","直線的なシルエットと素材の表情を意識。"],"フェミニンエレガント":["柔らかさと上品さを両立し、華やかさを程よく楽しむスタイル。","落ち感ブラウス、きれいめスカート、繊細なアクセサリー。","甘さを一か所にまとめ、全体は上品に。"],"クラシックフェミニン":["クラシカルな雰囲気に柔らかなディテールを加えたスタイル。","襟付きブラウス、フレアシルエット、上品なニット。","柄や装飾は小さめにして品よくまとめる。"],"ソフトスタイル":["柔らかな素材と自然な色合いで、穏やかな印象をつくるスタイル。","ニット、柔らかなシャツ、淡いニュートラルカラー。","肌触りと色のなじみを大切にする。"],"ガーリーミックス":["可愛らしい要素をカジュアルやトレンドと組み合わせるスタイル。","甘めのトップスにデニムやスニーカーを合わせる。","甘さとカジュアルの割合を調整する。"],"モードスタイル":["モノトーンと造形的なシルエットで個性を表現するスタイル。","黒を軸にした直線的な服、構築的なアウター。","形の強さを生かし、装飾は絞る。"],"アバンギャルド":["非対称や立体的なデザインを楽しむ、実験的で自由なスタイル。","アシンメトリーなトップス、変形シルエット、重ね着。","主役の造形を引き立てるよう他をシンプルに。"],"エッジィスタイル":["音楽やストリートカルチャーを感じる、少し尖ったスタイル。","レザー、グラフィックT、黒を基調とした小物。","強いアイテムは一点を主役にする。"],"カラー・クリエイティブ":["色やデザインの組み合わせで、自分らしい表現を楽しむスタイル。","差し色、柄、異素材を組み合わせたコーディネート。","色の主役を決め、全体にまとまりを持たせる。"],"ヴィンテージミックス":["古着の風合いと現代的なアイテムを組み合わせるスタイル。","古着シャツ、デニム、現代的な小物やシューズ。","古さを全身に広げず、現代的なアイテムで更新。"],"レトロスタイル":["懐かしさのある色柄やシルエットを楽しむスタイル。","レトロ柄、クラシックなニット、落ち着いた色合い。","柄物を主役にしてほかは控えめに。"],"ワークスタイル":["機能的で丈夫なワークウェアを日常に取り入れるスタイル。","カバーオール、カーゴパンツ、厚手キャンバス。","無骨さを生かしつつ、サイズ感を整える。"],"ロック・パンク":["音楽カルチャーや反骨的なディテールを取り入れるスタイル。","バンドT、レザー、ブーツ、スタッズなど。","強いディテールを一点に絞ると着こなしやすい。"],"アウトドアスタイル":["自然の中でも街でも使いやすい、機能性と自然体のスタイル。","シェルジャケット、フリース、機能パンツ。","機能素材と落ち着いた自然色を組み合わせる。"],"テック・ユーティリティ":["機能素材や収納ディテールを生かした、都会的な実用スタイル。","テックジャケット、カーゴポケット、機能的なバッグ。","機能ディテールを整理して、全体をすっきり見せる。"],"アスレジャー":["スポーツウェアの快適さを日常着に取り入れるスタイル。","ジョガー、スウェット、軽量スニーカー。","スポーツアイテムと普段着をバランスよく混ぜる。"],"トラベル機能派":["移動や旅行の快適さを重視し、実用性をスマートにまとめるスタイル。","軽量アウター、速乾トップス、収納力のあるバッグ。","着回しやすい色とシワになりにくい素材を選ぶ。"],"ストリートカジュアル":["日常のラフさとストリート感を自然体で楽しむスタイル。","グラフィックT、デニム、スウェット、キャップ。","全身を大きくしすぎず、どこかにすっきりした要素を。"],"スケータースタイル":["動きやすさとスケートカルチャー由来のゆるい重ね着が特徴。","ゆとりのあるパンツ、丈夫なトップス、スケートシューズ。","動きやすさを確保し、丈とボリュームを調整。"],"スポーツストリート":["スポーツウェアの機能性とストリートの存在感を融合したスタイル。","トラックジャケット、スポーツロゴ、スニーカー。","スポーツ要素を軸に、色数を整えて街になじませる。"],"アーバンストリート":["都会的なモノトーンとシャープな形を生かすストリートスタイル。","黒やグレーのアウター、直線的なパンツ、ミニマルな小物。","ラフさを残しつつ、シルエットをシャープに。"],"アイビースタイル":["アメリカンアイビーの伝統と上質な定番を楽しむスタイル。","オックスフォードシャツ、ブレザー、チノ、ローファー。","定番の組み合わせをサイズ感と素材で現代的に。"],"スクールトラッド":["スクール由来の端正さやトラッド感を取り入れるスタイル。","カーディガン、シャツ、プリーツやチェック、ローファー。","制服風に寄りすぎないよう日常アイテムと組み合わせる。"],"スポーティープレッピー":["プレッピーの上品さにスポーティーな軽快さを加えたスタイル。","ポロシャツ、ライン入りニット、スニーカー、チノ。","上品なアイテムとスポーツ要素を半々に。"],"モダンプレッピー":["伝統的なプレッピーを今らしい色やシルエットで更新するスタイル。","ブレザー、ニット、シャツに旬の色や現代的なパンツ。","伝統的な軸を残し、トレンドは一点だけ加える。"]},"prompts":{"Q1":"あなたの性別・性自認について","Q2":"取り入れたい服装表現","Q3":"好きなファッションの系統","Q4":"服を選ぶときに大切にすること","Q5":"好みのシルエット","Q6":"好きな素材","Q7":"理想のコーディネート","Q8":"好みの色","Q9":"惹かれるデザイン","Q10":"小物・アクセサリーの好み","Q11":"服装で演出したい印象","Q12":"好きな雰囲気","Q13":"服を着るときに感じたいこと","Q14":"トレンドとの付き合い方","Q15":"個性の表現方法","Q16":"主に着る場面","Q17":"コーディネートにかける時間","Q18":"服選びの予算感","Q19":"美容への関心","Q20":"関心のある美容分野","Q21":"美容にかけられる時間","Q22":"これから挑戦したいスタイル","Q23":"避けたいスタイル・要素","Q24":"これから変えたい部分","Q25":"診断結果で知りたいこと"},"meta":{"Q1":["single","性別は診断順位に影響しません。"],"Q2":["single","選んだ服装表現に合わせてコーデ例を調整します。"],"Q3":["single",""],"Q4":["single",""],"Q5":["single",""],"Q6":["single",""],"Q7":["single",""],"Q8":["single",""],"Q9":["single",""],"Q10":["single",""],"Q11":["single",""],"Q12":["single",""],"Q13":["single",""],"Q14":["single",""],"Q15":["single",""],"Q16":["multi",""],"Q17":["single",""],"Q18":["single",""],"Q19":["single",""],"Q20":["multi",""],"Q21":["single",""],"Q22":["multi",""],"Q23":["multi","選んだ要素はコーデ提案から避けます。"],"Q24":["multi","美容だけの選択はファッション順位に影響しません。"],"Q25":["single",""]}};
-/* MyPinto 美容・ファッション診断：40タイプ採点エンジン
- * 新規ページ用。質問データは QUESTIONS に登録して使用します。
- * Gender / clothing expression / lifestyle / beauty-only answers never affect type ranking.
- */
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="application-name" content="MyPinto">
+<meta name="author" content="MyPinto">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="1B-ELIGLOp3Eul42iTiSyrpurEPXrkN448ia5Ef31Q8">
+<title>美容・ファッション診断｜無料25問であなたに合うファッションスタイルBEST3｜MyPinto</title>
+<meta name="description" content="好みの服装・シルエット・素材・色・着こなし方など25問から、あなたに合うファッションスタイルBEST3とコーディネート・美容のヒントを無料診断。性別にかかわらず、好みの服装表現に合わせて提案します。">
+<link rel="canonical" href="https://my-pinto.github.io/Fashion-Beauty-Navigator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyPinto">
+<meta property="og:title" content="美容・ファッション診断｜あなたに合うファッションスタイルBEST3｜MyPinto">
+<meta property="og:description" content="25問の回答から、あなたに合うファッションスタイルBEST3とコーディネート・美容のヒントを無料診断。">
+<meta property="og:url" content="https://my-pinto.github.io/Fashion-Beauty-Navigator/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://my-pinto.github.io/MyPinto_OGP_1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MyPinto｜自分に合う答えと新しい可能性を見つける">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="美容・ファッション診断｜MyPinto">
+<meta name="twitter:description" content="25問であなたに合うファッションスタイルBEST3を無料診断。">
+<meta name="twitter:image" content="https://my-pinto.github.io/MyPinto_OGP_1200x630.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{
+ "@context":"https://schema.org",
+ "@graph":[
+  {"@type":"WebSite","@id":"https://my-pinto.github.io/#website","name":"MyPinto","alternateName":"マイピント","url":"https://my-pinto.github.io/","inLanguage":"ja"},
+  {"@type":"Organization","@id":"https://my-pinto.github.io/#organization","name":"MyPinto","url":"https://my-pinto.github.io/"},
+  {"@type":"WebPage","@id":"https://my-pinto.github.io/Fashion-Beauty-Navigator/#webpage","url":"https://my-pinto.github.io/Fashion-Beauty-Navigator/","name":"美容・ファッション診断｜MyPinto","description":"25問の回答から、あなたに合うファッションスタイルBEST3とコーディネート・美容のヒントを無料診断。","inLanguage":"ja","isPartOf":{"@id":"https://my-pinto.github.io/#website"},"publisher":{"@id":"https://my-pinto.github.io/#organization"}}
+ ]
+}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XCGW3VX2RE"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XCGW3VX2RE');</script>
+<style>
+:root{--accent:#E66B9A;--accent-deep:#B84D78;--accent-soft:#FFF2F7;--accent-pale:#FCE2EC;--ink:#111111;--text:#25292B;--muted:#626B70;--line:#E5E9EA;--surface:#FFFFFF;--surface-soft:#F7F9F9;--gold:#D4AF37;--gold-dark:#96751B;--gold-pale:#FFF9E8;--silver:#AEB7C2;--silver-dark:#687482;--silver-pale:#F3F5F7;--bronze:#B8794A;--bronze-dark:#87502D;--bronze-pale:#FBF2EC}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{font-family:"LINE Seed JP","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;color:var(--text);background:#fff;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button,a{font:inherit}button{-webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible{outline:3px solid #9A3D68;outline-offset:3px}
+header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1120px;min-height:72px;margin:auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{color:var(--ink);font-size:26px;font-weight:800;letter-spacing:-.055em;text-decoration:none;line-height:1}
+.header-category{color:#333B3E;font-size:13px;font-weight:700;letter-spacing:.06em}
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:82px 22px 84px;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.10),transparent 48%),linear-gradient(180deg,#fff 0%,#FFFCFD 100%);border-bottom:1px solid #EDF2F2}
+.hero::before{content:"";position:absolute;z-index:-1;width:330px;height:330px;left:50%;top:50%;transform:translate(-50%,-45%);border:1px solid rgba(230,107,154,.13);border-radius:50%;box-shadow:0 0 0 28px rgba(230,107,154,.025),0 0 0 58px rgba(230,107,154,.018);pointer-events:none}
+.hero h1{max-width:900px;margin:0 auto 19px;color:var(--ink);font-size:clamp(32px,5.4vw,55px);font-weight:800;letter-spacing:-.045em;line-height:1.35}
+.hero-line{display:block}.hero-line-emphasis{color:var(--accent-deep)}.hero-mobile-break{display:inline}
+.hero p{max-width:760px;margin:0 auto 24px;color:var(--muted);font-size:15px;line-height:1.9}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 34px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#fff;font-size:16px;font-weight:800;letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 rgba(184,77,120,.18);transition:transform .18s ease,box-shadow .18s ease}
+.button:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(184,77,120,.18)}.button:active{transform:translateY(0)}
+.sub-text{margin-top:15px;color:#6E787C;font-size:13px;font-weight:600}.privacy-note{margin:10px auto 0!important;color:#879094!important;font-size:11px!important;line-height:1.6!important}
+.container{max-width:1080px;margin:auto;padding:68px 24px}
+.section-title{color:var(--ink);text-align:center;font-size:clamp(24px,3.3vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.45;margin-bottom:13px}
+.section-description{max-width:720px;margin:0 auto 35px;color:var(--muted);text-align:center;font-size:15px;line-height:1.85}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card{position:relative;min-height:176px;padding:25px 23px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(20,35,38,.045)}
+.step-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent)}
+.step-number{display:flex;align-items:center;justify-content:center;width:38px;height:38px;margin-bottom:13px;border-radius:50%;background:var(--accent-soft);color:var(--accent-deep);font-weight:900}
+.step-card h3{margin-bottom:7px;color:var(--ink);font-size:17px;font-weight:800}.step-card p{color:var(--muted);font-size:13px;line-height:1.8}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.feature-card{padding:20px 17px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.feature-card h3{margin-bottom:7px;color:var(--ink);font-size:15px;font-weight:800}.feature-card p{color:var(--muted);font-size:13px;line-height:1.75}
+.seo-content{background:#FAFBFB;border-top:1px solid #EEF1F1;border-bottom:1px solid #EEF1F1}
+.seo-content h2{margin-bottom:14px;color:var(--ink);font-size:22px}.seo-content p{margin:0 0 13px;color:#566064;font-size:14px;line-height:1.9}
+#diagnosis{display:none;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.07),transparent 46%),#F7F9F9;scroll-margin-top:12px}
+.diagnosis-box{max-width:790px;margin:auto;padding:38px 40px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 42px rgba(20,35,38,.07)}
+.progress-area{position:relative;margin-bottom:28px;padding-bottom:44px}
+.progress-text{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;color:#293235;font-size:13px;font-weight:800}
+.progress-bar{width:100%;height:8px;overflow:visible;background:#E9EEEE;border-radius:20px;position:relative}
+.progress{width:0;height:100%;background:linear-gradient(90deg,#D987A8,var(--accent));border-radius:20px;transition:width .32s ease}
+.pinto-guide{position:absolute;top:31px;left:0;z-index:4;width:58px;height:54px;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:left .35s ease}
+.pinto-art{display:block;width:58px;height:54px;overflow:visible;filter:drop-shadow(0 5px 10px rgba(58,174,118,.22));animation:pintoBob 3.6s ease-in-out infinite}
+.pinto-eye{transform-origin:center;animation:pintoBlink 5.2s infinite}
+@keyframes pintoBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}} 
+.question-content{animation:questionIn .28s ease both}@keyframes questionIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.question{margin-bottom:9px;color:var(--ink);font-size:clamp(21px,3vw,26px);font-weight:800;letter-spacing:-.025em;line-height:1.55}
+.question-hint{margin-bottom:18px;color:var(--muted);font-size:13px;line-height:1.7}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.answer-button{position:relative;width:100%;min-height:58px;padding:13px 16px;background:#fff;border:1px solid #DCE3E4;border-radius:9px;color:#273033;text-align:left;font-size:14px;font-weight:600;line-height:1.55;cursor:pointer;touch-action:manipulation;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.answer-button:hover{border-color:#D987A8;background:#FFFAFC}.answer-button[aria-pressed="true"]{border-color:var(--accent-deep);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent-deep) inset;color:#6F2C49}
+.answer-button[aria-pressed="true"]::after{content:"✓";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:900;color:var(--accent-deep)}
+.navigation-area{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;margin-top:22px}
+.back-button,.next-button{min-height:48px;padding:11px 20px;border-radius:8px;font-size:14px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.back-button{border:1px solid #D9E1E2;background:#fff;color:#394346}.skip-button{min-height:44px;padding:9px 12px;border:0;background:transparent;color:#687477;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.answer-button:disabled{opacity:.42;cursor:not-allowed;background:#F5F6F6}.next-button{border:1px solid var(--accent-deep);background:var(--accent);color:#fff;min-width:130px;box-shadow:0 4px 0 rgba(184,77,120,.15)}.next-button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+#result{display:none;background:radial-gradient(ellipse at 50% 0%,rgba(230,107,154,.06),transparent 46%),#F7F9F9}
+.result-header{margin-bottom:32px;text-align:center}.result-header h2{color:var(--ink);font-size:clamp(30px,5vw,42px);font-weight:900;letter-spacing:-.04em;line-height:1.35}
+.result-subtitle{display:inline-block;margin-top:16px;padding:10px 24px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%);color:#35433E;font-size:18px;font-weight:900;line-height:1.55;box-shadow:0 8px 16px rgba(128,157,173,.14),inset 0 3px 6px rgba(255,255,255,.9)}
+.result-subtitle span{display:block}
+.result-card{position:relative;margin-bottom:18px;padding:28px 29px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 26px rgba(20,35,38,.05);animation:cardIn .4s ease both}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.result-card.rank-1{border:2px solid var(--gold);background:linear-gradient(145deg,#fff 0%,var(--gold-pale) 100%);box-shadow:0 12px 30px rgba(173,137,35,.11)}
+.result-card.rank-2{border:1.5px solid var(--silver);background:linear-gradient(145deg,#fff 0%,var(--silver-pale) 100%)}
+.result-card.rank-3{border:1.5px solid var(--bronze);background:linear-gradient(145deg,#fff 0%,var(--bronze-pale) 100%)}
+.result-card.rank-1::before,.result-card.rank-2::before,.result-card.rank-3::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+.result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)}.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)}.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)}
+.rank{display:inline-flex;align-items:center;min-height:34px;margin-bottom:12px;padding:6px 15px;border-radius:5px;background:#F0F2F2;color:#30383B;font-size:13px;font-weight:900;letter-spacing:.035em}
+.rank-1 .rank{background:var(--gold);color:#fff;font-size:15px}.rank-2 .rank{background:var(--silver);color:#fff}.rank-3 .rank{background:var(--bronze);color:#fff}
+.rank-caption{margin-bottom:5px;font-size:13px;font-weight:800}.rank-1 .rank-caption{color:var(--gold-dark)}.rank-2 .rank-caption{color:var(--silver-dark)}.rank-3 .rank-caption{color:var(--bronze-dark)}
+.tool-name{color:var(--ink);font-size:26px;font-weight:900;letter-spacing:-.035em;line-height:1.4;overflow-wrap:anywhere}.rank-1 .tool-name{font-size:clamp(29px,5vw,38px)}
+.score{margin:7px 0 13px;color:var(--accent-deep);font-size:17px;font-weight:900}.score-note{display:block;margin:3px 0 0;color:#777F82;font-size:11px;font-weight:500;line-height:1.5}
+.tool-description{margin-bottom:15px;color:#566064;font-size:15px;line-height:1.8}
+.reason-box,.caution-box{margin-top:11px;padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.75}
+.reason-box{border:1px solid #E9D7DF;background:rgba(255,255,255,.65);color:#465055}.caution-box{border:1px solid #E5E8E9;background:rgba(255,255,255,.72);color:#566064}
+.detail-label{display:block;margin-bottom:5px;color:#343C40;font-size:12px;font-weight:900;letter-spacing:.02em}
+.matched-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}.tag-chip{display:inline-flex;padding:5px 10px;border:1px solid rgba(184,77,120,.22);border-radius:99px;background:rgba(255,255,255,.7);color:#7B3C57;font-size:11px;font-weight:700}
+.result-extra{margin-top:24px;padding:22px 23px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.result-extra h3{margin-bottom:8px;color:var(--ink);font-size:18px;font-weight:900}.result-extra p{color:#566064;font-size:14px;line-height:1.85}.result-extra ul{margin:8px 0 0 1.2em;color:#566064;font-size:13px;line-height:1.85}
+.method-note{margin-top:26px;padding:17px 19px;border:1px solid #E0E6E7;border-radius:8px;background:#fff;color:#667074;font-size:12px;line-height:1.85}
+.share-section{margin:30px auto 0;text-align:center}
+.result-image-share-button{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:64px;max-width:100%;margin:0 auto 13px;padding:16px 30px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:radial-gradient(ellipse at 24% 12%,rgba(255,255,255,.96),rgba(255,255,255,.36) 19%,transparent 43%),radial-gradient(ellipse at 78% 88%,rgba(102,255,35,.66),rgba(102,255,35,.12) 47%,transparent 70%),linear-gradient(135deg,rgba(176,255,92,.66),rgba(130,245,48,.52) 42%,rgba(91,218,28,.60));color:#174D08;font-size:19px;font-weight:850;letter-spacing:-.025em;white-space:nowrap;box-shadow:0 13px 27px rgba(72,170,25,.20),0 3px 8px rgba(47,132,16,.16),inset 0 4px 9px rgba(255,255,255,.98),inset 0 -7px 13px rgba(47,151,12,.24),inset 3px 0 8px rgba(255,255,255,.48);cursor:pointer;animation:saveBubblePulse 3s ease-in-out infinite}
+@keyframes saveBubblePulse{0%,100%{transform:translateY(0) scale(1);filter:brightness(1)}50%{transform:translateY(-2px) scale(1.018);filter:brightness(1.05)}}
+.result-image-share-note{margin:0 auto 25px;color:#707A7D;font-size:12px;line-height:1.7}.result-image-share-note span{display:block}
+.share-social-panel{position:relative;isolation:isolate;overflow:hidden;max-width:860px;margin:0 auto 6px;padding:22px 22px 20px;border:1px solid #E5E8EF;border-radius:18px;background:linear-gradient(145deg,#FFFFFF 0%,#FAFBFE 52%,#F8FCFD 100%);box-shadow:0 12px 30px rgba(54,71,101,.09),inset 0 1px 0 rgba(255,255,255,.98)}
+.share-heading{position:relative;z-index:2;margin:0 0 17px;color:#30383D;font-size:17px;font-weight:800;letter-spacing:.02em}
+.share-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 12px;max-width:420px;margin:0 auto}
+.share-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:5px 2px;border:0;border-radius:10px;background:transparent;color:#30383D;cursor:pointer}
+.share-icon{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border:1px solid #E5E9EC;border-radius:14px;background:#fff;box-shadow:0 4px 10px rgba(40,50,60,.05)}.share-icon img{display:block;width:26px;height:26px;object-fit:contain}.share-icon-fallback{display:none;font-weight:900;line-height:1}.share-icon.icon-fallback img{display:none}.share-icon.icon-fallback .share-icon-fallback{display:block}.fallback-line{color:#06C755;font-size:11px}.fallback-youtube{color:#FF0033;font-size:25px}.fallback-x{color:#000;font-size:25px}.fallback-instagram{color:#E4405F;font-size:32px}.fallback-tiktok{color:#000;font-size:29px}.fallback-facebook{color:#0866FF;font-size:32px}.fallback-threads{color:#000;font-size:26px}.fallback-pinterest{color:#BD081C;font-family:Georgia,serif;font-size:30px}.fallback-note{color:#41C9A2;font-size:15px}.share-name{font-size:11px;font-weight:700}
+.share-bubble{position:absolute;z-index:0;display:block;bottom:calc(-1 * var(--bubble-size));left:var(--left);width:var(--bubble-size);height:var(--bubble-size);border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 27% 23%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.65) 5%,transparent 17%),radial-gradient(ellipse at 70% 78%,rgba(255,255,255,0) 35%,rgba(255,255,255,.48) 65%,transparent 72%),conic-gradient(from 25deg,rgba(255,174,207,.48),rgba(255,226,165,.42),rgba(178,239,211,.42),rgba(157,216,255,.48),rgba(202,180,255,.46),rgba(255,174,207,.48));border:1px solid rgba(255,255,255,.88);box-shadow:inset -4px -5px 10px rgba(150,170,210,.08),inset 3px 3px 9px rgba(255,255,255,.95),0 3px 10px rgba(160,180,210,.08);animation:bubbleFloat var(--duration) linear var(--delay) infinite}
+.share-bubble::before{content:"";position:absolute;width:24%;height:11%;top:17%;left:19%;border-radius:50%;background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-35deg)}
+.bubble-size-1{--bubble-size:24px}.bubble-size-2{--bubble-size:34px}.bubble-size-3{--bubble-size:46px}.bubble-size-4{--bubble-size:60px}.bubble-size-5{--bubble-size:76px}
+@keyframes bubbleFloat{0%{transform:translate3d(0,30px,0) scale(.72);opacity:0}12%{opacity:.62}35%{transform:translate3d(calc(var(--drift)*-.35),-80px,0) scale(.94);opacity:.68}68%{transform:translate3d(var(--drift),-190px,0) scale(1.04);opacity:.64}92%{transform:translate3d(calc(var(--drift)*-.45),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.96);opacity:.62}97%{transform:translate3d(calc(var(--drift)*.35),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.92);opacity:.62}100%{transform:translate3d(calc(var(--drift)*.5),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.9);opacity:0}}
+.restart-wrap{margin:32px auto 0;text-align:center}.restart-button{min-height:54px;padding:13px 30px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(184,77,120,.16)}
+footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;text-align:center}.footer-brand{color:var(--ink);font-size:23px;font-weight:800;letter-spacing:-.05em}.footer-description{margin-top:5px;color:#7A8588;font-size:12px}.footer-links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}.footer-links a{color:#465255;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--accent-deep);text-decoration:underline}.footer-copy{margin-top:22px;color:#929B9E;font-size:11px}
+@media(max-width:700px){.header-inner{min-height:64px;padding:12px 18px}.logo{font-size:24px}.header-category{font-size:11px}.hero{padding:60px 18px 64px}.hero::before{width:250px;height:250px}.hero h1{font-size:clamp(30px,8vw,39px)}.hero-mobile-break{display:block}.hero p{font-size:14px;line-height:1.85}.button{min-height:53px;padding:13px 25px;font-size:15px}.container{padding:52px 17px}.steps{grid-template-columns:1fr;gap:12px}.step-card{min-height:0;padding:20px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagnosis-box{padding:25px 18px;border-radius:12px}.progress-area{margin-bottom:19px;padding-bottom:46px}.pinto-guide{top:31px;width:54px;height:50px}.pinto-art{width:54px;height:50px}.answers{grid-template-columns:1fr;gap:9px}.answer-button{min-height:54px;padding:12px 15px;font-size:14px}.question{font-size:21px}.navigation-area{margin-top:18px}.back-button,.next-button{min-height:48px;padding:11px 15px}.result-card,.result-card.rank-1{padding:22px 18px}.tool-name{font-size:23px}.result-extra{padding:18px 16px}.result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:16px}.share-social-panel{padding:19px 10px 18px;border-radius:16px}.share-grid{max-width:300px;gap:12px 8px}.share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}}
+@media(max-width:380px){.feature-grid{grid-template-columns:1fr}.header-category{max-width:150px;text-align:right}.result-subtitle{font-size:15px;padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/" aria-label="MyPintoトップページ">MyPinto</a><span class="header-category">美容・ファッション診断</span></div></header>
+<section class="hero" id="top">
+ <h1><span class="hero-line hero-line-first">あなたに合う<span class="hero-mobile-break">ファッションを</span></span><span class="hero-line hero-line-emphasis">25問で無料診断</span></h1>
+ <p>好きな服の系統、シルエット、素材、色、着こなし方などから、あなたに近いファッションスタイルBEST3を提案します。性別で診断順位を分けず、選んだ服装表現に合わせてコーディネート例を調整します。</p>
+ <button type="button" class="button" id="start-button">無料で診断をはじめる</button>
+ <div class="sub-text">全25問｜無料｜登録不要</div><p class="privacy-note">回答内容はこのページ内で診断に使用し、個々の回答内容をアクセス解析へ送信しません。</p>
+</section>
+<section class="container" aria-labelledby="steps-title">
+ <h2 class="section-title" id="steps-title">3ステップで自分らしいスタイルを見つける</h2>
+ <p class="section-description">好みや大切にしたいことを整理し、回答に近いスタイルと着こなしのヒントを確認できます。</p>
+ <div class="steps">
+  <article class="step-card"><div class="step-number">1</div><h3>好みや希望を選ぶ</h3><p>服の系統・素材・色・シルエットや、美容への関心などに回答します。</p></article>
+  <article class="step-card"><div class="step-number">2</div><h3>回答傾向を照合</h3><p>ファッションの特徴を整理し、40種類のスタイルプロフィールと照合します。</p></article>
+  <article class="step-card"><div class="step-number">3</div><h3>BEST3とヒントを確認</h3><p>おすすめ理由、コーデ例、避けたい要素、美容のヒントを確認できます。</p></article>
+ </div>
+</section>
+<section class="container" aria-labelledby="features-title">
+ <h2 class="section-title" id="features-title">診断でわかること</h2>
+ <p class="section-description">ランキングだけでなく、回答内容を次のスタイル選びに活かせるように整理します。</p>
+ <div class="feature-grid">
+  <article class="feature-card"><h3>ファッションの傾向</h3><p>好みの系統・シルエット・素材・色・デザインをもとにスタイルを提案。</p></article>
+  <article class="feature-card"><h3>コーディネート例</h3><p>選んだ服装表現や着用場面、予算感に配慮したアイテムの組み合わせ例。</p></article>
+  <article class="feature-card"><h3>避けたい要素</h3><p>苦手なディテールやスタイルを、コーディネート提案に反映。</p></article>
+  <article class="feature-card"><h3>美容のヒント</h3><p>関心のある美容分野や、無理なく取り入れられる時間に合わせた一般的なヒント。</p></article>
+ </div>
+</section>
+<section class="seo-content" aria-labelledby="guide-title"><div class="container">
+ <h2 id="guide-title">美容・ファッション診断について</h2>
+ <p>この診断は、服装の好みやスタイリングで重視することを整理し、40種類の編集上のスタイルプロフィールから回答傾向に近い候補を提示するものです。性別・性自認によっておすすめ順位を変えることはありません。服装表現の選択は、コーディネート例に使うアイテム表現の調整にのみ利用します。</p>
+ <p>表示するBEST3は、登録された特徴タグと回答内容を照合した当サイト独自の目安です。一般に確立されたファッション分類や専門家による個別診断ではなく、似合うこと・体型・肌質・美容効果を保証するものではありません。気になるアイテムは、着心地・サイズ・素材・価格・利用場面を確認し、ご自身の好みに合わせて選んでください。</p>
+ </div></section>
+<section id="diagnosis" aria-label="ファッション・美容診断の質問">
+ <div class="container"><div class="diagnosis-box">
+  <div class="pinto-guide" id="pinto-guide"><svg class="pinto-art" viewBox="0 0 112 100" role="img" aria-label="MyPintoの案内キャラクター、ピント">
+          <defs>
+            <radialGradient id="pintoBody" cx="35%" cy="28%" r="75%">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset=".45" stop-color="#dffff0"/>
+              <stop offset="1" stop-color="#83e5b0"/>
+            </radialGradient>
+            <radialGradient id="pintoCore" cx="40%" cy="35%" r="65%">
+              <stop offset="0" stop-color="#ffffff"/>
+              <stop offset="1" stop-color="#b7ff76"/>
+            </radialGradient>
+            <filter id="pintoGlow">
+              <feGaussianBlur stdDeviation="3" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <!-- 虹色ホログラム用グラデーション -->
+<linearGradient id="pintoHoloGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#ff8bd8"/>
+  <stop offset="18%" stop-color="#c5a0ff"/>
+  <stop offset="36%" stop-color="#75cfff"/>
+  <stop offset="54%" stop-color="#8dffe0"/>
+  <stop offset="72%" stop-color="#fff39a"/>
+  <stop offset="100%" stop-color="#ff9bcf"/>
+</linearGradient>
+
+<!-- ピント全体を包む柔らかな虹色の膜 -->
+<radialGradient id="pintoHoloFill" cx="35%" cy="30%" r="85%">
+  <stop offset="0%" stop-color="#fff0fb" stop-opacity=".42"/>
+  <stop offset="22%" stop-color="#f2caff" stop-opacity=".38"/>
+  <stop offset="42%" stop-color="#b9caff" stop-opacity=".34"/>
+  <stop offset="60%" stop-color="#9ceaff" stop-opacity=".34"/>
+  <stop offset="78%" stop-color="#baffdf" stop-opacity=".32"/>
+  <stop offset="100%" stop-color="#ffc6e8" stop-opacity=".40"/>
+</radialGradient>
+
+<!-- 立体ホログラム用・高彩度レインボー -->
+<linearGradient id="pintoFinalRainbow"
+  x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#ff72c8"/>
+  <stop offset="12%" stop-color="#fff4fb"/>
+  <stop offset="24%" stop-color="#b28aff"/>
+  <stop offset="38%" stop-color="#68caff"/>
+  <stop offset="50%" stop-color="#eaffff"/>
+  <stop offset="62%" stop-color="#65f4d0"/>
+  <stop offset="76%" stop-color="#fff18a"/>
+  <stop offset="88%" stop-color="#ffad70"/>
+  <stop offset="100%" stop-color="#ff72c8"/>
+</linearGradient>
+
+<!-- 多層反射・ガラス質感用グロウ -->
+<filter id="pintoFinalGlow"
+  x="-100%" y="-100%" width="300%" height="300%"
+  color-interpolation-filters="sRGB">
+
+  <feGaussianBlur in="SourceGraphic"
+    stdDeviation="3.5" result="outerGlow"/>
+
+  <feGaussianBlur in="SourceGraphic"
+    stdDeviation="1.2" result="innerGlow"/>
+
+  <feMerge>
+    <feMergeNode in="outerGlow"/>
+    <feMergeNode in="innerGlow"/>
+    <feMergeNode in="SourceGraphic"/>
+  </feMerge>
+</filter>
+
+<!-- シャボン玉の虹色反射 -->
+<radialGradient id="pintoFinalBubble" cx="30%" cy="25%" r="75%">
+  <stop offset="0%" stop-color="#ffffff" stop-opacity=".95"/>
+  <stop offset="30%" stop-color="#ffb9ed" stop-opacity=".55"/>
+  <stop offset="55%" stop-color="#8ceaff" stop-opacity=".48"/>
+  <stop offset="78%" stop-color="#c5a4ff" stop-opacity=".42"/>
+  <stop offset="100%" stop-color="#ffffff" stop-opacity=".18"/>
+</radialGradient>
+
+</defs>
+          
+<circle class="pinto-aura" cx="50" cy="51" r="43" fill="none" stroke="#9be9bd" stroke-width="2" opacity=".7"/>
+
+          <path d="M19 53 C18 31 31 17 50 17 C70 17 83 32 82 53 C81 74 68 87 49 87 C30 87 19 73 19 53Z"
+                fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"/>
+          <ellipse cx="50" cy="55" rx="25" ry="25" fill="url(#pintoCore)" opacity=".9" filter="url(#pintoGlow)"/>
+          <ellipse class="pinto-eye" cx="40" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+          <ellipse class="pinto-eye" cx="60" cy="48" rx="3.4" ry="4.7" fill="#172b22"/>
+          <circle class="pinto-eye-spark pinto-eye-spark-left" cx="39" cy="45.5" r="1.45" fill="#ffffff"/>
+          <circle class="pinto-eye-spark pinto-eye-spark-right" cx="59" cy="45.5" r="1.45" fill="#ffffff"/>
+          <path class="pinto-mouth-smile" d="M44 61 Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse class="pinto-mouth-open" cx="50" cy="62" rx="4.5" ry="6.2" fill="#3c895f" opacity="0"/>
+          <ellipse cx="50" cy="63" rx="2.1" ry="2.5" fill="#f6fff8" opacity="0" class="pinto-mouth-glint"/>
+          <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+          <circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+          <path class="pinto-arm" d="M73 70 Q81 71 87 66" fill="none" stroke="#72cfa0" stroke-width="4" stroke-linecap="round"/>
+          <path class="pinto-celebration-spark" d="M24 29l2.5-5 2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5z"
+                fill="#ffffff" opacity="0"/>
+          <path class="pinto-celebration-spark" d="M74 27l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"
+                fill="#ffffff" opacity="0"/>
+
+<!-- Q20専用：左右に広がる虹色の光の軌跡 -->
+<g
+  class="pinto-final-q20-only pinto-final-light-trails"
+  fill="none"
+  stroke="url(#pintoFinalRainbow)"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  filter="url(#pintoFinalGlow)"
+  opacity="0"
+>
+  <!-- 左側の光の軌跡 -->
+  <path
+    class="pinto-final-trail-left"
+    d="M8 63 C12 48 17 34 29 25"
+    stroke-width="4.5"
+  />
+
+  <!-- 左側の細い反射光 -->
+  <path
+    d="M11 65 C15 51 19 41 27 33"
+    stroke="#ffffff"
+    stroke-width="1.2"
+    opacity=".8"
+  />
+
+  <!-- 右側の光の軌跡 -->
+  <path
+    class="pinto-final-trail-right"
+    d="M73 25 C85 34 94 48 98 63"
+    stroke-width="4.5"
+  />
+
+  <!-- 右側の細い反射光 -->
+  <path
+    d="M76 33 C84 41 89 51 93 65"
+    stroke="#ffffff"
+    stroke-width="1.2"
+    opacity=".8"
+  />
+</g>
+<!-- Q20専用：15個の大小さまざまな虹色ガラスシャボン玉 -->
+<g class="pinto-final-bubbles" opacity="0">
+  <circle cx="13" cy="35" r="4.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".7"/>
+  <circle cx="88" cy="31" r="2.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="91" cy="76" r="5.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".7"/>
+  <circle cx="22" cy="80" r="2.5" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="50" cy="8" r="3.8" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="6" cy="57" r="2.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="105" cy="48" r="3.5" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+
+  <circle cx="8" cy="13" r="2.7" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="103" cy="13" r="4.1" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="106" cy="84" r="2.4" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="38" cy="94" r="3.4" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="74" cy="94" r="2.1" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="4" cy="43" r="3.2" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".6"/>
+  <circle cx="30" cy="8" r="2.0" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+  <circle cx="96" cy="39" r="2.3" fill="url(#pintoFinalBubble)" stroke="#ffffff" stroke-width=".5"/>
+</g>
+
+<!-- 15〜19問目：虹色のシャボン玉ホログラム -->
+<circle
+  class="pinto-holo-bubble"
+  cx="50"
+  cy="51"
+  r="44"
+  fill="url(#pintoHoloFill)"
+  stroke="url(#pintoHoloGradient)"
+  stroke-width="3"
+  opacity="0"
+/>
+
+<!-- シャボン玉の虹色の反射光 -->
+
+<!-- 15〜19問目：身体の表面を流れる虹色の反射光 -->
+<path
+  class="pinto-holo-shine"
+  d="M24 43 Q38 30 53 39 T78 43"
+  fill="none"
+  stroke="url(#pintoHoloGradient)"
+  stroke-width="8"
+  stroke-linecap="round"
+  opacity="0"
+/>
+<path
+  class="pinto-holo-shine pinto-holo-shine-secondary"
+  d="M27 65 Q43 53 58 62 T75 64"
+  fill="none"
+  stroke="#ffffff"
+  stroke-width="4"
+  stroke-linecap="round"
+  opacity="0"
+/>
+
+</svg></div>
+  <div id="question-content" class="question-content">
+   <div class="progress-area"><div class="progress-text"><span id="progress-label" role="status" aria-live="polite">質問 1 / 25</span><span id="progress-percent">0%</span></div><div class="progress-bar"><div class="progress" id="progress"></div></div></div>
+   <h2 class="question" id="question" tabindex="-1" aria-live="polite"></h2>
+   <p class="question-hint" id="question-hint"></p>
+   <div class="answers" id="answers"></div>
+   <div class="navigation-area" id="navigation-area"></div>
+  </div>
+ </div></div>
+</section>
+<section id="result" aria-labelledby="result-title"><div class="container">
+ <div class="result-header"><h2 id="result-title" tabindex="-1">あなたにおすすめの</h2><div class="result-subtitle"><span>ファッションスタイル BEST 3</span></div></div>
+ <div id="result-list"></div>
+ <div id="personal-summary"></div>
+ <div class="method-note"><strong>診断結果について</strong><br>表示する一致度は、回答で選ばれた特徴と各スタイルプロフィールの特徴タグを照合した当サイト独自の目安です。一般に確立されたファッション分類や、第三者機関による評価・統計的に検証された診断精度を示すものではありません。体型・性別・年齢・肌質などから「似合う」ことを断定せず、服装や美容の効果を保証するものでもありません。季節・場面・好みの変化に応じて、気になる要素を自由に組み合わせてください。</div>
+ <div class="share-section">
+  <button class="result-image-share-button" type="button" id="result-image-save-button">BEST123を画像で保存</button>
+  <p class="result-image-share-note"><span>BEST123を1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
+  <div class="share-social-panel" id="share-social-panel">
+   <span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-4"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-5"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-4"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-5"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-4"></span>
+   <p class="share-heading">診断結果をシェア</p>
+   <div class="share-grid">
+    <button class="share-button" type="button" data-share="line" aria-label="LINEで共有"><span class="share-icon"><span class="share-icon-fallback fallback-line" aria-hidden="true">LINE</span><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
+    <button class="share-button" type="button" data-share="youtube" aria-label="YouTubeで共有"><span class="share-icon"><span class="share-icon-fallback fallback-youtube" aria-hidden="true">▶</span><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span><span class="share-name">YouTube</span></button>
+    <button class="share-button" type="button" data-share="x" aria-label="Xで共有"><span class="share-icon"><span class="share-icon-fallback fallback-x" aria-hidden="true">X</span><img src="https://cdn.simpleicons.org/x/000000" alt="X"></span><span class="share-name">X</span></button>
+    <button class="share-button" type="button" data-share="instagram" aria-label="Instagramで共有"><span class="share-icon"><span class="share-icon-fallback fallback-instagram" aria-hidden="true">◎</span><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></span><span class="share-name">Instagram</span></button>
+    <button class="share-button" type="button" data-share="tiktok" aria-label="TikTokで共有"><span class="share-icon"><span class="share-icon-fallback fallback-tiktok" aria-hidden="true">♪</span><img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok"></span><span class="share-name">TikTok</span></button>
+    <button class="share-button" type="button" data-share="facebook" aria-label="Facebookで共有"><span class="share-icon"><span class="share-icon-fallback fallback-facebook" aria-hidden="true">f</span><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></span><span class="share-name">Facebook</span></button>
+    <button class="share-button" type="button" data-share="threads" aria-label="Threadsで共有"><span class="share-icon"><span class="share-icon-fallback fallback-threads" aria-hidden="true">@</span><img src="https://cdn.simpleicons.org/threads/000000" alt="Threads"></span><span class="share-name">Threads</span></button>
+    <button class="share-button" type="button" data-share="pinterest" aria-label="Pinterestで共有"><span class="share-icon"><span class="share-icon-fallback fallback-pinterest" aria-hidden="true">P</span><img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest"></span><span class="share-name">Pinterest</span></button>
+    <button class="share-button" type="button" data-share="note" aria-label="noteで共有"><span class="share-icon"><span class="share-icon-fallback fallback-note" aria-hidden="true">note</span><img src="https://cdn.simpleicons.org/note/41C9A2" alt="note"></span><span class="share-name">note</span></button>
+   </div>
+  </div>
+ </div>
+ <div class="restart-wrap"><button class="restart-button" type="button" id="restart-button">もう一度診断する</button></div>
+</div></section>
+<footer><div class="footer-brand">MyPinto</div><div class="footer-description">自分に合うファッションと美容のヒントを見つける診断</div><nav class="footer-links" aria-label="フッター"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" target="_blank" rel="noopener noreferrer">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="footer-copy">© MyPinto. All Rights Reserved.</div></footer>
+<script id="fashion-data" type="application/json">{"questions":{"Q3":{"weight":8,"choices":{"basic":{"label":"シンプル・ベーシック","features":{"BSC":5,"MIN":3}},"natural":{"label":"ナチュラル・リラックス","features":{"NAT":5,"REL":3}},"minimal":{"label":"ミニマル・洗練","features":{"MIN":5,"MON":3}},"refined":{"label":"きれいめ・上品","features":{"BSC":5,"ELC":3,"CLS":2}},"classic":{"label":"クラシック・トラッド","features":{"CLS":5,"QLT":3}},"quiet":{"label":"クワイエットラグジュアリー","features":{"QLT":5,"ELC":3}},"casual":{"label":"日常カジュアル","features":{"REL":5,"BSC":3}},"denim":{"label":"デニム・アメリカン","features":{"DEN":5,"CULT":3}},"layer":{"label":"レイヤード・ミックス","features":{"LAY":5,"MIX":3}},"kclean":{"label":"韓国クリーン","features":{"TRD":5,"MIN":3}},"kmodern":{"label":"韓国モダン","features":{"MON":3,"TRD":5}},"y2k":{"label":"Y2K","features":{"Y2K":5,"TRD":3}},"trendmix":{"label":"トレンドミックス","features":{"MIX":5,"TRD":3}},"soft":{"label":"フェミニン・ソフト","features":{"SOF":5,"ELC":3}},"mode":{"label":"モード・アバンギャルド","features":{"MOD":5,"MON":3}},"vintage":{"label":"ヴィンテージ・レトロ","features":{"VIN":5,"CULT":3}},"work":{"label":"ワーク・ミリタリー","features":{"WORK":5,"DEN":3}},"rock":{"label":"ロック・パンク","features":{"CULT":5,"MOD":3}},"outdoor":{"label":"アウトドア・機能性","features":{"FUN":5,"TRVL":3}},"street":{"label":"ストリートカジュアル","features":{"STC":5,"REL":3}},"skate":{"label":"スケータースタイル","features":{"SKT":5,"SPORT":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"アーバンストリート","features":{"URST":5,"MOD":3}},"ivy":{"label":"アイビースタイル","features":{"IVY":5,"QLT":3}},"school":{"label":"スクールトラッド","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q4":{"weight":10,"choices":{"versatile":{"label":"着回し・長く使える","features":{"BSC":5,"CLS":3,"ELC":2}},"comfort":{"label":"着心地・動きやすさ","features":{"REL":5,"SPORT":3,"NAT":2}},"quality":{"label":"品質重視","features":{"QLT":5,"CLS":3,"ELC":2}},"elegant":{"label":"上品さ","features":{"ELC":5,"CLS":3,"QLT":2}},"trend":{"label":"トレンド感","features":{"TRD":5,"MON":2}},"individual":{"label":"個性","features":{"MOD":5,"MIX":3,"CULT":2}},"natural":{"label":"自然体","features":{"NAT":5,"SOF":3,"REL":2}},"practical":{"label":"実用性","features":{"FUN":5,"WORK":3,"TRVL":2}},"travel":{"label":"旅行での使いやすさ","features":{"TRVL":5,"FUN":3,"BSC":2}},"mix":{"label":"ジャンルミックス","features":{"MIX":5,"LAY":3,"TRD":2}}}},"Q5":{"weight":8,"choices":{"slim":{"label":"細身ですっきり","features":{"BSC":5,"ELC":3}},"natural":{"label":"自然なゆとり","features":{"NAT":5,"REL":3}},"over":{"label":"オーバーサイズ","features":{"REL":5,"LAY":3}},"straight":{"label":"直線的でシャープ","features":{"MIN":5,"MOD":3}},"curve":{"label":"曲線的で柔らか","features":{"SOF":5,"ELC":3}},"compact":{"label":"コンパクト","features":{"Y2K":5,"TRD":3}},"sporty":{"label":"スポーティー","features":{"SPORT":5,"FUN":3}},"sculptural":{"label":"非対称・立体的","features":{"MOD":5,"LAY":3}}}},"Q6":{"weight":7,"choices":{"natural":{"label":"コットン・リネンなど自然素材","features":{"NAT":4,"SOF":3}},"soft":{"label":"柔らかく肌触りのよい素材","features":{"SOF":4,"REL":3}},"drape":{"label":"光沢・落ち感のある素材","features":{"ELC":4,"QLT":3}},"wool":{"label":"上質なウール・ニット","features":{"QLT":4,"CLS":3}},"denim":{"label":"デニム・レザー","features":{"DEN":4,"VIN":3}},"canvas":{"label":"厚手キャンバス・丈夫な生地","features":{"WORK":4,"DEN":3}},"quickdry":{"label":"軽量・速乾素材","features":{"FUN":4,"TRVL":3}},"waterproof":{"label":"撥水・高機能素材","features":{"FUN":4,"SPORT":3}},"leather":{"label":"ダメージレザー","features":{"CULT":4,"VIN":3}}}},"Q7":{"weight":8,"choices":{"simple":{"label":"シンプルにまとめる","features":{"BSC":5,"MIN":3}},"smart":{"label":"上品にまとめる","features":{"BSC":5,"ELC":3,"CLS":2}},"denim":{"label":"デニムを軸にする","features":{"DEN":5,"REL":3}},"layer":{"label":"重ね着を楽しむ","features":{"LAY":5,"MIX":3}},"length":{"label":"丈のバランスで遊ぶ","features":{"LAY":5,"MOD":3}},"streetmix":{"label":"きれいめ×ストリート","features":{"MIX":5,"CULT":3}},"oldnew":{"label":"古着×現代アイテム","features":{"MIX":5,"VIN":3}},"femcas":{"label":"フェミニン×カジュアル","features":{"MIX":5,"SOF":3}},"work":{"label":"ワークアイテム中心","features":{"WORK":5,"DEN":3}},"sport":{"label":"スポーツアイテムを日常に","features":{"SPORT":5,"FUN":3}},"street":{"label":"日常ストリート","features":{"STC":5,"REL":3}},"skate":{"label":"スケーター風","features":{"SKT":5,"LAY":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"都会的・シャープ","features":{"URST":5,"MON":3}},"ivy":{"label":"アイビー定番","features":{"IVY":5,"QLT":3}},"school":{"label":"スクールトラッド","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q8":{"weight":6,"choices":{"mono":{"label":"モノトーン","features":{"MON":3,"MIN":3}},"earth":{"label":"アースカラー","features":{"NAT":3,"REL":3}},"blue":{"label":"ネイビー・ブルー","features":{"CLS":3,"BSC":3}},"pastel":{"label":"パステル","features":{"SOF":3,"ELC":3}},"vivid":{"label":"ビビッドカラー","features":{"MIX":3,"MOD":3}},"deep":{"label":"深みのある色","features":{"VIN":3,"CLS":3}},"multi":{"label":"多色使い","features":{"MIX":3,"TRD":3}},"tone":{"label":"同系色で統一","features":{"MON":3,"QLT":3}}}},"Q9":{"weight":7,"choices":{"plain":{"label":"無地","features":{"MIN":4,"BSC":3}},"heritage":{"label":"伝統柄","features":{"CLS":4,"QLT":3}},"logo":{"label":"ロゴ・グラフィック","features":{"CULT":4,"TRD":3}},"flower":{"label":"花柄","features":{"SOF":4,"VIN":3}},"asym":{"label":"非対称デザイン","features":{"MOD":4,"LAY":3}},"y2k":{"label":"Y2K装飾","features":{"Y2K":4,"TRD":3}},"band":{"label":"バンドT・スタッズ","features":{"CULT":4,"MOD":3}},"cargo":{"label":"カーゴポケット","features":{"WORK":4,"FUN":3}},"tech":{"label":"テック素材・機能ディテール","features":{"FUN":4,"MOD":3}},"travel":{"label":"収納・旅行向けディテール","features":{"TRVL":4,"FUN":3}},"street":{"label":"ストリートロゴ","features":{"STC":4,"CULT":3}},"skate":{"label":"スケート由来のグラフィック","features":{"SKT":4,"WORK":3}},"sport":{"label":"スポーツロゴ","features":{"SPST":4,"SPORT":3}},"urban":{"label":"都会的な無地・直線","features":{"URST":4,"MON":3}},"ivy":{"label":"ワッペン・紋章","features":{"IVY":4,"QLT":3}},"school":{"label":"スクールモチーフ","features":{"SCH":4,"CLS":3}},"sportprep":{"label":"スポーツエンブレム","features":{"SPPR":4,"SPORT":3}},"modernprep":{"label":"伝統柄の現代アレンジ","features":{"MPR":4,"TRD":3}}}},"Q10":{"weight":5,"choices":{"simple":{"label":"シンプルな小物","features":{"BSC":3,"MIN":2}},"refined":{"label":"上品な小物","features":{"ELC":3,"CLS":2}},"quality":{"label":"素材・品質重視","features":{"QLT":3,"CLS":2}},"ornate":{"label":"華やかなアクセサリー","features":{"SOF":3,"ELC":2}},"unique":{"label":"個性的な小物","features":{"MOD":3,"MIX":2}},"utility":{"label":"実用的な小物","features":{"FUN":3,"WORK":2}},"culture":{"label":"音楽・アート由来","features":{"CULT":3,"VIN":2}},"street":{"label":"ストリート小物","features":{"STC":3,"SKT":2}},"sport":{"label":"スポーツ小物","features":{"SPST":3,"SPORT":2}},"urban":{"label":"都会的で統一感","features":{"URST":3,"MON":2}},"ivy":{"label":"革小物・腕時計","features":{"IVY":3,"QLT":2}},"school":{"label":"スクール風小物","features":{"SCH":3,"CLS":2}},"sportprep":{"label":"スポーツミックス小物","features":{"SPPR":3,"SPORT":2}},"modernprep":{"label":"現代的なトラッド小物","features":{"MPR":3,"TRD":2}}}},"Q11":{"weight":8,"choices":{"clean":{"label":"清潔感","features":{"BSC":5,"QLT":3}},"refined":{"label":"上品","features":{"BSC":5,"ELC":3,"CLS":2}},"friendly":{"label":"親しみやすい","features":{"NAT":5,"REL":3}},"urban":{"label":"都会的","features":{"MOD":5,"MIN":3}},"soft":{"label":"柔らかい","features":{"SOF":5,"NAT":3}},"unique":{"label":"個性的","features":{"MIX":5,"MOD":3}},"active":{"label":"活動的","features":{"SPORT":5,"FUN":3}},"free":{"label":"自由","features":{"CULT":5,"MIX":3}},"street":{"label":"自然体のストリート","features":{"STC":5,"REL":3}},"skate":{"label":"自由でアクティブ","features":{"SKT":5,"LAY":3}},"sportstreet":{"label":"スポーティー","features":{"SPST":5,"SPORT":3}},"sharp":{"label":"都会的でシャープ","features":{"URST":5,"MON":3}},"ivy":{"label":"知的で端正","features":{"IVY":5,"QLT":3}},"school":{"label":"きちんとした印象","features":{"SCH":5,"CLS":3}},"sportprep":{"label":"爽やかで活動的","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"伝統的だが今っぽい","features":{"MPR":5,"TRD":3}}}},"Q12":{"weight":8,"choices":{"simple":{"label":"シンプル","features":{"MIN":5,"BSC":3}},"classic":{"label":"知的・クラシック","features":{"CLS":5,"QLT":3}},"natural":{"label":"自然体","features":{"NAT":5,"SOF":3}},"bright":{"label":"華やか","features":{"ELC":5,"SOF":3}},"sharp":{"label":"シャープ","features":{"MOD":5,"MON":3}},"relax":{"label":"リラックス","features":{"REL":5,"NAT":3}},"playful":{"label":"遊び心","features":{"MIX":5,"TRD":3}},"minimal":{"label":"静かなミニマル","features":{"MIN":5,"MON":3}},"quiet":{"label":"上質で控えめ","features":{"QLT":5,"ELC":3}},"korean":{"label":"韓国トレンド","features":{"MON":3,"TRD":5}},"street":{"label":"ストリートカルチャー","features":{"CULT":5,"DEN":3}},"music":{"label":"音楽カルチャー","features":{"CULT":5,"MOD":3}},"outdoor":{"label":"アウトドア","features":{"FUN":5,"TRVL":3}},"future":{"label":"未来的・機能的","features":{"FUN":5,"MOD":3}},"oldnew":{"label":"古着と現代","features":{"VIN":5,"MIX":3}},"retro":{"label":"レトロ","features":{"VIN":5,"CLS":3}},"work":{"label":"ワーク","features":{"WORK":5,"DEN":3}},"sport":{"label":"スポーツ","features":{"SPORT":5,"FUN":3}},"travel":{"label":"旅","features":{"TRVL":5,"BSC":3}},"streetcas":{"label":"日常ストリート","features":{"STC":5,"REL":3}},"skate":{"label":"スケートカルチャー","features":{"SKT":5,"CULT":3}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":5,"SPORT":3}},"urban":{"label":"都会的ストリート","features":{"URST":5,"MON":3}},"ivy":{"label":"アイビー","features":{"IVY":5,"CLS":3}},"school":{"label":"スクール","features":{"SCH":5,"SOF":3}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":5,"SPORT":3}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":5,"TRD":3}}}},"Q13":{"weight":5,"choices":{"confident":{"label":"自信が持てる","features":{"ELC":3,"MOD":2}},"proper":{"label":"きちんとする","features":{"CLS":3,"BSC":2}},"comfortable":{"label":"快適","features":{"REL":3,"NAT":2}},"new":{"label":"新しい自分","features":{"TRD":3,"MIX":2}},"myself":{"label":"自分らしさ","features":{"MIX":3,"CULT":2}},"light":{"label":"軽快","features":{"SPORT":3,"FUN":2}}}},"Q14":{"weight":5,"choices":{"long":{"label":"長く着られる定番","features":{"CLS":3,"QLT":2}},"watch":{"label":"気になる流行を取り入れる","features":{"TRD":3,"BSC":2}},"active":{"label":"積極的にトレンドを試す","features":{"TRD":3,"Y2K":2}},"challenge":{"label":"新しいスタイルに挑戦","features":{"MOD":3,"MIX":2}},"culture":{"label":"カルチャーを大切にする","features":{"CULT":3,"VIN":2}}}},"Q15":{"weight":5,"choices":{"subtle":{"label":"控えめに表現","features":{"NAT":3,"BSC":2}},"accessory":{"label":"小物でアクセント","features":{"MIX":3,"TRD":2}},"fusion":{"label":"ジャンルを融合","features":{"MIX":3,"LAY":2}},"bold":{"label":"強い個性","features":{"MOD":3,"CULT":2}},"situation":{"label":"場面によって変える","features":{}}}},"Q22":{"weight":5,"choices":{"basic":{"label":"ベーシック","features":{"BSC":3,"MIN":2}},"refined":{"label":"上品","features":{"ELC":3,"CLS":2}},"casual":{"label":"カジュアル","features":{"REL":3,"DEN":2}},"korean":{"label":"韓国トレンド","features":{"TRD":3,"MIN":2}},"soft":{"label":"フェミニン・ソフト","features":{"SOF":3,"ELC":2}},"mode":{"label":"モード","features":{"MOD":3,"MON":2}},"vintage":{"label":"ヴィンテージ","features":{"VIN":3,"CULT":2}},"outdoor":{"label":"アウトドア","features":{"FUN":3,"NAT":2}},"y2k":{"label":"Y2K","features":{"Y2K":3,"TRD":2}},"work":{"label":"ワーク","features":{"WORK":3,"DEN":2}},"rock":{"label":"ロック","features":{"CULT":3,"MOD":2}},"sport":{"label":"スポーツ","features":{"SPORT":3,"FUN":2}},"street":{"label":"ストリート","features":{"STC":3,"REL":2}},"skate":{"label":"スケーター","features":{"SKT":3,"LAY":2}},"sportstreet":{"label":"スポーツストリート","features":{"SPST":3,"SPORT":2}},"urban":{"label":"アーバンストリート","features":{"URST":3,"MOD":2}},"ivy":{"label":"アイビー","features":{"IVY":3,"QLT":2}},"school":{"label":"スクールトラッド","features":{"SCH":3,"CLS":2}},"sportprep":{"label":"スポーティープレッピー","features":{"SPPR":3,"SPORT":2}},"modernprep":{"label":"モダンプレッピー","features":{"MPR":3,"TRD":2}},"none":{"label":"今は特にない・決めていない","features":{},"exclusive":true}}},"Q24":{"weight":5,"choices":{"clothes":{"label":"服装を洗練させたい","features":{"ELC":3,"QLT":2}},"color":{"label":"色・デザインを変えたい","features":{"BSC":3,"MIX":2}},"coord":{"label":"コーディネートの幅を広げたい","features":{"MIX":3,"LAY":2}},"genre":{"label":"別ジャンルに挑戦したい","features":{"MIX":3,"TRD":2}},"skincare":{"label":"スキンケアを見直したい","features":{},"beautyOnly":true},"makeup":{"label":"メイクを楽しみたい","features":{},"beautyOnly":true},"hair":{"label":"ヘアスタイルを変えたい","features":{},"beautyOnly":true},"grooming":{"label":"眉・ひげ・ネイルなどを整えたい","features":{},"beautyOnly":true},"habits":{"label":"美容習慣を整えたい","features":{},"beautyOnly":true},"none":{"label":"今は特にない・決めていない","features":{},"exclusive":true}}},"Q1":{"weight":0,"choices":{"male":{"label":"男性"},"female":{"label":"女性"},"nonbinary":{"label":"ノンバイナリー"},"other":{"label":"その他・別の性自認"},"skip":{"label":"回答しない"}}},"Q2":{"weight":0,"choices":{"menswear":{"label":"メンズファッション"},"womenswear":{"label":"レディースファッション"},"genderless":{"label":"ジェンダーレス"},"mixed":{"label":"ミックス"},"none":{"label":"こだわらない"}}},"Q16":{"weight":0,"choices":{"daily":{"label":"普段着","features":{}},"work":{"label":"仕事・学校","features":{}},"date":{"label":"デート・外出","features":{}},"event":{"label":"イベント","features":{}},"travel":{"label":"旅行","features":{}},"all":{"label":"幅広い場面","features":{},"exclusive":true}}},"Q17":{"weight":0,"choices":{"short":{"label":"短時間で整えたい","features":{}},"medium":{"label":"少し時間をかけられる","features":{}},"long":{"label":"時間をかけて楽しみたい","features":{}}}},"Q18":{"weight":0,"choices":{"low":{"label":"プチプラ中心","features":{}},"mid":{"label":"手頃な価格と品質の両立","features":{}},"high":{"label":"品質重視で長く使う","features":{}},"flex":{"label":"アイテムによって変える","features":{}}}},"Q19":{"weight":0,"choices":{"yes":{"label":"美容にも関心がある","features":{}},"some":{"label":"必要な範囲で取り入れたい","features":{}},"no":{"label":"ファッション中心でよい","features":{}}}},"Q20":{"weight":0,"choices":{"skin":{"label":"スキンケア","features":{}},"makeup":{"label":"メイク","features":{}},"hair":{"label":"ヘア","features":{}},"grooming":{"label":"眉・ひげ・ネイル","features":{}},"body":{"label":"ボディケア","features":{}},"none":{"label":"特にない・今は決めていない","features":{},"exclusive":true}}},"Q21":{"weight":0,"choices":{"short":{"label":"短時間","features":{}},"medium":{"label":"無理のない範囲","features":{}},"long":{"label":"じっくり取り組める","features":{}}}},"Q23":{"weight":0,"choices":{"avoid_feminine":{"label":"甘め・フェミニン","features":{}},"avoid_bold":{"label":"派手・大胆","features":{}},"avoid_tight":{"label":"体にぴったり","features":{}},"avoid_oversize":{"label":"オーバーサイズ","features":{}},"avoid_sport":{"label":"スポーティー","features":{}},"avoid_logo":{"label":"大きなロゴ","features":{}},"avoid_none":{"label":"特になし","features":{},"exclusive":true}}},"Q25":{"weight":0,"choices":{"outfits":{"label":"具体的なコーデ例","features":{}},"shopping":{"label":"服選びのポイント","features":{}},"colors":{"label":"似合う色の方向性","features":{}},"beauty":{"label":"美容も含めた提案","features":{}},"simple":{"label":"簡潔な結果","features":{}}}}},"prompts":{"Q1":"あなたの性別・性自認","Q2":"取り入れたい服装表現","Q3":"好きなファッションの系統","Q4":"服を選ぶときに大切にすること","Q5":"好みのシルエット","Q6":"好きな素材","Q7":"理想のコーディネート","Q8":"好みの色","Q9":"惹かれるデザイン","Q10":"小物・アクセサリーの好み","Q11":"服装で演出したい印象","Q12":"好きな雰囲気","Q13":"服を着るときに感じたいこと","Q14":"トレンドとの付き合い方","Q15":"個性の表現方法","Q16":"主に着る場面","Q17":"コーディネートにかける時間","Q18":"服選びの予算感","Q19":"美容への関心","Q20":"関心のある美容分野","Q21":"美容にかけられる時間","Q22":"これから挑戦したいスタイル","Q23":"避けたいスタイル・要素","Q24":"これから変えたい部分","Q25":"診断結果で知りたいこと"},"meta":{"Q1":["single","性別は診断順位に影響しません。"],"Q2":["single","選んだ服装表現に合わせてコーデ例を調整します。"],"Q3":["single",""],"Q4":["single",""],"Q5":["single",""],"Q6":["single",""],"Q7":["single",""],"Q8":["single",""],"Q9":["single",""],"Q10":["single",""],"Q11":["single",""],"Q12":["single",""],"Q13":["single",""],"Q14":["single",""],"Q15":["single",""],"Q16":["multi",""],"Q17":["single",""],"Q18":["single",""],"Q19":["single",""],"Q20":["multi",""],"Q21":["single",""],"Q22":["multi",""],"Q23":["multi","選んだ要素はコーデ提案から避けます。"],"Q24":["multi","美容だけの選択はファッション順位に影響しません。"],"Q25":["single",""]},"profiles":{"クリーンベーシック":{"BSC":5,"MIN":3,"QLT":2},"ナチュラルスタイル":{"NAT":5,"QLT":3,"REL":2},"ミニマルスタイル":{"MIN":5,"MON":3,"BSC":2},"リラックススタイル":{"REL":5,"NAT":3,"SPORT":2},"スマートカジュアル":{"BSC":5,"ELC":3,"CLS":2},"エレガントスタイル":{"ELC":5,"QLT":3,"CLS":2},"クラシック・トラッド":{"CLS":5,"QLT":3,"VIN":2},"クワイエットラグジュアリー":{"QLT":5,"MIN":3,"ELC":2},"デイリーカジュアル":{"REL":5,"BSC":3,"DEN":2},"デニムスタイル":{"DEN":5,"VIN":3,"BSC":2},"アメリカンカジュアル":{"CULT":5,"DEN":3,"WORK":2},"レイヤードスタイル":{"LAY":5,"VIN":3,"MIX":2},"韓国クリーン":{"TRD":5,"MIN":3,"BSC":2},"Y2Kスタイル":{"Y2K":5,"TRD":3,"MIX":2},"トレンドミックス":{"MIX":5,"TRD":3,"LAY":2},"韓国モダン":{"TRD":5,"MON":3,"MOD":2},"フェミニンエレガント":{"ELC":5,"SOF":3,"VIN":2},"クラシックフェミニン":{"SOF":5,"CLS":3,"ELC":2},"ソフトスタイル":{"SOF":5,"NAT":3,"REL":2},"ガーリーミックス":{"SOF":5,"MIX":3,"TRD":2},"モードスタイル":{"MOD":5,"MON":3,"MIN":2},"アバンギャルド":{"MOD":5,"LAY":3,"MIX":2},"エッジィスタイル":{"MOD":5,"CULT":3,"Y2K":2},"カラー・クリエイティブ":{"MIX":5,"MOD":3,"Y2K":2},"ヴィンテージミックス":{"VIN":5,"MIX":3,"CULT":2},"レトロスタイル":{"VIN":5,"CLS":3,"SOF":2},"ワークスタイル":{"WORK":5,"DEN":3,"FUN":2},"ロック・パンク":{"CULT":5,"VIN":3,"MOD":2},"アウトドアスタイル":{"FUN":5,"NAT":3,"TRVL":2},"テック・ユーティリティ":{"FUN":5,"WORK":3,"MOD":2},"アスレジャー":{"SPORT":5,"REL":3,"FUN":2},"トラベル機能派":{"TRVL":5,"BSC":3,"FUN":2},"ストリートカジュアル":{"STC":5,"REL":3,"DEN":2},"スケータースタイル":{"SKT":5,"LAY":3,"SPORT":2},"スポーツストリート":{"SPST":5,"SPORT":3,"TRD":2},"アーバンストリート":{"URST":5,"MOD":3,"MON":2},"アイビースタイル":{"IVY":5,"QLT":3,"DEN":2},"スクールトラッド":{"SCH":5,"CLS":3,"SOF":2},"スポーティープレッピー":{"SPPR":5,"SPORT":3,"CLS":2},"モダンプレッピー":{"MPR":5,"TRD":3,"ELC":2}},"descriptions":{"クリーンベーシック":["清潔感と着回しやすさを大切にする、無駄のないベーシックスタイル。","白・黒・ネイビーを軸に、形のきれいなシャツやパンツを。","色数を絞り、サイズ感と清潔感を整える。"],"ナチュラルスタイル":["自然素材と穏やかな色合いで、肩の力を抜いた装い。","コットンシャツ、リネン、柔らかなニットをアースカラーで。","素材の風合いを生かし、飾りすぎない。"],"ミニマルスタイル":["色と形を整理し、シンプルさの中に洗練を感じさせるスタイル。","無地のトップス、直線的なパンツ、モノトーンの重ね着。","装飾を増やすより、シルエットと質感を重視。"],"リラックススタイル":["快適さと自然なゆとりを大切にする、日常になじむスタイル。","柔らかな素材のトップス、ゆとりのあるパンツ、軽い羽織り。","窮屈さのないサイズ感と動きやすさを優先。"],"スマートカジュアル":["きちんと感と親しみやすさを両立する、上品な日常着。","襟付きシャツ、整ったパンツ、シンプルなジャケット。","カジュアルアイテムは一度に多く使わず、全体を整える。"],"エレガントスタイル":["上品な素材感と美しい落ち感を生かした、洗練された装い。","落ち感のあるトップス、端正なボトムス、控えめなアクセサリー。","光沢や装飾は一点に絞り、品よくまとめる。"],"クラシック・トラッド":["伝統的な柄や仕立てを取り入れた、時代に左右されにくいスタイル。","テーラードジャケット、シャツ、チェックや上質なニット。","伝統的なアイテムを現代的なサイズ感で取り入れる。"],"クワイエットラグジュアリー":["控えめなデザインと上質な素材で魅せる、静かな存在感。","上質なニット、端正なコート、同系色のセットアップ。","ロゴより素材・縫製・シルエットを重視。"],"デイリーカジュアル":["気負わず着られて、毎日の生活に取り入れやすいスタイル。","Tシャツ、デニム、スウェット、シンプルなスニーカー。","定番アイテムの清潔感とサイズ感を整える。"],"デニムスタイル":["デニムを中心に、気取らないアメリカンな雰囲気を楽しむスタイル。","デニムパンツ、デニムジャケット、無地Tシャツ。","デニムの色落ちやシルエットで変化をつける。"],"アメリカンカジュアル":["ワークやアメリカンカルチャーを感じる、タフで親しみやすい装い。","チェックシャツ、デニム、ワークジャケット、ブーツ。","素材の丈夫さと自然な経年感を生かす。"],"レイヤードスタイル":["重ね着と丈のバランスで、自分らしい奥行きをつくるスタイル。","シャツ＋ニット、長短のレイヤー、異素材の組み合わせ。","重ねる色数とボリュームを調整して重たさを避ける。"],"韓国クリーン":["すっきりしたシルエットと今らしいバランスを楽しむ韓国クリーンスタイル。","無地トップス、ワイドスラックス、短丈アウター。","色数を抑え、丈感と全体のバランスを整える。"],"Y2Kスタイル":["2000年代らしいコンパクトさや遊び心を現代的に取り入れるスタイル。","短丈トップス、ローライズ風ボトム、小物やメタリック素材。","トレンド要素は一点から取り入れて日常になじませる。"],"トレンドミックス":["異なるテイストを組み合わせ、今の気分を反映するミックススタイル。","定番アイテムに旬の色や形、小物を一点プラス。","主役を一つ決め、ほかは引き算してまとめる。"],"韓国モダン":["モノトーンとシャープなラインでつくる、都会的な韓国モダン。","構築的なトップス、ワイドパンツ、モノトーンの小物。","直線的なシルエットと素材の表情を意識。"],"フェミニンエレガント":["柔らかさと上品さを両立し、華やかさを程よく楽しむスタイル。","落ち感ブラウス、きれいめスカート、繊細なアクセサリー。","甘さを一か所にまとめ、全体は上品に。"],"クラシックフェミニン":["クラシカルな雰囲気に柔らかなディテールを加えたスタイル。","襟付きブラウス、フレアシルエット、上品なニット。","柄や装飾は小さめにして品よくまとめる。"],"ソフトスタイル":["柔らかな素材と自然な色合いで、穏やかな印象をつくるスタイル。","ニット、柔らかなシャツ、淡いニュートラルカラー。","肌触りと色のなじみを大切にする。"],"ガーリーミックス":["可愛らしい要素をカジュアルやトレンドと組み合わせるスタイル。","甘めのトップスにデニムやスニーカーを合わせる。","甘さとカジュアルの割合を調整する。"],"モードスタイル":["モノトーンと造形的なシルエットで個性を表現するスタイル。","黒を軸にした直線的な服、構築的なアウター。","形の強さを生かし、装飾は絞る。"],"アバンギャルド":["非対称や立体的なデザインを楽しむ、実験的で自由なスタイル。","アシンメトリーなトップス、変形シルエット、重ね着。","主役の造形を引き立てるよう他をシンプルに。"],"エッジィスタイル":["音楽やストリートカルチャーを感じる、少し尖ったスタイル。","レザー、グラフィックT、黒を基調とした小物。","強いアイテムは一点を主役にする。"],"カラー・クリエイティブ":["色やデザインの組み合わせで、自分らしい表現を楽しむスタイル。","差し色、柄、異素材を組み合わせたコーディネート。","色の主役を決め、全体にまとまりを持たせる。"],"ヴィンテージミックス":["古着の風合いと現代的なアイテムを組み合わせるスタイル。","古着シャツ、デニム、現代的な小物やシューズ。","古さを全身に広げず、現代的なアイテムで更新。"],"レトロスタイル":["懐かしさのある色柄やシルエットを楽しむスタイル。","レトロ柄、クラシックなニット、落ち着いた色合い。","柄物を主役にしてほかは控えめに。"],"ワークスタイル":["機能的で丈夫なワークウェアを日常に取り入れるスタイル。","カバーオール、カーゴパンツ、厚手キャンバス。","無骨さを生かしつつ、サイズ感を整える。"],"ロック・パンク":["音楽カルチャーや反骨的なディテールを取り入れるスタイル。","バンドT、レザー、ブーツ、スタッズなど。","強いディテールを一点に絞ると着こなしやすい。"],"アウトドアスタイル":["自然の中でも街でも使いやすい、機能性と自然体のスタイル。","シェルジャケット、フリース、機能パンツ。","機能素材と落ち着いた自然色を組み合わせる。"],"テック・ユーティリティ":["機能素材や収納ディテールを生かした、都会的な実用スタイル。","テックジャケット、カーゴポケット、機能的なバッグ。","機能ディテールを整理して、全体をすっきり見せる。"],"アスレジャー":["スポーツウェアの快適さを日常着に取り入れるスタイル。","ジョガー、スウェット、軽量スニーカー。","スポーツアイテムと普段着をバランスよく混ぜる。"],"トラベル機能派":["移動や旅行の快適さを重視し、実用性をスマートにまとめるスタイル。","軽量アウター、速乾トップス、収納力のあるバッグ。","着回しやすい色とシワになりにくい素材を選ぶ。"],"ストリートカジュアル":["日常のラフさとストリート感を自然体で楽しむスタイル。","グラフィックT、デニム、スウェット、キャップ。","全身を大きくしすぎず、どこかにすっきりした要素を。"],"スケータースタイル":["動きやすさとスケートカルチャー由来のゆるい重ね着が特徴。","ゆとりのあるパンツ、丈夫なトップス、スケートシューズ。","動きやすさを確保し、丈とボリュームを調整。"],"スポーツストリート":["スポーツウェアの機能性とストリートの存在感を融合したスタイル。","トラックジャケット、スポーツロゴ、スニーカー。","スポーツ要素を軸に、色数を整えて街になじませる。"],"アーバンストリート":["都会的なモノトーンとシャープな形を生かすストリートスタイル。","黒やグレーのアウター、直線的なパンツ、ミニマルな小物。","ラフさを残しつつ、シルエットをシャープに。"],"アイビースタイル":["アメリカンアイビーの伝統と上質な定番を楽しむスタイル。","オックスフォードシャツ、ブレザー、チノ、ローファー。","定番の組み合わせをサイズ感と素材で現代的に。"],"スクールトラッド":["スクール由来の端正さやトラッド感を取り入れるスタイル。","カーディガン、シャツ、プリーツやチェック、ローファー。","制服風に寄りすぎないよう日常アイテムと組み合わせる。"],"スポーティープレッピー":["プレッピーの上品さにスポーティーな軽快さを加えたスタイル。","ポロシャツ、ライン入りニット、スニーカー、チノ。","上品なアイテムとスポーツ要素を半々に。"],"モダンプレッピー":["伝統的なプレッピーを今らしい色やシルエットで更新するスタイル。","ブレザー、ニット、シャツに旬の色や現代的なパンツ。","伝統的な軸を残し、トレンドは一点だけ加える。"]},"groups":{"クリーンベーシック":"クリーン・シンプル系","ナチュラルスタイル":"クリーン・シンプル系","ミニマルスタイル":"クリーン・シンプル系","リラックススタイル":"クリーン・シンプル系","スマートカジュアル":"きれいめ・上質系","エレガントスタイル":"きれいめ・上質系","クラシック・トラッド":"きれいめ・上質系","クワイエットラグジュアリー":"きれいめ・上質系","デイリーカジュアル":"デイリー・アメリカン系","デニムスタイル":"デイリー・アメリカン系","アメリカンカジュアル":"デイリー・アメリカン系","レイヤードスタイル":"デイリー・アメリカン系","韓国クリーン":"韓国・トレンド系","Y2Kスタイル":"韓国・トレンド系","トレンドミックス":"韓国・トレンド系","韓国モダン":"韓国・トレンド系","フェミニンエレガント":"ソフト・フェミニン系","クラシックフェミニン":"ソフト・フェミニン系","ソフトスタイル":"ソフト・フェミニン系","ガーリーミックス":"ソフト・フェミニン系","モードスタイル":"モード・クリエイティブ系","アバンギャルド":"モード・クリエイティブ系","エッジィスタイル":"モード・クリエイティブ系","カラー・クリエイティブ":"モード・クリエイティブ系","ヴィンテージミックス":"ヴィンテージ・ワーク系","レトロスタイル":"ヴィンテージ・ワーク系","ワークスタイル":"ヴィンテージ・ワーク系","ロック・パンク":"ヴィンテージ・ワーク系","アウトドアスタイル":"機能・アクティブ系","テック・ユーティリティ":"機能・アクティブ系","アスレジャー":"機能・アクティブ系","トラベル機能派":"機能・アクティブ系","ストリートカジュアル":"ストリート系","スケータースタイル":"ストリート系","スポーツストリート":"ストリート系","アーバンストリート":"ストリート系","アイビースタイル":"プレッピー・トラッド系","スクールトラッド":"プレッピー・トラッド系","スポーティープレッピー":"プレッピー・トラッド系","モダンプレッピー":"プレッピー・トラッド系"},"questionOrder":["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10","Q11","Q12","Q13","Q14","Q15","Q16","Q17","Q18","Q19","Q20","Q21","Q22","Q23","Q24","Q25"]}</script>
+<script>
 'use strict';
-
-const FASHION_PROFILES = {
-  'クリーンベーシック': { BSC:5, MIN:3, QLT:2 },
-  'ナチュラルスタイル': { NAT:5, QLT:3, REL:2 },
-  'ミニマルスタイル': { MIN:5, MON:3, BSC:2 },
-  'リラックススタイル': { REL:5, NAT:3, SPORT:2 },
-  'スマートカジュアル': { BSC:5, ELC:3, CLS:2 },
-  'エレガントスタイル': { ELC:5, QLT:3, CLS:2 },
-  'クラシック・トラッド': { CLS:5, QLT:3, VIN:2 },
-  'クワイエットラグジュアリー': { QLT:5, MIN:3, ELC:2 },
-  'デイリーカジュアル': { REL:5, BSC:3, DEN:2 },
-  'デニムスタイル': { DEN:5, VIN:3, BSC:2 },
-  'アメリカンカジュアル': { CULT:5, DEN:3, WORK:2 },
-  'レイヤードスタイル': { LAY:5, VIN:3, MIX:2 },
-  '韓国クリーン': { TRD:5, MIN:3, BSC:2 },
-  'Y2Kスタイル': { Y2K:5, TRD:3, MIX:2 },
-  'トレンドミックス': { MIX:5, TRD:3, LAY:2 },
-  '韓国モダン': { TRD:5, MON:3, MOD:2 },
-  'フェミニンエレガント': { ELC:5, SOF:3, VIN:2 },
-  'クラシックフェミニン': { SOF:5, CLS:3, ELC:2 },
-  'ソフトスタイル': { SOF:5, NAT:3, REL:2 },
-  'ガーリーミックス': { SOF:5, MIX:3, TRD:2 },
-  'モードスタイル': { MOD:5, MON:3, MIN:2 },
-  'アバンギャルド': { MOD:5, LAY:3, MIX:2 },
-  'エッジィスタイル': { MOD:5, CULT:3, Y2K:2 },
-  'カラー・クリエイティブ': { MIX:5, MOD:3, Y2K:2 },
-  'ヴィンテージミックス': { VIN:5, MIX:3, CULT:2 },
-  'レトロスタイル': { VIN:5, CLS:3, SOF:2 },
-  'ワークスタイル': { WORK:5, DEN:3, FUN:2 },
-  'ロック・パンク': { CULT:5, VIN:3, MOD:2 },
-  'アウトドアスタイル': { FUN:5, NAT:3, TRVL:2 },
-  'テック・ユーティリティ': { FUN:5, WORK:3, MOD:2 },
-  'アスレジャー': { SPORT:5, REL:3, FUN:2 },
-  'トラベル機能派': { TRVL:5, BSC:3, FUN:2 },
-  'ストリートカジュアル': { STC:5, REL:3, DEN:2 },
-  'スケータースタイル': { SKT:5, LAY:3, SPORT:2 },
-  'スポーツストリート': { SPST:5, SPORT:3, TRD:2 },
-  'アーバンストリート': { URST:5, MOD:3, MON:2 },
-  'アイビースタイル': { IVY:5, QLT:3, DEN:2 },
-  'スクールトラッド': { SCH:5, CLS:3, SOF:2 },
-  'スポーティープレッピー': { SPPR:5, SPORT:3, CLS:2 },
-  'モダンプレッピー': { MPR:5, TRD:3, ELC:2 }
-};
-
-const NON_SCORING_QUESTIONS = new Set([
-  'Q1','Q2','Q16','Q17','Q18','Q19','Q20','Q21','Q23','Q25'
-]);
-
-function diagnoseFashion({ answers, questions, profiles = FASHION_PROFILES }) {
-  const featureScores = Object.create(null);
-  let denominator = 0;
-  const usedQuestions = [];
-
-  for (const [qid, rawAnswer] of Object.entries(answers || {})) {
-    if (NON_SCORING_QUESTIONS.has(qid)) continue;
-    const q = questions[qid];
-    if (!q || !Number.isFinite(q.weight) || q.weight <= 0) continue;
-    const ids = (Array.isArray(rawAnswer) ? rawAnswer : [rawAnswer])
-      .filter(v => v !== null && v !== undefined && v !== '');
-    if (!ids.length) continue;
-
-    const choices = ids.map(id => q.choices[id]).filter(Boolean);
-    if (!choices.length) continue;
-
-    // A choice may be beauty-only (features absent/empty); it is not scored.
-    const fashionChoices = choices.filter(c => c.features && Object.keys(c.features).length);
-    if (!fashionChoices.length) continue;
-
-    const perChoice = q.weight / fashionChoices.length;
-    let qContribution = 0;
-    for (const choice of fashionChoices) {
-      const entries = Object.entries(choice.features);
-      const total = entries.reduce((s, [,v]) => s + Math.max(0, Number(v) || 0), 0);
-      if (!total) continue;
-      for (const [feature, value] of entries) {
-        const share = perChoice * (Math.max(0, Number(value) || 0) / total);
-        featureScores[feature] = (featureScores[feature] || 0) + share;
-      }
-      qContribution += perChoice;
+const APP=JSON.parse(document.getElementById('fashion-data').textContent);
+const QUESTION_ORDER=APP.questionOrder;
+const MULTI=new Set(['Q16','Q20','Q22','Q23','Q24']);
+const MAX_MULTI={Q16:3,Q20:5,Q22:3,Q23:4,Q24:3};
+const NON_SCORING=new Set(['Q1','Q2','Q16','Q17','Q18','Q19','Q20','Q21','Q23','Q25']);
+const FEATURE_LABELS={BSC:'ベーシックさ',NAT:'自然体・ナチュラル',MIN:'ミニマルさ',REL:'リラックス感',ELC:'上品さ',CLS:'クラシックさ',DEN:'デニム・アメリカン',LAY:'レイヤード',MOD:'モード・造形性',TRD:'トレンド感',VIN:'ヴィンテージ感',FUN:'機能性',QLT:'素材・品質',SOF:'柔らかさ',MON:'モノトーン',Y2K:'Y2K・遊び心',CULT:'カルチャー感',WORK:'ワーク要素',SPORT:'スポーティーさ',TRVL:'旅行・移動のしやすさ',MIX:'ミックス感',STC:'ストリート感',SKT:'スケーター要素',SPST:'スポーツストリート',URST:'アーバン感',IVY:'アイビー要素',SCH:'スクールトラッド',SPPR:'スポーティープレッピー',MPR:'モダンプレッピー'};
+let currentIndex=0;let answers={};let skippedQuestions=new Set();
+const $=id=>document.getElementById(id);
+const scrollToElement=(el)=>{if(!el)return;el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
+function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{event_category:'diagnosis',diagnosis_type:'fashion_beauty',...params});}
+function updatePintoPosition(percent){const guide=$('pinto-guide'),area=document.querySelector('.progress-area'),bar=document.querySelector('.progress-bar');if(!guide||!area||!bar)return;if(guide.parentElement!==area)area.appendChild(guide);const width=guide.offsetWidth||58;const max=Math.max(0,area.clientWidth-width);const x=bar.offsetLeft+bar.clientWidth*(percent/100)-width/2;guide.style.left=Math.max(0,Math.min(max,x))+'px';}
+function renderQuestion(){
+ const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null),limit=MAX_MULTI[qid]||0;
+ $('progress-label').textContent=`質問 ${currentIndex+1} / ${QUESTION_ORDER.length}`;
+ const percent=Math.round((currentIndex/QUESTION_ORDER.length)*100);$('progress-percent').textContent=percent+'%';$('progress').style.width=percent+'%';
+ $('question').textContent=`Q${currentIndex+1}. ${APP.prompts[qid]}`;
+ const baseHint=APP.meta[qid]?.[1]||(multi?'当てはまるものをすべて選んでください。':'最も近いものを1つ選んでください。');
+ $('question-hint').textContent=baseHint+(multi&&limit?`（最大${limit}つまで選択できます）`:'');
+ const box=$('answers');box.replaceChildren();
+ const syncButtons=(values)=>{
+  const selectedCount=Array.isArray(values)?values.length:0;
+  [...box.children].forEach((node,i)=>{
+   const key=Object.keys(q.choices)[i],active=multi?values.includes(key):values===key;
+   node.setAttribute('aria-pressed',String(active));
+   node.disabled=!!(multi&&limit&&selectedCount>=limit&&!active&&!q.choices[key].exclusive);
+  });
+ };
+ Object.entries(q.choices).forEach(([key,choice])=>{
+  const b=document.createElement('button');b.type='button';b.className='answer-button';b.textContent=choice.label;
+  b.addEventListener('click',()=>{
+   let next;
+   if(multi){
+    let values=[...(answers[qid]||[])];
+    if(choice.exclusive)values=values.includes(key)?[]:[key];
+    else{
+     values=values.filter(v=>!q.choices[v]?.exclusive);
+     if(values.includes(key))values=values.filter(v=>v!==key);
+     else if(!limit||values.length<limit)values.push(key);
     }
-    denominator += qContribution;
-    if (qContribution) usedQuestions.push(qid);
-  }
-
-  // Reduce domination by broadly shared features using profile-frequency weighting.
-  const profileList = Object.values(profiles);
-  const featureFrequency = Object.create(null);
-  for (const profile of profileList) {
-    for (const feature of Object.keys(profile)) featureFrequency[feature] = (featureFrequency[feature] || 0) + 1;
-  }
-  const rarity = feature => Math.sqrt(1 + Math.log((profileList.length + 1) / ((featureFrequency[feature] || 0) + 1)));
-  const weightedScores = Object.fromEntries(Object.entries(featureScores).map(([feature, value]) => [feature, value * rarity(feature)]));
-  const norm = Math.sqrt(Object.values(weightedScores).reduce((s,v) => s + v*v, 0));
-  if (!denominator || !norm) return { error: '採点できるファッション回答がありません。', results: [], denominator, featureScores };
-
-  const results = Object.entries(profiles).map(([type, profile]) => {
-    let dot = 0, profileNorm2 = 0, coreScore = 0;
-    for (const [feature, weight] of Object.entries(profile)) {
-      const score = weightedScores[feature] || 0;
-      const weightedProfile = weight * rarity(feature);
-      dot += score * weightedProfile;
-      profileNorm2 += weightedProfile * weightedProfile;
-      if (weight === 5) coreScore += score;
-    }
-    const similarity = profileNorm2 ? dot / (norm * Math.sqrt(profileNorm2)) : 0;
-    return { type, similarity, coreScore };
-  }).sort((a,b) =>
-    (b.similarity - a.similarity) || (b.coreScore - a.coreScore) || a.type.localeCompare(b.type, 'ja')
-  );
-
-  return {
-    denominator,
-    featureScores,
-    weightedScores,
-    usedQuestions,
-    results: results.slice(0,3),
-    allResults: results
-  };
+    next=values;
+   }else next=key;
+   answers[qid]=next;skippedQuestions.delete(qid);syncButtons(next);
+   $('next-button').disabled=!canProceed(qid);
+  });
+  box.appendChild(b);
+ });
+ syncButtons(chosen);
+ const nav=$('navigation-area');nav.replaceChildren();
+ if(currentIndex>0){const back=document.createElement('button');back.type='button';back.className='back-button';back.textContent='← 前の質問に戻る';back.addEventListener('click',()=>{const target=currentIndex-1;for(let i=target+1;i<QUESTION_ORDER.length;i++){delete answers[QUESTION_ORDER[i]];skippedQuestions.delete(QUESTION_ORDER[i]);}currentIndex=target;renderQuestion();scrollToElement($('diagnosis'));});nav.appendChild(back);}
+ else nav.appendChild(document.createElement('span'));
+ const skip=document.createElement('button');skip.type='button';skip.className='skip-button';skip.textContent='この質問はスキップ';skip.addEventListener('click',()=>{delete answers[qid];skippedQuestions.add(qid);advanceQuestion(true);});nav.appendChild(skip);
+ const next=document.createElement('button');next.type='button';next.className='next-button';next.id='next-button';next.textContent=currentIndex===QUESTION_ORDER.length-1?'結果を見る':'次へ';next.disabled=!canProceed(qid);next.addEventListener('click',()=>{if(!canProceed(qid))return;advanceQuestion();});nav.appendChild(next);
+ updatePintoPosition(percent);$('question').focus({preventScroll:true});
 }
-
-function getPresentationPreferences(answers) {
-  // These preferences are for copy/outfit examples only, never ranking.
-  return {
-    genderIdentity: answers?.Q1 ?? null,
-    clothingExpression: answers?.Q2 ?? 'no-preference',
-    occasions: answers?.Q16 ?? [],
-    stylingTime: answers?.Q17 ?? null,
-    budget: answers?.Q18 ?? null,
-    beautyInterest: answers?.Q19 ?? null,
-    beautyAreas: answers?.Q20 ?? [],
-    beautyTime: answers?.Q21 ?? null,
-    avoidStyles: answers?.Q23 ?? [],
-    resultPreference: answers?.Q25 ?? null
-  };
+function advanceQuestion(wasSkipped=false){
+ const eventName=wasSkipped?'question_skip':'question_answer',answeredNumber=currentIndex+1;
+ trackEvent(eventName,{question_number:answeredNumber});
+ if(currentIndex<QUESTION_ORDER.length-1){currentIndex++;renderQuestion();scrollToElement($('diagnosis'));}
+ else showResults();
 }
-
-function getPresentationGuidance(answers) {
-  const pref = getPresentationPreferences(answers);
-  const expression = {
-    menswear: 'メンズアイテムを中心に、サイズ感や色合わせでスタイルを整えます。',
-    womenswear: 'レディースアイテムを中心に、シルエットや素材感でスタイルを整えます。',
-    genderless: '性別を限定しないアイテムを中心に、形や素材でスタイルを組み立てます。',
-    mixed: 'メンズ・レディース・ジェンダーレスの要素を自由に組み合わせます。',
-    none: '売場やアイテムの性別区分にこだわらず、好みと着心地を優先します。'
-  }[pref.clothingExpression] || 'アイテムの性別区分にこだわらず、好みと着心地を優先します。';
-  const avoidMap = {
-    avoid_feminine: '甘さやフェミニンな装飾は控えめにし、直線的な形やシンプルな小物へ調整します。',
-    avoid_bold: '派手な配色や大胆な装飾は避け、色数とアクセントを絞ります。',
-    avoid_tight: '体にぴったり沿う形は避け、適度なゆとりのあるシルエットを選びます。',
-    avoid_oversize: '大きすぎるサイズ感は避け、肩幅や着丈を整えたサイズを選びます。',
-    avoid_sport: 'スポーティーな要素は使わず、シャツ・ニット・スラックスなどで組み立てます。',
-    avoid_logo: '大きなロゴは使わず、無地・織り柄・素材感で変化をつけます。'
-  };
-  const avoid = (Array.isArray(pref.avoidStyles) ? pref.avoidStyles : [pref.avoidStyles])
-    .filter(key => key !== 'avoid_none')
-    .map(key => avoidMap[key]).filter(Boolean);
-  return { expression, avoid };
+function hasAnswer(qid){const v=answers[qid];return Array.isArray(v)?v.length>0:(v!==undefined&&v!==null&&v!=='');}
+function canProceed(qid){return hasAnswer(qid)||skippedQuestions.has(qid);}
+function startDiagnosis(){currentIndex=0;answers={};skippedQuestions=new Set();$('result').style.display='none';$('diagnosis').style.display='block';renderQuestion();trackEvent('diagnosis_start',{question_count:QUESTION_ORDER.length});scrollToElement($('diagnosis'));}
+function scoreAnswers(inputAnswers){
+ const featureScores=Object.create(null);let denominator=0;const usedQuestions=[];
+ for(const qid of QUESTION_ORDER){if(NON_SCORING.has(qid))continue;const q=APP.questions[qid];const raw=inputAnswers[qid];if(!q||!Number.isFinite(q.weight)||q.weight<=0||raw===undefined)continue;
+  const ids=(Array.isArray(raw)?raw:[raw]).filter(v=>v!==null&&v!==undefined&&v!=='');if(!ids.length)continue;
+  const choices=ids.map(id=>q.choices[id]).filter(Boolean);const fashionChoices=choices.filter(c=>c.features&&Object.keys(c.features).length);if(!fashionChoices.length)continue;
+  const perChoice=q.weight/fashionChoices.length;let contribution=0;
+  for(const choice of fashionChoices){const entries=Object.entries(choice.features);const total=entries.reduce((sum,[,v])=>sum+Math.max(0,Number(v)||0),0);if(!total)continue;for(const [feature,value] of entries)featureScores[feature]=(featureScores[feature]||0)+perChoice*(Math.max(0,Number(value)||0)/total);contribution+=perChoice;}
+  denominator+=contribution;if(contribution>0)usedQuestions.push(qid);
+ }
+ const profileList=Object.values(APP.profiles);const frequency=Object.create(null);for(const p of profileList)for(const tag of Object.keys(p))frequency[tag]=(frequency[tag]||0)+1;
+ const rarity=tag=>Math.sqrt(1+Math.log((profileList.length+1)/((frequency[tag]||0)+1)));
+ const weighted=Object.fromEntries(Object.entries(featureScores).map(([tag,value])=>[tag,value*rarity(tag)]));const norm=Math.sqrt(Object.values(weighted).reduce((s,v)=>s+v*v,0));
+ if(!denominator||!norm)return{error:'採点対象となるファッション回答が不足しています。回答を確認してください。',denominator,featureScores};
+ const all=Object.entries(APP.profiles).map(([type,profile],sourceIndex)=>{let dot=0,pn=0,core=0;for(const [tag,w] of Object.entries(profile)){const v=weighted[tag]||0,wp=w*rarity(tag);dot+=v*wp;pn+=wp*wp;if(w===5)core+=v;}return{type,similarity:pn?dot/(norm*Math.sqrt(pn)):0,coreScore:core,sourceIndex,profile};}).sort((a,b)=>(b.similarity-a.similarity)||(b.coreScore-a.coreScore)||(a.sourceIndex-b.sourceIndex));
+ return{denominator,featureScores,weightedScores:weighted,usedQuestions,allResults:all,results:all.slice(0,3)};
 }
-
-
-const order=Object.keys(APP.questions);let index=0,answers={};const $=id=>document.getElementById(id);const isMulti=id=>APP.meta[id][0]==='multi';function render(){const id=order[index],q=APP.questions[id];$('prompt').textContent='Q'+(index+1)+'. '+APP.prompts[id];$('hint').textContent=APP.meta[id][1]|| (isMulti(id)?'複数選択できます。':'1つ選んでください。');$('step').textContent=(index+1)+' / '+order.length;$('bar').style.width=((index+1)/order.length*100)+'%';$('options').innerHTML='';for(const [key,ch] of Object.entries(q.choices)){const label=document.createElement('label');label.className='option';const input=document.createElement('input');input.type=isMulti(id)?'checkbox':'radio';input.name=id;input.value=key;input.checked=isMulti(id)?(answers[id]||[]).includes(key):answers[id]===key;input.addEventListener('change',()=>{if(isMulti(id)){const vals=[...$('options').querySelectorAll('input:checked')].map(x=>x.value);answers[id]=vals;}else answers[id]=key;});const span=document.createElement('span');span.textContent=ch.label;label.append(input,span);$('options').append(label);} $('back').disabled=index===0;$('back').style.opacity=index===0?'.35':'1';$('next').textContent=index===order.length-1?'結果を見る':'次へ';}function start(){ $('hero').classList.add('hidden');$('result').classList.add('hidden');$('quiz').classList.remove('hidden');index=0;answers={};render();window.scrollTo(0,0)}$('begin').onclick=start;$('back').onclick=()=>{if(index>0){index--;render()}};$('next').onclick=()=>{const id=order[index];if(!answers[id]||(Array.isArray(answers[id])&&!answers[id].length)){alert('回答を選択してください。');return}if(index<order.length-1){index++;render();window.scrollTo(0,0)}else showResult()};function showResult(){const result=diagnoseFashion({answers,questions:APP.questions,profiles:APP.profiles});if(result.error){alert(result.error);return}const pref=getPresentationPreferences(answers);const guidance=getPresentationGuidance(answers);$('quiz').classList.add('hidden');$('result').classList.remove('hidden');$('ranks').innerHTML='';result.results.forEach((r,i)=>{const d=APP.descriptions[r.type];const card=document.createElement('article');card.className='rank '+(i===0?'first':'');card.innerHTML='<small>BEST '+(i+1)+'</small><h2></h2><p class="desc"></p><p><b>おすすめコーデ</b><br><span class="outfit"></span></p><p><b>着こなしのポイント</b><br><span class="tip"></span></p><div class="personalize"><b>あなたの希望に合わせた調整</b><p class="expression"></p><p class="avoid"></p></div>';card.querySelector('h2').textContent=r.type;card.querySelector('.desc').textContent=d[0];card.querySelector('.outfit').textContent=d[1];card.querySelector('.tip').textContent=d[2];card.querySelector('.expression').textContent=guidance.expression;const avoidNode=card.querySelector('.avoid');if(guidance.avoid.length){avoidNode.textContent='避けたい要素への配慮：'+guidance.avoid.join(' ')}else{avoidNode.remove()}$('ranks').append(card)});const beauty=$('beauty');const q20=(pref.beautyAreas||[]).map(x=>APP.questions.Q20.choices[x]?.label).filter(Boolean);const q24=(answers.Q24||[]).map(x=>APP.questions.Q24.choices[x]).filter(x=>x&&x.beautyOnly).map(x=>x.label);const areas=[...new Set([...q20,...q24])];beauty.innerHTML='<h2>美容・身だしなみのヒント</h2><p class="muted"></p>';beauty.querySelector('p').textContent=areas.length?'関心のある分野：'+areas.join('・')+'。無理のない範囲で、日々のケアや身だしなみを楽しみましょう。':'美容提案は必要に応じて取り入れられます。ファッションを中心に、自分のペースで楽しみましょう。';window.scrollTo(0,0)}$('restart').onclick=start;$('save').onclick=async()=>{const node=$('ranks');const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;const c=canvas.getContext('2d');c.fillStyle='#fff';c.fillRect(0,0,1080,1350);c.fillStyle='#333';c.textAlign='center';c.font='bold 52px sans-serif';c.fillText('あなたにおすすめのファッションBEST3',540,110);c.font='bold 32px sans-serif';let y=230;[...node.querySelectorAll('.rank')].forEach((e,i)=>{c.fillStyle=i===0?'#fffaf0':'#fff';c.strokeStyle=i===0?'#d7b85f':'#e8e3e7';c.lineWidth=3;c.beginPath();c.roundRect(70,y-55,940,300,24);c.fill();c.stroke();c.fillStyle='#bd668a';c.fillText('BEST '+(i+1),540,y);c.fillStyle='#333';c.font='bold 42px sans-serif';c.fillText(e.querySelector('h2').textContent,540,y+65);c.font='24px sans-serif';const desc=e.querySelector('.desc').textContent;c.fillText(desc.slice(0,38),540,y+125);c.fillText(e.querySelector('.outfit').textContent.slice(0,38),540,y+175);y+=330});c.fillStyle='#888';c.font='24px sans-serif';c.fillText('MyPinto  |  mypinto.github.io',540,1300);const a=document.createElement('a');a.download='MyPinto-fashion-BEST123.png';a.href=canvas.toDataURL('image/png');a.click()};
-</script></body></html>
+function getAvoidLabels(){const ids=answers.Q23||[];return ids.filter(id=>id!=='avoid_none').map(id=>APP.questions.Q23.choices[id]?.label).filter(Boolean);}
+function applyAvoids(text){let out=text;const ids=answers.Q23||[];const rules={avoid_feminine:[/フリル/g,/花柄/g,/フェミニン/g,/ガーリー/g,/甘め/g],avoid_bold:[/ビビッド/g,/大胆/g,/派手/g],avoid_tight:[/細身/g,/タイト/g,/ぴったり/g],avoid_oversize:[/オーバーサイズ/g,/ゆとりのある/g,/ゆったり/g],avoid_sport:[/スポーツ/g,/スポーティー/g,/ジョガー/g,/速乾/g],avoid_logo:[/ロゴ/g,/グラフィック/g]};for(const id of ids)for(const rx of (rules[id]||[]))out=out.replace(rx,'');return out.replace(/、\s*、/g,'、').replace(/。\s*。/g,'。').replace(/^[、・\s]+|[、・\s]+$/g,'').replace(/\s{2,}/g,' ').trim();}
+function expressionNote(){const map={menswear:'アイテム例：シャツ・ジャケット・パンツ・スニーカー。',womenswear:'アイテム例：ブラウスやトップス・パンツ／スカート・ワンピース・シューズ。',genderless:'アイテム例：ユニセックスのシャツ・パンツ・アウター・シューズ。',mixed:'アイテム例：メンズ・レディース・ユニセックスを横断したトップス・ボトムス・アウター。',none:'アイテム例：売場区分に限定せず、シャツ・トップス・パンツ・スカート・アウターから好みで選択。'};return map[answers.Q2]||map.none;}
+function reasonFor(result){const profile=result.profile;const shared=Object.keys(profile).map(tag=>({tag,score:(result.weightedScores[tag]||0)*(profile[tag]||0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3).map(x=>FEATURE_LABELS[x.tag]||x.tag);return shared.length?`回答では「${shared.join('」「')}」の傾向が表れ、このスタイルの特徴と重なっています。`:'選択されたファッションの好みと、スタイルプロフィールの特徴を照合した結果です。';}
+function makeCard(result,index){const desc=APP.descriptions[result.type]||['回答傾向に近いスタイルです。','基本アイテムを好みに合わせて組み合わせてください。','色・素材・サイズ感を少しずつ調整しましょう。'];const card=document.createElement('article');card.className=`result-card rank-${index+1}`;const rank=document.createElement('div');rank.className='rank';rank.textContent=`BEST ${index+1}`;card.appendChild(rank);const group=document.createElement('div');group.className='rank-caption';group.textContent=APP.groups[result.type]||'ファッションスタイル';card.appendChild(group);const name=document.createElement('h3');name.className='tool-name';name.textContent=result.type;card.appendChild(name);const score=document.createElement('div');score.className='score';score.textContent=`回答傾向との一致度 ${(result.similarity*100).toFixed(1)}%`;const note=document.createElement('span');note.className='score-note';note.textContent='当サイト独自の計算上の目安です。';score.appendChild(note);card.appendChild(score);const descEl=document.createElement('p');descEl.className='tool-description';descEl.textContent=desc[0];card.appendChild(descEl);
+ const reason=document.createElement('div');reason.className='reason-box';const reasonLabel=document.createElement('span');reasonLabel.className='detail-label';reasonLabel.textContent='このスタイルをおすすめする理由';reason.appendChild(reasonLabel);reason.appendChild(document.createTextNode(reasonFor(result)));card.appendChild(reason);
+ const outfit=document.createElement('div');outfit.className='reason-box';const outfitLabel=document.createElement('span');outfitLabel.className='detail-label';outfitLabel.textContent='コーディネート例';outfit.appendChild(outfitLabel);let outfitText=applyAvoids(desc[1]);outfitText+=' '+expressionNote();outfit.appendChild(document.createTextNode(outfitText));card.appendChild(outfit);
+ const tip=document.createElement('div');tip.className='caution-box';const tipLabel=document.createElement('span');tipLabel.className='detail-label';tipLabel.textContent='着こなしのポイント';tip.appendChild(tipLabel);tip.appendChild(document.createTextNode(applyAvoids(desc[2])));card.appendChild(tip);
+ const chips=document.createElement('div');chips.className='matched-tags';Object.keys(result.profile).sort((a,b)=>(result.weightedScores[b]||0)-(result.weightedScores[a]||0)).slice(0,3).filter(tag=>(result.weightedScores[tag]||0)>0).forEach(tag=>{const chip=document.createElement('span');chip.className='tag-chip';chip.textContent=FEATURE_LABELS[tag]||tag;chips.appendChild(chip);});if(chips.childElementCount)card.appendChild(chips);
+ return card;
+}
+function renderPersonalSummary(scored){const box=$('personal-summary');box.replaceChildren();const simpleMode=answers.Q25==='simple';const prefs=[];const choiceLabel=(qid,id)=>APP.questions[qid]?.choices[id]?.label||'';
+ const occasions=(answers.Q16||[]).filter(x=>x!=='all').map(x=>choiceLabel('Q16',x));if(occasions.length)prefs.push('主な着用場面：'+occasions.join('・'));
+ const time=choiceLabel('Q17',answers.Q17);if(time)prefs.push('コーデ時間：'+time);
+ const budget=choiceLabel('Q18',answers.Q18);if(budget)prefs.push('予算感：'+budget);
+ const tries=(answers.Q22||[]).map(x=>choiceLabel('Q22',x)).filter(Boolean);if(tries.length)prefs.push('挑戦したいスタイル：'+tries.join('・'));
+ const avoids=getAvoidLabels();if(avoids.length)prefs.push('提案から避ける要素：'+avoids.join('・'));
+ const wanted=choiceLabel('Q25',answers.Q25);if(wanted)prefs.push('今回知りたいこと：'+wanted);
+ const fashionSelections=(answers.Q24||[]).filter(x=>!['skincare','makeup','hair','grooming','habits'].includes(x)).map(x=>choiceLabel('Q24',x)).filter(Boolean);if(fashionSelections.length)prefs.push('これから変えたい部分：'+fashionSelections.join('・'));
+ if(simpleMode){const p=document.createElement('section');p.className='result-extra';const h=document.createElement('h3');h.textContent='診断結果の見方';p.appendChild(h);const brief=document.createElement('p');brief.textContent='BEST3の特徴とコーディネート例を中心に、簡潔にまとめています。気になるスタイルから、無理のない範囲で試してみてください。';p.appendChild(brief);box.appendChild(p);}else if(prefs.length){const p=document.createElement('section');p.className='result-extra';const h=document.createElement('h3');h.textContent='回答から見えたスタイリングの希望';p.appendChild(h);const ul=document.createElement('ul');prefs.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li);});p.appendChild(ul);const advice=[];if(answers.Q17==='short')advice.push('コーディネートは色数や組み合わせを絞り、定番の組み合わせを決めておくと準備しやすくなります。');else if(answers.Q17==='medium')advice.push('よく着るアイテムを軸に、トップスや小物を入れ替える組み合わせをいくつか用意すると便利です。');else if(answers.Q17==='long')advice.push('素材やレイヤード、小物の組み合わせを試しながら、自分らしいバランスを探せます。');if(answers.Q18==='low')advice.push('予算を抑えたい場合は、着回しやすいベースアイテムから少しずつ整え、購入前に手持ち服との組み合わせを確認しましょう。');else if(answers.Q18==='mid')advice.push('価格と品質のバランスを見ながら、着用頻度の高いアイテムから優先して選びましょう。');else if(answers.Q18==='high')advice.push('長く使いたいアイテムは、素材・縫製・手入れ方法・耐久性を確認して選びましょう。');else if(answers.Q18==='flex')advice.push('定番アイテムと気分を変えるアイテムで予算配分を変えると、無理なく幅を広げられます。');if(advice.length){const h2=document.createElement('h3');h2.style.marginTop='14px';h2.textContent='取り入れ方のヒント';p.appendChild(h2);const ul2=document.createElement('ul');advice.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul2.appendChild(li);});p.appendChild(ul2);}box.appendChild(p);}
+ if(answers.Q25==='shopping'){const shop=document.createElement('section');shop.className='result-extra';const h=document.createElement('h3');h.textContent='服選び・買い物のポイント';shop.appendChild(h);const p=document.createElement('p');p.textContent='購入前に、手持ちの服と組み合わせられるか、着用する場面があるか、素材の手入れが負担にならないかを確認しましょう。予算内で一度に揃えず、着用頻度の高いアイテムから選ぶと整理しやすくなります。';shop.appendChild(p);box.appendChild(shop);}else if(answers.Q25==='colors'){const color=choiceLabel('Q8',answers.Q8);const colorBox=document.createElement('section');colorBox.className='result-extra';const h=document.createElement('h3');h.textContent='色の方向性';colorBox.appendChild(h);const p=document.createElement('p');p.textContent='今回選んだ好みの色は「'+color+'」です。まずはベースカラーを2〜3色に絞り、差し色を一つ加えると、手持ちの服と組み合わせやすくなります。';colorBox.appendChild(p);box.appendChild(colorBox);}
+ const beautyAreas=(answers.Q20||[]).filter(x=>x!=='none').map(x=>choiceLabel('Q20',x)).filter(Boolean);const q24Beauty=(answers.Q24||[]).filter(x=>['skincare','makeup','hair','grooming','habits'].includes(x)).map(x=>choiceLabel('Q24',x));const beautyUnique=[...new Set([...beautyAreas,...q24Beauty])].filter((label,i,all)=>!all.some((other,j)=>j!==i&&other.includes(label)&&other.length>label.length));const interest=choiceLabel('Q19',answers.Q19);const beautyTime=choiceLabel('Q21',answers.Q21);
+ if(interest!=='ファッション中心でよい'||beautyUnique.length||answers.Q25==='beauty'){const b=document.createElement('section');b.className='result-extra';const h=document.createElement('h3');h.textContent='美容・身だしなみのヒント';b.appendChild(h);const p=document.createElement('p');if(beautyUnique.length)p.textContent='関心のある分野：'+beautyUnique.join('・')+'。一度に多くを変えず、気になることを一つ選んで無理のない範囲で試してみましょう。';else p.textContent='美容は必要だと感じる範囲で取り入れられます。まずは毎日の基本的なケアや身だしなみを、自分のペースで続けられる形に整えましょう。';b.appendChild(p);if(beautyTime){const p2=document.createElement('p');p2.style.marginTop='7px';p2.textContent='使える時間：'+beautyTime+'。生活リズムに合う負担の少ない方法から始めてください。';b.appendChild(p2);}box.appendChild(b);}
+}
+function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length,skipped_count:skippedQuestions.size});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
+function restartDiagnosis(){currentIndex=0;answers={};skippedQuestions=new Set();$('result').style.display='none';$('diagnosis').style.display='none';$('personal-summary').replaceChildren();scrollToElement($('top'));}
+let html2canvasLoader=null;function loadHtml2Canvas(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(html2canvasLoader)return html2canvasLoader;html2canvasLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('画像変換ライブラリを読み込めませんでした'));script.onerror=()=>reject(new Error('画像変換ライブラリの読み込みに失敗しました'));document.head.appendChild(script);});return html2canvasLoader;}
+async function saveResultImage(){const button=$('result-image-save-button');if(!button)return;const old=button.textContent;let stage=null;const cards=[...document.querySelectorAll('#result-list .result-card')].slice(0,3);if(cards.length!==3){alert('BEST3の診断結果がそろってから保存してください。');return;}try{button.disabled=true;button.textContent='保存用画像を作成しています…';const html2canvas=await loadHtml2Canvas();if(document.fonts)await document.fonts.ready;stage=document.createElement('div');Object.assign(stage.style,{position:'fixed',left:'-18000px',top:'0',width:'1600px',height:'1200px',padding:'24px 34px 18px',boxSizing:'border-box',overflow:'hidden',display:'flex',flexDirection:'column',fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',color:'#26352A',background:'#fff'});
+ const header=document.createElement('div');Object.assign(header.style,{position:'relative',zIndex:'2',height:'160px',flex:'0 0 160px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center'});const title=document.createElement('div');title.textContent='診断結果が出ました！';Object.assign(title.style,{fontSize:'42px',fontWeight:'800',lineHeight:'1.2',color:'#26382A',marginBottom:'13px'});const ribbon=document.createElement('div');ribbon.textContent='あなたにおすすめの ファッションスタイル BEST 3';Object.assign(ribbon.style,{display:'flex',alignItems:'center',justifyContent:'center',width:'900px',minHeight:'66px',padding:'10px 30px',boxSizing:'border-box',borderRadius:'35px',background:'linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)',color:'#254638',fontSize:'27px',fontWeight:'900',textAlign:'center',whiteSpace:'nowrap',border:'2px solid rgba(255,255,255,.98)',boxShadow:'0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(130,140,180,.13)'});header.append(title,ribbon);stage.appendChild(header);
+ const wrap=document.createElement('div');Object.assign(wrap.style,{position:'relative',zIndex:'2',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'12px',flex:'1 1 auto',minHeight:'0',alignItems:'stretch',margin:'4px 0 12px'});const backgrounds={1:'linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)',2:'linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)',3:'linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)'};const inner={1:'rgba(255,246,211,.9)',2:'rgba(245,248,251,.9)',3:'rgba(255,232,211,.9)'};const borders={1:'#D8AF42',2:'#AAB6C3',3:'#C48A5F'};cards.forEach((src,i)=>{const rank=i+1,clone=src.cloneNode(true);Object.assign(clone.style,{position:'relative',width:'100%',height:'100%',minWidth:'0',minHeight:'0',margin:'0',padding:'16px 13px',boxSizing:'border-box',overflow:'hidden',background:backgrounds[rank],border:`3px solid ${borders[rank]}`,borderRadius:'23px',boxShadow:'0 16px 28px rgba(60,70,70,.16),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 10px rgba(90,65,25,.15)',animation:'none',display:'flex',flexDirection:'column'});clone.querySelectorAll('.reason-box,.caution-box,.tag-chip').forEach(el=>{el.style.background=inner[rank];el.style.borderColor=borders[rank];el.style.color='#35433E';});clone.querySelectorAll('.tool-name').forEach(el=>Object.assign(el.style,{fontSize:'20px',lineHeight:'1.28',overflowWrap:'anywhere',color:'#28342E'}));clone.querySelectorAll('.rank').forEach(el=>Object.assign(el.style,{fontSize:'16px',flexShrink:'0'}));clone.querySelectorAll('.score,.score-note').forEach(el=>Object.assign(el.style,{fontSize:'11px',flexShrink:'0'}));clone.querySelectorAll('.tool-description').forEach(el=>Object.assign(el.style,{fontSize:'11px',lineHeight:'1.35',color:'#46534D'}));clone.querySelectorAll('.reason-box,.caution-box').forEach(el=>Object.assign(el.style,{fontSize:'9px',lineHeight:'1.28',padding:'7px 8px',marginTop:'5px',overflowWrap:'anywhere'}));clone.querySelectorAll('.detail-label').forEach(el=>el.style.fontSize='9px');clone.querySelectorAll('.tag-chip').forEach(el=>Object.assign(el.style,{fontSize:'8px',padding:'2px 5px'}));wrap.appendChild(clone);});stage.appendChild(wrap);
+ const foot=document.createElement('div');Object.assign(foot.style,{position:'relative',zIndex:'2',height:'72px',flex:'0 0 72px',display:'flex',alignItems:'center',justifyContent:'space-between',borderTop:'1px solid rgba(110,190,115,.25)',padding:'8px 25px 0',boxSizing:'border-box',background:'#fff'});const logo=document.createElement('img');logo.src=new URL('../MyPinto_Official_Logo_Transparent.png',location.href).href;logo.alt='MyPinto';Object.assign(logo.style,{width:'190px',height:'50px',objectFit:'contain',display:'block'});const url=document.createElement('div');url.textContent='https://my-pinto.github.io/Fashion-Beauty-Navigator/';Object.assign(url.style,{fontSize:'22px',fontWeight:'700',color:'#43504A',letterSpacing:'.2px'});foot.append(logo,url);stage.appendChild(foot);document.body.appendChild(stage);
+ await new Promise((resolve,reject)=>{if(logo.complete)return logo.naturalWidth>0?resolve():reject(new Error('MyPinto公式ロゴを読み込めませんでした'));logo.onload=resolve;logo.onerror=()=>reject(new Error('MyPinto公式ロゴを読み込めませんでした'));});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const canvas=await html2canvas(stage,{backgroundColor:'#fff',scale:1,useCORS:true,allowTaint:false,logging:false,width:1600,height:1200,windowWidth:1600});let blob=null;for(const quality of [.84,.78,.72,.66,.60]){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=1300000)break;}if(!blob)throw new Error('画像を作成できませんでした。');if(blob.size>1300000){const small=document.createElement('canvas');small.width=1400;small.height=1050;const cx=small.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,1400,1050);cx.drawImage(canvas,0,0,1400,1050);blob=await new Promise(resolve=>small.toBlob(resolve,'image/jpeg',.64));small.width=0;small.height=0;}const urlBlob=URL.createObjectURL(blob);const a=document.createElement('a');a.href=urlBlob;a.download='MyPinto-Fashion-Beauty-BEST123.jpg';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(urlBlob),30000);alert('BEST123の画像を作成しました。端末のダウンロードまたはファイル保存先をご確認ください。');
+ }catch(error){console.error(error);alert('画像の作成・保存ができませんでした。'+(error.message||'時間をおいて再度お試しください。'));}finally{if(stage)stage.remove();button.disabled=false;button.textContent=old;}}
+async function shareTo(platform){const home='https://my-pinto.github.io/';const text=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！','','#MyPinto #無料診断','','▼ MyPintoの無料診断はこちら',home].join('\n');const enc=encodeURIComponent(text),homeEnc=encodeURIComponent(home);const noteBody=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！'].join('\n');if(platform==='note'){window.open('https://note.com/intent/post?url='+homeEnc+'&hashtags='+encodeURIComponent('MyPinto,無料診断'),'_blank','noopener,noreferrer');try{await navigator.clipboard.writeText(noteBody);alert('noteの投稿画面を開きました。紹介コメントをコピーしました。本文欄に貼り付けて投稿してください。');}catch(e){window.prompt('noteの本文欄に貼り付ける紹介コメントです。',noteBody);}return;}const urls={line:'https://line.me/R/share?text='+enc,x:'https://x.com/intent/tweet?text='+enc,threads:'https://www.threads.net/intent/post?text='+enc,facebook:'https://www.facebook.com/sharer/sharer.php?u='+homeEnc+'&quote='+enc,pinterest:'https://www.pinterest.com/pin/create/button/?url='+homeEnc+'&description='+enc};if(urls[platform]){if(platform==='line')location.href=urls[platform];else window.open(urls[platform],'_blank','noopener,noreferrer');return;}if(navigator.share){try{await navigator.share({title:'MyPinto｜無料診断',text,url:home});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(text);alert('MyPintoの紹介文とトップページURLをコピーしました。共有先のアプリに貼り付けてください。');}catch(e){window.prompt('以下の紹介文をコピーして共有してください。',text);}}
+function setupShareBubbles(){const panel=$('share-social-panel');if(!panel)return;const bubbles=[...panel.querySelectorAll('.share-bubble')];const sizes=[24,34,46,60,76];bubbles.forEach((b,i)=>{const size=sizes[i%sizes.length];b.style.setProperty('--bubble-size',size+'px');b.style.setProperty('--left',(3+Math.random()*94)+'%');b.style.setProperty('--duration',(14+Math.random()*10)+'s');b.style.setProperty('--delay',(-Math.random()*20)+'s');b.style.setProperty('--drift',(-40+Math.random()*80)+'px');});const measure=()=>panel.style.setProperty('--panel-height',panel.getBoundingClientRect().height+'px');measure();if('ResizeObserver'in window)new ResizeObserver(measure).observe(panel);else window.addEventListener('resize',measure,{passive:true});}
+function validateConfig(){
+ const issues=[],order=QUESTION_ORDER,questionIds=Object.keys(APP.questions||{}),profileEntries=Object.entries(APP.profiles||{});
+ if(!order.length)issues.push('質問が登録されていません');
+ if(new Set(order).size!==order.length)issues.push('質問ID重複');
+ if(order.length!==questionIds.length||order.some(id=>!APP.questions[id]))issues.push('質問順と質問データの不一致');
+ for(const qid of order){
+  const q=APP.questions[qid];
+  if(!q||!q.choices||!Object.keys(q.choices).length){issues.push(qid+'選択肢');continue;}
+  if(typeof APP.prompts[qid]!=='string'||!APP.prompts[qid].trim())issues.push(qid+'質問文');
+  if(!Array.isArray(APP.meta[qid])||!['single','multi'].includes(APP.meta[qid][0]))issues.push(qid+'回答形式');
+  if((APP.meta[qid][0]==='multi')!==MULTI.has(qid))issues.push(qid+'回答形式とUI設定');
+  if(!Number.isFinite(q.weight)||q.weight<0)issues.push(qid+'配点');
+  for(const c of Object.values(q.choices))if(!c.label)issues.push(qid+'選択肢ラベル');
+  if(MULTI.has(qid)&&MAX_MULTI[qid]&&MAX_MULTI[qid]>Object.keys(q.choices).length)issues.push(qid+'選択上限');
+ }
+ if(profileEntries.length!==40)issues.push('プロフィール数');
+ if(Object.keys(APP.descriptions||{}).length!==profileEntries.length)issues.push('説明データ数');
+ for(const [name,profile] of profileEntries){
+  if(!name||!profile||Object.keys(profile).length!==3||Object.values(profile).some(v=>!Number.isFinite(v)||v<=0)||Object.values(profile).reduce((a,b)=>a+b,0)!==10)issues.push(name+'プロフィール配点');
+  if(!APP.descriptions[name]||APP.descriptions[name].length!==3||APP.descriptions[name].some(v=>typeof v!=='string'||!v.trim()))issues.push(name+'説明');
+ }
+ const covered=new Set();for(const q of Object.values(APP.questions))for(const c of Object.values(q.choices))for(const tag of Object.keys(c.features||{}))covered.add(tag);
+ for(const [name,profile] of profileEntries)for(const tag of Object.keys(profile))if(!covered.has(tag))issues.push(name+'未対応特徴タグ:'+tag);
+ const total=order.reduce((sum,id)=>sum+(NON_SCORING.has(id)?0:APP.questions[id]?.weight||0),0);
+ if(total!==100)issues.push('採点配点合計が100ではありません:'+total);
+ for(const id of MULTI)if(!APP.questions[id])issues.push('複数選択設定の質問がありません:'+id);
+ return [...new Set(issues)];
+}
+const CONFIG_ISSUES=validateConfig();if(CONFIG_ISSUES.length){console.error('MyPinto diagnosis configuration error',CONFIG_ISSUES);$('start-button').disabled=true;$('start-button').textContent='診断を開始できません';}
+$('start-button').addEventListener('click',startDiagnosis);$('restart-button').addEventListener('click',restartDiagnosis);$('result-image-save-button').addEventListener('click',saveResultImage);document.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>shareTo(b.dataset.share)));document.querySelectorAll('.share-icon img').forEach(img=>img.addEventListener('error',()=>img.parentElement.classList.add('icon-fallback'),{once:true}));setupShareBubbles();window.addEventListener('resize',()=>{const p=$('progress-percent');if(p&&$('diagnosis').style.display==='block')updatePintoPosition(parseFloat(p.textContent)||0);},{passive:true});
+</script>
+</body></html>
