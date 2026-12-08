@@ -159,6 +159,62 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
 .result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)!important}
 @media(max-width:700px){.diagnosis-box{padding:25px 18px!important}.completion-icon,.completion-icon img{width:180px!important;height:180px!important}.result-card.rank-1{padding:26px 19px!important}}
 @media(prefers-reduced-motion:reduce){.pinto-aura,.pinto-art,.question-content,.answer-button.is-pressed{animation:none!important;transition:none!important}}
+
+/* FINAL DETAIL FIXES — navigation, Pinto, metallic ranks, footer */
+.navigation-area{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;flex-wrap:nowrap!important;width:100%!important;min-width:0!important}
+.back-button,.multi-done-button{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 1 auto!important;min-width:0!important;min-height:46px!important;padding:9px 11px!important;font-size:clamp(11px,3.1vw,13px)!important;font-weight:600!important;line-height:1.2!important;white-space:nowrap!important;word-break:keep-all!important;overflow-wrap:normal!important;letter-spacing:-.035em!important}
+.back-button{margin-right:auto!important}
+.multi-done-button{margin-left:auto!important;background:#E9B98F!important;border-color:#C58A5D!important;color:#56371F!important}
+.multi-done-button:disabled{opacity:.48!important}
+.answer-button.is-pressed{background:#E9B98F!important;border-color:#B8794A!important;color:#49301D!important;box-shadow:0 0 0 2px rgba(184,121,74,.22),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.answer-button.is-pressed::before{background:#9D6036!important}
+/* Pinto: use the master character's expression, milestone glow and aura/orbit effects. */
+.pinto-guide{width:58px!important;height:54px!important;overflow:visible!important}
+.pinto-art{width:58px!important;height:54px!important;overflow:visible!important;filter:drop-shadow(0 0 5px rgba(90,255,25,.28)) drop-shadow(0 7px 12px rgba(58,174,118,.24))!important;animation:pintoBob 3.6s ease-in-out infinite!important}
+.pinto-aura{animation:pintoAura 3.4s ease-in-out infinite!important;stroke:#9be9bd!important;stroke-width:2!important}
+.pinto-eye{transform-origin:center!important;animation:pintoBlink 5.2s infinite!important}
+.pinto-mouth-smile{opacity:1;transition:opacity .12s ease}
+.pinto-mouth-open{opacity:0;transform-box:fill-box;transform-origin:center}
+.pinto-mouth-glint{opacity:0}
+.pinto-good-hand{opacity:0;transform-box:view-box;transform-origin:96px 70px;transform:scale(.65) rotate(-18deg);transition:opacity .18s ease}
+.pinto-arm{opacity:0!important;display:initial!important}
+.pinto-guide.pinto-good .pinto-mouth-smile,.pinto-guide.pinto-talking .pinto-mouth-smile{opacity:0!important}
+.pinto-guide.pinto-good .pinto-mouth-open,.pinto-guide.pinto-talking .pinto-mouth-open{opacity:1!important;animation:pintoTalk .34s ease-in-out infinite alternate!important}
+.pinto-guide.pinto-good .pinto-good-hand{opacity:1!important;animation:pintoGood .72s cubic-bezier(.35,.05,.45,1) infinite alternate}
+.pinto-guide.pinto-good .pinto-arm{opacity:1!important}
+.pinto-guide.pinto-talking .pinto-aura{stroke:#5aff19!important;stroke-width:3.2!important;opacity:1!important;filter:drop-shadow(0 0 7px rgba(90,255,25,.95))!important}
+.pinto-guide.pinto-talking .pinto-art{filter:drop-shadow(0 0 7px rgba(90,255,25,.72)) drop-shadow(0 0 17px rgba(70,220,115,.48))!important}
+.pinto-guide.pinto-q15-glow .pinto-art{filter:drop-shadow(0 0 9px rgba(255,150,220,.72)) drop-shadow(0 0 18px rgba(100,220,255,.68)) drop-shadow(0 0 27px rgba(185,130,255,.48))!important}
+.pinto-guide.pinto-q15-glow .pinto-aura{opacity:0!important}
+.pinto-guide.pinto-q15-glow .pinto-holo-bubble{opacity:1!important;stroke-width:3.2!important;stroke-opacity:1!important;fill-opacity:.94!important}
+.pinto-guide.pinto-celebrate .pinto-eye{fill:#fff!important;stroke:#4eaf3e!important;stroke-width:1.4!important;filter:drop-shadow(0 0 4px rgba(90,255,25,.95))!important;animation:pintoEyeGlow .65s ease-in-out infinite alternate!important}
+.pinto-guide.pinto-celebrate .pinto-eye-spark,.pinto-guide.pinto-celebrate .pinto-celebration-spark{opacity:1!important;animation:pintoSparkle .85s ease-in-out infinite alternate!important}
+.pinto-guide.pinto-celebrate .pinto-aura{stroke:#5aff19!important;stroke-width:3!important;filter:drop-shadow(0 0 5px rgba(90,255,25,.9))!important}
+.pinto-guide.pinto-q20-ring .pinto-final-q20-only,.pinto-guide.pinto-q20-ring .pinto-final-bubbles,.pinto-guide.pinto-q20-ring .pinto-q20-orbit,.pinto-guide.pinto-q20-ring .pinto-final-orbit,.pinto-guide.pinto-q20-ring .pinto-final-light-trails{opacity:1!important}
+@keyframes pintoTalk{from{transform:scaleY(.72) scaleX(.9)}to{transform:scaleY(1.18) scaleX(1.08)}}
+@keyframes pintoGood{from{transform:scale(.88) rotate(-8deg)}to{transform:scale(1.08) rotate(8deg)}}
+@keyframes pintoEyeGlow{from{transform:scale(1)}to{transform:scale(1.32)}}
+@keyframes pintoSparkle{from{opacity:.45;transform:scale(.72) rotate(-8deg)}to{opacity:1;transform:scale(1.2) rotate(8deg)}}
+/* Metallic gloss: layered reflected light rather than flat pastel fills. */
+.result-card{isolation:isolate;box-shadow:0 12px 30px rgba(60,55,35,.10)!important}
+.result-card>*{position:relative;z-index:1}
+.result-card::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 13%,transparent 25%,rgba(255,255,255,.38) 42%,transparent 56%,rgba(255,255,255,.56) 73%,transparent 86%);opacity:.82}
+.result-card.rank-1{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 34%),linear-gradient(118deg,#FFF9D9 0%,#E9C45A 13%,#FFF7C7 27%,#D6A92E 43%,#FFF9E5 58%,#E5BD50 73%,#FFFBEA 88%,#C99A28 100%)!important;border:2px solid #C99A28!important;box-shadow:0 15px 34px rgba(160,119,25,.22),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -5px 12px rgba(133,91,12,.18)!important}
+.result-card.rank-2{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 34%),linear-gradient(118deg,#F9FBFD 0%,#B9C4D0 13%,#FFFFFF 27%,#AAB6C3 43%,#F7F9FB 58%,#C1CBD5 73%,#FFFFFF 88%,#9DAAB8 100%)!important;border:1.8px solid #9EABB9!important;box-shadow:0 13px 30px rgba(80,94,110,.18),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -5px 12px rgba(80,95,110,.15)!important}
+.result-card.rank-3{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.96),transparent 34%),linear-gradient(118deg,#FFF0E2 0%,#D69A6C 13%,#FFF0DF 27%,#B87549 43%,#FCE4D0 58%,#D39464 73%,#FFF5E9 88%,#A9653C 100%)!important;border:1.8px solid #A9653C!important;box-shadow:0 13px 30px rgba(145,87,48,.18),inset 0 2px 0 rgba(255,255,255,.96),inset 0 -5px 12px rgba(112,61,30,.16)!important}
+.result-card.rank-1::before{height:7px!important;background:linear-gradient(90deg,#9B741B 0%,#FFF0A1 22%,#D2A52C 48%,#FFF6C9 72%,#A77B1E 100%)!important}
+.result-card.rank-2::before{height:7px!important;background:linear-gradient(90deg,#778594 0%,#F5F8FC 22%,#AAB6C3 48%,#FFFFFF 72%,#788697 100%)!important}
+.result-card.rank-3::before{height:7px!important;background:linear-gradient(90deg,#89502D 0%,#FFE0C3 22%,#B87549 48%,#FFF1E2 72%,#89502D 100%)!important}
+.rank-1 .rank{background:linear-gradient(135deg,#A77A19,#F7DD83 35%,#B98B20 68%,#F9E9AE)!important;color:#fff!important;text-shadow:0 1px 2px rgba(100,70,10,.3)}
+.rank-2 .rank{background:linear-gradient(135deg,#7F8C9A,#F1F4F7 35%,#A7B3C0 68%,#E8EDF2)!important;color:#fff!important;text-shadow:0 1px 2px rgba(70,80,90,.28)}
+.rank-3 .rank{background:linear-gradient(135deg,#89502D,#F1C39E 35%,#B87549 68%,#F6D8BD)!important;color:#fff!important;text-shadow:0 1px 2px rgba(90,45,20,.28)}
+.restart-button{background:#B8794A!important;border-color:#965C35!important;color:#fff!important;font-weight:700!important;box-shadow:0 4px 0 rgba(110,65,35,.24)!important}
+.footer-brand{font-weight:500!important;letter-spacing:-.045em!important}
+.footer-description{white-space:nowrap!important;font-size:clamp(9px,2.8vw,12px)!important;letter-spacing:-.045em!important}
+.completion-icon{display:none!important}
+@media(max-width:380px){.back-button,.multi-done-button{padding:8px 7px!important;font-size:10.5px!important;letter-spacing:-.06em!important}.navigation-area{gap:6px!important}.footer-description{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){.pinto-guide *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -287,6 +343,7 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
           <ellipse cx="50" cy="63" rx="2.1" ry="2.5" fill="#f6fff8" opacity="0" class="pinto-mouth-glint"/>
           <circle cx="30" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
           <circle cx="70" cy="59" r="4" fill="#ffb6a8" opacity=".55"/>
+          <path class="pinto-arm" d="M73 70 Q81 71 87 66" fill="none" stroke="#72cfa0" stroke-width="4" stroke-linecap="round"/>
           <path class="pinto-celebration-spark" d="M24 29l2.5-5 2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5z"
                 fill="#ffffff" opacity="0"/>
           <path class="pinto-celebration-spark" d="M74 27l2-4 2 4 4 2-4 2-2 4-2-4-4-2z"
@@ -397,7 +454,7 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
  </div></div>
 </section>
 <section id="result" aria-labelledby="result-title"><div class="container">
- <div class="result-header"><div class="completion-icon" aria-hidden="true"><img src="../AI-Tool-Navigator/mypinto-symbol.png" alt="" width="228" height="228"></div><h2 id="result-title" tabindex="-1">診断完了！</h2><div class="result-subtitle"><span>あなたにおすすめの</span><span>ファッションスタイル BEST 3</span></div></div>
+ <div class="result-header"><h2 id="result-title" tabindex="-1">診断完了！</h2><div class="result-subtitle"><span>あなたにおすすめの</span><span>ファッションスタイル BEST 3</span></div></div>
  <div id="result-list"></div>
  <div id="personal-summary"></div>
  <div class="method-note"><strong>診断結果について</strong><br>表示する一致度は、回答で選ばれた特徴と各スタイルプロフィールの特徴タグを照合した当サイト独自の目安です。一般に確立されたファッション分類や、第三者機関による評価・統計的に検証された診断精度を示すものではありません。体型・性別・年齢・肌質などから「似合う」ことを断定せず、服装や美容の効果を保証するものでもありません。季節・場面・好みの変化に応じて、気になる要素を自由に組み合わせてください。</div>
@@ -435,12 +492,13 @@ let currentIndex=0;let answers={};
 const $=id=>document.getElementById(id);
 const scrollToElement=(el)=>{if(!el)return;el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{event_category:'diagnosis',diagnosis_type:'fashion_beauty',...params});}
+function updatePinto(){const guide=$('pinto-guide');if(!guide)return;guide.classList.remove('pinto-answer','pinto-complete','pinto-talking','pinto-good','pinto-celebrate','pinto-q15-glow','pinto-q20-ring');const n=currentIndex+1;if(n===10)guide.classList.add('pinto-talking');if(n>=15&&n<=19)guide.classList.add('pinto-q15-glow');if(n===25)guide.classList.add('pinto-celebrate','pinto-q20-ring');}
 function updatePintoPosition(percent){const guide=$('pinto-guide'),area=document.querySelector('.progress-area'),bar=document.querySelector('.progress-bar');if(!guide||!area||!bar)return;if(guide.parentElement!==area)area.appendChild(guide);const width=guide.offsetWidth||58;const max=Math.max(0,area.clientWidth-width);const x=bar.offsetLeft+bar.clientWidth*(percent/100)-width/2;guide.style.left=Math.max(0,Math.min(max,x))+'px';}
 function renderQuestion(){
  const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null);
  $('progress-label').textContent=`質問 ${currentIndex+1} / ${QUESTION_ORDER.length}`;
  const percent=Math.round((currentIndex/QUESTION_ORDER.length)*100);$('progress-percent').textContent=percent+'%';$('progress').style.width=percent+'%';
- $('question').textContent=APP.prompts[qid];
+ $('question').textContent=APP.prompts[qid];updatePinto();
  const hint=APP.meta[qid]?.[1]||(multi?'当てはまるものをすべて選んでください。選び終えたら「選択を完了」を押してください。':'最も近いものを1つ選んでください。');
  $('question-hint').textContent=hint;
  const box=$('answers');box.replaceChildren();
@@ -448,7 +506,7 @@ function renderQuestion(){
   const b=document.createElement('button');b.type='button';b.className='answer-button';b.textContent=choice.label;
   const active=multi?(chosen||[]).includes(key):chosen===key;b.setAttribute('aria-pressed',String(active));
   b.addEventListener('click',()=>{
-   const guide=$('pinto-guide');guide?.classList.remove('pinto-complete');guide?.classList.add('pinto-answer');
+   const guide=$('pinto-guide');guide?.classList.remove('pinto-complete');guide?.classList.add('pinto-good');
    if(multi){
     let values=[...(answers[qid]||[])];
     if(choice.exclusive)values=values.includes(key)?[]:[key];
@@ -469,7 +527,7 @@ function renderQuestion(){
  if(multi){const done=document.createElement('button');done.type='button';done.className='multi-done-button';done.textContent=currentIndex===QUESTION_ORDER.length-1?'結果を見る':'選択を完了';done.disabled=!hasAnswer(qid);done.addEventListener('click',()=>advanceQuestion());nav.appendChild(done);}
  updatePintoPosition(percent);$('question').focus({preventScroll:true});
 }
-function advanceQuestion(){const qid=QUESTION_ORDER[currentIndex];if(!hasAnswer(qid))return;trackEvent('question_answer',{question_number:currentIndex+1});if(currentIndex<QUESTION_ORDER.length-1){currentIndex++;renderQuestion();const guide=$('pinto-guide');guide?.classList.remove('pinto-answer');scrollToElement(document.querySelector('.diagnosis-box'));}else{showResults();}}
+function advanceQuestion(){const qid=QUESTION_ORDER[currentIndex];if(!hasAnswer(qid))return;trackEvent('question_answer',{question_number:currentIndex+1});if(currentIndex<QUESTION_ORDER.length-1){currentIndex++;renderQuestion();const guide=$('pinto-guide');guide?.classList.remove('pinto-good');scrollToElement(document.querySelector('.diagnosis-box'));}else{showResults();}}
 
 function hasAnswer(qid){const v=answers[qid];return Array.isArray(v)?v.length>0:(v!==undefined&&v!==null&&v!=='');}
 function startDiagnosis(){currentIndex=0;answers={};$('result').style.display='none';$('diagnosis').style.display='block';renderQuestion();trackEvent('diagnosis_start',{question_count:QUESTION_ORDER.length});scrollToElement(document.querySelector('.diagnosis-box'));}
@@ -513,7 +571,7 @@ function renderPersonalSummary(scored){const box=$('personal-summary');box.repla
  const beautyAreas=(answers.Q20||[]).filter(x=>x!=='none').map(x=>choiceLabel('Q20',x)).filter(Boolean);const q24Beauty=(answers.Q24||[]).filter(x=>['skincare','makeup','hair','grooming','habits'].includes(x)).map(x=>choiceLabel('Q24',x));const beautyUnique=[...new Set([...beautyAreas,...q24Beauty])].filter((label,i,all)=>!all.some((other,j)=>j!==i&&other.includes(label)&&other.length>label.length));const interest=choiceLabel('Q19',answers.Q19);const beautyTime=choiceLabel('Q21',answers.Q21);
  if(interest!=='ファッション中心でよい'||beautyUnique.length||answers.Q25==='beauty'){const b=document.createElement('section');b.className='result-extra';const h=document.createElement('h3');h.textContent='美容・身だしなみのヒント';b.appendChild(h);const p=document.createElement('p');if(beautyUnique.length)p.textContent='関心のある分野：'+beautyUnique.join('・')+'。一度に多くを変えず、気になることを一つ選んで無理のない範囲で試してみましょう。';else p.textContent='美容は必要だと感じる範囲で取り入れられます。まずは毎日の基本的なケアや身だしなみを、自分のペースで続けられる形に整えましょう。';b.appendChild(p);if(beautyTime){const p2=document.createElement('p');p2.style.marginTop='7px';p2.textContent='使える時間：'+beautyTime+'。生活リズムに合う負担の少ない方法から始めてください。';b.appendChild(p2);}box.appendChild(b);}
 }
-function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';$('pinto-guide')?.classList.add('pinto-complete');const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
+function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';$('pinto-guide')?.classList.add('pinto-celebrate','pinto-q20-ring');const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
 function restartDiagnosis(){currentIndex=0;answers={};$('result').style.display='none';$('diagnosis').style.display='none';$('personal-summary').replaceChildren();scrollToElement($('top'));}
 let html2canvasLoader=null;function loadHtml2Canvas(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(html2canvasLoader)return html2canvasLoader;html2canvasLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('画像変換ライブラリを読み込めませんでした'));script.onerror=()=>reject(new Error('画像変換ライブラリの読み込みに失敗しました'));document.head.appendChild(script);});return html2canvasLoader;}
 async function saveResultImage(){const button=$('result-image-save-button');if(!button)return;const old=button.textContent;let stage=null;const cards=[...document.querySelectorAll('#result-list .result-card')].slice(0,3);if(cards.length!==3){alert('BEST3の診断結果がそろってから保存してください。');return;}try{button.disabled=true;button.textContent='保存用画像を作成しています…';const html2canvas=await loadHtml2Canvas();if(document.fonts)await document.fonts.ready;stage=document.createElement('div');Object.assign(stage.style,{position:'fixed',left:'-18000px',top:'0',width:'1600px',height:'1200px',padding:'24px 34px 18px',boxSizing:'border-box',overflow:'hidden',display:'flex',flexDirection:'column',fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',color:'#26352A',background:'#fff'});
