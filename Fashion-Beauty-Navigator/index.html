@@ -1216,13 +1216,39 @@ for (let i = 0; i < 84; i++) {
         background:linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)!important;
         border-color:#A9683F!important;
       }
-      #mypinto-fashion-save-stage .result-card.rank-1::after{border-color:#C89520!important}
-      #mypinto-fashion-save-stage .result-card.rank-2::after{border-color:#9AA8B7!important}
-      #mypinto-fashion-save-stage .result-card.rank-3::after{border-color:#A9683F!important}
-      #mypinto-fashion-save-stage .result-card.rank-1::before,
-      #mypinto-fashion-save-stage .result-card.rank-2::before,
-      #mypinto-fashion-save-stage .result-card.rank-3::before{
-        background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 17%,rgba(255,255,255,.08) 27%,transparent 38%,transparent 62%,rgba(255,255,255,.30) 75%,transparent 88%)!important;
+      /*
+       * 保存画像ではページ本体の疑似要素による鏡面反射が
+       * 先頭コンテンツを覆い、上部に大きな空白帯を作っていた。
+       * AIツール診断の保存画像と同じく、保存カードでは反射疑似要素を使わず、
+       * ランク表示から内容を上端に配置する。
+       */
+      #mypinto-fashion-save-stage .result-card::before,
+      #mypinto-fashion-save-stage .result-card::after{
+        content:none!important;
+        display:none!important;
+      }
+      #mypinto-fashion-save-stage .result-card > *{
+        position:relative!important;
+        z-index:3!important;
+      }
+      #mypinto-fashion-save-stage .result-card .rank{
+        position:relative!important;
+        z-index:4!important;
+        align-self:flex-start!important;
+        margin:0 0 10px!important;
+        flex:0 0 auto!important;
+      }
+      #mypinto-fashion-save-stage .result-card .rank-caption,
+      #mypinto-fashion-save-stage .result-card .tool-name,
+      #mypinto-fashion-save-stage .result-card .score,
+      #mypinto-fashion-save-stage .result-card .tool-description,
+      #mypinto-fashion-save-stage .result-card .reason-box,
+      #mypinto-fashion-save-stage .result-card .caution-box,
+      #mypinto-fashion-save-stage .result-card .matched-tags{
+        position:relative!important;
+        z-index:3!important;
+        margin-top:0!important;
+        align-self:stretch!important;
       }
     `;
     stage.appendChild(metallicFrameStyle);
@@ -1267,7 +1293,15 @@ for (let i = 0; i < 84; i++) {
       clone.querySelectorAll("*").forEach(el => {
         el.style.setProperty("text-align", "left", "important");
         el.style.setProperty("align-self", "flex-start", "important");
+        el.style.setProperty("position", "relative", "important");
+        el.style.setProperty("z-index", "3", "important");
       });
+      const rankBadge = clone.querySelector(".rank");
+      if (rankBadge) {
+        rankBadge.style.setProperty("margin-top", "0", "important");
+        rankBadge.style.setProperty("margin-bottom", "10px", "important");
+        rankBadge.style.setProperty("align-self", "flex-start", "important");
+      }
       clone.style.setProperty("--save-card-content-align", "flex-start");
 
       /* 白い四角を残さず、金銀銅の淡い色に統一 */
