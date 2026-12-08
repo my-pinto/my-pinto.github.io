@@ -125,7 +125,7 @@ header{position:relative;z-index:5;background:rgba(255,255,255,.97);border-botto
 @keyframes bubbleFloat{0%{transform:translate3d(0,30px,0) scale(.72);opacity:0}12%{opacity:.62}35%{transform:translate3d(calc(var(--drift)*-.35),-80px,0) scale(.94);opacity:.68}68%{transform:translate3d(var(--drift),-190px,0) scale(1.04);opacity:.64}92%{transform:translate3d(calc(var(--drift)*-.45),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.96);opacity:.62}97%{transform:translate3d(calc(var(--drift)*.35),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.92);opacity:.62}100%{transform:translate3d(calc(var(--drift)*.5),calc(-1 * (var(--panel-height,360px) + var(--bubble-size) - 20px)),0) scale(.9);opacity:0}}
 .restart-wrap{margin:32px auto 0;text-align:center}.restart-button{min-height:54px;padding:13px 30px;border:1px solid var(--accent-deep);border-radius:8px;background:var(--accent);color:#fff;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 rgba(184,77,120,.16)}
 footer{padding:34px 20px 28px;border-top:1px solid var(--line);background:#fff;text-align:center}.footer-brand{color:var(--ink);font-size:23px;font-weight:800;letter-spacing:-.05em}.footer-description{margin-top:5px;color:#7A8588;font-size:12px}.footer-links{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:22px}.footer-links a{color:#465255;font-size:12px;text-decoration:none}.footer-links a:hover{color:var(--accent-deep);text-decoration:underline}.footer-copy{margin-top:22px;color:#929B9E;font-size:11px}
-@media(max-width:700px){.header-inner{min-height:64px;padding:12px 18px}.logo{font-size:24px;font-weight:600}.header-category{font-size:11px}.hero{padding:60px 18px 64px;background:#fff}.hero::before{display:none}.hero h1{font-size:clamp(30px,8vw,39px)}.hero-mobile-break{display:block}.hero p{font-size:14px;line-height:1.85}.button{min-height:53px;padding:13px 25px;font-size:15px}.container{padding:52px 17px}.steps{grid-template-columns:1fr;gap:12px}.step-card{min-height:0;padding:20px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagnosis-box{padding:25px 18px;border-radius:12px}.progress-area{margin-bottom:19px;padding-bottom:46px}.pinto-guide{top:31px;width:54px;height:50px}.pinto-art{width:54px;height:50px}.answers{grid-template-columns:1fr;gap:9px}.answer-button{min-height:54px;padding:12px 15px;font-size:14px}.question{font-size:21px;font-weight:600}.navigation-area{margin-top:18px}.back-button{min-height:48px;padding:11px 15px}.result-card,.result-card.rank-1{padding:22px 18px}.tool-name{font-size:23px}.result-extra{padding:18px 16px}.result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:16px}.share-social-panel{padding:19px 10px 18px;border-radius:16px}.share-grid{max-width:340px;grid-template-columns:repeat(5,1fr);gap:12px 8px}.share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}}
+@media(max-width:700px){.header-inner{min-height:64px;padding:12px 18px}.logo{font-size:24px;font-weight:600}.header-category{font-size:11px}.hero{padding:60px 18px 64px;background:#fff}.hero::before{display:none}.hero h1{font-size:clamp(30px,8vw,39px)}.hero-mobile-break{display:block}.hero p{font-size:14px;line-height:1.85}.button{min-height:53px;padding:13px 25px;font-size:15px}.container{padding:52px 17px}.steps{grid-template-columns:1fr;gap:12px}.step-card{min-height:0;padding:20px}.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.diagnosis-box{padding:25px 18px;border-radius:12px}.progress-area{margin-bottom:19px;padding-bottom:46px}.pinto-guide{top:31px;width:54px;height:50px}.pinto-art{width:54px;height:50px}.answers{grid-template-columns:1fr;gap:9px}.answer-button{min-height:54px;padding:12px 15px;font-size:14px}.question{font-size:21px;font-weight:600}.navigation-area{margin-top:18px}.back-button{min-height:48px;padding:11px 15px}.result-card,.result-card.rank-1{padding:22px 18px}.tool-name{font-size:23px}.result-extra{padding:18px 16px}.result-image-share-button{display:flex;width:100%;max-width:100%;min-height:60px;padding:13px 8px;font-size:16px}.share-social-panel{padding:19px 10px 18px;border-radius:16px}.share-grid{max-width:340px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.share-icon{width:42px;height:42px}.share-icon img{width:24px;height:24px}}
 @media(max-width:380px){.feature-grid{grid-template-columns:1fr}.header-category{max-width:150px;text-align:right}.result-subtitle{font-size:15px;padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
@@ -401,11 +401,23 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
 .pinto-guide.pinto-celebrate .pinto-eye-spark,
 .pinto-guide.pinto-celebrate .pinto-celebration-spark{opacity:1!important}
 
-/* Explanatory panels: refined warm beige */
-.reason-box,.caution-box,.result-extra,.method-note{
-  background:linear-gradient(135deg,#F8F2E8 0%,#F2E8D9 52%,#F8F3EA 100%)!important;
-  border-color:#E5D8C5!important;
+/* BEST123内の説明：明るく薄いベージュのグラデーション */
+.reason-box,.caution-box{
+  background:linear-gradient(135deg,#FFF9ED 0%,#F8EEDC 52%,#FFF8EA 100%)!important;
+  border-color:#E9DCC7!important;
   color:#554B3F!important;
+}
+/* BEST123下の各解説パネル：薄く優しいベージュ */
+.result-extra{
+  background:linear-gradient(135deg,#FBF6ED 0%,#F6EEDF 55%,#FBF7EF 100%)!important;
+  border-color:#E9DFD0!important;
+  color:#554B3F!important;
+}
+/* 診断結果について：白背景 */
+.method-note{
+  background:#FFFFFF!important;
+  border-color:#E0E6E7!important;
+  color:#667074!important;
 }
 .reason-box .detail-label,.caution-box .detail-label,.result-extra h3{color:#5D4D3A!important}
 
@@ -726,7 +738,7 @@ let currentIndex=0;let answers={};
 const $=id=>document.getElementById(id);
 const scrollToElement=(el)=>{if(!el)return;el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{event_category:'diagnosis',diagnosis_type:'fashion_beauty',...params});}
-function updatePinto(){const guide=$('pinto-guide');if(!guide)return;guide.classList.remove('pinto-answer','pinto-complete','pinto-talking','pinto-good','pinto-celebrate','pinto-q15-glow','pinto-q20-ring');const n=currentIndex+1;if(n>=13&&n<=19)guide.classList.add('pinto-talking');if(n>=15&&n<=19)guide.classList.add('pinto-q15-glow');if(n===25)guide.classList.add('pinto-celebrate','pinto-q20-ring');}
+function updatePinto(){const guide=$('pinto-guide');if(!guide)return;guide.classList.remove('pinto-answer','pinto-complete','pinto-talking','pinto-good','pinto-celebrate','pinto-q15-glow','pinto-q20-ring');const n=currentIndex+1;/* AIツールQ10＝ファッションQ13：表情演出 */if(n===13)guide.classList.add('pinto-talking');/* AIツールQ15〜19＝ファッションQ20〜24：丸円・ホログラム演出 */if(n>=20&&n<=24)guide.classList.add('pinto-q15-glow');/* AIツールQ20＝ファッションQ25：最終表情・円演出 */if(n===25)guide.classList.add('pinto-celebrate','pinto-q20-ring');}
 function updatePintoPosition(percent){const guide=$('pinto-guide'),area=document.querySelector('.progress-area'),bar=document.querySelector('.progress-bar');if(!guide||!area||!bar)return;if(guide.parentElement!==area)area.appendChild(guide);const width=guide.offsetWidth||58;const max=Math.max(0,area.clientWidth-width);const x=bar.offsetLeft+bar.clientWidth*(percent/100)-width/2;guide.style.left=Math.max(0,Math.min(max,x))+'px';}
 function renderQuestion(){
  const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null);
@@ -1136,6 +1148,15 @@ for (let i = 0; i < 84; i++) {
       3: "#A9683F"
     };
 
+    const metallicFrameStyle = document.createElement("style");
+    metallicFrameStyle.textContent = `
+      #mypinto-fashion-save-stage .result-card.rank-1::after{border-color:#C89520!important}
+      #mypinto-fashion-save-stage .result-card.rank-2::after{border-color:#9AA8B7!important}
+      #mypinto-fashion-save-stage .result-card.rank-3::after{border-color:#A9683F!important}
+    `;
+    stage.id = "mypinto-fashion-save-stage";
+    stage.appendChild(metallicFrameStyle);
+
     sourceCards.forEach((sourceCard, index) => {
       const rank = index + 1;
       const clone = sourceCard.cloneNode(true);
@@ -1162,8 +1183,13 @@ for (let i = 0; i < 84; i++) {
         transform: "none",
         transition: "none",
         display: "flex",
-        flexDirection: "column"
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        alignItems: "stretch"
       });
+
+      /* 保存画像ではカード内の文字をAIツール診断と同じ上揃えにする */
+      clone.style.setProperty("--save-card-content-align", "flex-start");
 
       /* 白い四角を残さず、金銀銅の淡い色に統一 */
       clone.querySelectorAll(
