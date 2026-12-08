@@ -151,12 +151,6 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
 .pinto-guide.pinto-complete .pinto-aura{stroke:#FEDCBD!important;stroke-width:4!important;filter:drop-shadow(0 0 7px rgba(254,220,189,.9))}
 .answer-button.is-pressed{border-color:var(--accent-deep)!important;background:var(--accent-soft)!important;animation:answerPop .25s ease!important}
 .result-header{margin-bottom:34px!important}
-.result-card.rank-1{background:linear-gradient(145deg,#FFFFFF 0%,#FFF9E8 100%)!important;border:2px solid #D4AF37!important}
-.result-card.rank-2{background:linear-gradient(145deg,#FFFFFF 0%,#F3F5F7 100%)!important;border:1.5px solid #AEB7C2!important}
-.result-card.rank-3{background:linear-gradient(145deg,#FFFFFF 0%,#FBF2EC 100%)!important;border:1.5px solid #B8794A!important}
-.result-card.rank-1::before{background:linear-gradient(90deg,#B88B20,#F3D77A,#D4AF37)!important}
-.result-card.rank-2::before{background:linear-gradient(90deg,#8793A0,#DDE2E8,#AEB7C2)!important}
-.result-card.rank-3::before{background:linear-gradient(90deg,#965B35,#D8A27D,#B8794A)!important}
 @media(max-width:700px){.diagnosis-box{padding:25px 18px!important}.completion-icon,.completion-icon img{width:180px!important;height:180px!important}.result-card.rank-1{padding:26px 19px!important}}
 @media(prefers-reduced-motion:reduce){.pinto-aura,.pinto-art,.question-content,.answer-button.is-pressed{animation:none!important;transition:none!important}}
 
@@ -195,25 +189,265 @@ html,body,body *{font-family:"LINE Seed JP",sans-serif!important}
 @keyframes pintoGood{from{transform:scale(.88) rotate(-8deg)}to{transform:scale(1.08) rotate(8deg)}}
 @keyframes pintoEyeGlow{from{transform:scale(1)}to{transform:scale(1.32)}}
 @keyframes pintoSparkle{from{opacity:.45;transform:scale(.72) rotate(-8deg)}to{opacity:1;transform:scale(1.2) rotate(8deg)}}
-/* Metallic gloss: layered reflected light rather than flat pastel fills. */
-.result-card{isolation:isolate;box-shadow:0 12px 30px rgba(60,55,35,.10)!important}
-.result-card>*{position:relative;z-index:1}
-.result-card::after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 13%,transparent 25%,rgba(255,255,255,.38) 42%,transparent 56%,rgba(255,255,255,.56) 73%,transparent 86%);opacity:.82}
-.result-card.rank-1{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 34%),linear-gradient(118deg,#FFF9D9 0%,#E9C45A 13%,#FFF7C7 27%,#D6A92E 43%,#FFF9E5 58%,#E5BD50 73%,#FFFBEA 88%,#C99A28 100%)!important;border:2px solid #C99A28!important;box-shadow:0 15px 34px rgba(160,119,25,.22),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -5px 12px rgba(133,91,12,.18)!important}
-.result-card.rank-2{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.98),transparent 34%),linear-gradient(118deg,#F9FBFD 0%,#B9C4D0 13%,#FFFFFF 27%,#AAB6C3 43%,#F7F9FB 58%,#C1CBD5 73%,#FFFFFF 88%,#9DAAB8 100%)!important;border:1.8px solid #9EABB9!important;box-shadow:0 13px 30px rgba(80,94,110,.18),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -5px 12px rgba(80,95,110,.15)!important}
-.result-card.rank-3{background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.96),transparent 34%),linear-gradient(118deg,#FFF0E2 0%,#D69A6C 13%,#FFF0DF 27%,#B87549 43%,#FCE4D0 58%,#D39464 73%,#FFF5E9 88%,#A9653C 100%)!important;border:1.8px solid #A9653C!important;box-shadow:0 13px 30px rgba(145,87,48,.18),inset 0 2px 0 rgba(255,255,255,.96),inset 0 -5px 12px rgba(112,61,30,.16)!important}
-.result-card.rank-1::before{height:7px!important;background:linear-gradient(90deg,#9B741B 0%,#FFF0A1 22%,#D2A52C 48%,#FFF6C9 72%,#A77B1E 100%)!important}
-.result-card.rank-2::before{height:7px!important;background:linear-gradient(90deg,#778594 0%,#F5F8FC 22%,#AAB6C3 48%,#FFFFFF 72%,#788697 100%)!important}
-.result-card.rank-3::before{height:7px!important;background:linear-gradient(90deg,#89502D 0%,#FFE0C3 22%,#B87549 48%,#FFF1E2 72%,#89502D 100%)!important}
-.rank-1 .rank{background:linear-gradient(135deg,#A77A19,#F7DD83 35%,#B98B20 68%,#F9E9AE)!important;color:#fff!important;text-shadow:0 1px 2px rgba(100,70,10,.3)}
-.rank-2 .rank{background:linear-gradient(135deg,#7F8C9A,#F1F4F7 35%,#A7B3C0 68%,#E8EDF2)!important;color:#fff!important;text-shadow:0 1px 2px rgba(70,80,90,.28)}
-.rank-3 .rank{background:linear-gradient(135deg,#89502D,#F1C39E 35%,#B87549 68%,#F6D8BD)!important;color:#fff!important;text-shadow:0 1px 2px rgba(90,45,20,.28)}
-.restart-button{background:#B8794A!important;border-color:#965C35!important;color:#fff!important;font-weight:700!important;box-shadow:0 4px 0 rgba(110,65,35,.24)!important}
+/* =========================================
+   MyPinto BEST3 - Premium Metal Medal
+========================================= */
+
+.result-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 23px;
+  border: 2px solid rgba(255,255,255,.95);
+  transform: translateZ(0);
+  box-shadow:
+    0 22px 38px rgba(25,35,50,.22),
+    0 8px 14px rgba(25,35,50,.12),
+    inset 0 2px 3px rgba(255,255,255,.98),
+    inset 0 -5px 9px rgba(0,0,0,.16);
+}
+
+/* 鏡面の反射光 */
+.result-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      118deg,
+      transparent 0%,
+      rgba(255,255,255,.72) 17%,
+      rgba(255,255,255,.08) 27%,
+      transparent 38%,
+      transparent 62%,
+      rgba(255,255,255,.30) 75%,
+      transparent 88%
+    );
+  opacity: .9;
+}
+
+/* 内側の金属フレーム */
+.result-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 1;
+  pointer-events: none;
+  border: 1px solid rgba(255,255,255,.72);
+  border-radius: 17px;
+  box-shadow:
+    inset 0 1px 3px rgba(255,255,255,.85),
+    inset 0 -2px 4px rgba(0,0,0,.12);
+}
+
+/* カード内の文字・画像を前面に */
+.result-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* BEST1 GOLD */
+.result-card.rank-1 {
+  background:
+    linear-gradient(
+      110deg,
+      #9b6a08 0%,
+      #f9df83 10%,
+      #fff9d9 19%,
+      #d9a927 30%,
+      #fff2ad 43%,
+      #b9810c 55%,
+      #ffe58b 69%,
+      #fffbe5 81%,
+      #b17a0b 100%
+    );
+  border-color: #ffe9a0;
+  box-shadow:
+    0 25px 42px rgba(151,104,8,.32),
+    0 9px 15px rgba(110,72,0,.20),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -7px 12px rgba(111,69,0,.38);
+}
+
+/* BEST2 SILVER */
+.result-card.rank-2 {
+  background:
+    linear-gradient(
+      110deg,
+      #65717e 0%,
+      #f1f4f7 11%,
+      #ffffff 20%,
+      #aab5c1 32%,
+      #f8fbff 45%,
+      #8794a2 57%,
+      #e9eef3 70%,
+      #ffffff 83%,
+      #788593 100%
+    );
+  border-color: #f8fbff;
+  box-shadow:
+    0 25px 42px rgba(75,91,108,.28),
+    0 9px 15px rgba(50,65,80,.18),
+    inset 0 3px 5px rgba(255,255,255,.98),
+    inset 0 -7px 12px rgba(55,68,82,.35);
+}
+
+/* BEST3 BRONZE */
+.result-card.rank-3 {
+  background:
+    linear-gradient(
+      110deg,
+      #85451f 0%,
+      #f2c49c 11%,
+      #fff0df 20%,
+      #bd7748 32%,
+      #ffe0bd 45%,
+      #95502d 57%,
+      #e9b18a 70%,
+      #fff0df 83%,
+      #884522 100%
+    );
+  border-color: #ffe2c5;
+  box-shadow:
+    0 25px 42px rgba(125,66,35,.30),
+    0 9px 15px rgba(90,45,20,.18),
+    inset 0 3px 5px rgba(255,255,255,.95),
+    inset 0 -7px 12px rgba(90,42,17,.36);
+}
+
+/* 浮き上がる立体感 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .result-card {
+    transition:
+      transform .35s ease,
+      box-shadow .35s ease;
+  }
+
+  .result-card:hover {
+    transform: translateY(-7px) scale(1.012);
+  }
+
+  .result-card.rank-1:hover {
+    box-shadow:
+      0 32px 52px rgba(151,104,8,.38),
+      0 12px 20px rgba(110,72,0,.22),
+      inset 0 3px 5px rgba(255,255,255,.98),
+      inset 0 -7px 12px rgba(111,69,0,.38);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-card {
+    transition: none;
+  }
+}
+
+.restart-button{background:linear-gradient(135deg,#F8EEDC 0%,#EEDFC8 48%,#F8EEDC 100%)!important;border:1px solid #DCC8AA!important;color:#6B5740!important;font-weight:700!important;box-shadow:0 5px 0 rgba(155,125,88,.16),inset 0 1px 0 rgba(255,255,255,.95)!important}
 .footer-brand{font-weight:500!important;letter-spacing:-.045em!important}
 .footer-description{white-space:nowrap!important;font-size:clamp(9px,2.8vw,12px)!important;letter-spacing:-.045em!important}
 .completion-icon{display:none!important}
 @media(max-width:380px){.back-button,.multi-done-button{padding:8px 7px!important;font-size:10.5px!important;letter-spacing:-.06em!important}.navigation-area{gap:6px!important}.footer-description{font-size:9px!important}}
 @media(prefers-reduced-motion:reduce){.pinto-guide *{animation:none!important;transition:none!important}}
+
+
+/* FINAL ALIGNMENT — AI Tool Navigator reference + requested refinements */
+
+/* Answer selection: deeper warm beige and pronounced jelly bounce */
+.answer-button.is-pressed,
+.answer-button[aria-pressed="true"]{
+  background:linear-gradient(135deg,#E9C9A8 0%,#D9AE83 48%,#EBD0B2 100%)!important;
+  border-color:#A9784D!important;
+  color:#49301D!important;
+  box-shadow:0 5px 12px rgba(133,88,51,.20),inset 0 2px 0 rgba(255,255,255,.72),inset 0 -3px 6px rgba(120,75,40,.12)!important;
+  animation:answerJelly .72s cubic-bezier(.2,.85,.25,1.25)!important;
+}
+.answer-button.is-pressed::before{background:#9D6036!important}
+@keyframes answerJelly{
+  0%{transform:scale(1,1)}
+  18%{transform:scale(.94,.86)}
+  38%{transform:scale(1.075,1.13)}
+  55%{transform:scale(.975,.96)}
+  72%{transform:scale(1.035,1.045)}
+  88%{transform:scale(.992,.99)}
+  100%{transform:scale(1,1)}
+}
+
+/* Pinto: no arm/green streak; expression only at the middle and completion */
+.pinto-arm{display:none!important;opacity:0!important;visibility:hidden!important}
+.pinto-guide.pinto-good .pinto-arm{display:none!important;opacity:0!important}
+.pinto-guide.pinto-good .pinto-mouth-open{opacity:0!important}
+.pinto-guide.pinto-good .pinto-mouth-smile{opacity:1!important}
+.pinto-guide.pinto-talking .pinto-aura{
+  stroke:url(#pintoHoloGradient)!important;
+  stroke-width:3!important;
+  opacity:.95!important;
+  filter:drop-shadow(0 0 5px rgba(184,155,230,.55)) drop-shadow(0 0 9px rgba(140,220,230,.38))!important;
+}
+.pinto-guide.pinto-talking .pinto-art{
+  filter:drop-shadow(0 0 6px rgba(190,160,225,.42)) drop-shadow(0 0 12px rgba(145,220,225,.28))!important;
+}
+.pinto-guide.pinto-celebrate .pinto-aura{
+  stroke:url(#pintoFinalRainbow)!important;
+  stroke-width:3.8!important;
+  filter:drop-shadow(0 0 4px rgba(255,255,255,.95)) drop-shadow(0 0 9px rgba(205,165,225,.55))!important;
+}
+.pinto-guide.pinto-celebrate .pinto-eye{
+  stroke:#A77B54!important;
+  filter:drop-shadow(0 0 4px rgba(255,236,195,.9))!important;
+}
+.pinto-guide.pinto-celebrate .pinto-eye-spark,
+.pinto-guide.pinto-celebrate .pinto-celebration-spark{opacity:1!important}
+
+/* Explanatory panels: refined warm beige */
+.reason-box,.caution-box,.result-extra,.method-note{
+  background:linear-gradient(135deg,#F8F2E8 0%,#F2E8D9 52%,#F8F3EA 100%)!important;
+  border-color:#E5D8C5!important;
+  color:#554B3F!important;
+}
+.reason-box .detail-label,.caution-box .detail-label,.result-extra h3{color:#5D4D3A!important}
+
+/* AI-tool master metallic card geometry, mirror finish and gold/silver/bronze gradients */
+.result-card{
+  border-radius:23px!important;
+  border:2px solid rgba(255,255,255,.95)!important;
+  box-shadow:0 22px 38px rgba(25,35,50,.22),0 8px 14px rgba(25,35,50,.12),inset 0 2px 3px rgba(255,255,255,.98),inset 0 -5px 9px rgba(0,0,0,.16)!important;
+}
+.result-card::before{
+  content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;border-radius:inherit!important;
+  background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 17%,rgba(255,255,255,.08) 27%,transparent 38%,transparent 62%,rgba(255,255,255,.30) 75%,transparent 88%)!important;
+  opacity:.9!important;height:auto!important;
+}
+.result-card::after{
+  content:""!important;position:absolute!important;inset:6px!important;z-index:1!important;pointer-events:none!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:17px!important;
+  background:transparent!important;box-shadow:inset 0 1px 3px rgba(255,255,255,.85),inset 0 -2px 4px rgba(0,0,0,.12)!important;
+}
+.result-card>*{position:relative!important;z-index:2!important}
+.result-card.rank-1{
+  background:linear-gradient(110deg,#9b6a08 0%,#f9df83 10%,#fff9d9 19%,#d9a927 30%,#fff2ad 43%,#b9810c 55%,#ffe58b 69%,#fffbe5 81%,#b17a0b 100%)!important;
+  border-color:#ffe9a0!important;
+  box-shadow:0 25px 42px rgba(151,104,8,.32),0 9px 15px rgba(110,72,0,.20),inset 0 3px 5px rgba(255,255,255,.98),inset 0 -7px 12px rgba(111,69,0,.38)!important;
+}
+.result-card.rank-2{
+  background:linear-gradient(110deg,#65717e 0%,#f1f4f7 11%,#fff 20%,#aab5c1 32%,#f8fbff 45%,#8794a2 57%,#e9eef3 70%,#fff 83%,#788593 100%)!important;
+  border-color:#f8fbff!important;
+  box-shadow:0 25px 42px rgba(75,91,108,.28),0 9px 15px rgba(50,65,80,.18),inset 0 3px 5px rgba(255,255,255,.98),inset 0 -7px 12px rgba(55,68,82,.35)!important;
+}
+.result-card.rank-3{
+  background:linear-gradient(110deg,#85451f 0%,#f2c49c 11%,#fff0df 20%,#bd7748 32%,#ffe0bd 45%,#95502d 57%,#e9b18a 70%,#fff0df 83%,#884522 100%)!important;
+  border-color:#ffe2c5!important;
+  box-shadow:0 25px 42px rgba(125,66,35,.30),0 9px 15px rgba(90,45,20,.18),inset 0 3px 5px rgba(255,255,255,.95),inset 0 -7px 12px rgba(90,42,17,.36)!important;
+}
+.rank-1 .rank{background:linear-gradient(135deg,#9b6a08,#f9df83 35%,#b9810c 68%,#fff0b0)!important;color:#fff!important}
+.rank-2 .rank{background:linear-gradient(135deg,#65717e,#f1f4f7 35%,#8794a2 68%,#fff)!important;color:#fff!important}
+.rank-3 .rank{background:linear-gradient(135deg,#85451f,#f2c49c 35%,#95502d 68%,#fff0df)!important;color:#fff!important}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .result-card{transition:transform .35s ease,box-shadow .35s ease!important}
+ .result-card:hover{transform:translateY(-7px) scale(1.012)!important}
+}
+@media(prefers-reduced-motion:reduce){.answer-button.is-pressed{animation:none!important}}
 
 </style>
 </head>
@@ -492,7 +726,7 @@ let currentIndex=0;let answers={};
 const $=id=>document.getElementById(id);
 const scrollToElement=(el)=>{if(!el)return;el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});};
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{event_category:'diagnosis',diagnosis_type:'fashion_beauty',...params});}
-function updatePinto(){const guide=$('pinto-guide');if(!guide)return;guide.classList.remove('pinto-answer','pinto-complete','pinto-talking','pinto-good','pinto-celebrate','pinto-q15-glow','pinto-q20-ring');const n=currentIndex+1;if(n===10)guide.classList.add('pinto-talking');if(n>=15&&n<=19)guide.classList.add('pinto-q15-glow');if(n===25)guide.classList.add('pinto-celebrate','pinto-q20-ring');}
+function updatePinto(){const guide=$('pinto-guide');if(!guide)return;guide.classList.remove('pinto-answer','pinto-complete','pinto-talking','pinto-good','pinto-celebrate','pinto-q15-glow','pinto-q20-ring');const n=currentIndex+1;if(n>=13&&n<=19)guide.classList.add('pinto-talking');if(n>=15&&n<=19)guide.classList.add('pinto-q15-glow');if(n===25)guide.classList.add('pinto-celebrate','pinto-q20-ring');}
 function updatePintoPosition(percent){const guide=$('pinto-guide'),area=document.querySelector('.progress-area'),bar=document.querySelector('.progress-bar');if(!guide||!area||!bar)return;if(guide.parentElement!==area)area.appendChild(guide);const width=guide.offsetWidth||58;const max=Math.max(0,area.clientWidth-width);const x=bar.offsetLeft+bar.clientWidth*(percent/100)-width/2;guide.style.left=Math.max(0,Math.min(max,x))+'px';}
 function renderQuestion(){
  const qid=QUESTION_ORDER[currentIndex],q=APP.questions[qid],multi=MULTI.has(qid),chosen=answers[qid]??(multi?[]:null);
@@ -506,7 +740,7 @@ function renderQuestion(){
   const b=document.createElement('button');b.type='button';b.className='answer-button';b.textContent=choice.label;
   const active=multi?(chosen||[]).includes(key):chosen===key;b.setAttribute('aria-pressed',String(active));
   b.addEventListener('click',()=>{
-   const guide=$('pinto-guide');guide?.classList.remove('pinto-complete');guide?.classList.add('pinto-good');
+   
    if(multi){
     let values=[...(answers[qid]||[])];
     if(choice.exclusive)values=values.includes(key)?[]:[key];
@@ -574,12 +808,603 @@ function renderPersonalSummary(scored){const box=$('personal-summary');box.repla
 function showResults(){const scored=scoreAnswers(answers);if(scored.error){alert(scored.error);return;}$('diagnosis').style.display='none';$('result').style.display='block';$('pinto-guide')?.classList.add('pinto-celebrate','pinto-q20-ring');const list=$('result-list');list.replaceChildren();scored.results.forEach((r,i)=>list.appendChild(makeCard({...r,weightedScores:scored.weightedScores},i)));renderPersonalSummary(scored);const sharePanel=$('share-social-panel');if(sharePanel)sharePanel.style.setProperty('--panel-height',sharePanel.getBoundingClientRect().height+'px');trackEvent('diagnosis_complete',{question_count:QUESTION_ORDER.length,scored_question_count:scored.usedQuestions.length});scrollToElement($('result'));$('result-title').focus({preventScroll:true});}
 function restartDiagnosis(){currentIndex=0;answers={};$('result').style.display='none';$('diagnosis').style.display='none';$('personal-summary').replaceChildren();scrollToElement($('top'));}
 let html2canvasLoader=null;function loadHtml2Canvas(){if(window.html2canvas)return Promise.resolve(window.html2canvas);if(html2canvasLoader)return html2canvasLoader;html2canvasLoader=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';script.onload=()=>window.html2canvas?resolve(window.html2canvas):reject(new Error('画像変換ライブラリを読み込めませんでした'));script.onerror=()=>reject(new Error('画像変換ライブラリの読み込みに失敗しました'));document.head.appendChild(script);});return html2canvasLoader;}
-async function saveResultImage(){const button=$('result-image-save-button');if(!button)return;const old=button.textContent;let stage=null;const cards=[...document.querySelectorAll('#result-list .result-card')].slice(0,3);if(cards.length!==3){alert('BEST3の診断結果がそろってから保存してください。');return;}try{button.disabled=true;button.textContent='保存用画像を作成しています…';const html2canvas=await loadHtml2Canvas();if(document.fonts)await document.fonts.ready;stage=document.createElement('div');Object.assign(stage.style,{position:'fixed',left:'-18000px',top:'0',width:'1600px',height:'1200px',padding:'24px 34px 18px',boxSizing:'border-box',overflow:'hidden',display:'flex',flexDirection:'column',fontFamily:'"LINE Seed JP","Noto Sans JP",sans-serif',color:'#26352A',background:'#fff'});
- const header=document.createElement('div');Object.assign(header.style,{position:'relative',zIndex:'2',height:'160px',flex:'0 0 160px',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',textAlign:'center'});const title=document.createElement('div');title.textContent='診断結果が出ました！';Object.assign(title.style,{fontSize:'42px',fontWeight:'800',lineHeight:'1.2',color:'#26382A',marginBottom:'13px'});const ribbon=document.createElement('div');ribbon.textContent='あなたにおすすめの ファッションスタイル BEST 3';Object.assign(ribbon.style,{display:'flex',alignItems:'center',justifyContent:'center',width:'900px',minHeight:'66px',padding:'10px 30px',boxSizing:'border-box',borderRadius:'35px',background:'linear-gradient(105deg,#B8F2D5 0%,#B5F0F5 19%,#C9D7FF 38%,#E9C8F4 57%,#FFD6DF 75%,#FFE6B7 90%,#D8F0C1 100%)',color:'#254638',fontSize:'27px',fontWeight:'900',textAlign:'center',whiteSpace:'nowrap',border:'2px solid rgba(255,255,255,.98)',boxShadow:'0 8px 16px rgba(128,157,173,.18),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 8px rgba(130,140,180,.13)'});header.append(title,ribbon);stage.appendChild(header);
- const wrap=document.createElement('div');Object.assign(wrap.style,{position:'relative',zIndex:'2',display:'grid',gridTemplateColumns:'repeat(3,minmax(0,1fr))',gap:'12px',flex:'1 1 auto',minHeight:'0',alignItems:'stretch',margin:'4px 0 12px'});const backgrounds={1:'linear-gradient(135deg,#FFF4C4 0%,#F6D66F 17%,#FFF0AC 34%,#E8BC45 52%,#FFF5C9 70%,#DDAA32 86%,#FFF0B0 100%)',2:'linear-gradient(135deg,#F5F7FA 0%,#C7D0DA 17%,#F4F7FA 34%,#AEBBC9 52%,#F9FBFD 70%,#B7C2CE 86%,#EDF1F5 100%)',3:'linear-gradient(135deg,#FFE4CB 0%,#D99B6B 17%,#FFE0BE 34%,#B97549 52%,#F8D0AD 70%,#C78355 86%,#FFE6CE 100%)'};const inner={1:'rgba(255,246,211,.9)',2:'rgba(245,248,251,.9)',3:'rgba(255,232,211,.9)'};const borders={1:'#D8AF42',2:'#AAB6C3',3:'#C48A5F'};cards.forEach((src,i)=>{const rank=i+1,clone=src.cloneNode(true);Object.assign(clone.style,{position:'relative',width:'100%',height:'100%',minWidth:'0',minHeight:'0',margin:'0',padding:'16px 13px',boxSizing:'border-box',overflow:'hidden',background:backgrounds[rank],border:`3px solid ${borders[rank]}`,borderRadius:'23px',boxShadow:'0 16px 28px rgba(60,70,70,.16),inset 0 4px 7px rgba(255,255,255,.95),inset 0 -5px 10px rgba(90,65,25,.15)',animation:'none',display:'flex',flexDirection:'column'});clone.querySelectorAll('.reason-box,.caution-box,.tag-chip').forEach(el=>{el.style.background=inner[rank];el.style.borderColor=borders[rank];el.style.color='#35433E';});clone.querySelectorAll('.tool-name').forEach(el=>Object.assign(el.style,{fontSize:'20px',lineHeight:'1.28',overflowWrap:'anywhere',color:'#28342E'}));clone.querySelectorAll('.rank').forEach(el=>Object.assign(el.style,{fontSize:'16px',flexShrink:'0'}));clone.querySelectorAll('.score,.score-note').forEach(el=>Object.assign(el.style,{fontSize:'11px',flexShrink:'0'}));clone.querySelectorAll('.tool-description').forEach(el=>Object.assign(el.style,{fontSize:'11px',lineHeight:'1.35',color:'#46534D'}));clone.querySelectorAll('.reason-box,.caution-box').forEach(el=>Object.assign(el.style,{fontSize:'9px',lineHeight:'1.28',padding:'7px 8px',marginTop:'5px',overflowWrap:'anywhere'}));clone.querySelectorAll('.detail-label').forEach(el=>el.style.fontSize='9px');clone.querySelectorAll('.tag-chip').forEach(el=>Object.assign(el.style,{fontSize:'8px',padding:'2px 5px'}));wrap.appendChild(clone);});stage.appendChild(wrap);
- const foot=document.createElement('div');Object.assign(foot.style,{position:'relative',zIndex:'2',height:'72px',flex:'0 0 72px',display:'flex',alignItems:'center',justifyContent:'space-between',borderTop:'1px solid rgba(110,190,115,.25)',padding:'8px 25px 0',boxSizing:'border-box',background:'#fff'});const logo=document.createElement('img');logo.src=new URL('../MyPinto_Official_Logo_Transparent.png',location.href).href;logo.alt='MyPinto';Object.assign(logo.style,{width:'190px',height:'50px',objectFit:'contain',display:'block'});const url=document.createElement('div');url.textContent='https://my-pinto.github.io/Fashion-Beauty-Navigator/';Object.assign(url.style,{fontSize:'22px',fontWeight:'700',color:'#43504A',letterSpacing:'.2px'});foot.append(logo,url);stage.appendChild(foot);document.body.appendChild(stage);
- await new Promise((resolve,reject)=>{if(logo.complete)return logo.naturalWidth>0?resolve():reject(new Error('MyPinto公式ロゴを読み込めませんでした'));logo.onload=resolve;logo.onerror=()=>reject(new Error('MyPinto公式ロゴを読み込めませんでした'));});await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));const canvas=await html2canvas(stage,{backgroundColor:'#fff',scale:1,useCORS:true,allowTaint:false,logging:false,width:1600,height:1200,windowWidth:1600});let blob=null;for(const quality of [.84,.78,.72,.66,.60]){blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));if(blob&&blob.size<=1300000)break;}if(!blob)throw new Error('画像を作成できませんでした。');if(blob.size>1300000){const small=document.createElement('canvas');small.width=1400;small.height=1050;const cx=small.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,1400,1050);cx.drawImage(canvas,0,0,1400,1050);blob=await new Promise(resolve=>small.toBlob(resolve,'image/jpeg',.64));small.width=0;small.height=0;}const urlBlob=URL.createObjectURL(blob);const a=document.createElement('a');a.href=urlBlob;a.download='MyPinto-Fashion-Beauty-BEST123.jpg';a.style.display='none';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(urlBlob),30000);alert('BEST123の画像を作成しました。端末のダウンロードまたはファイル保存先をご確認ください。');
- }catch(error){console.error(error);alert('画像の作成・保存ができませんでした。'+(error.message||'時間をおいて再度お試しください。'));}finally{if(stage)stage.remove();button.disabled=false;button.textContent=old;}}
+async function saveResultImage() {
+  const button = document.getElementById("result-image-save-button");
+  if (!button) return;
+
+  const originalLabel = button.innerHTML;
+  let stage = null;
+
+  const sourceCards = [
+    ...document.querySelectorAll("#result-list .result-card")
+  ].slice(0, 3);
+
+  if (sourceCards.length !== 3) {
+    alert("BEST3の診断結果がそろってから保存してください。");
+    return;
+  }
+
+  try {
+    button.disabled = true;
+    button.textContent = "保存用画像を作成しています…";
+
+    const html2canvas = await loadHtml2Canvas();
+
+    if (document.fonts) {
+      await document.fonts.load('700 24px "LINE Seed JP"');
+      await document.fonts.ready;
+    }
+
+
+    /* 1. 白背景の保存画像 */
+    stage = document.createElement("div");
+
+    Object.assign(stage.style, {
+      position: "fixed",
+      left: "-18000px",
+      top: "0",
+      width: "1600px",
+      height: "1200px",
+      padding: "24px 38px 18px",
+      boxSizing: "border-box",
+      overflow: "hidden",
+      display: "flex",
+      flexDirection: "column",
+      fontFamily: '"LINE Seed JP","Noto Sans JP",sans-serif',
+      color: "#26352A",
+      background: "#FFFFFF"
+    });
+
+    /* 2. 虹色のシャボン玉：約3倍の数 */
+    const svg = document.createElementNS(
+      "http://www.w3.org/2000/svg",
+      "svg"
+    );
+
+    svg.setAttribute("viewBox", "0 0 1600 1200");
+    svg.setAttribute("width", "1600");
+    svg.setAttribute("height", "1200");
+
+    Object.assign(svg.style, {
+      position: "absolute",
+      inset: "0",
+      width: "1600px",
+      height: "1200px",
+      zIndex: "0",
+      pointerEvents: "none"
+    });
+
+    const bubbles = [];
+
+// 全体に配置
+for (let i = 0; i < 84; i++) {
+  const x = 38 + ((i * 197 + 71) % 1524);
+  const y = 35 + ((i * 137 + 55) % 1015);
+  const r = 9 + ((i * 17) % 35);
+
+  bubbles.push([x, y, r]);
+}
+
+// 左上に追加のシャボン玉
+[
+  [28, 45, 27],
+  [82, 105, 42],
+  [155, 42, 19],
+  [205, 125, 31],
+  [275, 55, 23],
+  [335, 145, 38],
+  [410, 55, 17],
+  [465, 125, 25],
+  [535, 45, 20],
+  [590, 115, 32],
+  [120, 205, 18],
+  [255, 235, 22],
+  [390, 205, 16]
+].forEach(bubble => bubbles.push(bubble));
+    const bubbleMarkup = bubbles.map((b, index) => {
+      const [x, y, r] = b;
+      const opacity = index % 4 === 0 ? 0.92 : 0.76;
+      const strokeWidth = Math.max(2, r * 0.09);
+
+      return `
+        <g opacity="${opacity}">
+          <circle
+            cx="${x}" cy="${y}" r="${r}"
+            fill="url(#bubbleFilm)"
+            stroke="url(#bubbleRainbow)"
+            stroke-width="${strokeWidth}"
+          />
+
+          <circle
+            cx="${x}" cy="${y}" r="${r * 0.82}"
+            fill="none"
+            stroke="url(#bubbleInner)"
+            stroke-width="${Math.max(1.5, r * 0.055)}"
+            opacity=".85"
+          />
+
+          <path
+            d="M ${x-r*.62} ${y-r*.30}
+               Q ${x-r*.36} ${y-r*.83}
+                 ${x+r*.22} ${y-r*.70}"
+            fill="none"
+            stroke="#FFFFFF"
+            stroke-width="${Math.max(2.5, r*.15)}"
+            stroke-linecap="round"
+            opacity=".98"
+          />
+
+          <path
+            d="M ${x-r*.48} ${y+r*.48}
+               Q ${x} ${y+r*.82}
+                 ${x+r*.55} ${y+r*.38}"
+            fill="none"
+            stroke="url(#bubbleRainbow)"
+            stroke-width="${Math.max(2, r*.10)}"
+            stroke-linecap="round"
+            opacity=".95"
+          />
+
+          <circle
+            cx="${x+r*.48}"
+            cy="${y-r*.46}"
+            r="${Math.max(2.5, r*.15)}"
+            fill="#FFFFFF"
+            opacity=".98"
+          />
+        </g>
+      `;
+    }).join("");
+
+    svg.innerHTML = `
+      <defs>
+        <radialGradient id="bubbleFilm" cx="28%" cy="22%" r="82%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>
+          <stop offset="18%" stop-color="#A8F4FF" stop-opacity=".42"/>
+          <stop offset="36%" stop-color="#C7B1FF" stop-opacity=".36"/>
+          <stop offset="53%" stop-color="#FFB6E1" stop-opacity=".38"/>
+          <stop offset="70%" stop-color="#FFE7A0" stop-opacity=".40"/>
+          <stop offset="86%" stop-color="#A9F4D0" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".12"/>
+        </radialGradient>
+
+        <linearGradient id="bubbleRainbow"
+          x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7DEBC0"/>
+          <stop offset="18%" stop-color="#83E8FF"/>
+          <stop offset="38%" stop-color="#AFA0FF"/>
+          <stop offset="57%" stop-color="#F5A5E2"/>
+          <stop offset="76%" stop-color="#FFD27F"/>
+          <stop offset="100%" stop-color="#8CE5B2"/>
+        </linearGradient>
+
+        <linearGradient id="bubbleInner"
+          x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="25%" stop-color="#A5EFFF"/>
+          <stop offset="50%" stop-color="#E6AFFF"/>
+          <stop offset="75%" stop-color="#FFBBD9"/>
+          <stop offset="100%" stop-color="#FFF0A8"/>
+        </linearGradient>
+      </defs>
+
+      ${bubbleMarkup}
+    `;
+
+    stage.appendChild(svg);
+
+    /* 3. 上部タイトル：2段とも中央揃え */
+    const header = document.createElement("div");
+
+    Object.assign(header.style, {
+      position: "relative",
+      zIndex: "2",
+      flex: "0 0 190px",
+      height: "190px",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+      padding: "0",
+      boxSizing: "border-box",
+      textAlign: "center"
+    });
+
+    const title = document.createElement("div");
+    title.textContent = "診断結果が出ました！";
+
+    Object.assign(title.style, {
+      width: "100%",
+      fontSize: "42px",
+      fontWeight: "800",
+      lineHeight: "1.25",
+      color: "#26382A",
+      textAlign: "center",
+      textShadow: "0 2px 0 rgba(255,255,255,.95)",
+      marginBottom: "14px"
+    });
+
+    const ribbon = document.createElement("div");
+    ribbon.textContent = "あなたにおすすめの ファッションスタイル BEST 3";
+
+    Object.assign(ribbon.style, {
+      position: "relative",
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      width: "760px",
+      minHeight: "66px",
+      padding: "10px 38px",
+      boxSizing: "border-box",
+      borderRadius: "35px",
+      background: `
+        linear-gradient(
+          105deg,
+          #B8F2D5 0%,
+          #B5F0F5 19%,
+          #C9D7FF 38%,
+          #E9C8F4 57%,
+          #FFD6DF 75%,
+          #FFE6B7 90%,
+          #D8F0C1 100%
+        )
+      `,
+      color: "#254638",
+      fontSize: "27px",
+      fontWeight: "900",
+      letterSpacing: ".4px",
+      textAlign: "center",
+      whiteSpace: "nowrap",
+      textShadow: "0 1px 0 rgba(255,255,255,.95)",
+      border: "2px solid rgba(255,255,255,.98)",
+      boxShadow: `
+        0 8px 16px rgba(128,157,173,.18),
+        inset 0 4px 7px rgba(255,255,255,.95),
+        inset 0 -5px 8px rgba(130,140,180,.13)
+      `
+    });
+
+    header.append(title, ribbon);
+    stage.appendChild(header);
+
+    /* ピントキャラは配置しない */
+
+    /* 4. BEST1・2・3カード */
+    const cardsWrap = document.createElement("div");
+
+    Object.assign(cardsWrap.style, {
+      position: "relative",
+      zIndex: "2",
+      display: "grid",
+      gridTemplateColumns: "repeat(3,minmax(0,1fr))",
+      gap: "0",
+      flex: "1 1 auto",
+      minHeight: "0",
+      alignItems: "stretch",
+      marginTop: "8px",
+      marginBottom: "12px"
+    });
+
+    const cardBackgrounds = {
+      1: `
+        linear-gradient(135deg,
+          #FFF4C4 0%,
+          #F6D66F 17%,
+          #FFF0AC 34%,
+          #E8BC45 52%,
+          #FFF5C9 70%,
+          #DDAA32 86%,
+          #FFF0B0 100%)
+      `,
+      2: `
+        linear-gradient(135deg,
+          #F5F7FA 0%,
+          #C7D0DA 17%,
+          #F4F7FA 34%,
+          #AEBBC9 52%,
+          #F9FBFD 70%,
+          #B7C2CE 86%,
+          #EDF1F5 100%)
+      `,
+      3: `
+        linear-gradient(135deg,
+          #FFE4CB 0%,
+          #D99B6B 17%,
+          #FFE0BE 34%,
+          #B97549 52%,
+          #F8D0AD 70%,
+          #C78355 86%,
+          #FFE6CE 100%)
+      `
+    };
+
+    const innerBackgrounds = {
+      1: "rgba(255,246,211,.88)",
+      2: "rgba(245,248,251,.88)",
+      3: "rgba(255,232,211,.88)"
+    };
+
+    const innerBorders = {
+      1: "#D8AF42",
+      2: "#AAB6C3",
+      3: "#C48A5F"
+    };
+
+    const cardBorders = {
+      1: "#C89520",
+      2: "#9AA8B7",
+      3: "#A9683F"
+    };
+
+    sourceCards.forEach((sourceCard, index) => {
+      const rank = index + 1;
+      const clone = sourceCard.cloneNode(true);
+
+      Object.assign(clone.style, {
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        minWidth: "0",
+        minHeight: "0",
+        margin: "0",
+        padding: "20px 18px",
+        boxSizing: "border-box",
+        overflow: "hidden",
+        background: cardBackgrounds[rank],
+        border: `3px solid ${cardBorders[rank]}`,
+        borderRadius: "23px",
+        boxShadow: `
+          0 16px 28px rgba(60,70,70,.16),
+          inset 0 4px 7px rgba(255,255,255,.95),
+          inset 0 -5px 10px rgba(90,65,25,.15)
+        `,
+        animation: "none",
+        transform: "none",
+        transition: "none",
+        display: "flex",
+        flexDirection: "column"
+      });
+
+      /* 白い四角を残さず、金銀銅の淡い色に統一 */
+      clone.querySelectorAll(
+        ".reason-box,.caution-box,.tag-chip,.official-link"
+      ).forEach(el => {
+        el.style.background = innerBackgrounds[rank];
+        el.style.borderColor = innerBorders[rank];
+        el.style.color = "#35433E";
+        el.style.boxShadow = "inset 0 1px 3px rgba(255,255,255,.8)";
+      });
+
+      clone.querySelectorAll(".rank").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      clone.querySelectorAll(".tool-name").forEach(el => {
+        el.style.fontSize = "21px";
+        el.style.lineHeight = "1.35";
+        el.style.overflowWrap = "anywhere";
+        el.style.color = "#28342E";
+      });
+
+      clone.querySelectorAll(".score,.score-note").forEach(el => {
+        el.style.flexShrink = "0";
+      });
+
+      clone.querySelectorAll(".tool-description").forEach(el => {
+        el.style.fontSize = "12px";
+        el.style.lineHeight = "1.45";
+        el.style.overflowWrap = "anywhere";
+        el.style.color = "#46534D";
+      });
+
+      clone.querySelectorAll(".reason-box,.caution-box").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.lineHeight = "1.4";
+        el.style.padding = "8px 10px";
+        el.style.marginTop = "7px";
+        el.style.overflowWrap = "anywhere";
+      });
+
+      clone.querySelectorAll(".matched-tags").forEach(el => {
+        el.style.marginTop = "6px";
+      });
+
+      clone.querySelectorAll(".tag-chip").forEach(el => {
+        el.style.fontSize = "10px";
+        el.style.padding = "3px 7px";
+      });
+
+      clone.querySelectorAll(".official-link").forEach(el => {
+        el.style.fontSize = "11px";
+        el.style.marginTop = "7px";
+      });
+
+      clone.querySelectorAll("a").forEach(el => {
+        el.style.pointerEvents = "none";
+      });
+
+      cardsWrap.appendChild(clone);
+    });
+
+    stage.appendChild(cardsWrap);
+
+    /* 5. 下部：MyPintoロゴ */
+    const footer = document.createElement("div");
+
+    Object.assign(footer.style, {
+      position: "relative",
+      zIndex: "2",
+      flex: "0 0 64px",
+      height: "64px",
+      display: "flex",
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "0",
+      borderTop: "1px solid rgba(110,190,115,.25)",
+      paddingTop: "7px",
+      boxSizing: "border-box",
+      background: "#FFFFFF"
+    });
+
+    const logo = document.createElement("img");
+
+    logo.src = new URL(
+      "../MyPinto_Official_Logo_Transparent.png",
+      location.href
+    ).href;
+
+    logo.alt = "MyPinto";
+
+    Object.assign(logo.style, {
+      width: "190px",
+      height: "48px",
+      objectFit: "contain",
+      display: "block",
+      flex: "0 0 auto"
+    });
+
+    footer.append(logo);
+    stage.appendChild(footer);
+
+    document.body.appendChild(stage);
+
+    /* 6. ロゴ画像の読み込み確認 */
+    const waitForImage = img => new Promise((resolve, reject) => {
+      if (img.complete) {
+        if (img.naturalWidth > 0) resolve();
+        else reject(new Error("画像を読み込めません：" + img.src));
+        return;
+      }
+
+      img.onload = resolve;
+      img.onerror = () => reject(
+        new Error("画像を読み込めません：" + img.src)
+      );
+    });
+
+    await waitForImage(logo);
+
+    if (document.fonts) {
+      await document.fonts.ready;
+    }
+
+    await new Promise(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+
+    /* 7. カードの見切れを検査 */
+    const overflowCards = [...cardsWrap.children].filter(card => {
+      return (
+        card.scrollHeight > card.clientHeight + 3 ||
+        card.scrollWidth > card.clientWidth + 3
+      );
+    });
+
+    if (overflowCards.length) {
+      console.warn(
+        "共有画像のカード内に見切れの可能性があります。",
+        overflowCards
+      );
+    }
+
+    /* 8. 保存画像を生成 */
+    const canvas = await html2canvas(stage, {
+      backgroundColor: "#FFFFFF",
+      scale: 1.5,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      width: 1600,
+      height: 1200,
+      windowWidth: 1600
+    });
+
+    /* 9. JPEG圧縮 */
+    const makeJpeg = (source, quality) =>
+      new Promise(resolve => {
+        source.toBlob(resolve, "image/jpeg", quality);
+      });
+
+    const outputCanvas = document.createElement("canvas");
+    outputCanvas.width = 1600;
+    outputCanvas.height = 1200;
+
+    const outputContext = outputCanvas.getContext("2d");
+    outputContext.fillStyle = "#FFFFFF";
+    outputContext.fillRect(0, 0, 1600, 1200);
+    outputContext.drawImage(canvas, 0, 0, 1600, 1200);
+
+    let blob = null;
+
+    for (const quality of [0.86, 0.80, 0.74, 0.68, 0.62]) {
+      blob = await makeJpeg(outputCanvas, quality);
+      if (blob && blob.size <= 1300000) break;
+    }
+
+    if (blob && blob.size > 1300000) {
+      const smaller = document.createElement("canvas");
+      smaller.width = 1400;
+      smaller.height = 1050;
+
+      const ctx = smaller.getContext("2d");
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(0, 0, 1400, 1050);
+      ctx.drawImage(canvas, 0, 0, 1400, 1050);
+
+      blob = await makeJpeg(smaller, 0.66);
+
+      smaller.width = 0;
+      smaller.height = 0;
+    }
+
+    if (!blob) {
+      throw new Error("画像を作成できませんでした。");
+    }
+
+    /* 10. 画像を端末へ保存（SNS共有は行わない） */
+    const downloadUrl = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = downloadUrl;
+    link.download = "MyPinto-Fashion-Beauty-BEST123.jpg";
+    link.style.display = "none";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    // ダウンロード処理の完了を待ってURLを解放
+    setTimeout(() => URL.revokeObjectURL(downloadUrl), 30000);
+
+    alert(
+      "BEST123の画像を作成しました。\n" +
+      "端末のダウンロードまたはファイル保存先をご確認ください。"
+    );
+
+  } catch (error) {
+    console.error(error);
+
+    if (error.name !== "AbortError") {
+      alert(
+        "画像の作成・保存ができませんでした。\n" +
+        (error.message || "もう一度お試しください。")
+      );
+    }
+
+  } finally {
+    if (stage) stage.remove();
+
+    button.disabled = false;
+    button.innerHTML = originalLabel;
+  }
+}
+
+/* =========================
+   SNS共有
+========================= */
+
+
 async function shareTo(platform){const home='https://my-pinto.github.io/';const text=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！','','#MyPinto #無料診断','','▼ MyPintoの無料診断はこちら',home].join('\n');const enc=encodeURIComponent(text),homeEnc=encodeURIComponent(home);const noteBody=['MyPintoで無料診断してみました！','','自分に合う答えや新しい発見が見つかるかもしれません。','','あなたもぜひ試してみてください！'].join('\n');if(platform==='note'){window.open('https://note.com/intent/post?url='+homeEnc+'&hashtags='+encodeURIComponent('MyPinto,無料診断'),'_blank','noopener,noreferrer');try{await navigator.clipboard.writeText(noteBody);alert('noteの投稿画面を開きました。紹介コメントをコピーしました。本文欄に貼り付けて投稿してください。');}catch(e){window.prompt('noteの本文欄に貼り付ける紹介コメントです。',noteBody);}return;}const urls={line:'https://line.me/R/share?text='+enc,x:'https://x.com/intent/tweet?text='+enc,threads:'https://www.threads.net/intent/post?text='+enc,facebook:'https://www.facebook.com/sharer/sharer.php?u='+homeEnc+'&quote='+enc,pinterest:'https://www.pinterest.com/pin/create/button/?url='+homeEnc+'&description='+enc};if(urls[platform]){if(platform==='line')location.href=urls[platform];else window.open(urls[platform],'_blank','noopener,noreferrer');return;}if(navigator.share){try{await navigator.share({title:'MyPinto｜無料診断',text,url:home});return;}catch(e){if(e.name==='AbortError')return;}}try{await navigator.clipboard.writeText(text);alert('MyPintoの紹介文とトップページURLをコピーしました。共有先のアプリに貼り付けてください。');}catch(e){window.prompt('以下の紹介文をコピーして共有してください。',text);}}
 function setupShareBubbles(){const panel=$('share-social-panel');if(!panel)return;const bubbles=[...panel.querySelectorAll('.share-bubble')];const sizes=[24,34,46,60,76];bubbles.forEach((b,i)=>{const size=sizes[i%sizes.length];b.style.setProperty('--bubble-size',size+'px');b.style.setProperty('--left',(3+Math.random()*94)+'%');b.style.setProperty('--duration',(8+Math.random()*8)+'s');b.style.setProperty('--delay',(-Math.random()*12)+'s');b.style.setProperty('--drift',(-40+Math.random()*80)+'px');});const measure=()=>panel.style.setProperty('--panel-height',panel.getBoundingClientRect().height+'px');measure();if('ResizeObserver'in window)new ResizeObserver(measure).observe(panel);else window.addEventListener('resize',measure,{passive:true});}
 function validateConfig(){const issues=[];if(QUESTION_ORDER.length!==25)issues.push('質問数');if(new Set(QUESTION_ORDER).size!==QUESTION_ORDER.length)issues.push('質問ID重複');for(const qid of QUESTION_ORDER){const q=APP.questions[qid];if(!q||!q.choices||!Object.keys(q.choices).length)issues.push(qid+'選択肢');for(const c of Object.values(q?.choices||{}))if(!c.label)issues.push(qid+'ラベル');}if(Object.keys(APP.profiles).length!==40)issues.push('プロフィール数');if(Object.keys(APP.descriptions).length!==40)issues.push('説明データ数');for(const [name,p] of Object.entries(APP.profiles)){if(Object.keys(p).length!==3||Object.values(p).reduce((a,b)=>a+b,0)!==10)issues.push(name+'プロフィール配点');if(!APP.descriptions[name]||APP.descriptions[name].length!==3)issues.push(name+'説明');}const covered=new Set();for(const q of Object.values(APP.questions))for(const c of Object.values(q.choices))for(const tag of Object.keys(c.features||{}))covered.add(tag);for(const p of Object.values(APP.profiles))for(const tag of Object.keys(p))if(!covered.has(tag))issues.push('未対応特徴タグ:'+tag);const total=[3,4,5,6,7,8,9,10,11,12,13,14,15].reduce((s,n)=>s+APP.questions['Q'+n].weight,0)+APP.questions.Q22.weight+APP.questions.Q24.weight;if(total!==100)issues.push('配点合計');return issues;}
