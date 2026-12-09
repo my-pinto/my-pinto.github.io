@@ -1192,7 +1192,6 @@ footer {
       }
     }
     
-
 /* TOP PAGE FLOATING SOAP BUBBLES */
 
 body {
@@ -1220,35 +1219,33 @@ footer > .container {
   z-index: 3;
 }
 
-/* 写真素材を使ったリアルなシャボン玉 */
+/* 透明な膜と虹色の光沢を持つシャボン玉 */
 .bubble-field .soap-bubble {
   position: absolute;
   top: 100%;
   display: block;
   border-radius: 50%;
   pointer-events: none;
-  overflow: hidden;
 
-  /* 透明背景のリアルなシャボン玉画像 */
   background-image: url("./mypinto_real_soap_bubble_texture.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   background-color: transparent;
 
-  /* 元画像の光沢を生かす */
   border: none;
   box-shadow: none;
 
-  filter: blur(var(--bubble-blur));
+  opacity: 0;
+  filter: blur(var(--bubble-blur, 0px));
   will-change: transform, opacity;
 }
+
 @media (prefers-reduced-motion: reduce) {
   .bubble-field {
     display: none !important;
   }
 }
-
   </style>
   
 <script type="application/ld+json">
