@@ -3474,6 +3474,136 @@ b {
   .hero > .button, .seo-cta .button, .restart-button { transition: none; }
 }
 
+
+
+/* FINANCE PAGE REFINEMENT: polished gold-ingot CTAs */
+.hero > .button,
+.seo-cta .button,
+.restart-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 60px;
+  border: 1px solid #A97812;
+  border-radius: 15px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.78) 0%, rgba(255,255,255,0) 23%),
+    linear-gradient(105deg, #9B650A 0%, #D99F1C 13%, #FFF0A1 28%, #D69A12 43%, #FFE78A 57%, #B77B0C 73%, #F4CE54 88%, #9B650A 100%);
+  color: #493006;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  box-shadow:
+    0 7px 0 #805509,
+    0 11px 22px rgba(111,73,5,.25),
+    inset 0 2px 1px rgba(255,255,255,.9),
+    inset 0 -3px 5px rgba(104,65,0,.25),
+    inset 1px 0 2px rgba(255,255,255,.55);
+  transform: translateY(0);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.hero > .button::before,
+.seo-cta .button::before,
+.restart-button::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -35%;
+  bottom: -35%;
+  left: -45%;
+  width: 28%;
+  transform: skewX(-22deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), rgba(255,255,255,.16), transparent);
+  animation: goldIngotShine 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero > .button::after,
+.seo-cta .button::after,
+.restart-button::after {
+  content: "";
+  position: absolute;
+  inset: 3px 4px auto;
+  height: 1px;
+  border-radius: 100%;
+  background: rgba(255,255,255,.82);
+  pointer-events: none;
+}
+@keyframes goldIngotShine {
+  0%, 55% { left: -45%; opacity: 0; }
+  64% { opacity: .95; }
+  82%, 100% { left: 125%; opacity: 0; }
+}
+.hero > .button:hover,
+.seo-cta .button:hover,
+.restart-button:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.08) brightness(1.035);
+  box-shadow: 0 10px 0 #805509, 0 16px 26px rgba(111,73,5,.29), inset 0 2px 1px rgba(255,255,255,.95), inset 0 -3px 5px rgba(104,65,0,.2);
+}
+.hero > .button:active,
+.seo-cta .button:active,
+.restart-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #805509, 0 4px 9px rgba(111,73,5,.2), inset 0 3px 6px rgba(90,55,0,.2);
+}
+.hero > .button { margin-bottom: 10px; }
+.hero .sub-text { position: relative; z-index: 1; margin-top: 5px; line-height: 1.7; }
+.seo-cta .button { margin-bottom: 9px; }
+
+/* Bright, premium yellow progress indicator */
+.progress-bar {
+  background: #FFF7D6;
+  border: 1px solid #F0D77A;
+  box-shadow: inset 0 1px 2px rgba(120,86,8,.08);
+}
+.progress {
+  background: linear-gradient(90deg, #F5C928 0%, #FFE978 48%, #E9B814 100%);
+  box-shadow: 0 0 9px rgba(245,201,40,.38), inset 0 1px 0 rgba(255,255,255,.72);
+}
+
+/* Tactile selected-answer feedback in rich gold */
+.answer-button.is-pressed {
+  border: 1.5px solid #B47D0A;
+  background: linear-gradient(180deg, #FFF4B5 0%, #FFE16A 48%, #EFC02B 100%);
+  color: #493006;
+  box-shadow: 0 0 0 3px rgba(224,174,27,.22), 0 5px 0 #B47D0A, 0 9px 17px rgba(157,108,7,.2), inset 0 2px 0 rgba(255,255,255,.88), inset 0 -2px 3px rgba(135,88,0,.16);
+  transform: translateY(-2px) scale(1.008);
+  animation: answerGoldPress .28s cubic-bezier(.2,.8,.2,1);
+}
+.answer-button.is-pressed::before { background: linear-gradient(180deg, #FFF0A0, #D49A12); width: 5px; }
+@keyframes answerGoldPress {
+  0% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(-3px) scale(1.012); }
+  100% { transform: translateY(-2px) scale(1.008); }
+}
+
+/* Each BEST123 card spins for two seconds on entering view, then lands with a punch */
+.result-card.rank-1,
+.result-card.rank-2,
+.result-card.rank-3 {
+  opacity: 0;
+  transform: perspective(1000px) rotateY(0deg) scale(.88);
+  animation: none;
+  backface-visibility: hidden;
+}
+.result-card.rank-1.rank-reveal-spin,
+.result-card.rank-2.rank-reveal-spin,
+.result-card.rank-3.rank-reveal-spin {
+  animation: bestCardSpinSlam 2.24s cubic-bezier(.18,.72,.22,1) both;
+}
+@keyframes bestCardSpinSlam {
+  0% { opacity: .2; transform: perspective(1000px) rotateY(0deg) scale(.82); }
+  12% { opacity: 1; }
+  78% { opacity: 1; transform: perspective(1000px) rotateY(1440deg) scale(.9); }
+  89% { opacity: 1; transform: perspective(1000px) rotateY(1800deg) scale(1.075); }
+  95% { transform: perspective(1000px) rotateY(1800deg) scale(.965); }
+  100% { opacity: 1; transform: perspective(1000px) rotateY(1800deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero > .button::before, .seo-cta .button::before, .restart-button::before { animation: none; }
+  .result-card.rank-1, .result-card.rank-2, .result-card.rank-3 { opacity: 1; transform: none; }
+  .result-card.rank-1.rank-reveal-spin, .result-card.rank-2.rank-reveal-spin, .result-card.rank-3.rank-reveal-spin { animation: none; }
+  .answer-button.is-pressed { animation: none; }
+}
+
 </style>
 
 <link rel="icon" href="/favicon.ico">
@@ -5523,7 +5653,6 @@ function renderResult(){
   results.forEach((item,index)=>{
     const card=document.createElement("article");
     card.className="result-card rank-"+(index+1);
-    card.style.animationDelay=(index*.18)+"s";
     const rank=document.createElement("div");rank.className="rank";rank.textContent=ranks[index];card.appendChild(rank);
     const caption=document.createElement("div");caption.className="rank-caption";caption.textContent=captions[index];card.appendChild(caption);
     const name=document.createElement("h3");name.className="tool-name";name.textContent=item.candidate.name;card.appendChild(name);
@@ -5541,6 +5670,21 @@ function renderResult(){
     card.appendChild(link);
     resultList.appendChild(card);
   });
+  // 各BESTカードは個別に画面へ入った瞬間から回転演出を開始
+  const bestCards = resultList.querySelectorAll('.result-card.rank-1, .result-card.rank-2, .result-card.rank-3');
+  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
+    bestCards.forEach(card => { card.style.opacity = '1'; card.classList.add('rank-reveal-spin'); });
+  } else {
+    const bestObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('rank-reveal-spin');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.22, rootMargin: '0px 0px -8% 0px' });
+    bestCards.forEach(card => bestObserver.observe(card));
+  }
   const profile=buildUserProfile();
   document.querySelectorAll(".risk-profile-note").forEach(node=>node.remove());
   const risk=(profile.riskPreference||0);
