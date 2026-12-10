@@ -1795,7 +1795,6 @@ footer > .container {
 
   </footer>
 
-
 <script>
 (() => {
   const field = document.querySelector(".bubble-field");
@@ -1809,21 +1808,21 @@ footer > .container {
 
   const isMobile = window.matchMedia("(max-width: 650px)").matches;
 
-  // 泡の数を増量
-  const count = isMobile ? 34 : 48;
+  // スマートフォンの負荷を抑えながら、画面全体に配置
+  const count = isMobile ? 22 : 32;
 
   const random = (min, max) =>
     Math.random() * (max - min) + min;
 
-  // 7段階の大きさ
+  // 7段階のサイズ
   const sizeTypes = [
-    { name: "特大", min: 72, max: 90, weight: 5 },
-    { name: "大", min: 55, max: 70, weight: 10 },
-    { name: "中大", min: 42, max: 54, weight: 15 },
-    { name: "中", min: 30, max: 41, weight: 22 },
-    { name: "中小", min: 22, max: 29, weight: 19 },
-    { name: "小", min: 15, max: 21, weight: 17 },
-    { name: "極小", min: 8, max: 14, weight: 12 }
+    { min: 64, max: 78, weight: 4 },
+    { min: 49, max: 62, weight: 9 },
+    { min: 38, max: 48, weight: 15 },
+    { min: 29, max: 37, weight: 22 },
+    { min: 21, max: 28, weight: 21 },
+    { min: 14, max: 20, weight: 18 },
+    { min: 9, max: 13, weight: 11 }
   ];
 
   const totalWeight = sizeTypes.reduce(
@@ -1842,7 +1841,7 @@ footer > .container {
       }
     }
 
-    return 25;
+    return 24;
   }
 
   const style = document.createElement("style");
@@ -1852,70 +1851,44 @@ footer > .container {
     const bubble = document.createElement("span");
     bubble.className = "soap-bubble";
 
-    // サイズを7段階からランダム選択
     const size = chooseSize();
 
-    // 虹色の透明なシャボン玉
-const hue = random(0, 360);
-const saturation = random(55, 85);
-const lightness = random(72, 90);
+    // 泡ごとに透明度・光沢の見え方を調整
+    const opacity = random(0.25, 0.46);
+    const blur = random(0, 0.20);
 
-const opacity = random(0.42, 0.68);
-
-// 泡ごとに異なる虹色の角度
-const rainbowAngle = random(0, 360);
-
-const color =
-  `hsla(${hue}, ${saturation}%, ${lightness}%, 0.20)`;
-
-const secondary =
-  `hsla(${(hue + 120) % 360}, 65%, 88%, 0.16)`;
-
-const border =
-  `hsla(${hue}, 55%, 98%, 0.38)`;
-
-const glow =
-  `hsla(${hue}, 65%, 90%, 0.14)`;
-    // 泡ごとに速度を変える
-    const duration = random(30, 72);
+    // ゆっくりと自然に浮かぶ速度
+    const duration = random(48, 86);
     const delay = -random(0, duration);
 
-    // 出発位置
+    // 画面の横方向に自然に散らす
     const left = random(0, 100);
 
-    // 横方向の移動をランダムに変える
-    let drift = 0;
-    const positions = [];
-
-    for (let p = 0; p < 7; p++) {
-      drift += random(-42, 42);
-      drift = Math.max(-155, Math.min(155, drift));
-
-      positions.push(drift);
-    }
-
-    // 上昇の仕方も個別に変える
-    const heights = [
+    // 横揺れは控えめにして、浮遊感を出す
+    const drift = [
       0,
-      -random(7, 17),
-      -random(22, 38),
-      -random(43, 60),
-      -random(65, 80),
-      -random(88, 105),
-      -random(115, 135)
+      random(-22, 22),
+      random(-38, 38),
+      random(-25, 25),
+      random(-48, 48),
+      random(-30, 30),
+      random(-18, 18)
     ];
 
-    // ふわふわした揺れ・回転
-    const rotation = random(-180, 180);
-    const rotationRange = random(35, 240);
-    const blur = random(0, 0.45);
+    // 上昇位置
+    const heights = [
+      0,
+      -15,
+      -32,
+      -50,
+      -70,
+      -92,
+      -118
+    ];
 
-    // 約3割は途中で消えずに上端まで進む
-    const persistent = Math.random() < 0.30;
-
-    // 消える泡は上の方で個別に消える
-    const fadeStart = random(88, 96);
-    const fadeEnd = random(98, 100);
+    // 回転もごくわずかに個別調整
+    const rotation = random(-12, 12);
+    const rotationEnd = rotation + random(-18, 18);
 
     const name = `soapBubbleFlow${i}`;
 
@@ -1923,63 +1896,37 @@ const glow =
     bubble.style.width = `${size}px`;
     bubble.style.height = `${size}px`;
 
-    bubble.style.setProperty("--bubble-color", color);
-    bubble.style.setProperty("--bubble-angle", `${rainbowAngle}deg`);
-    bubble.style.setProperty("--bubble-secondary", secondary);
-    bubble.style.setProperty("--bubble-border", border);
-    bubble.style.setProperty("--bubble-glow", glow);
-    bubble.style.setProperty("--bubble-blur", `${blur}px`);
+    bubble.style.setProperty(
+      "--bubble-blur",
+      `${blur}px`
+    );
 
     bubble.style.animation =
-      `${name} ${duration}s ease-in-out ${delay}s infinite`;
+      `${name} ${duration}s linear ${delay}s infinite`;
 
-    // ランダムな移動軌道を作成
     const frames = [
-      { p: 0, y: heights[0], x: 0, opacity: 0 },
-      { p: 8, y: heights[1], x: positions[0], opacity },
-      { p: 22, y: heights[2], x: positions[1], opacity },
-      { p: 38, y: heights[3], x: positions[2], opacity },
-      { p: 55, y: heights[4], x: positions[3], opacity },
-      { p: 72, y: heights[5], x: positions[4], opacity },
-      { p: 88, y: heights[6], x: positions[5], opacity }
+      { p: 0, y: heights[0], x: drift[0], o: 0 },
+      { p: 8, y: heights[1], x: drift[1], o: opacity },
+      { p: 22, y: heights[2], x: drift[2], o: opacity },
+      { p: 38, y: heights[3], x: drift[3], o: opacity },
+      { p: 55, y: heights[4], x: drift[4], o: opacity },
+      { p: 72, y: heights[5], x: drift[5], o: opacity },
+      { p: 88, y: heights[6], x: drift[6], o: opacity },
+      { p: 96, y: heights[6] - 8, x: drift[6], o: opacity * 0.65 },
+      { p: 100, y: heights[6] - 14, x: drift[6], o: 0 }
     ];
 
-    if (!persistent) {
-      frames.push({
-        p: fadeStart,
-        y: heights[6],
-        x: positions[5],
-        opacity
-      });
-
-      frames.push({
-        p: fadeEnd,
-        y: heights[6] - 8,
-        x: positions[6],
-        opacity: 0
-      });
-    }
-
-    frames.push({
-      p: 100,
-      y: heights[6] - 12,
-      x: positions[6],
-      opacity: persistent ? opacity : 0
-    });
-
-    frames.sort((a, b) => a.p - b.p);
-
     const frameText = frames.map((frame, index) => {
-      const scale = random(0.91, 1.09);
-      const rotate = rotation + rotationRange * (index / frames.length);
+      const rotate =
+        rotation +
+        (rotationEnd - rotation) * (index / (frames.length - 1));
 
       return `
         ${frame.p}% {
-          opacity: ${frame.opacity};
+          opacity: ${frame.o};
           transform:
             translate3d(${frame.x}px, ${frame.y}vh, 0)
-            rotate(${rotate}deg)
-            scale(${scale});
+            rotate(${rotate}deg);
         }
       `;
     }).join("\n");
