@@ -3291,6 +3291,140 @@ b {
   }
 }
 
+
+
+/* =========================================
+   金融・投資診断：今回の仕上げ調整
+========================================= */
+
+/* CTA：押し出しのある立体ボタン */
+.hero > .button {
+  min-height: 60px;
+  border: 1px solid #168C91;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #42E2DF 0%, #08C8C8 58%, #00AEB4 100%);
+  color: #123638;
+  box-shadow: 0 7px 0 #078F96, 0 11px 20px rgba(0,145,151,.22), inset 0 2px 0 rgba(255,255,255,.78);
+  text-shadow: 0 1px 0 rgba(255,255,255,.35);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.hero > .button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #078F96, 0 15px 24px rgba(0,145,151,.25), inset 0 2px 0 rgba(255,255,255,.82);
+}
+.hero > .button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #078F96, 0 4px 9px rgba(0,145,151,.18), inset 0 2px 4px rgba(0,0,0,.08);
+}
+
+/* 5つの視点：文字ラベルではなくオリジナルSVGイラスト */
+.category-icon {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 9px;
+}
+.category-svg {
+  display: block;
+  width: 88px;
+  height: 72px;
+  overflow: visible;
+}
+.category-card {
+  border-color: #D8E1E8;
+  background: linear-gradient(155deg, #FFFFFF 0%, #F7FAFC 100%);
+  box-shadow: 0 5px 16px rgba(45,67,85,.065), inset 0 1px 0 #FFFFFF;
+}
+.category-card::before { background: linear-gradient(90deg, #7895AA, #B6C8D5); }
+.category-card:hover {
+  border-color: #A9BECD;
+  box-shadow: 0 10px 22px rgba(62,91,114,.11);
+}
+
+/* 4つの基本領域：信頼感のあるネイビー・スレート系 */
+.seo-grid .seo-card {
+  border: 1px solid #C9D6E1;
+  border-top: 3px solid #718DA5;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #FFFFFF 0%, #F2F6F9 100%);
+  box-shadow: 0 7px 18px rgba(48,72,94,.065), inset 0 1px 0 #FFFFFF;
+}
+.seo-grid .seo-card:nth-child(2) { border-top-color: #829AAB; background: linear-gradient(150deg,#FFFFFF 0%,#F3F7F8 100%); }
+.seo-grid .seo-card:nth-child(3) { border-top-color: #9A8D70; background: linear-gradient(150deg,#FFFFFF 0%,#F8F6F1 100%); }
+.seo-grid .seo-card:nth-child(4) { border-top-color: #728F88; background: linear-gradient(150deg,#FFFFFF 0%,#F2F7F5 100%); }
+.seo-grid .seo-card h3 { color: #30485D; }
+
+/* BEST123内部の説明カードは上品な白で統一 */
+.result-card .reason-box,
+.result-card .caution-box {
+  border: 1px solid #E7E9EC;
+  border-radius: 12px;
+  background: rgba(255,255,255,.96);
+  color: #48525B;
+  box-shadow: 0 2px 8px rgba(35,48,60,.035), inset 0 1px 0 #FFFFFF;
+}
+.result-card .detail-label { color: #344653; }
+
+/* J-FLEC：上品な淡いゴールド。文言は一行で表示 */
+.official-link-jflec {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 45px;
+  padding: 10px 18px;
+  border: 1px solid #D4B65F;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FFF9E8 0%, #F5E6B5 100%);
+  color: #66501D;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 3px 0 #D9C17E, 0 6px 12px rgba(137,108,42,.10), inset 0 1px 0 #FFFFFF;
+  font-size: clamp(11px, 2.8vw, 14px);
+}
+.official-link-jflec:hover { background: linear-gradient(180deg, #FFFDF5 0%, #F3E1A6 100%); }
+
+/* SNSは3列×3段 */
+.share-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 420px;
+  column-gap: 20px;
+  row-gap: 14px;
+}
+@media (max-width: 600px) {
+  .share-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    flex-wrap: initial;
+    justify-content: initial;
+    gap: 14px 12px;
+  }
+  .share-button { flex: initial; }
+}
+
+/* 再診断：丸みと厚みを強めた立体ボタン */
+.restart-button {
+  min-height: 58px;
+  padding: 14px 34px;
+  border: 1px solid #168C91;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #45E4DF 0%, #0CC9C9 56%, #00AEB4 100%);
+  color: #123638;
+  box-shadow: 0 7px 0 #078F96, 0 12px 22px rgba(0,145,151,.20), inset 0 2px 0 rgba(255,255,255,.82);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.restart-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #078F96, 0 16px 26px rgba(0,145,151,.23), inset 0 2px 0 rgba(255,255,255,.85);
+}
+.restart-button:active {
+  transform: translateY(5px);
+  box-shadow: 0 2px 0 #078F96, 0 4px 9px rgba(0,145,151,.16), inset 0 2px 4px rgba(0,0,0,.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero > .button, .restart-button { transition: none; }
+}
+
 </style>
 
 <link rel="icon" href="/favicon.ico">
@@ -3327,7 +3461,7 @@ b {
   </h1>
   <p>家計・将来設計・資産形成・金融情報の見極めなど、今の状況や考え方を整理。あなたが次に確認したいテーマBEST3を提案します。</p>
   <button type="button" class="button" onclick="startDiagnosis()">無料で診断をはじめる</button>
-  <div class="sub-text">無料｜登録不要｜回答はこの端末内で処理</div>
+  <div class="sub-text">診断時間 約3分｜無料｜登録不要</div>
 </section>
 
 <section class="container">
@@ -3344,11 +3478,11 @@ b {
   <div class="container">
     <h2 class="section-title">お金について、幅広い視点からチェック</h2>
     <div class="categories">
-      <div class="category-card"><div class="category-icon">家計</div><h3>家計管理</h3></div>
-      <div class="category-card"><div class="category-icon">将来</div><h3>生活設計</h3></div>
-      <div class="category-card"><div class="category-icon">備え</div><h3>生活防衛</h3></div>
-      <div class="category-card"><div class="category-icon">資産</div><h3>資産形成</h3></div>
-      <div class="category-card"><div class="category-icon">確認</div><h3>情報・契約の確認</h3></div>
+      <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 88 72" role="img" aria-label="家計を整理する財布とコイン"><rect x="12" y="19" width="64" height="43" rx="9" fill="#EAF1F7" stroke="#607D99" stroke-width="2.5"/><path d="M17 19l7-9h43l7 9" fill="#F8FBFE" stroke="#607D99" stroke-width="2.5" stroke-linejoin="round"/><path d="M55 32h21v17H55a8.5 8.5 0 010-17z" fill="#D9E7F2" stroke="#607D99" stroke-width="2.5"/><circle cx="60" cy="40.5" r="2.5" fill="#607D99"/><circle cx="28" cy="36" r="7" fill="#E9C879" stroke="#B18A3C" stroke-width="1.8"/><path d="M28 31v10m-3-7h5m-5 4h5" stroke="#8B6B2E" stroke-width="1.5" stroke-linecap="round"/></svg></div><h3>家計管理</h3></div>
+      <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 88 72" role="img" aria-label="将来を見通す道と朝日"><circle cx="62" cy="19" r="10" fill="#EBCB82"/><path d="M8 61c12-18 23-18 36 0M28 61c10-24 22-31 39-42" fill="none" stroke="#6D8CA6" stroke-width="4" stroke-linecap="round"/><path d="M42 61c7-15 16-27 27-37" fill="none" stroke="#B6C9D8" stroke-width="9" stroke-linecap="round"/><path d="M12 61h65" stroke="#607D99" stroke-width="2.5" stroke-linecap="round"/><path d="M55 15l7 4-7 4" fill="none" stroke="#A77D35" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>生活設計</h3></div>
+      <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 88 72" role="img" aria-label="暮らしを守る盾"><path d="M44 7l27 10v17c0 16-11 27-27 33C28 61 17 50 17 34V17L44 7z" fill="#E8F0F4" stroke="#607D99" stroke-width="2.7" stroke-linejoin="round"/><path d="M44 17l17 6v11c0 10-7 18-17 23-10-5-17-13-17-23V23l17-6z" fill="#FFFFFF" stroke="#9BB0C1" stroke-width="1.8"/><path d="M35 36l6 6 13-14" fill="none" stroke="#638A78" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>生活防衛</h3></div>
+      <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 88 72" role="img" aria-label="資産形成を表す成長グラフ"><path d="M12 59h66" stroke="#607D99" stroke-width="2.5" stroke-linecap="round"/><path d="M18 53V39h12v14M38 53V29h12v24M58 53V16h12v37" fill="#DCE8F1" stroke="#6E8CA5" stroke-width="2"/><path d="M17 30l17-10 13 3 22-13" fill="none" stroke="#B18A3C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M61 10h8v8" fill="none" stroke="#B18A3C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="34" cy="20" r="3" fill="#E9C879"/></svg></div><h3>資産形成</h3></div>
+      <div class="category-card"><div class="category-icon"><svg class="category-svg" viewBox="0 0 88 72" role="img" aria-label="情報を確かめる虫眼鏡とチェック"><circle cx="37" cy="29" r="18" fill="#EDF3F7" stroke="#607D99" stroke-width="2.7"/><path d="M50 43l18 18" stroke="#607D99" stroke-width="6" stroke-linecap="round"/><path d="M28 29l6 6 12-13" fill="none" stroke="#638A78" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M57 13l5-5m-5 0l5 5" stroke="#C39A4B" stroke-width="2" stroke-linecap="round"/></svg></div><h3>情報・契約の確認</h3></div>
     </div>
   </div>
 </section>
@@ -3658,15 +3792,6 @@ b {
   <span>BEST123を1枚の画像にして端末に保存します。</span>
   <span>SNSには投稿されません。</span>
 </p>
-
-  <button
-    class="result-image-share-button"
-    type="button"
-    onclick="saveResultImage(true)"
-    id="result-image-share-button"
-  >
-    BEST123画像とコメントをまとめて共有
-  </button>
 
   <!-- ② SNSシェア -->
   <div class="share-social-panel">
@@ -5360,7 +5485,11 @@ function renderResult(){
     const cautionLabel=document.createElement("span");cautionLabel.className="detail-label";cautionLabel.textContent="確認しておきたい点";caution.appendChild(cautionLabel);caution.appendChild(document.createTextNode(makeCaution(item)));card.appendChild(caution);
     const action=document.createElement("div");action.className="reason-box";
     const actionLabel=document.createElement("span");actionLabel.className="detail-label";actionLabel.textContent="次にできること";action.appendChild(actionLabel);action.appendChild(document.createTextNode(item.candidate.nextAction));card.appendChild(action);
-    const link=document.createElement("a");link.className="official-link";link.href=item.candidate.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent=(item.candidate.sourceLabel||"公的情報")+"を確認する ↗";card.appendChild(link);
+    const link=document.createElement("a");link.className="official-link";link.href=item.candidate.url;link.target="_blank";link.rel="noopener noreferrer";
+    const sourceLabel=item.candidate.sourceLabel||"公的情報";
+    if(sourceLabel.startsWith("J-FLEC")){link.classList.add("official-link-jflec");link.textContent="J-FLECの公式情報を確認する ↗";}
+    else{link.textContent=sourceLabel+"を確認する ↗";}
+    card.appendChild(link);
     resultList.appendChild(card);
   });
   const profile=buildUserProfile();
