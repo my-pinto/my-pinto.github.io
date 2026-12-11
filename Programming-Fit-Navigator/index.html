@@ -3666,18 +3666,48 @@ b {
   background:
     radial-gradient(ellipse at 50% 48%,rgba(255,255,255,1) 0%,rgba(255,255,255,.98) 13%,rgba(255,255,255,.82) 27%,rgba(255,255,255,.48) 43%,rgba(255,255,255,.16) 61%,transparent 76%),
     radial-gradient(ellipse at 50% 50%,rgba(96,255,173,.72) 0%,rgba(122,255,197,.38) 34%,transparent 72%)!important;
-  mix-blend-mode:screen!important;filter:blur(.2px) brightness(1.35)!important;
+  mix-blend-mode:normal!important;filter:none!important;
   transform:scale(.12)!important;box-shadow:0 0 22px 8px rgba(255,255,255,.7),0 0 55px 18px rgba(74,255,160,.48)!important;
 }
 #result .result-card>*:not(.rank-flash-overlay){position:relative;z-index:2!important;}
 #result .result-card.rank-reveal-spin .rank-flash-overlay{animation:bestCardFrontBloom 3s cubic-bezier(.2,.7,.2,1) both!important;}
 @keyframes bestCardSilkSpinBurstImpact{
-  0%{opacity:.25;transform:perspective(1800px) rotateY(0deg) scale(.84) translate3d(0,17px,0);filter:brightness(.82) blur(.7px);box-shadow:0 8px 18px rgba(20,35,38,.06);animation-timing-function:linear;}
-  66.6667%{opacity:1;transform:perspective(1800px) rotateY(3600deg) scale(.985) translate3d(0,0,0);filter:brightness(1) blur(0);box-shadow:0 12px 28px rgba(20,35,38,.1);animation-timing-function:cubic-bezier(.16,1,.3,1);}
-  83.3333%{opacity:1;transform:perspective(1800px) rotateY(3600deg) scale(1.018) translate3d(0,-2px,0);filter:brightness(1.42) saturate(1.18) drop-shadow(0 0 22px rgba(255,255,255,.98)) drop-shadow(0 0 54px rgba(74,255,160,.9)) drop-shadow(0 0 86px rgba(74,255,160,.5));box-shadow:0 0 0 3px rgba(255,255,255,.98),0 0 30px 8px rgba(255,255,255,.95),0 0 70px 20px rgba(74,255,160,.78);animation-timing-function:cubic-bezier(.2,.9,.25,1);}
-  91%{opacity:1;transform:perspective(1800px) rotateY(3600deg) scale(1.075) translate3d(0,-1px,0);filter:brightness(1.16) drop-shadow(0 0 23px rgba(255,255,255,.8)) drop-shadow(0 0 42px rgba(74,255,160,.55));}
-  96%{transform:perspective(1800px) rotateY(3600deg) scale(.982) translate3d(0,2px,0);filter:brightness(1.02);}
-  100%{opacity:1;transform:perspective(1800px) rotateY(3600deg) scale(1) translate3d(0,0,0);filter:brightness(1);box-shadow:0 12px 30px rgba(20,35,38,.1);}
+  0%{
+    opacity:.25;
+    transform:perspective(1200px) rotateY(0deg) scale(.84) translate3d(0,17px,0);
+    filter:brightness(.85);
+    box-shadow:0 8px 18px rgba(20,35,38,.06);
+    animation-timing-function:linear;
+  }
+  66.6667%{
+    opacity:1;
+    transform:perspective(1200px) rotateY(1440deg) scale(.985) translate3d(0,0,0);
+    filter:brightness(1);
+    box-shadow:0 12px 28px rgba(20,35,38,.1);
+    animation-timing-function:cubic-bezier(.16,1,.3,1);
+  }
+  83.3333%{
+    opacity:1;
+    transform:perspective(1200px) rotateY(1440deg) scale(1.018) translate3d(0,-2px,0);
+    filter:brightness(1.25) saturate(1.12);
+    box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 24px 7px rgba(255,255,255,.85),0 0 48px 14px rgba(74,255,160,.65);
+    animation-timing-function:cubic-bezier(.2,.9,.25,1);
+  }
+  91%{
+    opacity:1;
+    transform:perspective(1200px) rotateY(1440deg) scale(1.075) translate3d(0,-1px,0);
+    filter:brightness(1.12);
+  }
+  96%{
+    transform:perspective(1200px) rotateY(1440deg) scale(.982) translate3d(0,2px,0);
+    filter:brightness(1.02);
+  }
+  100%{
+    opacity:1;
+    transform:perspective(1200px) rotateY(1440deg) scale(1) translate3d(0,0,0);
+    filter:none;
+    box-shadow:0 12px 30px rgba(20,35,38,.1);
+  }
 }
 @keyframes bestCardFrontBloom{
   0%,66.4%{opacity:0;transform:scale(.12);}
@@ -3921,7 +3951,7 @@ let currentResultModel=null,currentTie=false;
 const $=id=>document.getElementById(id);
 document.documentElement.style.setProperty('--accent',DIAGNOSIS_CONFIG.accentColor);
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{diagnosis_id:DIAGNOSIS_CONFIG.id,...params});}
-function showScreen(which){$('intro').classList.toggle('hidden',which!=='intro');$('quiz').classList.toggle('hidden',which!=='quiz');$('result').classList.toggle('hidden',which!=='result');window.scrollTo({top:0,behavior:'smooth'});}
+function showScreen(which){$('intro').classList.toggle('hidden',which!=='intro');$('quiz').classList.toggle('hidden',which!=='quiz');$('result').classList.toggle('hidden',which!=='result');window.scrollTo(0,0);}
 function renderQuestion(){isAnswerTransitioning=false;const q=QUESTIONS[state.index],n=state.index+1,total=QUESTIONS.length,pct=Math.round(state.index/total*100);$('progressLabel').textContent=`質問 ${n} / ${total}`;$('progressPercent').textContent=`${pct}%`;$('progressFill').style.width=pct+'%';$('progressTrack').setAttribute('aria-valuenow',String(pct));$('progressTrack').style.setProperty('--progress-position',pct+'%');const pinto=$('pintoProgress');if(pinto){pinto.classList.toggle('stage-mid',state.index>=5&&state.index<12);pinto.classList.toggle('stage-end',state.index>=12);pinto.classList.toggle('stage-start',state.index<5);pinto.setAttribute('aria-label',state.index>=12?'終盤を応援するピント':state.index>=5?'診断を応援するピント':'進捗を案内するピント');}$('backBtn').hidden=state.index===0;$('backBtn').disabled=state.index===0;const area=$('questionArea');area.replaceChildren();const title=document.createElement('h2');title.className='question';title.tabIndex=-1;title.textContent=q.title;area.append(title);title.focus({preventScroll:true});if(q.hint){const hint=document.createElement('p');hint.className='multi-help';hint.textContent=q.hint;area.append(hint);}const list=document.createElement('div');list.className='answers';list.setAttribute('role',q.type==='multi'?'group':'radiogroup');list.setAttribute('aria-label',q.title);const options=q.type==='rating'?RATING_LABELS:q.options;options.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='answer-button';const pressed=q.type==='multi'?(state.answers[q.id]||[]).includes(value):state.answers[q.id]===value;b.setAttribute('aria-pressed',String(pressed));b.classList.toggle('is-pressed',pressed);b.textContent=label;b.addEventListener('click',()=>selectAnswer(q,value,b));list.append(b);});area.append(list);if(q.type==='multi'){const next=document.createElement('div');next.className='center';next.style.marginTop='16px';const btn=document.createElement('button');btn.type='button';btn.className='button';btn.textContent=(state.answers[q.id]||[]).length?'選択を確定する':'この質問をスキップ';btn.disabled=false;btn.addEventListener('click',advance);next.append(btn);area.append(next);}}
 function selectAnswer(q,value,button){if(isAnswerTransitioning)return;if(q.type==='multi'){const cur=new Set(state.answers[q.id]||[]);cur.has(value)?cur.delete(value):cur.add(value);state.answers[q.id]=[...cur];renderQuestion();return;}state.answers[q.id]=value;isAnswerTransitioning=true;button.classList.add('is-pressed');button.setAttribute('aria-pressed','true');button.disabled=true;setTimeout(()=>{isAnswerTransitioning=false;if(q.id==='Q1'&&value==='nocode'){trackEvent('diagnosis_out_of_scope_route');renderNoCodeRoute();return;}advance();},230);}
 function advance(){if(state.index<QUESTIONS.length-1){state.index++;renderQuestion();window.scrollTo({top:Math.max(0,$('quiz').querySelector('.diagnosis-box').getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'});}else finishDiagnosis();}
