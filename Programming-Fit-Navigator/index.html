@@ -3732,41 +3732,67 @@ b {
   display: block;
   white-space: nowrap;
 }
+
 /* ===== MyPinto Neon Glow Enhancement ===== */
 
 #startBtn,
 #restartBtn {
-  border: 1px solid #aaffbd !important;
-  animation: myPintoNeonGlow 2s ease-in-out infinite !important;
+  border: 1px solid #d5ffe0 !important;
+  animation: myPintoNeonGlow 1.8s ease-in-out infinite !important;
   will-change: box-shadow, filter;
 }
 
 @keyframes myPintoNeonGlow {
   0%, 100% {
+    border-color: #83e99f !important;
     box-shadow:
-      0 0 5px rgba(80,255,130,.75),
-      0 0 12px rgba(30,255,100,.65),
-      0 0 24px rgba(30,255,100,.38),
-      0 0 42px rgba(30,255,100,.18),
-      inset 0 0 9px rgba(80,255,130,.18);
-    filter: brightness(1);
+      0 0 2px rgba(80,255,130,.28),
+      0 0 5px rgba(30,255,100,.20),
+      0 0 10px rgba(30,255,100,.12),
+      inset 0 0 3px rgba(80,255,130,.08);
+    filter: brightness(.96) saturate(.96);
+  }
+
+  38% {
+    border-color: #c8ffd6 !important;
+    box-shadow:
+      0 0 8px rgba(160,255,185,.95),
+      0 0 18px rgba(70,255,125,.95),
+      0 0 36px rgba(30,255,100,.82),
+      0 0 62px rgba(30,255,100,.55),
+      0 0 92px rgba(30,255,100,.28),
+      inset 0 0 13px rgba(150,255,175,.38);
+    filter: brightness(1.28) saturate(1.22);
   }
 
   50% {
+    border-color: #ffffff !important;
     box-shadow:
-      0 0 9px #baffca,
-      0 0 20px #55ff83,
-      0 0 38px rgba(30,255,100,.95),
-      0 0 65px rgba(30,255,100,.62),
-      0 0 90px rgba(30,255,100,.28),
-      inset 0 0 17px rgba(130,255,160,.42);
-    filter: brightness(1.18);
+      0 0 12px #ffffff,
+      0 0 25px #baffca,
+      0 0 48px #55ff83,
+      0 0 78px rgba(30,255,100,.98),
+      0 0 118px rgba(30,255,100,.58),
+      inset 0 0 19px rgba(190,255,205,.62);
+    filter: brightness(1.38) saturate(1.3);
+  }
+
+  62% {
+    border-color: #c8ffd6 !important;
+    box-shadow:
+      0 0 8px rgba(160,255,185,.95),
+      0 0 18px rgba(70,255,125,.95),
+      0 0 36px rgba(30,255,100,.82),
+      0 0 62px rgba(30,255,100,.55),
+      0 0 92px rgba(30,255,100,.28),
+      inset 0 0 13px rgba(150,255,175,.38);
+    filter: brightness(1.28) saturate(1.22);
   }
 }
 
 #startBtn:active,
 #restartBtn:active {
-  filter: brightness(1.08) !important;
+  filter: brightness(1.12) saturate(1.15) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3775,6 +3801,7 @@ b {
     animation: none !important;
   }
 }
+
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
 <section class="hero">
