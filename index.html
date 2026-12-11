@@ -457,6 +457,63 @@ h2 {
 
 /* CATEGORY CARD */
 
+/* スクロール連動：診断カードのインパクト出現 */
+@keyframes categoryCardBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 46px, 0) scale(.78);
+    filter: blur(8px) brightness(1.7) saturate(1.5);
+    box-shadow: 0 0 0 rgba(255,255,255,0);
+  }
+
+  55% {
+    opacity: 1;
+    transform: translate3d(0, -5px, 0) scale(1.055);
+    filter: blur(0) brightness(1.25) saturate(1.35);
+    box-shadow:
+      0 0 28px color-mix(in srgb, var(--card-color) 55%, transparent),
+      0 0 58px rgba(255,255,255,.9);
+  }
+
+  72% {
+    transform: translate3d(0, 2px, 0) scale(.985);
+    filter: blur(0) brightness(1.08) saturate(1.15);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0) brightness(1) saturate(1);
+    box-shadow: 0 0 0 rgba(255,255,255,0);
+  }
+}
+
+.category-card.card-reveal-pending {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.category-card.card-burst-in {
+  visibility: visible;
+  animation: categoryCardBurst 1.15s cubic-bezier(.16,.82,.25,1) both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-card.card-reveal-pending {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .category-card.card-burst-in {
+    animation: none;
+    filter: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
+
 .category-card {
   --card-color: #00FFFF;
 
@@ -1834,6 +1891,44 @@ footer > .container {
     </div>
 
   </footer>
+
+<script>
+(() => {
+  const cards = document.querySelectorAll(
+    "#categories .card-grid .category-card"
+  );
+
+  if (!cards.length) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+
+  cards.forEach(card => {
+    card.classList.add("card-reveal-pending");
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+
+      const card = entry.target;
+      observer.unobserve(card);
+
+      // 画面に入る直前に1秒待ってから出現
+      window.setTimeout(() => {
+        card.classList.remove("card-reveal-pending");
+        card.classList.add("card-burst-in");
+      }, 1000);
+    });
+  }, {
+    threshold: 0,
+    rootMargin: "0px 0px -12% 0px"
+  });
+
+  cards.forEach(card => observer.observe(card));
+})();
+</script>
 
 <script>
 (() => {
