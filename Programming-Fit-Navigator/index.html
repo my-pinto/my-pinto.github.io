@@ -3365,10 +3365,64 @@ b {
 @media(max-width:520px){.hero h1 .hero-line-programming{font-size:clamp(23px,7.1vw,32px);letter-spacing:-.055em}.hero p{font-size:14px}.share-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 5px}.share-icon{width:48px;height:48px}.diagnosis-box{padding:24px 17px}.pinto-progress{width:48px;height:44px}}
 @media(prefers-reduced-motion:reduce){#startBtn::before{animation:none}.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}.pinto-progress,.pinto-progress .pinto-aura,.pinto-progress .pinto-eye{animation:none!important}.answer-button,#startBtn{transition:none}}
 
+
+/* ===== MyPinto Programming final refinement ===== */
+.hero h1 .hero-line-lead,.hero h1 .hero-line-programming{display:block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;line-height:1.28;}
+.hero h1 .hero-line-programming{font-size:clamp(28px,7.4vw,42px);letter-spacing:-.035em;color:#168A3B;text-shadow:0 1px 0 rgba(255,255,255,.9);}
+.hero h1 .hero-line-lead{font-size:clamp(24px,6.2vw,35px);letter-spacing:-.035em;}
+#startBtn{display:inline-flex;width:auto;min-width:0;max-width:calc(100vw - 42px);min-height:56px;padding:14px 28px;margin:22px auto 13px;border:1px solid rgba(255,255,255,.98);border-radius:18px;color:#125b2c;font-size:clamp(15px,4vw,17px);font-weight:800;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(145deg,rgba(255,255,255,.99) 0%,rgba(206,255,220,.98) 18%,rgba(77,220,116,.96) 48%,rgba(20,177,77,.97) 72%,rgba(202,255,218,.99) 100%);box-shadow:0 7px 0 rgba(17,119,54,.28),0 14px 28px rgba(17,150,65,.24),inset 0 2px 5px rgba(255,255,255,.98),inset 0 -4px 9px rgba(7,102,44,.2);text-shadow:0 1px 0 rgba(255,255,255,.78);}
+#startBtn::after{inset:3px;border:1px solid rgba(255,255,255,.78);border-radius:14px;}
+#startBtn::before{opacity:.8;filter:blur(2px);}
+#startBtn:active{transform:translateY(5px) scale(.975);box-shadow:0 2px 0 rgba(17,119,54,.25),0 5px 10px rgba(17,150,65,.18),inset 0 4px 10px rgba(7,102,44,.22);}
+.sub-text{margin-top:3px;font-size:12px;letter-spacing:0;color:#68736d;font-weight:600;}
+.reveal-on-scroll{opacity:0;transform:translate3d(0,46px,0) scale(.94);filter:blur(7px);transition:opacity .95s cubic-bezier(.18,.72,.22,1),transform .95s cubic-bezier(.18,.72,.22,1),filter .95s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform,filter;}
+.reveal-on-scroll.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);}
+.step-card.reveal-on-scroll.is-visible{box-shadow:0 18px 36px rgba(25,125,65,.15);}
+.intro-card.reveal-on-scroll.is-visible{box-shadow:0 18px 42px rgba(25,125,65,.12);}
+#result .result-header{margin:0 auto 30px;text-align:center;}
+#result .result-header h2{margin:0;color:#111;font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.35;letter-spacing:-.04em;}
+#result .result-subtitle{display:inline-block;margin-top:15px;padding:9px 20px;border:1px solid #9fdfa9;border-radius:6px;background:linear-gradient(135deg,#f5fff5,#e2f8e7);color:#236b35;font-size:15px;font-weight:800;line-height:1.65;}
+#result .result-subtitle span{display:block;white-space:nowrap;}
+#result .result-header p{max-width:700px;margin:13px auto 0;color:#626b70;font-size:14px;line-height:1.8;}
+#result-list{max-width:790px;margin:0 auto;}
+#result .result-card{position:relative;isolation:isolate;overflow:hidden;margin:0 auto 22px;padding:29px 30px;border:2px solid rgba(255,255,255,.95);border-radius:23px;transform:translateZ(0);box-shadow:0 22px 38px rgba(25,35,50,.20),0 8px 14px rgba(25,35,50,.11),inset 0 2px 3px rgba(255,255,255,.98),inset 0 -5px 9px rgba(0,0,0,.13);}
+#result .result-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:inherit;background:linear-gradient(118deg,transparent 0%,rgba(255,255,255,.72) 17%,rgba(255,255,255,.08) 27%,transparent 38%,transparent 62%,rgba(255,255,255,.3) 75%,transparent 88%);opacity:.9;}
+#result .result-card::after{content:"";position:absolute;inset:6px;z-index:1;pointer-events:none;border:1px solid rgba(255,255,255,.72);border-radius:17px;box-shadow:inset 0 1px 3px rgba(255,255,255,.85),inset 0 -2px 4px rgba(0,0,0,.12);}
+#result .result-card>*{position:relative;z-index:2;}
+#result .result-card.rank-1{background:linear-gradient(110deg,#9b6a08 0%,#f9df83 10%,#fff9d9 19%,#d9a927 30%,#fff2ad 43%,#b9810c 55%,#ffe58b 69%,#fffbe5 81%,#b17a0b 100%);border-color:#ffe9a0;box-shadow:0 25px 42px rgba(151,104,8,.32),0 9px 15px rgba(110,72,0,.2),inset 0 3px 5px rgba(255,255,255,.98),inset 0 -7px 12px rgba(111,69,0,.38);}
+#result .result-card.rank-2{background:linear-gradient(110deg,#65717e 0%,#f1f4f7 11%,#fff 20%,#aab5c1 32%,#f8fafc 44%,#8794a2 58%,#fff 72%,#b9c2cc 88%,#687481 100%);border-color:#e9eef3;}
+#result .result-card.rank-3{background:linear-gradient(110deg,#78401f 0%,#e9b38c 12%,#fff0e2 22%,#b8794a 35%,#f4d0b6 48%,#985b35 62%,#ffe5d0 76%,#c18a63 90%,#75401f 100%);border-color:#f5d0b5;}
+#result .rank-row{display:flex;align-items:center;gap:13px;margin-bottom:14px;}
+#result .rank-medal{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;border:2px solid rgba(255,255,255,.9);border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff9dc,#d7a92d 78%);color:#5b4710;font-size:22px;font-weight:900;box-shadow:inset 0 2px 4px #fff,0 4px 9px rgba(75,50,10,.2);}
+#result .rank-2 .rank-medal{background:radial-gradient(circle at 30% 25%,#fff,#aeb7c2 78%);color:#53606d;}
+#result .rank-3 .rank-medal{background:radial-gradient(circle at 30% 25%,#fff0e2,#b8794a 78%);color:#74452a;}
+#result .rank-label{color:#4e5147;font-size:13px;font-weight:900;letter-spacing:.06em;}
+#result .rank-note{color:#555f59;font-size:12px;font-weight:700;}
+#result .result-card h3{margin:0 0 10px;color:#202426;font-size:clamp(20px,2.8vw,25px);font-weight:900;line-height:1.5;}
+#result .result-card p,#result .result-card li{color:#303a33;font-size:13px;line-height:1.85;}
+#result .result-card ul,#result .result-card ol{padding-left:1.5em;margin:8px 0 15px;}
+#result .reason-box{margin:14px 0;padding:14px 16px;border:1px solid rgba(65,100,70,.2);border-radius:11px;background:rgba(255,255,255,.68);color:#35443a;font-size:13px;line-height:1.8;}
+#result .reason-box b{display:block;margin-bottom:5px;color:#285f35;font-size:13px;}
+#result .card-footer{margin-top:14px;padding-top:12px;border-top:1px solid rgba(70,90,75,.2);color:#515d54;font-size:11px;line-height:1.75;}
+#result .resource-link{color:#145f2c;font-weight:800;text-decoration:underline;text-underline-offset:3px;}
+#result .condition-box,#result .method-note{max-width:790px;margin:22px auto;padding:18px 20px;border:1px solid #e5e9ea;border-radius:10px;background:#f8faf9;color:#5c6760;font-size:13px;line-height:1.85;}
+#result .condition-box strong,#result .method-note strong{display:block;margin-bottom:6px;color:#26332b;font-size:14px;}
+#result .section-heading{margin:30px auto 7px;text-align:center;color:#202426;font-size:19px;font-weight:900;}
+#result .section-note{margin:0 auto 12px;text-align:center;color:#68736d;font-size:12px;line-height:1.8;}
+#result .save-button,#result .share-action-button{min-width:min(100%,320px);}
+#result .share-social-panel{position:relative;max-width:790px;margin:25px auto;padding:24px 18px;overflow:hidden;border:1px solid #e5e9ec;border-radius:14px;background:#f8faf9;text-align:center;}
+#result .share-heading{margin:0 0 12px;color:#202426;font-size:19px;font-weight:900;}
+#result .share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;max-width:620px;margin:22px auto 4px;}
+#result .share-icon{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border:1px solid #e8edef;border-radius:50%;background:#fff;box-shadow:0 5px 14px rgba(25,40,45,.08);}
+#result .share-icon img{display:block;width:26px;height:26px;object-fit:contain;}
+#result .restart-wrap{text-align:center;margin:30px auto 0;}
+@media(max-width:520px){.hero h1 .hero-line-programming{font-size:clamp(27px,8vw,34px);}#startBtn{padding:13px 21px;min-height:54px;font-size:15px;}#result .result-card,#result .result-card.rank-1{padding:22px 18px;border-radius:19px;}#result .share-grid{gap:14px 5px;}#result .share-icon{width:48px;height:48px;}#result .share-icon img{width:23px;height:23px;}}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none;will-change:auto;}#result .result-card.entering{animation:none;opacity:1;transform:none;}}
+
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
 <section class="hero">
-<h1><span class="hero-line hero-line-programming">あなたに合うプログラミング</span><span class="hero-line hero-line-emphasis"><span data-question-count=""></span>問で無料診断</span></h1>
+<h1><span class="hero-line hero-line-lead">あなたに合う</span><span class="hero-line hero-line-programming">プログラミング</span><span class="hero-line hero-line-emphasis"><span data-question-count=""></span>問で無料診断</span></h1>
 <p>作りたいもの・解決したい課題・具体的な作業への関心から、学び始めるプログラミング分野BEST3と最初の一歩を見つけます。</p>
 <button class="button" id="startBtn" type="button">無料で診断をはじめる</button>
 <div class="sub-text">無料｜登録不要｜経験・学習時間・予算だけで順位を下げません</div>
@@ -3408,12 +3462,16 @@ b {
 </section>
 <section aria-labelledby="resultTitle" class="hidden" id="result">
 <div class="container">
-<div class="result-intro"><span class="eyebrow">YOUR PROGRAMMING DIRECTION</span><h2 id="resultTitle" tabindex="-1">あなたにおすすめの<br/>プログラミング分野</h2><p id="resultLead"></p></div>
-<div class="result-capture" id="captureArea"><div class="capture-kicker">MYPINTO / PROGRAMMING DIAGNOSIS</div><div class="capture-title" id="captureTitle">あなたにおすすめのプログラミング分野 BEST3</div><div class="capture-cards" id="resultCards"></div><div class="capture-brand"><img alt="MyPinto公式ロゴ" src="../MyPinto-official-logo.jpeg"/><span>my-pinto.github.io/Programming-Fit-Navigator/</span></div></div>
-<div class="condition-box hidden" id="reasonDetail"></div><div class="condition-box hidden" id="mismatchBox"></div><div class="condition-box" id="learningPlan"></div>
+<div class="result-header">
+<h2 id="resultTitle" tabindex="-1">診断完了！</h2>
+<div class="result-subtitle"><span>あなたにおすすめの</span><span>プログラミング分野 BEST 3</span></div>
+<p id="resultLead"></p>
+</div>
+<div id="result-list" aria-live="polite"></div>
+<div class="condition-box" id="learningPlan"></div>
 <div class="method-note"><strong>診断結果について</strong>順位は「作りたいもの・解決したい課題」の選択を計50%、「各分野の具体的な作業への関心」を50%として算出しています。「まだ決めていない」は直接希望の加点を行いません。経験・学習時間・端末・予算は推薦順位に使わず、学習計画にのみ反映します。この診断は回答時点の希望と関心を整理するための目安であり、才能・能力・職業適性・就職可能性・収入・将来の成功を測定または保証するものではありません。配点は設計上の仮説で、統計的な妥当性が確立した検査ではありません。実際に小さな課題を試し、自分に合うかを確かめてください。分野の整理には <a href="https://www.ipa.go.jp/jinzai/skill-standard/dss/download.html" rel="noopener" target="_blank">IPAデジタルスキル標準 ver.2.0</a> などの公開資料も参考にしています。</div>
-<h3 class="section-heading">BEST123を画像で保存</h3><p class="section-note">BEST123を1枚の画像にして端末に保存します。<br/>SNSには投稿されません。</p><div class="action-center"><button class="button save-button" id="saveBtn" type="button">BEST123を画像で保存</button></div>
-<div aria-label="診断結果の共有" class="share-social-panel"><p class="share-heading">診断結果をシェア</p><p class="section-note">端末の共有機能が利用できる場合は、BEST3画像・コメント・診断ページURLをまとめて共有できます。</p><div class="action-center"><button class="button share-action-button" id="shareBtn" type="button">診断結果をまとめて共有</button></div>
+<h3 class="section-heading">BEST123を画像で保存</h3><p class="section-note"><span>BEST123を1枚の画像にして端末に保存します。</span><br/><span>SNSには投稿されません。</span></p><div class="action-center"><button class="button save-button" id="saveBtn" type="button">BEST123を画像で保存</button></div>
+<div aria-label="診断結果の共有" class="share-social-panel"><p class="share-heading">診断結果をシェア</p><p class="section-note">あなたの診断結果を、いつでも見返せるように保存したり、SNSで紹介できます。</p>
 <div class="share-grid" aria-label="SNSで共有">
 <button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
 <button class="share-button" type="button" onclick="shareTo('youtube')" aria-label="YouTubeで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span><span class="share-name">YouTube</span></button>
@@ -3426,8 +3484,8 @@ b {
 <button class="share-button" type="button" onclick="shareTo('note')" aria-label="noteで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/note/41C9A2" alt="note"></span><span class="share-name">note</span></button>
 </div></div>
 <div class="restart-wrap"><button class="button" id="restartBtn" type="button">もう一度診断する</button></div>
-</div></section>
-</main><footer><div class="footer-brand">MyPinto</div><div class="footer-description">自分に合う答えを見つける、プログラミング診断</div><div class="footer-links"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" rel="noopener noreferrer" target="_blank">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></div><div class="footer-copy">© MyPinto. All Rights Reserved.</div></footer><div aria-live="polite" class="toast hidden" id="toast" role="status"></div><script>
+</div>
+</section></main><footer><div class="footer-brand">MyPinto</div><div class="footer-description">自分に合う答えを見つける、プログラミング診断</div><div class="footer-links"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" rel="noopener noreferrer" target="_blank">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></div><div class="footer-copy">© MyPinto. All Rights Reserved.</div></footer><div aria-live="polite" class="toast hidden" id="toast" role="status"></div><script>
 'use strict';
 const PAGE_URL='https://my-pinto.github.io/Programming-Fit-Navigator/';
 const DIAGNOSIS_CONFIG={id:'programming',title:'プログラミング診断',accentColor:'#00FF00',bestCount:3,affiliate:{enabled:false,items:[]},scoring:{directWeight:.5,taskWeight:.5,taskThreshold:4,nearTie:13}};
@@ -3469,7 +3527,7 @@ const QUESTIONS=[
 document.querySelectorAll('[data-question-count]').forEach(el=>el.textContent=String(QUESTIONS.length));
 const state={answers:{},index:0};let isAnswerTransitioning=false;
 // Scroll-triggered entrance: each introductory card animates once when it enters view.
-(()=>{const revealItems=document.querySelectorAll('.step-card,.intro-card');if(!('IntersectionObserver' in window)){revealItems.forEach(el=>el.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.16,rootMargin:'0px 0px -5% 0px'});revealItems.forEach(el=>{el.classList.add('reveal-on-scroll');observer.observe(el);});})();
+(()=>{const revealItems=[...document.querySelectorAll('.step-card,.intro-card')];revealItems.forEach((el,i)=>{el.classList.add('reveal-on-scroll');el.style.setProperty('--reveal-delay',(i%3)*140+'ms');});if(!('IntersectionObserver' in window)){revealItems.forEach(el=>el.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.01,rootMargin:'0px 0px 0px 0px'});revealItems.forEach(el=>observer.observe(el));window.setTimeout(()=>revealItems.forEach(el=>{if(!el.classList.contains('is-visible'))el.classList.add('is-visible');}),2200);})();
 
 let currentResultModel=null,currentTie=false;
 const $=id=>document.getElementById(id);
@@ -3502,16 +3560,14 @@ function renderResultCard(item,index,total,tied=false){const d=DOMAINS[item.id],
 function buildLearningPlan(){const a=state.answers,purpose={career:'仕事や転職に向けた学習が目的なので、候補分野の基礎だけでなく、公開できる小さな制作物を1つ作り、学んだ内容を説明できる形にしましょう。',side:'副業・個人活動に活かすことが目的なので、まずは小さく完成させられる成果物を選び、利用者の困りごとを解決できるか試しましょう。',work:'今の仕事を効率化することが目的なので、日々の作業を一つ選び、手順・入力データ・期待する結果を整理してから小さく自動化しましょう。',make:'自分のWeb・アプリ・作品を作ることが目的なので、完成形を小さく区切り、まず動く試作品を作ってから機能を増やしましょう。',wide:'デジタル技術を幅広く知ることが目的なので、上位候補を短いミニ課題で一つずつ試し、作業そのものへの関心を比べましょう。',both:'コード学習とAI・ノーコード活用の両方に関心があるため、まずコードで仕組みを理解し、必要に応じてAI・ノーコードと組み合わせる順番がおすすめです。',unsure:'目的がまだ定まっていない場合は、上位候補のミニ課題を短時間ずつ試し、完成させたときの手応えから次の方向を絞りましょう。'}[a.Q1]||'目的を小さく具体化し、上位候補のミニ課題を試してから次の学習内容を決めましょう。',experience={none:'初めての場合は、環境準備と基本用語を短く学び、すぐに小さな成果物を作る順番が取り組みやすいでしょう。',trial:'教材や動画で試した経験を活かし、基礎を小さな作品に結びつけていきましょう。',code:'コードを書いた経験がある場合は、基礎を確認しながら完成まで作り切る経験を増やしましょう。',project:'小さな作品を作った経験がある場合は、改善・テスト・公開など次の工程へ広げてみましょう。',ongoing:'継続利用の経験がある場合は、設計・テスト・保守を含む実践的な課題へ進めましょう。'}[a.Q13];const time={lt1:'週1時間未満なら、まずは15〜30分の短い学習枠を無理なく定期的に確保しましょう。','1to3':'週1〜3時間なら、短い学習と小さな制作を分け、毎週ひとつ成果を残す計画が現実的です。','4to6':'週4〜6時間なら、基礎学習と制作を組み合わせて、1〜2週間ごとに小さな区切りを作りましょう。','7to10':'週7〜10時間なら、学習・制作・振り返りの時間を分け、理解した内容を作品に反映しましょう。','10plus':'週10時間以上なら、基礎・制作・振り返りを計画的に分け、休息も含めて継続できるペースを作りましょう。',variable:'学習時間が時期によって変わる場合は、最低限続ける短い学習枠と、余裕がある日の制作枠を分けましょう。'}[a.Q14];const device={pcfree:'自由に使えるPCがあるため、ブラウザ上の教材から開発環境を使う課題へ段階的に進めます。',pclimited:'PCの利用制約に合わせ、まずブラウザ教材や短時間の演習から始め、必要なソフト・時間帯を確認しましょう。',tablet:'タブレットでは概念学習や動画・文章教材から始められます。本格的な開発ではPCが必要になる領域があります。',phone:'スマートフォン中心なら、まず動画・公式資料・ブラウザ教材で基礎を確認しましょう。本格的な開発、クラウド構築、ゲーム・IoT実機作業ではPCや機材が必要になる場合があります。',getpc:'必要に応じてPCを用意できる場合は、候補領域の開発環境要件と費用を確認してから準備しましょう。'}[a.Q15];const learning=(a.Q16||[]).map(v=>({video:'短い動画',read:'文章や図解',practice:'手を動かす演習',build:'小さな作品',example:'完成例の模倣',ask:'質問できる相手'}[v])).join('・');const budget={free:'費用はまず無料の公式教材を中心にし、有料講座は内容・更新日・解約条件を比較してから検討しましょう。',small:'無料教材を基本にしつつ、必要性が明確な場合のみ少額の教材費を使うとよいでしょう。',invest:'有料講座を選ぶ場合も、カリキュラム・講師・サポート・返金や解約条件を確認してから決めましょう。',unsure:'まず無料教材で試し、続けたい領域が見えてから費用を検討しましょう。'}[a.Q17];return `<strong>目的と学習条件に合わせた始め方</strong><br>${purpose}<br>${experience}<br>${time}<br>${device}<br>続けやすい学び方：${learning||'まず短い学習と実践を組み合わせる'}。<br>${budget}`;}
 function finishDiagnosis(){
  const result=computeResults();currentResultModel=result;trackEvent('diagnosis_complete',{result_type:'ranked',result_count:result.candidates.length});currentTie=result.tied;
- $('resultCards').replaceChildren();$('reasonDetail').classList.add('hidden');$('mismatchBox').classList.add('hidden');$('learningPlan').innerHTML=buildLearningPlan();
- $('resultTitle').innerHTML='あなたにおすすめの<br>プログラミング分野';$('captureTitle').textContent='あなたにおすすめのプログラミング分野';
+ $('result-list').replaceChildren();$('learningPlan').innerHTML='<strong>あなたに合った学び方</strong><br>'+buildLearningPlan();
+ $('resultTitle').textContent='診断完了！';
  $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は僅差です。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
- result.candidates.forEach((item,i)=>$('resultCards').append(renderResultCard(item,i,DIAGNOSIS_CONFIG.bestCount,result.tied)));
- const reasonLines=result.candidates.map((item,i)=>{const q2=QUESTIONS[1].options.find(o=>o[0]===state.answers.Q2)?.[1];const q3=QUESTIONS[2].options.find(o=>o[0]===state.answers.Q3)?.[1];const matched=[];if(state.answers.Q2===item.id)matched.push('作りたいもの：'+q2);if(state.answers.Q3===item.id)matched.push('解決したい課題：'+q3);const rating=RATING_LABELS.find(o=>o[0]===String(item.t))?.[1]||'未回答';return '<strong>BEST'+(i+1)+' '+DOMAINS[item.id].name+'</strong><br>'+(matched.length?matched.join('／')+'。':'直接選択はなし。')+' 作業への関心は「'+rating+'」。';});
- $('reasonDetail').innerHTML='<strong>推薦理由（回答との対応）</strong><br>'+reasonLines.join('<br><br>');$('reasonDetail').classList.remove('hidden');
- if(result.allLow){$('mismatchBox').innerHTML='<strong>結果の見方</strong><br>上位3分野は相対的な候補であり、強い適合を意味するものではありません。各カードのミニプロジェクトを短時間試し、作業そのものを続けたいと感じるか確認してください。';$('mismatchBox').classList.remove('hidden');}
- showScreen('result');$('saveBtn').disabled=true;$('shareBtn').disabled=true;const saveLabel=$('saveBtn').textContent,shareLabel=$('shareBtn').textContent;$('saveBtn').textContent='画像を準備しています…';$('shareBtn').textContent='共有画像を準備しています…';
+ result.candidates.forEach((item,i)=>$('result-list').append(renderResultCard(item,i,DIAGNOSIS_CONFIG.bestCount,result.tied)));
+ $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は僅差です。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
+ showScreen('result');$('saveBtn').disabled=true;const saveLabel=$('saveBtn').textContent;$('saveBtn').textContent='画像を準備しています…';
  requestAnimationFrame(()=>{document.querySelectorAll('.result-card.entering').forEach((card,i)=>{card.style.animationDelay=(i*.16)+'s';});});
- prepareResultBlob().then(()=>{$('saveBtn').disabled=false;$('shareBtn').disabled=false;$('saveBtn').textContent=saveLabel;$('shareBtn').textContent=shareLabel;}).catch(()=>{$('saveBtn').disabled=false;$('shareBtn').disabled=false;$('saveBtn').textContent=saveLabel;$('shareBtn').textContent=shareLabel;});
+ prepareResultBlob().then(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;}).catch(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;});
 }
 async function shareTo(platform){
  const homeUrl=HOME_URL;
@@ -3548,8 +3604,8 @@ function drawCanvasCard(ctx,layout,x,y){const W=1056,H=layout.height,P=42;const 
 let resultBlobCache=null,resultBlobPromise=null,resultBlobFailed=false;
 async function makeResultBlob(){
  if(document.fonts?.ready) await document.fonts.ready;
- const logo=document.querySelector('#captureArea .capture-brand img');
- if(logo&&logo.decode) await logo.decode().catch(()=>{});
+ const logo=new Image();logo.src='../MyPinto-official-logo.jpeg';
+ if(logo.decode) await logo.decode().catch(()=>{});
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
  if(!ctx) throw new Error('Canvas is unavailable');
  const W=1200,margin=72,layouts=currentResultModel.candidates.map((item,i)=>makeCanvasCardLayout(ctx,item,i,currentTie));
@@ -3570,7 +3626,7 @@ async function shareResult(){const btn=$('shareBtn');btn.disabled=true;try{const
 async function saveBlobFallback(blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MyPinto-プログラミング診断結果.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 async function copyShareText(){const text=COMMENT+'\n'+PAGE_URL+'\n'+HOME_URL;if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy failed');}}
 
-$('startBtn').addEventListener('click',()=>{trackEvent('diagnosis_start',{question_count:QUESTIONS.length});state.answers={};state.index=0;currentResultModel=null;currentTie=false;resultBlobCache=null;resultBlobPromise=null;resultBlobFailed=false;showScreen('quiz');renderQuestion();requestAnimationFrame(()=>{const card=$('quiz').querySelector('.diagnosis-box');if(card)window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-10),behavior:'smooth'});});});$('backBtn').addEventListener('click',goBack);$('restartBtn').addEventListener('click',resetDiagnosis);$('saveBtn').addEventListener('click',saveResultImage);$('shareBtn').addEventListener('click',shareResult);
+$('startBtn').addEventListener('click',()=>{trackEvent('diagnosis_start',{question_count:QUESTIONS.length});state.answers={};state.index=0;currentResultModel=null;currentTie=false;resultBlobCache=null;resultBlobPromise=null;resultBlobFailed=false;showScreen('quiz');renderQuestion();requestAnimationFrame(()=>{const card=$('quiz').querySelector('.diagnosis-box');if(card)window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-10),behavior:'smooth'});});});$('backBtn').addEventListener('click',goBack);$('restartBtn').addEventListener('click',resetDiagnosis);$('saveBtn').addEventListener('click',saveResultImage);
 // Expose deterministic scoring for automated regression checks without collecting answers.
 window.MyPintoProgrammingDiagnosis={questions:QUESTIONS,domains:DOMAINS,computeResultsForTest:answers=>{const previous={...state.answers};state.answers={...answers};const result=computeResults();state.answers=previous;return result;}};
 </script></body></html>
