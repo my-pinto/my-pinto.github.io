@@ -406,8 +406,8 @@ a:focus-visible {
 #result {
   display: none;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(0,255,0,.07), transparent 46%),
-    #F7F9F9;
+    radial-gradient(ellipse at 50% 0%, rgba(0,255,0,.025), transparent 46%),
+    #FCFDFC;
 }
 
 .diagnosis-box {
@@ -3130,70 +3130,36 @@ b {
 }
 
 /* 5段階の大きさ */
-.bubble-size-1 { width: 25px; height: 25px; }
-.bubble-size-2 { width: 36px; height: 36px; }
-.bubble-size-3 { width: 50px; height: 50px; }
-.bubble-size-4 { width: 68px; height: 68px; }
-.bubble-size-5 { width: 88px; height: 88px; }
+.bubble-size-1 { width: 25px; height: 25px; --bubble-half:12.5px; }
+.bubble-size-2 { width: 36px; height: 36px; --bubble-half:18px; }
+.bubble-size-3 { width: 50px; height: 50px; --bubble-half:25px; }
+.bubble-size-4 { width: 68px; height: 68px; --bubble-half:34px; }
+.bubble-size-5 { width: 88px; height: 88px; --bubble-half:44px; }
 
 /* それぞれ別の位置・速度・横移動 */
-.share-bubble:nth-child(1)  { left: 5%;  bottom: -100px; animation-duration: 13s; animation-delay: -7s;  --drift: 24px;  --tilt: 12deg; }
-.share-bubble:nth-child(2)  { left: 15%; bottom: -100px; animation-duration: 18s; animation-delay: -2s;  --drift: -32px; --tilt: -15deg; }
-.share-bubble:nth-child(3)  { left: 26%; bottom: -100px; animation-duration: 16s; animation-delay: -11s; --drift: 38px;  --tilt: 18deg; }
-.share-bubble:nth-child(4)  { left: 38%; bottom: -100px; animation-duration: 12s; animation-delay: -4s;  --drift: -20px; --tilt: -12deg; }
-.share-bubble:nth-child(5)  { left: 49%; bottom: -100px; animation-duration: 21s; animation-delay: -15s; --drift: 30px;  --tilt: 20deg; }
-.share-bubble:nth-child(6)  { left: 61%; bottom: -100px; animation-duration: 15s; animation-delay: -9s;  --drift: -36px; --tilt: -18deg; }
-.share-bubble:nth-child(7)  { left: 72%; bottom: -100px; animation-duration: 19s; animation-delay: -5s;  --drift: 22px;  --tilt: 14deg; }
-.share-bubble:nth-child(8)  { left: 84%; bottom: -100px; animation-duration: 14s; animation-delay: -12s; --drift: -28px; --tilt: -14deg; }
-.share-bubble:nth-child(9)  { left: 94%; bottom: -100px; animation-duration: 22s; animation-delay: -3s;  --drift: 34px;  --tilt: 17deg; }
-.share-bubble:nth-child(10) { left: 10%; bottom: -100px; animation-duration: 17s; animation-delay: -14s; --drift: -25px; --tilt: -16deg; }
-.share-bubble:nth-child(11) { left: 33%; bottom: -100px; animation-duration: 20s; animation-delay: -8s;  --drift: 40px;  --tilt: 19deg; }
-.share-bubble:nth-child(12) { left: 55%; bottom: -100px; animation-duration: 13s; animation-delay: -6s;  --drift: -30px; --tilt: -13deg; }
-.share-bubble:nth-child(13) { left: 68%; bottom: -100px; animation-duration: 23s; animation-delay: -17s; --drift: 26px;  --tilt: 16deg; }
-.share-bubble:nth-child(14) { left: 79%; bottom: -100px; animation-duration: 16s; animation-delay: -10s; --drift: -38px; --tilt: -20deg; }
-.share-bubble:nth-child(15) { left: 90%; bottom: -100px; animation-duration: 19s; animation-delay: -1s;  --drift: 32px;  --tilt: 13deg; }
-
+.share-bubble:nth-child(1)  { left: 5%;  bottom: -100px; animation-duration: 20s; animation-delay: -7s;  --drift: 24px;  --tilt: 12deg; }
+.share-bubble:nth-child(2)  { left: 15%; bottom: -100px; animation-duration: 27s; animation-delay: -2s;  --drift: -32px; --tilt: -15deg; }
+.share-bubble:nth-child(3)  { left: 26%; bottom: -100px; animation-duration: 24s; animation-delay: -11s; --drift: 38px;  --tilt: 18deg; }
+.share-bubble:nth-child(4)  { left: 38%; bottom: -100px; animation-duration: 19s; animation-delay: -4s;  --drift: -20px; --tilt: -12deg; }
+.share-bubble:nth-child(5)  { left: 49%; bottom: -100px; animation-duration: 30s; animation-delay: -15s; --drift: 30px;  --tilt: 20deg; }
+.share-bubble:nth-child(6)  { left: 61%; bottom: -100px; animation-duration: 23s; animation-delay: -9s;  --drift: -36px; --tilt: -18deg; }
+.share-bubble:nth-child(7)  { left: 72%; bottom: -100px; animation-duration: 28s; animation-delay: -5s;  --drift: 22px;  --tilt: 14deg; }
+.share-bubble:nth-child(8)  { left: 84%; bottom: -100px; animation-duration: 21s; animation-delay: -12s; --drift: -28px; --tilt: -14deg; }
+.share-bubble:nth-child(9)  { left: 94%; bottom: -100px; animation-duration: 31s; animation-delay: -3s;  --drift: 34px;  --tilt: 17deg; }
+.share-bubble:nth-child(10) { left: 10%; bottom: -100px; animation-duration: 25s; animation-delay: -14s; --drift: -25px; --tilt: -16deg; }
+.share-bubble:nth-child(11) { left: 33%; bottom: -100px; animation-duration: 29s; animation-delay: -8s;  --drift: 40px;  --tilt: 19deg; }
+.share-bubble:nth-child(12) { left: 55%; bottom: -100px; animation-duration: 20s; animation-delay: -6s;  --drift: -30px; --tilt: -13deg; }
+.share-bubble:nth-child(13) { left: 68%; bottom: -100px; animation-duration: 32s; animation-delay: -17s; --drift: 26px;  --tilt: 16deg; }
+.share-bubble:nth-child(14) { left: 79%; bottom: -100px; animation-duration: 24s; animation-delay: -10s; --drift: -38px; --tilt: -20deg; }
+.share-bubble:nth-child(15) { left: 90%; bottom: -100px; animation-duration: 28s; animation-delay: -1s;  --drift: 32px;  --tilt: 13deg; }
 /* 浮上・横流れ・透明化 */
 @keyframes myPintoBubbleFloat {
-  0% {
-    transform: translate3d(0, 30px, 0) scale(.72) rotate(0deg);
-    opacity: 0;
-  }
-  12% {
-    opacity: .58;
-  }
-  28% {
-    transform: translate3d(
-      calc(var(--drift) * -.35),
-      -35px,
-      0
-    ) scale(.94) rotate(calc(var(--tilt) * .35));
-    opacity: .68;
-  }
-  52% {
-    transform: translate3d(
-      var(--drift),
-      -100px,
-      0
-    ) scale(1.04) rotate(var(--tilt));
-    opacity: .56;
-  }
-  76% {
-    transform: translate3d(
-      calc(var(--drift) * -.45),
-      -175px,
-      0
-    ) scale(.96) rotate(calc(var(--tilt) * -.5));
-    opacity: .38;
-  }
-  100% {
-    transform: translate3d(
-      calc(var(--drift) * .7),
-      -260px,
-      0
-    ) scale(.82) rotate(calc(var(--tilt) * -1));
-    opacity: 0;
-  }
+  0% { bottom:-100px; transform:translate3d(0,0,0) scale(.72) rotate(0deg); opacity:0; }
+  12% { bottom:-45px; opacity:.58; }
+  28% { bottom:18%; transform:translate3d(calc(var(--drift) * -.35),0,0) scale(.94) rotate(calc(var(--tilt) * .35)); opacity:.68; }
+  52% { bottom:44%; transform:translate3d(var(--drift),0,0) scale(1.04) rotate(var(--tilt)); opacity:.56; }
+  76% { bottom:calc(100% - 90px - var(--bubble-half)); transform:translate3d(calc(var(--drift) * -.45),0,0) scale(.96) rotate(calc(var(--tilt) * -.5)); opacity:.38; }
+  100% { bottom:calc(100% - 20px - var(--bubble-half)); transform:translate3d(calc(var(--drift) * .7),0,0) scale(.82) rotate(calc(var(--tilt) * -1)); opacity:0; }
 }
 
 /* 文字・SNSアイコンは常に手前 */
@@ -3363,7 +3329,7 @@ b {
 .share-social-panel .share-heading{font-size:19px;font-weight:800;color:#202426;margin:0 0 12px;}
 #result .result-capture{display:block;}
 @media(max-width:520px){.hero h1 .hero-line-programming{font-size:clamp(23px,7.1vw,32px);letter-spacing:-.055em}.hero p{font-size:14px}.share-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 5px}.share-icon{width:48px;height:48px}.diagnosis-box{padding:24px 17px}.pinto-progress{width:48px;height:44px}}
-@media(prefers-reduced-motion:reduce){#startBtn::before{animation:none}.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}.pinto-progress,.pinto-progress .pinto-aura,.pinto-progress .pinto-eye{animation:none!important}.answer-button,#startBtn{transition:none}}
+@media(prefers-reduced-motion:reduce){#startBtn::before,#restartBtn::before{animation:none}.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}.pinto-progress,.pinto-progress .pinto-aura,.pinto-progress .pinto-eye{animation:none!important}.answer-button,#startBtn{transition:none}}
 
 
 /* ===== MyPinto Programming final refinement ===== */
@@ -3419,25 +3385,75 @@ b {
 @media(max-width:520px){.hero h1 .hero-line-programming{font-size:clamp(27px,8vw,34px);}#startBtn{padding:13px 21px;min-height:54px;font-size:15px;}#result .result-card,#result .result-card.rank-1{padding:22px 18px;border-radius:19px;}#result .share-grid{gap:14px 5px;}#result .share-icon{width:48px;height:48px;}#result .share-icon img{width:23px;height:23px;}}
 @media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none;will-change:auto;}#result .result-card.entering{animation:none;opacity:1;transform:none;}}
 
+
+/* Match AI-Tool-Navigator result cards and restart control */
+#result .result-card{background:#fff;border:1px solid #dfe6e2;border-radius:14px;box-shadow:0 8px 26px rgba(20,35,38,.07);}
+#result .result-card.rank-1{padding:34px 31px;border:2px solid #d4af37;background:linear-gradient(145deg,#fff 0%,#fff8df 100%);box-shadow:0 12px 30px rgba(173,137,35,.13);}
+#result .result-card.rank-2{border:1.5px solid #aeb7c2;background:linear-gradient(145deg,#fff 0%,#f1f4f7 100%);box-shadow:0 10px 26px rgba(60,75,90,.08);}
+#result .result-card.rank-3{border:1.5px solid #b8794a;background:linear-gradient(145deg,#fff 0%,#fbefe6 100%);box-shadow:0 10px 26px rgba(125,82,52,.08);}
+#result .result-card::before{top:0;left:0;right:0;bottom:auto;height:5px;border-radius:14px 14px 0 0;background:linear-gradient(90deg,#b88b20,#f3d77a,#d4af37);opacity:1;}
+#result .result-card.rank-2::before{background:linear-gradient(90deg,#8793a0,#dde2e8,#aeb7c2);}
+#result .result-card.rank-3::before{background:linear-gradient(90deg,#965b35,#d8a27d,#b8794a);}
+#result .result-card::after{display:none;}
+#restartBtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:min(100%,320px);max-width:calc(100vw - 42px);min-height:56px;margin:22px auto 13px;padding:14px 28px;border:1px solid rgba(255,255,255,.98);border-radius:18px;color:#125b2c;font-size:clamp(15px,4vw,17px);font-weight:800;letter-spacing:.01em;white-space:nowrap;background:linear-gradient(145deg,rgba(255,255,255,.99) 0%,rgba(206,255,220,.98) 18%,rgba(77,220,116,.96) 48%,rgba(20,177,77,.97) 72%,rgba(202,255,218,.99) 100%);box-shadow:0 7px 0 rgba(17,119,54,.28),0 14px 28px rgba(17,150,65,.24),inset 0 2px 5px rgba(255,255,255,.98),inset 0 -4px 9px rgba(7,102,44,.2);text-shadow:0 1px 0 rgba(255,255,255,.78);transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease,filter .2s ease;}
+#restartBtn::before{content:"";position:absolute;z-index:-1;top:-45%;left:-35%;width:42%;height:190%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.94),transparent);filter:blur(2px);opacity:.8;animation:iceShine 3.2s ease-in-out infinite;}
+#restartBtn::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.78);border-radius:14px;pointer-events:none;}
+#restartBtn:hover{transform:translateY(-3px);filter:saturate(1.05);box-shadow:0 11px 0 rgba(76,164,119,.2),0 20px 36px rgba(44,153,105,.23),inset 0 2px 5px #fff;}
+#restartBtn:active{transform:translateY(5px) scale(.975);box-shadow:0 2px 0 rgba(17,119,54,.25),0 5px 10px rgba(17,150,65,.18),inset 0 4px 10px rgba(7,102,44,.22);}
+
+/* Result refinement: AI diagnosis hierarchy, readable explanation panels and smooth cinematic reveal */
+#result{background:radial-gradient(ellipse at 50% 0%,rgba(0,255,0,.018),transparent 48%),#FDFEFD;}
+#result .result-header{margin-bottom:30px;}
+#result-list{max-width:900px;perspective:1400px;}
+#result .result-card{transform-style:preserve-3d;backface-visibility:hidden;will-change:transform,opacity,filter,box-shadow;}
+#result .result-card.entering{animation:bestCardSpinFlashImpact 1.22s cubic-bezier(.16,.78,.18,1) both;}
+@keyframes bestCardSpinFlashImpact{
+  0%{opacity:0;transform:perspective(1400px) rotateY(0deg) scale(.38) translateY(34px);filter:brightness(.65) blur(2px);}
+  48%{opacity:1;transform:perspective(1400px) rotateY(1440deg) scale(.82) translateY(0);filter:brightness(1.05) blur(0);}
+  66%{transform:perspective(1400px) rotateY(1800deg) scale(1.105);filter:brightness(2.35) saturate(1.35) drop-shadow(0 0 32px rgba(255,255,255,.98)) drop-shadow(0 0 65px rgba(120,255,180,.65));}
+  77%{transform:perspective(1400px) rotateY(1800deg) scale(.965);filter:brightness(1.28) drop-shadow(0 0 20px rgba(255,255,255,.72));}
+  88%{transform:perspective(1400px) rotateY(1800deg) scale(1.025);filter:brightness(1.04);}
+  100%{opacity:1;transform:perspective(1400px) rotateY(1800deg) scale(1);filter:brightness(1);}
+}
+#result .result-card.entering::before{animation:cardFullFlash 1.22s ease-out both;}
+@keyframes cardFullFlash{0%,54%{opacity:.15}66%{opacity:1}82%{opacity:.45}100%{opacity:1}}
+#result .rank-medal{font-size:27px;line-height:1;background:radial-gradient(circle at 30% 25%,#fff9dc,#d7a92d 78%);}
+#result .rank-2 .rank-medal{background:radial-gradient(circle at 30% 25%,#fff,#aeb7c2 78%);}
+#result .rank-3 .rank-medal{background:radial-gradient(circle at 30% 25%,#fff0e2,#b8794a 78%);}
+#result .rank-label{display:inline-block;padding:5px 11px;border-radius:5px;background:rgba(255,255,255,.78);font-size:14px;letter-spacing:.04em;color:#343b35;}
+#result .result-summary{margin:9px 0 14px;padding:14px 16px;border:1px solid rgba(255,255,255,.95);border-radius:12px;background:rgba(255,255,255,.78);color:#354239;font-size:14px;line-height:1.9;box-shadow:inset 0 1px 2px rgba(255,255,255,.95),0 3px 10px rgba(35,55,40,.05);}
+#result .result-detail-label{margin:15px 0 7px;padding:7px 11px;border-left:4px solid #54ad68;border-radius:5px;background:rgba(255,255,255,.7);color:#2f6538;font-size:13px;font-weight:900;}
+#result .tech-highlight,#result .project-highlight{margin:0 0 13px;padding:12px 14px;border:1px solid rgba(255,255,255,.95);border-radius:10px;background:rgba(255,255,255,.76);color:#344139;font-size:13px;line-height:1.85;}
+#result .tech-highlight{font-weight:800;color:#285f35;}
+#result .resource-highlight{padding:10px 13px;border-radius:9px;background:rgba(255,255,255,.7);}
+#result .resource-highlight p{margin:0;}
+#result .result-image-share-note{margin:12px auto 26px;text-align:center;color:#68736d;font-size:12px;line-height:1.9;}
+#result .share-social-panel> :not(.share-bubble){position:relative;z-index:1;}
+#result .share-social-panel{isolation:isolate;background:linear-gradient(145deg,#fff 0%,#fafbfe 52%,#f8fcfd 100%);}
+#result .share-heading{font-size:20px;}
+#result .restart-wrap .button{min-width:min(100%,320px);}
+@media(max-width:700px){#result-list{max-width:100%;}#result .result-card.entering{animation-duration:1.18s;}#result .result-summary{font-size:13px;padding:12px 13px;}}
+@media(prefers-reduced-motion:reduce){#restartBtn::before{animation:none!important;}#result .result-card.entering,#result .result-card.entering::before{animation:none!important;opacity:1;transform:none;filter:none;box-shadow:0 12px 25px rgba(25,35,50,.12);}}
+
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
 <section class="hero">
 <h1><span class="hero-line hero-line-lead">あなたに合う</span><span class="hero-line hero-line-programming">プログラミング</span><span class="hero-line hero-line-emphasis"><span data-question-count=""></span>問で無料診断</span></h1>
 <p>作りたいもの・解決したい課題・具体的な作業への関心から、学び始めるプログラミング分野BEST3と最初の一歩を見つけます。</p>
 <button class="button" id="startBtn" type="button">無料で診断をはじめる</button>
-<div class="sub-text">無料｜登録不要｜経験・学習時間・予算だけで順位を下げません</div>
+<div class="sub-text">診断時間 約3分｜無料｜登録不要</div>
 </section>
 <section class="container steps-section">
 <h2 class="section-title">3ステップで学び始める方向が見つかる</h2>
 <p class="section-description">専門知識は必要ありません。今の希望と、実際に試してみたい作業を選ぶだけです。</p>
 <div class="steps">
-<div class="step-card"><span class="step-number">01</span><h3>作りたいものを選ぶ</h3><p>実現したいものや解決したい課題から、興味の方向を整理します。</p></div>
-<div class="step-card"><span class="step-number">02</span><h3>作業への関心を確認</h3><p>各分野で実際に行う作業を見て、試してみたい気持ちを回答します。</p></div>
-<div class="step-card"><span class="step-number">03</span><h3>BEST3と最初の一歩</h3><p>推薦理由・作業例・学ぶ技術・公式教材・ミニ課題を確認できます。</p></div>
+<div class="step-card reveal-on-scroll"><span class="step-number">01</span><h3>作りたいものを選ぶ</h3><p>実現したいものや解決したい課題から、興味の方向を整理します。</p></div>
+<div class="step-card reveal-on-scroll"><span class="step-number">02</span><h3>作業への関心を確認</h3><p>各分野で実際に行う作業を見て、試してみたい気持ちを回答します。</p></div>
+<div class="step-card reveal-on-scroll"><span class="step-number">03</span><h3>BEST3と最初の一歩</h3><p>推薦理由・作業例・学ぶ技術・公式教材・ミニ課題を確認できます。</p></div>
 </div>
 </section>
 <section class="container intro-container">
-<div class="intro-card">
+<div class="intro-card reveal-on-scroll">
 <h2>「何を学べばいい？」を、具体的な一歩に。</h2>
 <p>プログラミングには、Web画面、アプリ、AI・データ、業務自動化、クラウド、セキュリティ、ゲーム、IoTなど複数の領域があります。知名度や難易度だけで決めず、作りたいものと実際の作業への関心を照らし合わせます。</p>
 <div class="intro-points">
@@ -3470,8 +3486,10 @@ b {
 <div id="result-list" aria-live="polite"></div>
 <div class="condition-box" id="learningPlan"></div>
 <div class="method-note"><strong>診断結果について</strong>順位は「作りたいもの・解決したい課題」の選択を計50%、「各分野の具体的な作業への関心」を50%として算出しています。「まだ決めていない」は直接希望の加点を行いません。経験・学習時間・端末・予算は推薦順位に使わず、学習計画にのみ反映します。この診断は回答時点の希望と関心を整理するための目安であり、才能・能力・職業適性・就職可能性・収入・将来の成功を測定または保証するものではありません。配点は設計上の仮説で、統計的な妥当性が確立した検査ではありません。実際に小さな課題を試し、自分に合うかを確かめてください。分野の整理には <a href="https://www.ipa.go.jp/jinzai/skill-standard/dss/download.html" rel="noopener" target="_blank">IPAデジタルスキル標準 ver.2.0</a> などの公開資料も参考にしています。</div>
-<h3 class="section-heading">BEST123を画像で保存</h3><p class="section-note"><span>BEST123を1枚の画像にして端末に保存します。</span><br/><span>SNSには投稿されません。</span></p><div class="action-center"><button class="button save-button" id="saveBtn" type="button">BEST123を画像で保存</button></div>
-<div aria-label="診断結果の共有" class="share-social-panel"><p class="share-heading">診断結果をシェア</p><p class="section-note">あなたの診断結果を、いつでも見返せるように保存したり、SNSで紹介できます。</p>
+<div class="action-center"><button class="button save-button" id="saveBtn" type="button">BEST123を画像で保存</button></div><p class="result-image-share-note"><span>BEST123を1枚の画像にして端末に保存します。</span><br><span>SNSには投稿されません。</span></p>
+<div aria-label="診断結果の共有" class="share-social-panel">
+<span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-4"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-5"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-4"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-5"></span><span class="share-bubble bubble-size-2"></span><span class="share-bubble bubble-size-3"></span><span class="share-bubble bubble-size-1"></span><span class="share-bubble bubble-size-4"></span>
+<p class="share-heading">診断結果をシェア</p><p class="section-note">あなたの診断結果を、いつでも見返せるように保存したり、SNSで紹介できます。</p>
 <div class="share-grid" aria-label="SNSで共有">
 <button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
 <button class="share-button" type="button" onclick="shareTo('youtube')" aria-label="YouTubeで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span><span class="share-name">YouTube</span></button>
@@ -3527,7 +3545,7 @@ const QUESTIONS=[
 document.querySelectorAll('[data-question-count]').forEach(el=>el.textContent=String(QUESTIONS.length));
 const state={answers:{},index:0};let isAnswerTransitioning=false;
 // Scroll-triggered entrance: each introductory card animates once when it enters view.
-(()=>{const revealItems=[...document.querySelectorAll('.step-card,.intro-card')];revealItems.forEach((el,i)=>{el.classList.add('reveal-on-scroll');el.style.setProperty('--reveal-delay',(i%3)*140+'ms');});if(!('IntersectionObserver' in window)){revealItems.forEach(el=>el.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.01,rootMargin:'0px 0px 0px 0px'});revealItems.forEach(el=>observer.observe(el));window.setTimeout(()=>revealItems.forEach(el=>{if(!el.classList.contains('is-visible'))el.classList.add('is-visible');}),2200);})();
+(()=>{const revealItems=[...document.querySelectorAll('.step-card,.intro-card')];revealItems.forEach((el,i)=>{el.classList.add('reveal-on-scroll');el.style.setProperty('--reveal-delay',(i%3)*180+'ms');});if(!('IntersectionObserver' in window)){revealItems.forEach(el=>el.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:0.01,rootMargin:'0px 0px 0px 0px'});revealItems.forEach(el=>observer.observe(el));})();
 
 let currentResultModel=null,currentTie=false;
 const $=id=>document.getElementById(id);
@@ -3556,17 +3574,45 @@ function computeResults(){
  return {type:'ranked',candidates:top,tied:top.length>1&&Math.abs(top[0].score-top[1].score)<DIAGNOSIS_CONFIG.scoring.nearTie,allLow:top.every(x=>(x.t===null||x.t<DIAGNOSIS_CONFIG.scoring.taskThreshold)&&x.directCount===0),allCandidates:candidates};
 }
 function makeEl(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
-function renderResultCard(item,index,total,tied=false){const d=DOMAINS[item.id],cardTied=tied&&index<2,card=makeEl('article','result-card entering rank-'+(index+1)+(cardTied?' tied':''));card.style.animationDelay=(index*.18)+'s';const row=makeEl('div','rank-row');row.append(makeEl('span','rank-medal',String(index+1)));const labels=makeEl('div');labels.append(makeEl('div','rank-label','BEST'+(index+1)+(cardTied?'（僅差）':'')));labels.append(makeEl('div','rank-note',d.short));row.append(labels);card.append(row);card.append(makeEl('h3','',d.name));card.append(makeEl('p','',d.summary));const reason=makeEl('div','reason-box');reason.append(makeEl('b','', 'この分野を候補にした理由'));const directSupport=item.directCount;const taskLabel=RATING_LABELS.find(x=>x[0]===String(item.t))?.[1]||'未回答';const supportText=directSupport===2?'作りたいものと解決したい課題の両方で、この分野を選んでいます。':directSupport===1?'作りたいもの、または解決したい課題の一方で、この分野を選んでいます。':'直接の希望選択はありませんが、具体的な作業への関心が順位に反映されています。';reason.append(makeEl('span','',supportText+' 作業への関心は「'+taskLabel+'」です。'));card.append(reason);card.append(makeEl('p','','実際に関わる作業の例'));const ul=makeEl('ul');d.tasks.forEach(t=>ul.append(makeEl('li','',t)));card.append(ul);card.append(makeEl('p','','最初に学ぶ技術の例：'+d.stack));const steps=makeEl('div','reason-box');steps.append(makeEl('b','','最初の3ステップ'));const stepList=makeEl('ol');stepList.append(makeEl('li','','準備：公式教材を開き、必要な環境・道具を確認する。'));stepList.append(makeEl('li','','基礎：'+d.stack+' の最初の要素を学び、短いサンプルを動かす。'));stepList.append(makeEl('li','','制作：小さな成果物を作り、動作を確認して一度改善する。'));steps.append(stepList);card.append(steps);card.append(makeEl('p','','1〜3時間を目安に試すミニプロジェクト：'+d.first));const p=makeEl('p');p.append(makeEl('strong','','無料で確認できる公式教材： '));const link=makeEl('a','resource-link',d.resource);link.href=d.url;link.target='_blank';link.rel='noopener';p.append(link);card.append(p);card.append(makeEl('div','card-footer',d.note+' 学習環境・教材内容・対応バージョンは変更される場合があります。開始前に公式ページで最新情報をご確認ください。'));return card;}
+function renderResultCard(item,index,total,tied=false){
+ const d=DOMAINS[item.id],medals=['🥇','🥈','🥉'];
+ const card=makeEl('article','result-card entering rank-'+(index+1));
+ card.style.animationDelay=(index*.36)+'s';
+ const row=makeEl('div','rank-row');
+ row.append(makeEl('span','rank-medal',medals[index]||String(index+1)));
+ const labels=makeEl('div');
+ labels.append(makeEl('div','rank-label','BEST '+(index+1)));
+ labels.append(makeEl('div','rank-note',d.short));
+ row.append(labels);card.append(row);
+ card.append(makeEl('h3','',d.name));
+ card.append(makeEl('p','result-summary',d.summary));
+ const reason=makeEl('div','reason-box');reason.append(makeEl('b','', 'この分野を候補にした理由'));
+ const directSupport=item.directCount;
+ const taskLabel=RATING_LABELS.find(x=>x[0]===String(item.t))?.[1]||'未回答';
+ const supportText=directSupport===2?'作りたいものと解決したい課題の両方で、この分野を選んでいます。':directSupport===1?'作りたいもの、または解決したい課題の一方で、この分野を選んでいます。':'直接の希望選択はありませんが、具体的な作業への関心が順位に反映されています。';
+ reason.append(makeEl('span','',supportText+' 作業への関心は「'+taskLabel+'」です。'));card.append(reason);
+ card.append(makeEl('div','result-detail-label','実際に関わる作業の例'));
+ const ul=makeEl('ul');d.tasks.forEach(t=>ul.append(makeEl('li','',t)));card.append(ul);
+ card.append(makeEl('div','result-detail-label','最初に学ぶ技術の例'));
+ const tech=makeEl('div','tech-highlight',d.stack);card.append(tech);
+ const steps=makeEl('div','reason-box');steps.append(makeEl('b','', '最初の3ステップ'));
+ const stepList=makeEl('ol');stepList.append(makeEl('li','','準備：公式教材を開き、必要な環境・道具を確認する。'));stepList.append(makeEl('li','','基礎：'+d.stack+' の最初の要素を学び、短いサンプルを動かす。'));stepList.append(makeEl('li','','制作：小さな成果物を作り、動作を確認して一度改善する。'));steps.append(stepList);card.append(steps);
+ card.append(makeEl('div','result-detail-label','1〜3時間を目安に試すミニプロジェクト'));
+ card.append(makeEl('p','project-highlight',d.first));
+ const resource=makeEl('div','resource-highlight');const p=makeEl('p');p.append(makeEl('strong','','無料で確認できる公式教材： '));const link=makeEl('a','resource-link',d.resource);link.href=d.url;link.target='_blank';link.rel='noopener';p.append(link);resource.append(p);card.append(resource);
+ card.append(makeEl('div','card-footer',d.note+' 学習環境・教材内容・対応バージョンは変更される場合があります。開始前に公式ページで最新情報をご確認ください。'));
+ return card;
+}
 function buildLearningPlan(){const a=state.answers,purpose={career:'仕事や転職に向けた学習が目的なので、候補分野の基礎だけでなく、公開できる小さな制作物を1つ作り、学んだ内容を説明できる形にしましょう。',side:'副業・個人活動に活かすことが目的なので、まずは小さく完成させられる成果物を選び、利用者の困りごとを解決できるか試しましょう。',work:'今の仕事を効率化することが目的なので、日々の作業を一つ選び、手順・入力データ・期待する結果を整理してから小さく自動化しましょう。',make:'自分のWeb・アプリ・作品を作ることが目的なので、完成形を小さく区切り、まず動く試作品を作ってから機能を増やしましょう。',wide:'デジタル技術を幅広く知ることが目的なので、上位候補を短いミニ課題で一つずつ試し、作業そのものへの関心を比べましょう。',both:'コード学習とAI・ノーコード活用の両方に関心があるため、まずコードで仕組みを理解し、必要に応じてAI・ノーコードと組み合わせる順番がおすすめです。',unsure:'目的がまだ定まっていない場合は、上位候補のミニ課題を短時間ずつ試し、完成させたときの手応えから次の方向を絞りましょう。'}[a.Q1]||'目的を小さく具体化し、上位候補のミニ課題を試してから次の学習内容を決めましょう。',experience={none:'初めての場合は、環境準備と基本用語を短く学び、すぐに小さな成果物を作る順番が取り組みやすいでしょう。',trial:'教材や動画で試した経験を活かし、基礎を小さな作品に結びつけていきましょう。',code:'コードを書いた経験がある場合は、基礎を確認しながら完成まで作り切る経験を増やしましょう。',project:'小さな作品を作った経験がある場合は、改善・テスト・公開など次の工程へ広げてみましょう。',ongoing:'継続利用の経験がある場合は、設計・テスト・保守を含む実践的な課題へ進めましょう。'}[a.Q13];const time={lt1:'週1時間未満なら、まずは15〜30分の短い学習枠を無理なく定期的に確保しましょう。','1to3':'週1〜3時間なら、短い学習と小さな制作を分け、毎週ひとつ成果を残す計画が現実的です。','4to6':'週4〜6時間なら、基礎学習と制作を組み合わせて、1〜2週間ごとに小さな区切りを作りましょう。','7to10':'週7〜10時間なら、学習・制作・振り返りの時間を分け、理解した内容を作品に反映しましょう。','10plus':'週10時間以上なら、基礎・制作・振り返りを計画的に分け、休息も含めて継続できるペースを作りましょう。',variable:'学習時間が時期によって変わる場合は、最低限続ける短い学習枠と、余裕がある日の制作枠を分けましょう。'}[a.Q14];const device={pcfree:'自由に使えるPCがあるため、ブラウザ上の教材から開発環境を使う課題へ段階的に進めます。',pclimited:'PCの利用制約に合わせ、まずブラウザ教材や短時間の演習から始め、必要なソフト・時間帯を確認しましょう。',tablet:'タブレットでは概念学習や動画・文章教材から始められます。本格的な開発ではPCが必要になる領域があります。',phone:'スマートフォン中心なら、まず動画・公式資料・ブラウザ教材で基礎を確認しましょう。本格的な開発、クラウド構築、ゲーム・IoT実機作業ではPCや機材が必要になる場合があります。',getpc:'必要に応じてPCを用意できる場合は、候補領域の開発環境要件と費用を確認してから準備しましょう。'}[a.Q15];const learning=(a.Q16||[]).map(v=>({video:'短い動画',read:'文章や図解',practice:'手を動かす演習',build:'小さな作品',example:'完成例の模倣',ask:'質問できる相手'}[v])).join('・');const budget={free:'費用はまず無料の公式教材を中心にし、有料講座は内容・更新日・解約条件を比較してから検討しましょう。',small:'無料教材を基本にしつつ、必要性が明確な場合のみ少額の教材費を使うとよいでしょう。',invest:'有料講座を選ぶ場合も、カリキュラム・講師・サポート・返金や解約条件を確認してから決めましょう。',unsure:'まず無料教材で試し、続けたい領域が見えてから費用を検討しましょう。'}[a.Q17];return `<strong>目的と学習条件に合わせた始め方</strong><br>${purpose}<br>${experience}<br>${time}<br>${device}<br>続けやすい学び方：${learning||'まず短い学習と実践を組み合わせる'}。<br>${budget}`;}
 function finishDiagnosis(){
  const result=computeResults();currentResultModel=result;trackEvent('diagnosis_complete',{result_type:'ranked',result_count:result.candidates.length});currentTie=result.tied;
  $('result-list').replaceChildren();$('learningPlan').innerHTML='<strong>あなたに合った学び方</strong><br>'+buildLearningPlan();
  $('resultTitle').textContent='診断完了！';
- $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は僅差です。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
+ $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は近い評価となりました。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
  result.candidates.forEach((item,i)=>$('result-list').append(renderResultCard(item,i,DIAGNOSIS_CONFIG.bestCount,result.tied)));
- $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は僅差です。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
+ $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は近い評価となりました。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
  showScreen('result');$('saveBtn').disabled=true;const saveLabel=$('saveBtn').textContent;$('saveBtn').textContent='画像を準備しています…';
- requestAnimationFrame(()=>{document.querySelectorAll('.result-card.entering').forEach((card,i)=>{card.style.animationDelay=(i*.16)+'s';});});
+ requestAnimationFrame(()=>{document.querySelectorAll('.result-card.entering').forEach((card,i)=>{card.style.animationDelay=(i*.36)+'s';});});
  prepareResultBlob().then(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;}).catch(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;});
 }
 async function shareTo(platform){
@@ -3581,43 +3627,63 @@ async function shareTo(platform){
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),3000);}
 function roundCanvasRect(ctx,x,y,w,h,r,fill,stroke,strokeWidth=1){ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);}else{ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);}if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=strokeWidth;ctx.strokeStyle=stroke;ctx.stroke();}}
 function wrapCanvasText(ctx,text,maxWidth,font){ctx.font=font;const lines=[];let line='';for(const ch of Array.from(String(text??''))){if(ch==='\n'){lines.push(line);line='';continue;}const next=line+ch;if(line&&ctx.measureText(next).width>maxWidth){const closing='、。，．！？：；）」』】〕〉》…';const opening='（［｛〈《「『【〔';if(closing.includes(ch)){line+=ch;}else if(opening.includes(line.slice(-1))){const opener=line.slice(-1);line=line.slice(0,-1);lines.push(line);line=opener+ch;}else{lines.push(line);line=ch;}}else line=next;}if(line||!lines.length)lines.push(line);return lines;}
-function makeCanvasCardLayout(ctx,item,index,tied){const d=DOMAINS[item.id],W=1056,P=42,inner=W-P*2,commands=[];const titleFont='800 36px "LINE Seed JP", sans-serif';const titleLines=wrapCanvasText(ctx,d.name,inner-130,titleFont);const headerHeight=Math.max(112,48+titleLines.length*44);let y=P+headerHeight+8;
- const addLabel=(text)=>{commands.push({type:'label',text,y});y+=34;};
- const addText=(text,font='400 24px "LINE Seed JP", sans-serif',color='#303a33',lh=35,gap=16)=>{const lines=wrapCanvasText(ctx,text,inner,font);commands.push({type:'text',lines,y,font,color,lh});y+=lines.length*lh+gap;};
- const addBullets=(items,numbered=false)=>{items.forEach((text,i)=>{const prefix=numbered?`${i+1}. `:'・';const lines=wrapCanvasText(ctx,prefix+text,inner-24,'400 23px "LINE Seed JP", sans-serif');commands.push({type:'bullet',lines,y,lh:33,numbered});y+=lines.length*33+8;});y+=8;};
- addText(d.summary,'400 24px "LINE Seed JP", sans-serif','#344139',36,12);
- addLabel('この分野を候補にした理由');
+function drawWrapped(ctx,text,x,y,maxWidth,font,color,lineHeight,maxLines=99){
+ ctx.font=font;ctx.fillStyle=color;ctx.textAlign='left';ctx.textBaseline='top';
+ const lines=wrapCanvasText(ctx,text,maxWidth,font).slice(0,maxLines);
+ lines.forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight));
+ return y+lines.length*lineHeight;
+}
+function drawCanvasMedal(ctx,cx,cy,index){
+ const colors=[['#fff7d5','#d6a72d','#71520c'],['#ffffff','#aeb9c5','#53616f'],['#ffe8d7','#b8794a','#74452a']][index];
+ ctx.save();ctx.fillStyle=index===0?'#c99b2e':index===1?'#9daab7':'#b8794a';
+ ctx.beginPath();ctx.moveTo(cx-17,cy+18);ctx.lineTo(cx-12,cy+48);ctx.lineTo(cx,cy+39);ctx.lineTo(cx+12,cy+48);ctx.lineTo(cx+17,cy+18);ctx.closePath();ctx.fill();
+ const g=ctx.createRadialGradient(cx-10,cy-11,2,cx,cy,30);g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);ctx.beginPath();ctx.arc(cx,cy,29,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.95)';ctx.lineWidth=3;ctx.stroke();
+ ctx.fillStyle=colors[2];ctx.font='900 26px "LINE Seed JP",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(index+1),cx,cy+1);ctx.restore();
+}
+function drawLandscapeResultCard(ctx,item,index,x,y,w,h){
+ ctx.save();
+ const d=DOMAINS[item.id],edge=['#d5ad43','#aeb9c5','#bd8055'][index];
+ const fills=[['#fff4c4','#f6d66f','#fff0ac','#e8bc45','#fff5c9','#ddaa32','#fff0b0'],['#f5f7fa','#c7d0da','#f4f7fa','#aebbc9','#f9fbfd','#b7c2ce','#edf1f5'],['#ffe4cb','#d99b6b','#ffe0be','#b97549','#f8d0ad','#c78355','#ffe6ce']][index];
+ ctx.save();ctx.shadowColor='rgba(36,53,43,.15)';ctx.shadowBlur=22;ctx.shadowOffsetY=9;
+ const bg=ctx.createLinearGradient(x,y,x+w,y+h);fills.forEach((color,i)=>bg.addColorStop(i/(fills.length-1),color));roundCanvasRect(ctx,x,y,w,h,24,bg,edge,4);ctx.restore();
+ ctx.save();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x+7,y+7,w-14,h-14,18):ctx.rect(x+7,y+7,w-14,h-14);ctx.stroke();ctx.restore();
+ const pad=27,inner=w-pad*2;drawCanvasMedal(ctx,x+pad+29,y+49,index);
+ ctx.font='900 22px "LINE Seed JP",sans-serif';ctx.fillStyle=['#71520c','#53616f','#74452a'][index];ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('BEST '+(index+1),x+pad+75,y+30);
+ let yy=drawWrapped(ctx,d.name,x+pad+75,y+62,inner-75,'800 27px "LINE Seed JP",sans-serif','#202a23',34,2)+8;
+ yy=drawWrapped(ctx,d.summary,x+pad,yy,inner,'400 20px "LINE Seed JP",sans-serif','#354239',27,3)+12;
+ // Readable highlighted reason panel
  const support=[state.answers.Q2===item.id,state.answers.Q3===item.id].filter(Boolean).length;
- addText(support===2?'作りたいものと解決したい課題の両方で、この分野への希望が示されています。具体的な作業への関心も反映されています。':support===1?'作りたいもの、または解決したい課題の一方で、この分野への希望が示されています。具体的な作業への関心も反映されています。':'直接の希望選択はありませんが、具体的な作業への関心が順位に反映されています。','400 23px "LINE Seed JP", sans-serif','#425348',34,14);
- addLabel('よく行う作業');addBullets(d.tasks);
- addLabel('最初に学ぶ技術');addText(d.stack,'700 23px "LINE Seed JP", sans-serif','#26382b',34,12);
- addLabel('最初の3ステップ');addBullets(['準備：公式教材を開き、必要な環境・道具を確認する。','基礎：'+d.stack+' の最初の要素を学び、短いサンプルを動かす。','制作：小さな成果物を作り、動作を確認して一度改善する。'],true);
- addLabel('1〜3時間を目安に試すミニプロジェクト');addText(d.first,'400 23px "LINE Seed JP", sans-serif','#344139',34,12);
- addLabel('無料で確認できる公式教材');addText(d.resource,'700 23px "LINE Seed JP", sans-serif','#177c35',32,4);addText(d.url,'400 18px "LINE Seed JP", sans-serif','#58705e',26,12);
- addText(d.note+' 教材内容・対応バージョンは変更される場合があります。開始前に公式ページで最新情報をご確認ください。','400 18px "LINE Seed JP", sans-serif','#778179',27,0);
- return{height:y+P,titleLines,headerHeight,commands,d,index,tied:tied&&index<2};}
-function drawCanvasCard(ctx,layout,x,y){const W=1056,H=layout.height,P=42;const isFirst=layout.index===0;const border=isFirst?'#dfc36e':(layout.index===1?'#aebbc6':'#b8794a');const bg=ctx.createLinearGradient(x,y,x+W,y+H);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,layout.index===0?'#fff9e8':(layout.index===1?'#f3f5f7':'#fbf2ec'));ctx.save();ctx.shadowColor='rgba(30,55,35,.10)';ctx.shadowBlur=22;ctx.shadowOffsetY=8;roundCanvasRect(ctx,x,y,W,H,24,bg,border,isFirst?3:2);ctx.restore();ctx.save();ctx.beginPath();ctx.moveTo(x+24,y+3);ctx.lineTo(x+W-24,y+3);ctx.lineWidth=4;ctx.strokeStyle=isFirst?'#f0d98d':'#dce6dd';ctx.stroke();ctx.restore();
- const medalX=x+P+34,medalY=y+P+31;const medal=ctx.createRadialGradient(medalX-10,medalY-12,3,medalX,medalY,34);if(isFirst){medal.addColorStop(0,'#fff9dc');medal.addColorStop(1,'#d7b54d');}else if(layout.index===1){medal.addColorStop(0,'#ffffff');medal.addColorStop(1,'#aebbc6');}else{medal.addColorStop(0,'#ffe0c9');medal.addColorStop(1,'#b8794a');}ctx.beginPath();ctx.arc(medalX,medalY,34,0,Math.PI*2);ctx.fillStyle=medal;ctx.fill();ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=2;ctx.stroke();ctx.font='800 25px "LINE Seed JP", sans-serif';ctx.fillStyle=isFirst?'#5b4a1a':(layout.index===1?'#53606d':'#74452a');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(layout.index+1),medalX,medalY+1);ctx.textAlign='left';
- const tx=x+P+88;ctx.font='800 22px "LINE Seed JP", sans-serif';ctx.fillStyle=isFirst?'#4a5b4c':(layout.index===1?'#53606d':'#74452a');ctx.textBaseline='top';ctx.fillText('BEST'+(layout.index+1)+(layout.tied?'（僅差）':''),tx,y+P+3);let ty=y+P+35;ctx.font='800 36px "LINE Seed JP", sans-serif';ctx.fillStyle='#202a23';for(const line of layout.titleLines){ctx.fillText(line,tx,ty);ty+=44;}ctx.font='600 21px "LINE Seed JP", sans-serif';ctx.fillStyle='#718076';ctx.fillText(layout.d.short,tx,ty+2);
- for(const c of layout.commands){if(c.type==='label'){ctx.fillStyle='#2c8a37';ctx.fillRect(x+P,c.y+y+1,6,22);ctx.font='800 22px "LINE Seed JP", sans-serif';ctx.fillStyle='#2f6538';ctx.textBaseline='top';ctx.fillText(c.text,x+P+18,y+c.y);}else if(c.type==='text'){ctx.font=c.font;ctx.fillStyle=c.color;ctx.textBaseline='top';c.lines.forEach((line,i)=>ctx.fillText(line,x+P,y+c.y+i*c.lh));}else if(c.type==='bullet'){ctx.font='400 23px "LINE Seed JP", sans-serif';ctx.fillStyle='#344139';ctx.textBaseline='top';c.lines.forEach((line,i)=>ctx.fillText(line,x+P+8,y+c.y+i*c.lh));}}
- return H;}
+ const reason=support===2?'作りたいものと解決したい課題の両方で、この分野を選んでいます。':support===1?'作りたいもの、または解決したい課題の一方で、この分野を選んでいます。':'直接の希望選択はありませんが、具体的な作業への関心が順位に反映されています。';
+ const reasonLines=wrapCanvasText(ctx,reason,inner-28,'400 18px "LINE Seed JP",sans-serif');
+ const reasonH=42+reasonLines.length*24;roundCanvasRect(ctx,x+pad,yy,inner,reasonH,12,'rgba(255,255,255,.84)','rgba(80,110,85,.22)',1);
+ ctx.font='800 18px "LINE Seed JP",sans-serif';ctx.fillStyle='#2f6538';ctx.fillText('この分野を候補にした理由',x+pad+14,yy+10);
+ ctx.font='400 17px "LINE Seed JP",sans-serif';ctx.fillStyle='#3d4b41';reasonLines.forEach((line,i)=>ctx.fillText(line,x+pad+14,yy+36+i*23));yy+=reasonH+13;
+ const label=(txt)=>{ctx.fillStyle='#2f7b3c';ctx.fillRect(x+pad,yy+2,5,18);ctx.font='800 19px "LINE Seed JP",sans-serif';ctx.fillStyle='#2f6538';ctx.fillText(txt,x+pad+13,yy);yy+=28;};
+ const bullet=(txt,max=2)=>{const lines=wrapCanvasText(ctx,'・'+txt,inner-16,'400 17px "LINE Seed JP",sans-serif').slice(0,max);ctx.font='400 17px "LINE Seed JP",sans-serif';ctx.fillStyle='#354239';lines.forEach((line,i)=>ctx.fillText(line,x+pad+7,yy+i*22));yy+=lines.length*22+6;};
+ label('実際に関わる作業の例');d.tasks.slice(0,2).forEach(t=>bullet(t,2));
+ label('最初に学ぶ技術');const stackLines=wrapCanvasText(ctx,d.stack,inner-16,'800 18px "LINE Seed JP",sans-serif').slice(0,2);roundCanvasRect(ctx,x+pad,yy,inner,Math.max(38,stackLines.length*24+14),9,'rgba(255,255,255,.78)','rgba(80,110,85,.15)',1);ctx.font='800 18px "LINE Seed JP",sans-serif';ctx.fillStyle='#26382b';stackLines.forEach((line,i)=>ctx.fillText(line,x+pad+12,yy+8+i*24));yy+=Math.max(38,stackLines.length*24+14)+10;
+ label('最初の3ステップ');['準備：公式教材を開き、環境・道具を確認する。','基礎：短いサンプルを動かしてみる。','制作：小さな成果物を作り、一度改善する。'].forEach(t=>bullet(t,1));
+ label('ミニプロジェクト');const projectLines=wrapCanvasText(ctx,d.first,inner-16,'400 16px "LINE Seed JP",sans-serif').slice(0,3);ctx.font='400 16px "LINE Seed JP",sans-serif';ctx.fillStyle='#354239';projectLines.forEach((line,i)=>ctx.fillText(line,x+pad+7,yy+i*22));yy+=projectLines.length*22+8;
+ label('無料で確認できる公式教材');const resourceLines=wrapCanvasText(ctx,d.resource,inner-16,'800 17px "LINE Seed JP",sans-serif').slice(0,1);ctx.font='800 17px "LINE Seed JP",sans-serif';ctx.fillStyle='#177c35';resourceLines.forEach((line,i)=>ctx.fillText(line,x+pad+7,yy+i*19));
+ ctx.restore();
+}
 let resultBlobCache=null,resultBlobPromise=null,resultBlobFailed=false;
 async function makeResultBlob(){
- if(document.fonts?.ready) await document.fonts.ready;
- const logo=new Image();logo.src='../MyPinto-official-logo.jpeg';
- if(logo.decode) await logo.decode().catch(()=>{});
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- if(!ctx) throw new Error('Canvas is unavailable');
- const W=1200,margin=72,layouts=currentResultModel.candidates.map((item,i)=>makeCanvasCardLayout(ctx,item,i,currentTie));
- const contentHeight=layouts.reduce((sum,layout)=>sum+layout.height+28,0);
- canvas.width=W;canvas.height=Math.max(720,190+contentHeight+150);
- ctx.fillStyle='#fff';ctx.fillRect(0,0,W,canvas.height);ctx.textBaseline='top';ctx.textAlign='center';
- ctx.font='800 18px "LINE Seed JP", sans-serif';ctx.fillStyle='#6d796f';ctx.fillText('MYPINTO / PROGRAMMING DIAGNOSIS',W/2,54);
- ctx.font='800 38px "LINE Seed JP", sans-serif';ctx.fillStyle='#202a23';ctx.fillText('あなたにおすすめのプログラミング分野 BEST3',W/2,94);
- ctx.textAlign='left';let cy=190;layouts.forEach(layout=>{drawCanvasCard(ctx,layout,margin,cy);cy+=layout.height+28;});
- const footerY=canvas.height-105;ctx.strokeStyle='#e8eee8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(margin,footerY-22);ctx.lineTo(W-margin,footerY-22);ctx.stroke();
- if(logo&&logo.complete&&logo.naturalWidth>20){const ratio=logo.naturalWidth/logo.naturalHeight,h=54,w=h*ratio;ctx.drawImage(logo,margin,footerY,w,h);}else{ctx.font='800 30px "LINE Seed JP", sans-serif';ctx.fillStyle='#26332a';ctx.fillText('MyPinto',margin,footerY+8);}
- ctx.font='400 20px "LINE Seed JP", sans-serif';ctx.fillStyle='#788279';ctx.textAlign='right';ctx.fillText('my-pinto.github.io/Programming-Fit-Navigator/',W-margin,footerY+18);ctx.textAlign='left';
+ if(!currentResultModel||!currentResultModel.candidates||currentResultModel.candidates.length!==3)throw new Error('BEST3 results are not ready');
+ if(document.fonts?.ready)await document.fonts.ready;
+ const logo=new Image();logo.src='../MyPinto-official-logo.jpeg';if(logo.decode)await logo.decode().catch(()=>{});
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)throw new Error('Canvas is unavailable');
+ const W=1800,H=1160,margin=48,gap=20,cardW=(W-margin*2-gap*2)/3,cardY=245,cardH=790;
+ canvas.width=W;canvas.height=H;
+ const bg=ctx.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#ffffff');bg.addColorStop(1,'#f7fbf8');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+ ctx.textAlign='center';ctx.textBaseline='top';ctx.font='800 19px "LINE Seed JP",sans-serif';ctx.fillStyle='#78857b';ctx.fillText('MYPINTO / PROGRAMMING DIAGNOSIS',W/2,45);
+ ctx.font='900 43px "LINE Seed JP",sans-serif';ctx.fillStyle='#202a23';ctx.fillText('診断結果が出ました！',W/2,88);
+ const ribbon=ctx.createLinearGradient(260,0,W-260,0);['#b8f2d5','#b5f0f5','#c9d7ff','#e9c8f4','#ffd6df','#ffe6b7','#d8f0c1'].forEach((c,i)=>ribbon.addColorStop(i/6,c));roundCanvasRect(ctx,330,155,W-660,58,28,ribbon,'rgba(255,255,255,.95)',2);
+ ctx.font='800 24px "LINE Seed JP",sans-serif';ctx.fillStyle='#254638';ctx.textAlign='center';ctx.fillText('あなたにおすすめのプログラミング分野 BEST 3',W/2,171);
+ currentResultModel.candidates.forEach((item,i)=>drawLandscapeResultCard(ctx,item,i,margin+i*(cardW+gap),cardY,cardW,cardH));
+ ctx.strokeStyle='#e4ebe5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(margin,H-112);ctx.lineTo(W-margin,H-112);ctx.stroke();
+ if(logo.complete&&logo.naturalWidth>20){const h=48,w=h*logo.naturalWidth/logo.naturalHeight;ctx.drawImage(logo,margin,H-91,w,h);}else{ctx.font='900 30px "LINE Seed JP",sans-serif';ctx.fillStyle='#26332a';ctx.textAlign='left';ctx.fillText('MyPinto',margin,H-83);}
+ ctx.font='400 18px "LINE Seed JP",sans-serif';ctx.fillStyle='#788279';ctx.textAlign='right';ctx.fillText('my-pinto.github.io/Programming-Fit-Navigator/',W-margin,H-78);
  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG generation failed')),'image/png'));
 }
 function prepareResultBlob(){if(resultBlobCache)return Promise.resolve(resultBlobCache);if(resultBlobPromise)return resultBlobPromise;resultBlobPromise=makeResultBlob().then(blob=>{resultBlobCache=blob;return blob;}).catch(error=>{resultBlobFailed=true;throw error;});return resultBlobPromise;}
