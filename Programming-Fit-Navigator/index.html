@@ -3432,26 +3432,26 @@ b {
 #result .share-social-panel> :not(.share-bubble){position:relative;z-index:1;}
 #result .share-social-panel{isolation:isolate;background:linear-gradient(145deg,#fff 0%,#fafbfe 52%,#f8fcfd 100%);}
 #result .share-heading{font-size:20px;}
-/* 診断結果のシェアカード：自然なフェードイン */
+/* 診断結果のシェアカード：表示タイミングに連動した明確なフェードイン */
 @keyframes shareCardFadeIn {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translate3d(0,28px,0) scale(.985);
+    filter: blur(5px);
   }
-  to {
+  65% {
+    opacity: .88;
+    filter: blur(1px);
+  }
+  100% {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0,0,0) scale(1);
+    filter: blur(0);
   }
 }
 
-#result .share-social-panel {
-  animation: shareCardFadeIn .85s cubic-bezier(.2,.7,.2,1) .25s both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  #result .share-social-panel {
-    animation: none;
-  }
+#result .share-social-panel.share-card-fade-in {
+  animation: shareCardFadeIn 1.35s cubic-bezier(.18,.72,.22,1) both;
 }
 #result .restart-wrap .button{min-width:min(100%,320px);}
 @media(max-width:700px){#result-list{max-width:100%;}#result .result-card.entering{animation-duration:1.18s;}#result .result-summary{font-size:13px;padding:12px 13px;}}
