@@ -3718,29 +3718,146 @@ b {
   100%{opacity:0;transform:scale(2.35);}
 }
 
-/* Soft, rounded, squishy silicone-gel save button. */
+/* BEST123保存ボタン：球体ジェル＋横切る反射光 */
 #result .save-button{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  min-height:62px!important;padding:14px 30px!important;border:1px solid rgba(255,255,255,.96)!important;
-  border-radius:999px!important;color:#fff!important;font-weight:900!important;
-  background:radial-gradient(ellipse at 28% 8%,rgba(255,255,255,.95) 0%,rgba(255,255,255,.34) 22%,transparent 48%),linear-gradient(155deg,#a9f4c9 0%,#55d98c 34%,#25bd70 68%,#0e9858 100%)!important;
-  text-shadow:0 1px 2px rgba(0,83,45,.32),0 0 8px rgba(255,255,255,.28)!important;
-  box-shadow:0 9px 0 rgba(8,112,65,.28),0 16px 28px rgba(13,155,91,.22),inset 0 3px 7px rgba(255,255,255,.96),inset 0 -6px 11px rgba(0,91,52,.23)!important;
-  transform-origin:center!important;animation:savePillowSqueeze 2.05s cubic-bezier(.45,.05,.55,.95) infinite!important;
-  will-change:transform,filter,box-shadow;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  min-height:66px!important;
+  padding:15px 30px!important;
+  border:0!important;
+  outline:none!important;
+  border-radius:999px!important;
+  color:#fff!important;
+  font-size:17px!important;
+  font-weight:900!important;
+  letter-spacing:.02em!important;
+
+  background:
+    radial-gradient(
+      ellipse at 32% 8%,
+      rgba(255,255,255,.72) 0%,
+      rgba(255,255,255,.25) 23%,
+      transparent 48%
+    ),
+    linear-gradient(
+      180deg,
+      #65ff65 0%,
+      #20f520 35%,
+      #00d900 72%,
+      #00b900 100%
+    )!important;
+
+  box-shadow:
+    0 10px 20px rgba(0,180,0,.25),
+    0 4px 0 rgba(0,145,0,.35),
+    inset 0 5px 10px rgba(255,255,255,.42),
+    inset 0 -7px 12px rgba(0,120,0,.22)!important;
+
+  text-shadow:
+    0 2px 4px rgba(0,90,0,.35),
+    0 0 8px rgba(255,255,255,.3)!important;
+
+  transform-origin:center!important;
+  animation:saveSphereBounce 2.4s ease-in-out infinite!important;
+  will-change:transform;
 }
-#result .save-button::before{content:"";position:absolute;z-index:-1;inset:4px;border-radius:inherit;border:1px solid rgba(255,255,255,.62);box-shadow:inset 0 2px 5px rgba(255,255,255,.4);pointer-events:none;}
-#result .save-button::after{content:"";position:absolute;z-index:-1;top:7%;left:15%;width:40%;height:30%;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(7px);pointer-events:none;}
-@keyframes savePillowSqueeze{
-  0%,100%{transform:scale(1,1);filter:saturate(1);}
-  14%{transform:scale(1.045,.94);filter:saturate(1.08);}
-  28%{transform:scale(.975,1.055);}
-  42%{transform:scale(1.025,.985);}
-  56%{transform:scale(.992,1.018);}
-  70%{transform:scale(1,1);}
+
+/* 横切る反射光 */
+#result .save-button::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:-35%;
+  left:-65%;
+  width:42%;
+  height:170%;
+  border-radius:50%;
+  pointer-events:none;
+
+  background:linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,.08) 20%,
+    rgba(255,255,255,.78) 48%,
+    rgba(255,255,255,.18) 72%,
+    transparent 100%
+  );
+
+  transform:skewX(-22deg);
+  animation:saveSphereReflection 3.2s ease-in-out infinite;
 }
-#result .save-button:active{animation:none!important;transform:scale(.94,.88)!important;box-shadow:0 3px 0 rgba(8,112,65,.24),inset 0 5px 12px rgba(0,91,52,.25)!important;}
-#result .save-button:disabled{animation:none!important;transform:none!important;filter:saturate(.7);}
+
+/* 球体上部の柔らかな光沢 */
+#result .save-button::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:5%;
+  left:17%;
+  width:66%;
+  height:28%;
+  border-radius:50%;
+  pointer-events:none;
+  background:linear-gradient(
+    180deg,
+    rgba(255,255,255,.38),
+    rgba(255,255,255,.08),
+    transparent
+  );
+  filter:blur(5px);
+}
+
+/* ぷっくり弾む動き */
+@keyframes saveSphereBounce{
+  0%,100%{
+    transform:scale(1,1);
+  }
+  25%{
+    transform:scale(1.025,.985);
+  }
+  50%{
+    transform:scale(1.045,1.025);
+  }
+  75%{
+    transform:scale(.99,1.015);
+  }
+}
+
+/* 光がボタン表面を横断 */
+@keyframes saveSphereReflection{
+  0%,15%{
+    left:-65%;
+    opacity:0;
+  }
+  25%{
+    opacity:.9;
+  }
+  60%{
+    left:125%;
+    opacity:.75;
+  }
+  70%,100%{
+    left:125%;
+    opacity:0;
+  }
+}
+
+/* 押したときの柔らかな沈み込み */
+#result .save-button:active{
+  animation:none!important;
+  transform:scale(.94,.92)!important;
+  box-shadow:
+    0 3px 8px rgba(0,150,0,.2),
+    inset 0 5px 12px rgba(0,100,0,.25)!important;
+}
+
+/* 画像準備中 */
+#result .save-button:disabled{
+  animation:none!important;
+  transform:none!important;
+  opacity:.75!important;
+}
 @media(prefers-reduced-motion:reduce){#startBtn,#restartBtn,#result .save-button{animation:none!important;}#result .result-card.rank-reveal-spin{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;}#result .rank-flash-overlay{display:none!important;}}
 /* PROGRAMMING STEPS HEADING */
 .programming-steps-title {
