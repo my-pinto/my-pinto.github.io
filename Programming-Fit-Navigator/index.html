@@ -3732,9 +3732,48 @@ b {
   display: block;
   white-space: nowrap;
 }
-.programming-steps-title span {
-  display: block;
-  white-space: nowrap;
+/* ===== MyPinto Neon Glow Enhancement ===== */
+
+#startBtn,
+#restartBtn {
+  border: 1px solid #aaffbd !important;
+  animation: myPintoNeonGlow 2s ease-in-out infinite !important;
+  will-change: box-shadow, filter;
+}
+
+@keyframes myPintoNeonGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(80,255,130,.75),
+      0 0 12px rgba(30,255,100,.65),
+      0 0 24px rgba(30,255,100,.38),
+      0 0 42px rgba(30,255,100,.18),
+      inset 0 0 9px rgba(80,255,130,.18);
+    filter: brightness(1);
+  }
+
+  50% {
+    box-shadow:
+      0 0 9px #baffca,
+      0 0 20px #55ff83,
+      0 0 38px rgba(30,255,100,.95),
+      0 0 65px rgba(30,255,100,.62),
+      0 0 90px rgba(30,255,100,.28),
+      inset 0 0 17px rgba(130,255,160,.42);
+    filter: brightness(1.18);
+  }
+}
+
+#startBtn:active,
+#restartBtn:active {
+  filter: brightness(1.08) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startBtn,
+  #restartBtn {
+    animation: none !important;
+  }
 }
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
