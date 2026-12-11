@@ -4184,7 +4184,38 @@ function drawLandscapeResultCard(ctx,item,index,x,y,w,h){
  const pad=27,inner=w-pad*2;drawCanvasMedal(ctx,x+pad+29,y+49,index);
  ctx.font='900 22px "LINE Seed JP",sans-serif';ctx.fillStyle=['#71520c','#53616f','#74452a'][index];ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('BEST '+(index+1),x+pad+75,y+30);
  let yy=drawWrapped(ctx,d.name,x+pad+75,y+62,inner-75,'800 27px "LINE Seed JP",sans-serif','#202a23',34,2)+8;
- yy=drawWrapped(ctx,d.summary,x+pad,yy,inner,'400 20px "LINE Seed JP",sans-serif','#354239',27,3)+12;
+ // 説明文を白い角丸カードに入れて読みやすくする
+const summaryLines=wrapCanvasText(
+  ctx,
+  d.summary,
+  inner-28,
+  '400 20px "LINE Seed JP",sans-serif'
+).slice(0,3);
+
+const summaryH=summaryLines.length*28+26;
+
+roundCanvasRect(
+  ctx,
+  x+pad,
+  yy,
+  inner,
+  summaryH,
+  13,
+  '#ffffff',
+  'rgba(255,255,255,.98)',
+  1
+);
+
+ctx.font='400 20px "LINE Seed JP",sans-serif';
+ctx.fillStyle='#354239';
+ctx.textAlign='left';
+ctx.textBaseline='top';
+
+summaryLines.forEach((line,i)=>{
+  ctx.fillText(line,x+pad+14,yy+13+i*28);
+});
+
+yy+=summaryH+12;
  // Readable highlighted reason panel
  const support=[state.answers.Q2===item.id,state.answers.Q3===item.id].filter(Boolean).length;
  const reason=support===2?'作りたいものと解決したい課題の両方で、この分野を選んでいます。':support===1?'作りたいもの、または解決したい課題の一方で、この分野を選んでいます。':'直接の希望選択はありませんが、具体的な作業への関心が順位に反映されています。';
@@ -4213,14 +4244,44 @@ async function makeResultBlob(){
  // Soft pastel iridescent soap bubbles, matching the shared MyPinto image language.
  for(let i=0;i<58;i++){const x=24+((i*193+67)%1750),y=28+((i*149+41)%1080),r=8+((i*17)%31);const g=ctx.createRadialGradient(x-r*.35,y-r*.42,1,x,y,r);g.addColorStop(0,'rgba(255,255,255,.78)');g.addColorStop(.35,'rgba(144,236,255,.16)');g.addColorStop(.62,'rgba(229,174,255,.15)');g.addColorStop(.82,'rgba(255,193,220,.14)');g.addColorStop(1,'rgba(255,255,255,.02)');ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=Math.max(1.2,r*.07);const stroke=ctx.createLinearGradient(x-r,y-r,x+r,y+r);stroke.addColorStop(0,'rgba(117,234,195,.42)');stroke.addColorStop(.35,'rgba(142,202,255,.48)');stroke.addColorStop(.68,'rgba(238,159,222,.45)');stroke.addColorStop(1,'rgba(255,220,143,.42)');ctx.strokeStyle=stroke;ctx.stroke();ctx.beginPath();ctx.arc(x-r*.28,y-r*.3,Math.max(1.4,r*.12),0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.86)';ctx.fill();}
 
- ctx.textAlign='center';ctx.textBaseline='top';ctx.font='800 19px "LINE Seed JP",sans-serif';ctx.fillStyle='#78857b';ctx.fillText('MYPINTO / PROGRAMMING DIAGNOSIS',W/2,45);
  ctx.font='900 43px "LINE Seed JP",sans-serif';ctx.fillStyle='#202a23';ctx.fillText('診断結果が出ました！',W/2,88);
  const ribbon=ctx.createLinearGradient(260,0,W-260,0);['#b8f2d5','#b5f0f5','#c9d7ff','#e9c8f4','#ffd6df','#ffe6b7','#d8f0c1'].forEach((c,i)=>ribbon.addColorStop(i/6,c));roundCanvasRect(ctx,330,155,W-660,58,28,ribbon,'rgba(255,255,255,.95)',2);
  ctx.font='800 24px "LINE Seed JP",sans-serif';ctx.fillStyle='#254638';ctx.textAlign='center';ctx.fillText('あなたにおすすめのプログラミング分野 BEST 3',W/2,171);
  currentResultModel.candidates.forEach((item,i)=>drawLandscapeResultCard(ctx,item,i,margin+i*(cardW+gap),cardY,cardW,cardH));
  ctx.strokeStyle='#e4ebe5';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(margin,H-112);ctx.lineTo(W-margin,H-112);ctx.stroke();
- if(logo.complete&&logo.naturalWidth>20){const h=48,w=h*logo.naturalWidth/logo.naturalHeight;ctx.drawImage(logo,margin,H-91,w,h);}else{ctx.font='900 30px "LINE Seed JP",sans-serif';ctx.fillStyle='#26332a';ctx.textAlign='left';ctx.fillText('MyPinto',margin,H-83);}
- ctx.font='400 18px "LINE Seed JP",sans-serif';ctx.fillStyle='#788279';ctx.textAlign='right';ctx.fillText('my-pinto.github.io/Programming-Fit-Navigator/',W-margin,H-78);
+ // ブランドロゴとURLを一体化して画像下部の中央に配置
+const footerUrl='my-pinto.github.io/Programming-Fit-Navigator/';
+const logoH=48;
+const logoW=(logo.complete&&logo.naturalWidth>20)
+  ? logoH*logo.naturalWidth/logo.naturalHeight
+  : 145;
+const brandGap=22;
+
+ctx.font='400 18px "LINE Seed JP",sans-serif';
+const urlW=ctx.measureText(footerUrl).width;
+
+const totalBrandW=logoW+brandGap+urlW;
+const brandX=(W-totalBrandW)/2;
+
+if(logo.complete&&logo.naturalWidth>20){
+  ctx.drawImage(logo,brandX,H-91,logoW,logoH);
+}else{
+  ctx.font='900 30px "LINE Seed JP",sans-serif';
+  ctx.fillStyle='#26332a';
+  ctx.textAlign='left';
+  ctx.textBaseline='top';
+  ctx.fillText('MyPinto',brandX,H-83);
+}
+
+ctx.font='400 18px "LINE Seed JP",sans-serif';
+ctx.fillStyle='#788279';
+ctx.textAlign='left';
+ctx.textBaseline='top';
+ctx.fillText(
+  footerUrl,
+  brandX+logoW+brandGap,
+  H-78
+);
  return await new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(blob):reject(new Error('PNG generation failed')),'image/png'));
 }
 function prepareResultBlob(){if(resultBlobCache)return Promise.resolve(resultBlobCache);if(resultBlobPromise)return resultBlobPromise;resultBlobPromise=makeResultBlob().then(blob=>{resultBlobCache=blob;return blob;}).catch(error=>{resultBlobFailed=true;throw error;});return resultBlobPromise;}
