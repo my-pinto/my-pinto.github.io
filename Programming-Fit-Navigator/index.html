@@ -3307,10 +3307,68 @@ b {
 .answer-button.is-pressed{pointer-events:auto}
 
 .share-action-button{min-width:min(100%,320px)}
+
+/* ===== Final precision pass: mobile title, tactile glass controls, result visibility ===== */
+.hero h1 .hero-line-programming{display:block;width:auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;font-size:clamp(25px,5.1vw,39px);letter-spacing:-.045em;}
+.hero h1{max-width:100%;padding-inline:4px;}
+.hero{overflow:visible;}
+#result{display:none;}
+#result:not(.hidden){display:block!important;}
+#result.hidden{display:none!important;}
+#quiz.hidden{display:none!important;}
+#startBtn{
+ position:relative;isolation:isolate;overflow:hidden;min-width:min(100%,340px);min-height:60px;padding:15px 34px;
+ color:#143b31;border:1px solid rgba(255,255,255,.95);border-radius:13px;
+ background:linear-gradient(145deg,rgba(255,255,255,.98) 0%,rgba(229,255,240,.94) 24%,rgba(176,244,211,.92) 53%,rgba(231,255,245,.98) 78%,rgba(255,255,255,.98) 100%);
+ box-shadow:0 8px 0 rgba(76,164,119,.24),0 15px 30px rgba(44,153,105,.18),inset 0 2px 4px rgba(255,255,255,.98),inset 0 -3px 8px rgba(72,164,122,.16);
+ text-shadow:0 1px 0 rgba(255,255,255,.9);transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease,filter .2s ease;
+}
+#startBtn::before{content:"";position:absolute;z-index:-1;top:-45%;left:-35%;width:42%;height:190%;transform:rotate(24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.94),transparent);filter:blur(1px);animation:iceShine 3.2s ease-in-out infinite;}
+#startBtn::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,255,255,.72);border-radius:10px;pointer-events:none;}
+#startBtn:hover{transform:translateY(-3px);filter:saturate(1.05);box-shadow:0 11px 0 rgba(76,164,119,.2),0 20px 36px rgba(44,153,105,.23),inset 0 2px 5px #fff;}
+#startBtn:active{transform:translateY(5px) scale(.985);box-shadow:0 2px 0 rgba(76,164,119,.22),0 5px 12px rgba(44,153,105,.16),inset 0 3px 8px rgba(60,140,100,.2);}
+@keyframes iceShine{0%,18%{left:-45%;opacity:0}30%{opacity:.95}55%,100%{left:125%;opacity:0}}
+.sub-text{font-size:13px;line-height:1.8;letter-spacing:.015em;color:#687277;font-weight:600;}
+.reveal-on-scroll{opacity:0;transform:translateY(30px) scale(.975);filter:blur(3px);transition:opacity .78s cubic-bezier(.2,.7,.2,1),transform .78s cubic-bezier(.2,.7,.2,1),filter .78s ease;}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}
+.step-card.reveal-on-scroll:nth-child(2){transition-delay:.1s}.step-card.reveal-on-scroll:nth-child(3){transition-delay:.2s}
+.step-card.is-visible{box-shadow:0 15px 34px rgba(30,100,65,.10);}
+.question-actions{justify-content:flex-start;border:0;padding-top:8px;margin-top:18px;}
+#backBtn[hidden]{display:none!important;}
+.answer-button{min-height:58px;border-width:1.5px;box-shadow:0 3px 0 rgba(25,50,35,.045);transition:background .16s ease,border-color .16s ease,transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease;}
+.answer-button:active{transform:translateY(3px) scale(.99);box-shadow:inset 0 3px 7px rgba(25,70,45,.14);}
+.answer-button.is-pressed,.answer-button[aria-pressed="true"]{color:#153c2b!important;border:2px solid #36b879!important;background:linear-gradient(145deg,#f4fff8 0%,#d8f8e6 55%,#c5f0d8 100%)!important;box-shadow:0 0 0 3px rgba(54,184,121,.17),0 5px 12px rgba(43,153,99,.13),inset 0 1px 0 #fff!important;transform:translateY(-1px);}
+.answer-button.is-pressed::before,.answer-button[aria-pressed="true"]::before{background:#20a66b!important;width:5px;}
+.progress-bar{overflow:visible;position:relative;}
+.pinto-progress{width:54px;height:48px;transition:left .42s cubic-bezier(.2,.8,.2,1),filter .35s ease;animation:pintoFloat 2.8s ease-in-out infinite;}
+.pinto-progress .pinto-aura{stroke:#8fe6b5;stroke-width:3;transform-origin:50px 51px;animation:pintoAuraPulse 2.2s ease-in-out infinite;}
+.pinto-progress .pinto-eye{transform-box:fill-box;transform-origin:center;animation:pintoBlink 4.8s infinite;}
+
+.pinto-progress.stage-mid .pinto-eye{transform:scale(1.14);}
+.pinto-progress.stage-end .pinto-eye{transform:scale(1.28);}
+.pinto-progress.stage-end .pinto-aura{animation-duration:1.15s;}
+.pinto-progress.stage-mid .pinto-aura{stroke:#5ed5a2;filter:drop-shadow(0 0 5px rgba(68,210,148,.75));}
+.pinto-progress.stage-mid{filter:drop-shadow(0 0 8px rgba(68,210,148,.45));}
+.pinto-progress.stage-end .pinto-aura{stroke:#39c98c;stroke-width:4;filter:drop-shadow(0 0 8px rgba(68,210,148,.95));}
+.pinto-progress.stage-end{filter:drop-shadow(0 0 11px rgba(68,210,148,.65));}
+@keyframes pintoFloat{0%,100%{margin-top:0}50%{margin-top:-4px}}
+@keyframes pintoAuraPulse{0%,100%{opacity:.55;stroke-width:2}50%{opacity:1;stroke-width:4}}
+@keyframes pintoBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.12)}}
+.share-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px;max-width:620px;margin:22px auto 4px;}
+.share-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0;padding:8px 4px;border:0;background:transparent;color:#30383a;font:inherit;cursor:pointer;}
+.share-icon{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#fff;border:1px solid #e8edef;box-shadow:0 5px 14px rgba(25,40,45,.08);transition:transform .18s ease,box-shadow .18s ease;}
+.share-icon img{display:block;width:26px;height:26px;object-fit:contain;}
+.share-button:active .share-icon{transform:scale(.91);box-shadow:inset 0 3px 7px rgba(0,0,0,.12);}
+.share-name{font-size:11px;font-weight:700;}
+.share-social-panel .share-heading{font-size:19px;font-weight:800;color:#202426;margin:0 0 12px;}
+#result .result-capture{display:block;}
+@media(max-width:520px){.hero h1 .hero-line-programming{font-size:clamp(23px,7.1vw,32px);letter-spacing:-.055em}.hero p{font-size:14px}.share-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 5px}.share-icon{width:48px;height:48px}.diagnosis-box{padding:24px 17px}.pinto-progress{width:48px;height:44px}}
+@media(prefers-reduced-motion:reduce){#startBtn::before{animation:none}.reveal-on-scroll{opacity:1;transform:none;filter:none;transition:none}.pinto-progress,.pinto-progress .pinto-aura,.pinto-progress .pinto-eye{animation:none!important}.answer-button,#startBtn{transition:none}}
+
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
 <section class="hero">
-<h1><span class="hero-line">あなたに合うプログラミング分野を</span><span class="hero-line hero-line-emphasis"><span data-question-count=""></span>問で無料診断</span></h1>
+<h1><span class="hero-line hero-line-programming">あなたに合うプログラミング</span><span class="hero-line hero-line-emphasis"><span data-question-count=""></span>問で無料診断</span></h1>
 <p>作りたいもの・解決したい課題・具体的な作業への関心から、学び始めるプログラミング分野BEST3と最初の一歩を見つけます。</p>
 <button class="button" id="startBtn" type="button">無料で診断をはじめる</button>
 <div class="sub-text">無料｜登録不要｜経験・学習時間・予算だけで順位を下げません</div>
@@ -3344,9 +3402,8 @@ b {
 <div aria-label="診断の進捗" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-bar" id="progressTrack" role="progressbar"><div class="progress" id="progressFill"></div>
 <svg aria-label="進捗を案内するピント" class="pinto-progress" id="pintoProgress" role="img" viewbox="0 0 112 100"><defs><radialgradient cx="35%" cy="28%" id="pintoBody" r="75%"><stop offset="0" stop-color="#fff"></stop><stop offset=".45" stop-color="#dffff0"></stop><stop offset="1" stop-color="#83e5b0"></stop></radialgradient><radialgradient cx="40%" cy="35%" id="pintoCore" r="65%"><stop offset="0" stop-color="#fff"></stop><stop offset="1" stop-color="#b7ff76"></stop></radialgradient><filter id="pintoGlow"><fegaussianblur result="blur" stddeviation="3"></fegaussianblur><femerge><femergenode in="blur"></femergenode><femergenode in="SourceGraphic"></femergenode></femerge></filter></defs><circle class="pinto-aura" cx="50" cy="51" fill="none" opacity=".7" r="43" stroke="#9be9bd" stroke-width="2"></circle><path d="M19 53 C18 31 31 17 50 17 C70 17 83 32 82 53 C81 74 68 87 49 87 C30 87 19 73 19 53Z" fill="url(#pintoBody)" stroke="#72cfa0" stroke-width="2"></path><ellipse cx="50" cy="55" fill="url(#pintoCore)" filter="url(#pintoGlow)" opacity=".9" rx="25" ry="25"></ellipse><ellipse class="pinto-eye" cx="40" cy="48" fill="#172b22" rx="3.4" ry="4.7"></ellipse><ellipse class="pinto-eye" cx="60" cy="48" fill="#172b22" rx="3.4" ry="4.7"></ellipse><circle cx="39" cy="45.5" fill="#fff" r="1.45"></circle><circle cx="59" cy="45.5" fill="#fff" r="1.45"></circle><path d="M44 61 Q50 67 56 61" fill="none" stroke="#4b9c70" stroke-linecap="round" stroke-width="2.5"></path><circle cx="30" cy="59" fill="#ffb6a8" opacity=".55" r="4"></circle><circle cx="70" cy="59" fill="#ffb6a8" opacity=".55" r="4"></circle></svg>
 </div></div>
-<div class="question-top"><p>正解・不正解はありません。今の気持ちに最も近いものを選んでください。</p></div>
 <div class="question-content" id="questionArea"></div>
-<div class="question-actions"><button class="back-button secondary" id="backBtn" type="button">← 前の質問</button><button class="back-button secondary" id="quitBtn" type="button">診断を終了</button></div>
+<div class="question-actions"><button class="back-button secondary" id="backBtn" type="button">← 前の質問</button></div>
 </div></div>
 </section>
 <section aria-labelledby="resultTitle" class="hidden" id="result">
@@ -3356,7 +3413,18 @@ b {
 <div class="condition-box hidden" id="reasonDetail"></div><div class="condition-box hidden" id="mismatchBox"></div><div class="condition-box" id="learningPlan"></div>
 <div class="method-note"><strong>診断結果について</strong>順位は「作りたいもの・解決したい課題」の選択を計50%、「各分野の具体的な作業への関心」を50%として算出しています。「まだ決めていない」は直接希望の加点を行いません。経験・学習時間・端末・予算は推薦順位に使わず、学習計画にのみ反映します。この診断は回答時点の希望と関心を整理するための目安であり、才能・能力・職業適性・就職可能性・収入・将来の成功を測定または保証するものではありません。配点は設計上の仮説で、統計的な妥当性が確立した検査ではありません。実際に小さな課題を試し、自分に合うかを確かめてください。分野の整理には <a href="https://www.ipa.go.jp/jinzai/skill-standard/dss/download.html" rel="noopener" target="_blank">IPAデジタルスキル標準 ver.2.0</a> などの公開資料も参考にしています。</div>
 <h3 class="section-heading">BEST123を画像で保存</h3><p class="section-note">BEST123を1枚の画像にして端末に保存します。<br/>SNSには投稿されません。</p><div class="action-center"><button class="button save-button" id="saveBtn" type="button">BEST123を画像で保存</button></div>
-<div aria-label="診断結果の共有" class="share-social-panel"><p class="share-heading">診断結果をシェア</p><p class="section-note">端末の共有機能が利用できる場合は、BEST3画像・コメント・診断ページURLをまとめて共有できます。</p><div class="action-center"><button class="button share-action-button" id="shareBtn" type="button">診断結果をまとめて共有</button></div></div>
+<div aria-label="診断結果の共有" class="share-social-panel"><p class="share-heading">診断結果をシェア</p><p class="section-note">端末の共有機能が利用できる場合は、BEST3画像・コメント・診断ページURLをまとめて共有できます。</p><div class="action-center"><button class="button share-action-button" id="shareBtn" type="button">診断結果をまとめて共有</button></div>
+<div class="share-grid" aria-label="SNSで共有">
+<button class="share-button" type="button" onclick="shareTo('line')" aria-label="LINEで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
+<button class="share-button" type="button" onclick="shareTo('youtube')" aria-label="YouTubeで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span><span class="share-name">YouTube</span></button>
+<button class="share-button" type="button" onclick="shareTo('x')" aria-label="Xで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/x/000000" alt="X"></span><span class="share-name">X</span></button>
+<button class="share-button" type="button" onclick="shareTo('instagram')" aria-label="Instagramで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram"></span><span class="share-name">Instagram</span></button>
+<button class="share-button" type="button" onclick="shareTo('tiktok')" aria-label="TikTokで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok"></span><span class="share-name">TikTok</span></button>
+<button class="share-button" type="button" onclick="shareTo('facebook')" aria-label="Facebookで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/facebook/0866FF" alt="Facebook"></span><span class="share-name">Facebook</span></button>
+<button class="share-button" type="button" onclick="shareTo('threads')" aria-label="Threadsで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/threads/000000" alt="Threads"></span><span class="share-name">Threads</span></button>
+<button class="share-button" type="button" onclick="shareTo('pinterest')" aria-label="Pinterestで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest"></span><span class="share-name">Pinterest</span></button>
+<button class="share-button" type="button" onclick="shareTo('note')" aria-label="noteで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/note/41C9A2" alt="note"></span><span class="share-name">note</span></button>
+</div></div>
 <div class="restart-wrap"><button class="button" id="restartBtn" type="button">もう一度診断する</button></div>
 </div></section>
 </main><footer><div class="footer-brand">MyPinto</div><div class="footer-description">自分に合う答えを見つける、プログラミング診断</div><div class="footer-links"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://forms.gle/eSEsjBmjqJ6iZYtQ8" rel="noopener noreferrer" target="_blank">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></div><div class="footer-copy">© MyPinto. All Rights Reserved.</div></footer><div aria-live="polite" class="toast hidden" id="toast" role="status"></div><script>
@@ -3399,17 +3467,20 @@ const QUESTIONS=[
 {id:'Q17',type:'single',title:'学習にかける費用の希望は？',options:[['free','まずは無料で始めたい'],['small','月額少額なら可能'],['invest','必要なら講座・教材に投資できる'],['unsure','まだ決めていない']]}
 ];
 document.querySelectorAll('[data-question-count]').forEach(el=>el.textContent=String(QUESTIONS.length));
-const state={answers:{},index:0};
+const state={answers:{},index:0};let isAnswerTransitioning=false;
+// Scroll-triggered entrance: each introductory card animates once when it enters view.
+(()=>{const revealItems=document.querySelectorAll('.step-card,.intro-card');if(!('IntersectionObserver' in window)){revealItems.forEach(el=>el.classList.add('is-visible'));return;}const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.16,rootMargin:'0px 0px -5% 0px'});revealItems.forEach(el=>{el.classList.add('reveal-on-scroll');observer.observe(el);});})();
+
 let currentResultModel=null,currentTie=false;
 const $=id=>document.getElementById(id);
 document.documentElement.style.setProperty('--accent',DIAGNOSIS_CONFIG.accentColor);
 function trackEvent(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,{diagnosis_id:DIAGNOSIS_CONFIG.id,...params});}
 function showScreen(which){$('intro').classList.toggle('hidden',which!=='intro');$('quiz').classList.toggle('hidden',which!=='quiz');$('result').classList.toggle('hidden',which!=='result');window.scrollTo({top:0,behavior:'smooth'});}
-function renderQuestion(){const q=QUESTIONS[state.index],n=state.index+1,total=QUESTIONS.length,pct=Math.round(state.index/total*100);$('progressLabel').textContent=`質問 ${n} / ${total}`;$('progressPercent').textContent=`${pct}%`;$('progressFill').style.width=pct+'%';$('progressTrack').setAttribute('aria-valuenow',String(pct));$('progressTrack').style.setProperty('--progress-position',pct+'%');const pinto=$('pintoProgress');if(pinto){pinto.classList.toggle('stage-mid',state.index>=5&&state.index<12);pinto.classList.toggle('stage-end',state.index>=12);}$('backBtn').disabled=state.index===0;const area=$('questionArea');area.replaceChildren();const id=document.createElement('div');id.className='q-id';id.textContent=q.id;const title=document.createElement('h2');title.className='question';title.tabIndex=-1;title.textContent=q.title;area.append(id,title);title.focus({preventScroll:true});if(q.hint){const hint=document.createElement('p');hint.className='multi-help';hint.textContent=q.hint;area.append(hint);}const list=document.createElement('div');list.className='answers';list.setAttribute('role',q.type==='multi'?'group':'radiogroup');list.setAttribute('aria-label',q.title);const options=q.type==='rating'?RATING_LABELS:q.options;options.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='answer-button';const pressed=q.type==='multi'?(state.answers[q.id]||[]).includes(value):state.answers[q.id]===value;b.setAttribute('aria-pressed',String(pressed));b.classList.toggle('is-pressed',pressed);b.textContent=label;b.addEventListener('click',()=>selectAnswer(q,value));list.append(b);});area.append(list);if(q.type==='multi'){const next=document.createElement('div');next.className='center';next.style.marginTop='16px';const btn=document.createElement('button');btn.type='button';btn.className='button';btn.textContent=(state.answers[q.id]||[]).length?'選択を確定する':'この質問をスキップ';btn.disabled=false;btn.addEventListener('click',advance);next.append(btn);area.append(next);}}
-function selectAnswer(q,value){if(q.type==='multi'){const cur=new Set(state.answers[q.id]||[]);cur.has(value)?cur.delete(value):cur.add(value);state.answers[q.id]=[...cur];renderQuestion();return;}state.answers[q.id]=value;if(q.id==='Q1'&&value==='nocode'){trackEvent('diagnosis_out_of_scope_route');renderNoCodeRoute();return;}advance();}
-function advance(){if(state.index<QUESTIONS.length-1){state.index++;renderQuestion();window.scrollTo({top:$('quiz').offsetTop-8,behavior:'smooth'});}else finishDiagnosis();}
+function renderQuestion(){isAnswerTransitioning=false;const q=QUESTIONS[state.index],n=state.index+1,total=QUESTIONS.length,pct=Math.round(state.index/total*100);$('progressLabel').textContent=`質問 ${n} / ${total}`;$('progressPercent').textContent=`${pct}%`;$('progressFill').style.width=pct+'%';$('progressTrack').setAttribute('aria-valuenow',String(pct));$('progressTrack').style.setProperty('--progress-position',pct+'%');const pinto=$('pintoProgress');if(pinto){pinto.classList.toggle('stage-mid',state.index>=5&&state.index<12);pinto.classList.toggle('stage-end',state.index>=12);pinto.classList.toggle('stage-start',state.index<5);pinto.setAttribute('aria-label',state.index>=12?'終盤を応援するピント':state.index>=5?'診断を応援するピント':'進捗を案内するピント');}$('backBtn').hidden=state.index===0;$('backBtn').disabled=state.index===0;const area=$('questionArea');area.replaceChildren();const title=document.createElement('h2');title.className='question';title.tabIndex=-1;title.textContent=q.title;area.append(title);title.focus({preventScroll:true});if(q.hint){const hint=document.createElement('p');hint.className='multi-help';hint.textContent=q.hint;area.append(hint);}const list=document.createElement('div');list.className='answers';list.setAttribute('role',q.type==='multi'?'group':'radiogroup');list.setAttribute('aria-label',q.title);const options=q.type==='rating'?RATING_LABELS:q.options;options.forEach(([value,label])=>{const b=document.createElement('button');b.type='button';b.className='answer-button';const pressed=q.type==='multi'?(state.answers[q.id]||[]).includes(value):state.answers[q.id]===value;b.setAttribute('aria-pressed',String(pressed));b.classList.toggle('is-pressed',pressed);b.textContent=label;b.addEventListener('click',()=>selectAnswer(q,value,b));list.append(b);});area.append(list);if(q.type==='multi'){const next=document.createElement('div');next.className='center';next.style.marginTop='16px';const btn=document.createElement('button');btn.type='button';btn.className='button';btn.textContent=(state.answers[q.id]||[]).length?'選択を確定する':'この質問をスキップ';btn.disabled=false;btn.addEventListener('click',advance);next.append(btn);area.append(next);}}
+function selectAnswer(q,value,button){if(isAnswerTransitioning)return;if(q.type==='multi'){const cur=new Set(state.answers[q.id]||[]);cur.has(value)?cur.delete(value):cur.add(value);state.answers[q.id]=[...cur];renderQuestion();return;}state.answers[q.id]=value;isAnswerTransitioning=true;button.classList.add('is-pressed');button.setAttribute('aria-pressed','true');button.disabled=true;setTimeout(()=>{isAnswerTransitioning=false;if(q.id==='Q1'&&value==='nocode'){trackEvent('diagnosis_out_of_scope_route');renderNoCodeRoute();return;}advance();},230);}
+function advance(){if(state.index<QUESTIONS.length-1){state.index++;renderQuestion();window.scrollTo({top:Math.max(0,$('quiz').querySelector('.diagnosis-box').getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'});}else finishDiagnosis();}
 function renderNoCodeRoute(){const area=$('questionArea');area.replaceChildren();const title=document.createElement('h2');title.className='question';title.textContent='今回は、プログラミング診断の対象とは少し異なる目的です。';const p=document.createElement('p');p.textContent='既存のAI・ノーコードツールを使う方法だけを知りたい場合は、コード学習を前提とするこの診断ではなく、AIツール診断の方が目的に合います。コード学習にも関心が出てきたら、いつでもこちらの診断を続けられます。';const link=document.createElement('a');link.href='https://my-pinto.github.io/AI-Tool-Navigator/';link.target='_blank';link.rel='noopener';link.className='resource-link';link.textContent='AIツール診断を見る →';const btn=document.createElement('button');btn.type='button';btn.className='button';btn.style.display='block';btn.style.margin='20px auto 0';btn.textContent='プログラミング診断を続ける';btn.addEventListener('click',()=>{state.answers.Q1='both';state.index=1;renderQuestion();});area.append(title,p,link,btn);$('progressLabel').textContent='診断のご案内';$('progressPercent').textContent='';$('progressFill').style.width='0%';$('progressTrack').setAttribute('aria-valuenow','0');$('progressTrack').style.setProperty('--progress-position','0%');$('backBtn').disabled=false;}
-function goBack(){if(state.index===0){showScreen('intro');return;}state.index--;for(let i=state.index+1;i<QUESTIONS.length;i++)delete state.answers[QUESTIONS[i].id];renderQuestion();window.scrollTo({top:$('quiz').offsetTop-8,behavior:'smooth'});}
+function goBack(){if(state.index===0){showScreen('intro');return;}state.index--;for(let i=state.index+1;i<QUESTIONS.length;i++)delete state.answers[QUESTIONS[i].id];renderQuestion();window.scrollTo({top:Math.max(0,$('quiz').querySelector('.diagnosis-box').getBoundingClientRect().top+window.scrollY-12),behavior:'smooth'});}
 function resetDiagnosis(){trackEvent('diagnosis_restart');state.answers={};state.index=0;currentResultModel=null;currentTie=false;resultBlobCache=null;resultBlobPromise=null;resultBlobFailed=false;showScreen('intro');}
 function computeResults(){
  const a=state.answers;
@@ -3441,6 +3512,15 @@ function finishDiagnosis(){
  showScreen('result');$('saveBtn').disabled=true;$('shareBtn').disabled=true;const saveLabel=$('saveBtn').textContent,shareLabel=$('shareBtn').textContent;$('saveBtn').textContent='画像を準備しています…';$('shareBtn').textContent='共有画像を準備しています…';
  requestAnimationFrame(()=>{document.querySelectorAll('.result-card.entering').forEach((card,i)=>{card.style.animationDelay=(i*.16)+'s';});});
  prepareResultBlob().then(()=>{$('saveBtn').disabled=false;$('shareBtn').disabled=false;$('saveBtn').textContent=saveLabel;$('shareBtn').textContent=shareLabel;}).catch(()=>{$('saveBtn').disabled=false;$('shareBtn').disabled=false;$('saveBtn').textContent=saveLabel;$('shareBtn').textContent=shareLabel;});
+}
+async function shareTo(platform){
+ const homeUrl=HOME_URL;
+ const shareText='MyPintoで無料診断してみました！\n\n自分に合う答えや新しい発見が見つかるかもしれません。\nあなたもぜひ試してみてください！\n\n#MyPinto #無料診断\n\n▼ MyPintoの無料診断はこちら\n'+homeUrl;
+ const encodedText=encodeURIComponent(shareText),encodedUrl=encodeURIComponent(homeUrl);
+ const urls={line:`https://line.me/R/share?text=${encodedText}`,x:`https://x.com/intent/tweet?text=${encodedText}`,threads:`https://www.threads.net/intent/post?text=${encodedText}`,facebook:`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}&quote=${encodedText}`,pinterest:`https://www.pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`,note:`https://note.com/intent/post?url=${encodedUrl}&hashtags=MyPinto,無料診断`};
+ if(urls[platform]){if(platform==='line')window.location.href=urls[platform];else window.open(urls[platform],'_blank','noopener,noreferrer');if(platform==='note'){try{await navigator.clipboard.writeText(shareText);toast('紹介文をコピーしました。noteの本文欄に貼り付けてください。');}catch(e){window.prompt('紹介文をコピーしてください。',shareText);}}return;}
+ if(navigator.share){try{await navigator.share({title:'MyPinto｜無料診断',text:shareText,url:homeUrl});return;}catch(e){if(e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(shareText);toast('MyPintoの紹介文とURLをコピーしました。');}catch(e){window.prompt('紹介文をコピーしてください。',shareText);}
 }
 function toast(message){const el=$('toast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.add('hidden'),3000);}
 function roundCanvasRect(ctx,x,y,w,h,r,fill,stroke,strokeWidth=1){ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r);}else{ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);}if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.lineWidth=strokeWidth;ctx.strokeStyle=stroke;ctx.stroke();}}
@@ -3490,7 +3570,7 @@ async function shareResult(){const btn=$('shareBtn');btn.disabled=true;try{const
 async function saveBlobFallback(blob){const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='MyPinto-プログラミング診断結果.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);}
 async function copyShareText(){const text=COMMENT+'\n'+PAGE_URL+'\n'+HOME_URL;if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(text);}else{const area=document.createElement('textarea');area.value=text;area.style.position='fixed';area.style.opacity='0';document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy failed');}}
 
-$('startBtn').addEventListener('click',()=>{trackEvent('diagnosis_start',{question_count:QUESTIONS.length});state.answers={};state.index=0;currentResultModel=null;currentTie=false;resultBlobCache=null;resultBlobPromise=null;resultBlobFailed=false;showScreen('quiz');renderQuestion();});$('backBtn').addEventListener('click',goBack);$('quitBtn').addEventListener('click',resetDiagnosis);$('restartBtn').addEventListener('click',resetDiagnosis);$('saveBtn').addEventListener('click',saveResultImage);$('shareBtn').addEventListener('click',shareResult);
+$('startBtn').addEventListener('click',()=>{trackEvent('diagnosis_start',{question_count:QUESTIONS.length});state.answers={};state.index=0;currentResultModel=null;currentTie=false;resultBlobCache=null;resultBlobPromise=null;resultBlobFailed=false;showScreen('quiz');renderQuestion();requestAnimationFrame(()=>{const card=$('quiz').querySelector('.diagnosis-box');if(card)window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY-10),behavior:'smooth'});});});$('backBtn').addEventListener('click',goBack);$('restartBtn').addEventListener('click',resetDiagnosis);$('saveBtn').addEventListener('click',saveResultImage);$('shareBtn').addEventListener('click',shareResult);
 // Expose deterministic scoring for automated regression checks without collecting answers.
 window.MyPintoProgrammingDiagnosis={questions:QUESTIONS,domains:DOMAINS,computeResultsForTest:answers=>{const previous={...state.answers};state.answers={...answers};const result=computeResults();state.answers=previous;return result;}};
 </script></body></html>
