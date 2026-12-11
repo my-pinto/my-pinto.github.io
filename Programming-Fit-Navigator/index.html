@@ -3712,7 +3712,25 @@ b {
 #result .save-button:active{animation:none!important;transform:scale(.94,.88)!important;box-shadow:0 3px 0 rgba(8,112,65,.24),inset 0 5px 12px rgba(0,91,52,.25)!important;}
 #result .save-button:disabled{animation:none!important;transform:none!important;filter:saturate(.7);}
 @media(prefers-reduced-motion:reduce){#startBtn,#restartBtn,#result .save-button{animation:none!important;}#result .result-card.rank-reveal-spin{animation:none!important;opacity:1!important;transform:none!important;filter:none!important;}#result .rank-flash-overlay{display:none!important;}}
+/* PROGRAMMING STEPS HEADING */
+.programming-steps-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  margin: 0 auto 18px;
+  font-size: clamp(20px, 4.8vw, 32px);
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  text-align: center;
+}
 
+.programming-steps-title span {
+  display: block;
+  white-space: nowrap;
+}
 </style></head><body><header><div class="header-inner"><a aria-label="MyPintoトップページ" class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">プログラミング診断</span></div></header><main>
 <section class="landing" id="intro">
 <section class="hero">
