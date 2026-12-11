@@ -4167,7 +4167,20 @@ function finishDiagnosis(){
  $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は近い評価となりました。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
  result.candidates.forEach((item,i)=>$('result-list').append(renderResultCard(item,i,DIAGNOSIS_CONFIG.bestCount,result.tied)));
  $('resultLead').textContent=result.allLow?'特定分野への強い関心はまだ確認できませんでした。以下は今回の回答内で相対的に関心が高かった上位候補です。各分野のミニ課題を試してから選ぶのがおすすめです。':result.tied?'上位候補は近い評価となりました。順位だけで決めず、紹介するミニ課題を試して比べてみてください。':'希望するもの・解決したい課題と、実際の作業への関心を照合した上位3分野です。';
- showScreen('result');observeBestResultCards();$('saveBtn').disabled=true;const saveLabel=$('saveBtn').textContent;$('saveBtn').textContent='画像を準備しています…';
+ showScreen('result');
+
+const sharePanel=$('result').querySelector('.share-social-panel');
+
+if(sharePanel){
+  sharePanel.classList.remove('share-card-fade-in');
+  void sharePanel.offsetWidth;
+  requestAnimationFrame(()=>{
+    sharePanel.classList.add('share-card-fade-in');
+  });
+}
+
+observeBestResultCards();
+$('saveBtn').disabled=true;
  prepareResultBlob().then(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;}).catch(()=>{$('saveBtn').disabled=false;$('saveBtn').textContent=saveLabel;});
 }
 async function shareTo(platform){
