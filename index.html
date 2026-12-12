@@ -810,29 +810,167 @@ h2 {
 
 /* PINTO FRIENDS MASCOTS IN CATEGORY CARDS */
 .category-card .pinto-card-mascot {
+  position: absolute;
+  z-index: 0;
+  top: 27px;
+  right: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  height: 112px;
-  margin: 8px auto 2px;
+  width: 36%;
+  height: 132px;
+  margin: 0;
   pointer-events: none;
 }
 
 .category-card .pinto-card-mascot img {
   display: block;
-  width: auto;
-  height: 112px;
-  max-width: min(100%, 148px);
+  width: 100%;
+  height: 100%;
+  max-width: 150px;
+  max-height: 132px;
   object-fit: contain;
-  filter: drop-shadow(0 7px 7px rgba(0,0,0,.10));
-  transition: transform .35s ease, filter .35s ease;
+  object-position: center;
+  filter: drop-shadow(0 5px 6px rgba(0,0,0,.10));
+  transition: transform .38s cubic-bezier(.2,.75,.25,1), filter .38s ease;
 }
 
 @media (hover:hover) and (pointer:fine) {
   .category-card.active:hover .pinto-card-mascot img {
-    transform: translateY(-4px) scale(1.045) rotate(-2deg);
-    filter: drop-shadow(0 11px 10px rgba(0,0,0,.13));
+    transform: translateY(-3px) scale(1.035);
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.13));
+  }
+}
+
+/* COMPACT, CLEAR CATEGORY CARD CONTENT */
+.category-card {
+  min-height: 0;
+  padding: 13px 14px 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.category-card .card-number {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 5px;
+  font-size: 8px;
+  letter-spacing: .14em;
+}
+
+.category-card .card-focus {
+  display: none;
+}
+
+.category-card h3 {
+  position: relative;
+  z-index: 1;
+  width: 64%;
+  margin: 0 0 5px;
+  font-size: clamp(15px, 4.2vw, 18px);
+  line-height: 1.35;
+  letter-spacing: -.015em;
+  font-weight: 850;
+  overflow-wrap: anywhere;
+}
+
+.category-card p {
+  position: relative;
+  z-index: 1;
+  width: 62%;
+  min-height: 0;
+  margin: 0 0 7px;
+  color: #555;
+  font-size: 10px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+
+.category-card .card-benefit {
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  max-width: 64%;
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 9px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.category-card .card-action {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 0;
+  padding-top: 7px;
+  gap: 7px;
+  font-size: 10px;
+}
+
+.category-card .card-action-label {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+@media (max-width: 650px) {
+  .category-card {
+    min-height: 0;
+    padding: 12px 12px 9px;
+    border-radius: 14px;
+  }
+
+  .category-card .pinto-card-mascot {
+    top: 22px;
+    right: 5px;
+    width: 37%;
+    height: 119px;
+  }
+
+  .category-card .pinto-card-mascot img {
+    max-width: 126px;
+    max-height: 119px;
+  }
+
+  .category-card .card-number {
+    margin-bottom: 4px;
+    font-size: 7px;
+  }
+
+  .category-card h3 {
+    width: 63%;
+    margin-bottom: 5px;
+    font-size: clamp(14px, 4.1vw, 17px);
+    line-height: 1.35;
+  }
+
+  .category-card p {
+    width: 61%;
+    margin-bottom: 6px;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .category-card .card-benefit {
+    max-width: 64%;
+    margin-bottom: 7px;
+    padding: 4px 7px;
+    font-size: 8px;
+  }
+
+  .category-card .card-action {
+    padding-top: 6px;
+    font-size: 9px;
+  }
+
+  .category-card.active .card-action > span[aria-hidden="true"] {
+    width: 22px;
+    height: 22px;
+    flex-basis: 22px;
   }
 }
 
@@ -1458,6 +1596,16 @@ footer > .container {
     display: none !important;
   }
 }
+  
+/* FINAL CATEGORY CARD LAYOUT OVERRIDES */
+@media (max-width: 650px) {
+  .category-card .pinto-card-mascot { top: 22px; right: 5px; width: 37%; height: 119px; }
+  .category-card .pinto-card-mascot img { width: 100%; height: 100%; max-width: 126px; max-height: 119px; object-fit: contain; }
+  .category-card h3 { width: 63%; }
+  .category-card p { width: 61%; }
+  .category-card .card-benefit { max-width: 64%; }
+}
+
   </style>
   
   <script type="application/ld+json">
@@ -1699,7 +1847,7 @@ footer > .container {
   </div>
 
   
-<h3>健康・ダイエット</h3>
+<h3>健康・ダイエット診断</h3>
 
 <p>
   自分に合った健康習慣や、毎日を整える方法を見つけよう。
@@ -1732,7 +1880,7 @@ footer > .container {
             <div class="focus-dots card-focus" aria-hidden="true">
               <span style="--dot-color:#FF00FF"></span>
             </div>
-            <h3>恋愛・人間関係</h3>
+            <h3>恋愛・人間関係診断</h3>
             <p>恋愛・友人・家族・仕事など、さまざまな関係での自分の傾向と関係づくりのヒントを見つけよう。</p>
             <div class="card-benefit">
               36問であなたの<br>
@@ -1903,7 +2051,7 @@ footer > .container {
     <span style="--dot-color:#FEDCBD"></span>
   </div>
 
-  <h3>美容・ファッション</h3>
+  <h3>美容・ファッション診断</h3>
 
   <p>
     好みや目的、ライフスタイルから、自分に合うファッションスタイルや美容の方向性を見つけよう。
@@ -1936,7 +2084,7 @@ footer > .container {
               <span style="--dot-color:#FFFF00"></span>
             </div>
 
-            <h3>金融・投資</h3>
+            <h3>金融・投資診断</h3>
 
             <p>
               お金に関する関心や知識レベルに合わせて、学びの方向性を探そう。
@@ -1969,7 +2117,7 @@ footer > .container {
     <span style="--dot-color:#00FF00"></span>
   </div>
 
-  <h3>プログラミング</h3>
+  <h3>プログラミング診断</h3>
 
   <p>目標や経験に合わせて、これから身につけたいデジタルスキルを探そう。</p>
 
