@@ -1606,6 +1606,230 @@ footer > .container {
   .category-card .card-benefit { max-width: 64%; }
 }
 
+
+
+/* MY PINTO CATEGORY CARDS — FINAL GUMMY / MARSHMALLOW DESIGN */
+#categories .card-grid > a.category-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 160px;
+  min-height: 160px;
+  max-height: 160px;
+  padding: 13px 15px 12px;
+  border: 0;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #fff;
+}
+
+#categories .card-grid > a.category-card::before {
+  height: 3px;
+  opacity: .9;
+}
+
+#categories .card-grid > a.category-card::after {
+  display: none;
+}
+
+#categories .category-card .card-number {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 9px;
+  padding: 0;
+  font-size: 8px;
+  line-height: 1.2;
+  letter-spacing: .15em;
+  color: #777;
+}
+
+#categories .category-card h3 {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 69%;
+  max-width: 69%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #171717;
+  font-size: clamp(13px, 4.25vw, 19px);
+  line-height: 1.2;
+  font-weight: 900;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  word-break: keep-all;
+  overflow-wrap: normal;
+  text-wrap: nowrap;
+}
+
+/* Small, soft marshmallow-like breathing sphere before each diagnosis name. */
+#categories .category-card h3::before {
+  content: "";
+  display: block;
+  flex: 0 0 11px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, rgba(255,255,255,.98) 0 9%, color-mix(in srgb, var(--card-color) 72%, white) 24%, var(--card-color) 72%, color-mix(in srgb, var(--card-color) 72%, #555) 100%);
+  box-shadow: inset 0 1.5px 2px rgba(255,255,255,.75), 0 0 7px color-mix(in srgb, var(--card-color) 62%, transparent), 0 2px 4px rgba(0,0,0,.13);
+  transform-origin: center;
+  animation: marshmallowBreathe 2.8s ease-in-out infinite;
+}
+
+@keyframes marshmallowBreathe {
+  0%, 100% { transform: scale(.94); filter: brightness(.98); }
+  48% { transform: scale(1.13); filter: brightness(1.13); }
+}
+
+/* Gummy information pill: the card itself remains the only clickable control. */
+#categories .category-card .card-meta {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  max-width: 66%;
+  min-height: 27px;
+  box-sizing: border-box;
+  margin: 12px 0 0 19px;
+  padding: 6px 10px 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--card-color);
+  color: #fff;
+  font-size: clamp(8px, 2.55vw, 10px);
+  line-height: 1.15;
+  font-weight: 850;
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  box-shadow: inset 0 2px 4px rgba(255,255,255,.72), inset 0 -4px 6px rgba(0,0,0,.14), 0 4px 8px rgba(0,0,0,.12);
+  transform-origin: 50% 55%;
+  animation: gummyWobble 3.25s ease-in-out infinite;
+}
+
+#categories .category-card .card-meta::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 15%;
+  width: 31%;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.78);
+  filter: blur(.5px);
+  pointer-events: none;
+}
+
+@keyframes gummyWobble {
+  0%, 72%, 100% { transform: scale(1, 1) rotate(0deg); }
+  8% { transform: scale(1.045, .94) rotate(-1deg); }
+  17% { transform: scale(.985, 1.045) rotate(1deg); }
+  27% { transform: scale(1.015, .985) rotate(-.35deg); }
+  37% { transform: scale(1, 1) rotate(0deg); }
+}
+
+/* Maintain readable contrast on very bright genre colors. */
+#categories a[href="https://my-pinto.github.io/AI-Tool-Navigator/"] .card-meta,
+#categories a[href="https://my-pinto.github.io/Health-Diet-Navigator/"] .card-meta,
+#categories a[href="https://my-pinto.github.io/Fashion-Beauty-Navigator/"] .card-meta,
+#categories a[href="https://my-pinto.github.io/Finance-Investment-Navigator/"] .card-meta,
+#categories a[href="https://my-pinto.github.io/Programming-Fit-Navigator/"] .card-meta {
+  color: #25313a;
+  text-shadow: 0 1px rgba(255,255,255,.18);
+}
+
+#categories .category-card .pinto-card-mascot {
+  position: absolute;
+  z-index: 1;
+  top: 17px;
+  right: 8px;
+  bottom: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35%;
+  height: auto;
+  margin: 0;
+  pointer-events: none;
+}
+
+#categories .category-card .pinto-card-mascot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 150px;
+  max-height: 136px;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(0 4px 5px rgba(0,0,0,.10));
+}
+
+/* The whole card remains the single tap target; no separate button or arrow. */
+#categories .category-card .card-focus,
+#categories .category-card p,
+#categories .category-card .card-benefit,
+#categories .category-card .card-action {
+  display: none !important;
+}
+
+@media (max-width: 650px) {
+  #categories .card-grid > a.category-card {
+    height: 154px;
+    min-height: 154px;
+    max-height: 154px;
+    padding: 12px 12px 10px;
+    border-radius: 15px;
+  }
+  #categories .category-card .card-number {
+    margin-bottom: 9px;
+    font-size: 7px;
+  }
+  #categories .category-card h3 {
+    width: 69%;
+    max-width: 69%;
+    gap: 7px;
+    font-size: clamp(12px, 4.15vw, 16px);
+    letter-spacing: -.05em;
+  }
+  #categories .category-card h3::before {
+    flex-basis: 10px;
+    width: 10px;
+    height: 10px;
+  }
+  #categories .category-card .card-meta {
+    max-width: 66%;
+    min-height: 25px;
+    margin-top: 11px;
+    margin-left: 17px;
+    padding: 6px 8px;
+    font-size: clamp(7px, 2.45vw, 9px);
+  }
+  #categories .category-card .pinto-card-mascot {
+    top: 17px;
+    right: 5px;
+    bottom: 6px;
+    width: 35%;
+  }
+  #categories .category-card .pinto-card-mascot img {
+    max-width: 126px;
+    max-height: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #categories .category-card h3::before,
+  #categories .category-card .card-meta {
+    animation: none !important;
+  }
+}
+
   </style>
   
   <script type="application/ld+json">
@@ -1761,36 +1985,15 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/AI-Tool-Navigator/"
             style="--card-color:#00FFFF"
-            aria-label="AIツール診断。自分に合うAIツールを診断する"
+            aria-label="AIツール診断。20問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
           >
-
-            <div class="card-number">
+  <div class="card-number">
               TECHNOLOGY
             </div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-ai-ipi.png" alt="" loading="lazy" decoding="async"></div>
-
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#00FFFF"></span>
-            </div>
-
-            <h3>AIツール診断</h3>
-
-            <p>
-              仕事・学習・日常の目的や使い方から、あなたに合うAIツールを見つけよう。
-            </p>
-
-            <div class="card-benefit">
-              20問であなたに合う<br>
-              AIツールBEST3
-            </div>
-
-            <div class="card-action">
-              <span class="card-action-label">自分に合うAIを診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-
-          </a>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-ai-ipi.png"/></div>
+  <h3>AIツール診断</h3>
+  <div class="card-meta" aria-label="診断情報">20問｜約3分｜無料｜登録不要</div>
+</a>
 
           <!-- CAREER -->
 
@@ -1798,36 +2001,15 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/Semiconductor-Industry-Career-Navigator/"
             style="--card-color:#0000FF"
-            aria-label="半導体キャリア診断。半導体業界の進路診断を始める"
+            aria-label="半導体キャリア診断。20問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
           >
-
-            <div class="card-number">
+  <div class="card-number">
               CAREER
             </div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-semiconductor-semipi.png" alt="" loading="lazy" decoding="async"></div>
-
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#0000FF"></span>
-            </div>
-
-            <h3>半導体キャリア診断</h3>
-
-            <p>
-              半導体業界の仕事内容や職種から、自分に合う仕事とキャリアの可能性を見つけよう。
-            </p>
-
-            <div class="card-benefit">
-              20問で半導体業界の<br>
-              職種適性を診断
-            </div>
-
-            <div class="card-action">
-              <span class="card-action-label">自分に合う進路を診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-
-          </a>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-semiconductor-semipi.png"/></div>
+  <h3>半導体キャリア診断</h3>
+  <div class="card-meta" aria-label="診断情報">20問｜約3分｜無料｜登録不要</div>
+</a>
 
           
 <!-- HEALTH / DIET -->
@@ -1836,32 +2018,12 @@ footer > .container {
   class="category-card active"
   href="https://my-pinto.github.io/Health-Diet-Navigator/"
   style="--card-color:#FF962D"
-  aria-label="健康・ダイエット診断。自分に合う健康習慣を診断する"
+  aria-label="健康・ダイエット診断。12問｜約2分｜無料｜登録不要。カードをタップして診断を開始"
 >
   <div class="card-number">HEALTH</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-health-helpi.png" alt="" loading="lazy" decoding="async"></div>
-
-  <div class="focus-dots card-focus" aria-hidden="true">
-    <span style="--dot-color:#FF962D"></span>
-  </div>
-
-  
-<h3>健康・ダイエット診断</h3>
-
-<p>
-  自分に合った健康習慣や、毎日を整える方法を見つけよう。
-</p>
-
-<div class="card-benefit">
-  12問であなたに合う<br>
-  健康習慣BEST3
-</div>
-
-<div class="card-action">
-  <span class="card-action-label">自分に合う健康習慣を診断する</span>
-  <span aria-hidden="true">→</span>
-</div>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-health-helpi.png"/></div>
+  <h3>健康・ダイエット診断</h3>
+  <div class="card-meta" aria-label="診断情報">12問｜約2分｜無料｜登録不要</div>
 </a>
 
 
@@ -1872,25 +2034,13 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/Love-Relationship-Navigator/"
             style="--card-color:#FF00FF"
-            aria-label="恋愛・人間関係診断。自分に合う関係づくりの特徴を診断する"
+            aria-label="恋愛・人間関係診断。36問｜約5分｜無料｜登録不要。カードをタップして診断を開始"
           >
-            <div class="card-number">RELATIONSHIPS</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-relationships-rirepi.png" alt="" loading="lazy" decoding="async"></div>
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#FF00FF"></span>
-            </div>
-            <h3>恋愛・人間関係診断</h3>
-            <p>恋愛・友人・家族・仕事など、さまざまな関係での自分の傾向と関係づくりのヒントを見つけよう。</p>
-            <div class="card-benefit">
-              36問であなたの<br>
-              関係づくりの特徴を診断
-            </div>
-            <div class="card-action">
-              <span class="card-action-label">自分の関係づくりを診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
+  <div class="card-number">RELATIONSHIPS</div>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-relationships-rirepi.png"/></div>
+  <h3>恋愛・人間関係診断</h3>
+  <div class="card-meta" aria-label="診断情報">36問｜約5分｜無料｜登録不要</div>
+</a>
 
           
           <!-- SIDE HUSTLE / SKILLS -->
@@ -1899,34 +2049,15 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/Side-Hustle-Fit-Navigator/"
             style="--card-color:#8A2BE2"
-            aria-label="副業適性診断。自分に合う副業を診断する"
+            aria-label="副業適性診断。16問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
           >
-            <div class="card-number">
+  <div class="card-number">
               SIDE HUSTLE
             </div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-side-hustle-saipi.png" alt="" loading="lazy" decoding="async"></div>
-
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#8A2BE2"></span>
-            </div>
-
-            <h3>副業適性診断</h3>
-
-            <p>
-              自分の強みや興味から、相性の良い副業と伸ばすスキルを見つけよう。
-            </p>
-
-            <div class="card-benefit">
-            16問であなたに合う<br>
-            副業BEST3
-            </div>
-
-            <div class="card-action">
-              <span class="card-action-label">自分に合う副業を診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-side-hustle-saipi.png"/></div>
+  <h3>副業適性診断</h3>
+  <div class="card-meta" aria-label="診断情報">16問｜約3分｜無料｜登録不要</div>
+</a>
 
           <!-- QUALIFICATIONS -->
 
@@ -1934,35 +2065,14 @@ footer > .container {
   class="category-card active"
   href="https://my-pinto.github.io/Qualification-Fit-Navigator/"
   style="--card-color:#FF0000"
-  aria-label="資格適性診断。自分に合う資格を診断する"
+  aria-label="資格適性診断。15問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
 >
-
   <div class="card-number">
     QUALIFICATIONS
   </div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-qualification-quopi.png" alt="" loading="lazy" decoding="async"></div>
-
-  <div class="focus-dots card-focus" aria-hidden="true">
-    <span style="--dot-color:#FF0000"></span>
-  </div>
-
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-qualification-quopi.png"/></div>
   <h3>資格適性診断</h3>
-
-  <p>
-    興味・得意分野・学びたい目的から、自分に合う資格を見つけよう。
-  </p>
-
-  <div class="card-benefit">
-    15問であなたに合う<br>
-    資格BEST3
-  </div>
-
-  <div class="card-action">
-    <span class="card-action-label">自分に合う資格を診断する</span>
-    <span aria-hidden="true">→</span>
-  </div>
-
+  <div class="card-meta" aria-label="診断情報">15問｜約3分｜無料｜登録不要</div>
 </a>
           <!-- JOB FIT / CAREER CHANGE -->
 
@@ -1970,35 +2080,14 @@ footer > .container {
   class="category-card active"
   href="https://my-pinto.github.io/Career-Fit-Navigator/"
   style="--card-color:#000080"
-  aria-label="職業適性診断。自分に合う仕事を診断する"
+  aria-label="職業適性診断。30問｜約5分｜無料｜登録不要。カードをタップして診断を開始"
 >
-
   <div class="card-number">
     JOB FIT
   </div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-career-jopi.png" alt="" loading="lazy" decoding="async"></div>
-
-  <div class="focus-dots card-focus" aria-hidden="true">
-    <span style="--dot-color:#000080"></span>
-  </div>
-
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-career-jopi.png"/></div>
   <h3>職業適性診断</h3>
-
-  <p>
-    興味や価値観、仕事への適性から、自分に合う職業や働き方を見つけよう。
-  </p>
-
-  <div class="card-benefit">
-    30問であなたに合う<br>
-    仕事BEST3
-  </div>
-
-  <div class="card-action">
-    <span class="card-action-label">自分に合う職業を診断する</span>
-    <span aria-hidden="true">→</span>
-  </div>
-
+  <div class="card-meta" aria-label="診断情報">30問｜約5分｜無料｜登録不要</div>
 </a>
 
           
@@ -2008,32 +2097,13 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/Personality-Strength-Navigator/"
             style="--card-color:#008000"
-            aria-label="性格・強み診断。自分の性格や強みを診断する"
+            aria-label="性格・強み診断。27問｜約4分｜無料｜登録不要。カードをタップして診断を開始"
           >
-            <div class="card-number">PERSONALITY</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-personality-pasopi.png" alt="" loading="lazy" decoding="async"></div>
-
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#008000"></span>
-            </div>
-
-            <h3>性格・強み診断</h3>
-
-            <p>
-              自分の考え方や行動の傾向を知り、強みや可能性を整理しよう。
-            </p>
-
-            <div class="card-benefit">
-              27問であなたの<br>
-              性格・強みBEST3
-            </div>
-
-            <div class="card-action">
-              <span class="card-action-label">自分の性格・強みを診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
+  <div class="card-number">PERSONALITY</div>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-personality-pasopi.png"/></div>
+  <h3>性格・強み診断</h3>
+  <div class="card-meta" aria-label="診断情報">27問｜約4分｜無料｜登録不要</div>
+</a>
 
  <!-- BEAUTY / FASHION -->
 
@@ -2041,31 +2111,12 @@ footer > .container {
   class="category-card active"
   href="https://my-pinto.github.io/Fashion-Beauty-Navigator/"
   style="--card-color:#FEDCBD"
-  aria-label="美容・ファッション診断。自分に合うファッションスタイルを診断する"
+  aria-label="美容・ファッション診断。25問｜約4分｜無料｜登録不要。カードをタップして診断を開始"
 >
   <div class="card-number">BEAUTY</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-beauty-fapi.png" alt="" loading="lazy" decoding="async"></div>
-
-  <div class="focus-dots card-focus" aria-hidden="true">
-    <span style="--dot-color:#FEDCBD"></span>
-  </div>
-
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-beauty-fapi.png"/></div>
   <h3>美容・ファッション診断</h3>
-
-  <p>
-    好みや目的、ライフスタイルから、自分に合うファッションスタイルや美容の方向性を見つけよう。
-  </p>
-
-  <div class="card-benefit">
-    25問であなたに合う<br>
-    ファッションスタイルBEST3
-  </div>
-
-  <div class="card-action">
-    <span class="card-action-label">自分に合うスタイルを診断する</span>
-    <span aria-hidden="true">→</span>
-  </div>
+  <div class="card-meta" aria-label="診断情報">25問｜約4分｜無料｜登録不要</div>
 </a>
 
                     <!-- FINANCE / INVESTMENT -->
@@ -2074,32 +2125,13 @@ footer > .container {
             class="category-card active"
             href="https://my-pinto.github.io/Finance-Investment-Navigator/"
             style="--card-color:#FFFF00"
-            aria-label="金融・投資診断。18問で金融・投資の学び方を診断する"
+            aria-label="金融・投資診断。18問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
           >
-            <div class="card-number">FINANCE</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-finance-manepi.png" alt="" loading="lazy" decoding="async"></div>
-
-            <div class="focus-dots card-focus" aria-hidden="true">
-              <span style="--dot-color:#FFFF00"></span>
-            </div>
-
-            <h3>金融・投資診断</h3>
-
-            <p>
-              お金に関する関心や知識レベルに合わせて、学びの方向性を探そう。
-            </p>
-
-            <div class="card-benefit">
-              18問であなたに合う<br>
-              金融・投資の学び方を診断
-            </div>
-
-            <div class="card-action">
-              <span class="card-action-label">金融・投資を診断する</span>
-              <span aria-hidden="true">→</span>
-            </div>
-          </a>
+  <div class="card-number">FINANCE</div>
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-finance-manepi.png"/></div>
+  <h3>金融・投資診断</h3>
+  <div class="card-meta" aria-label="診断情報">18問｜約3分｜無料｜登録不要</div>
+</a>
           
 <!-- PROGRAMMING / RESKILLING -->
 
@@ -2107,29 +2139,12 @@ footer > .container {
   href="https://my-pinto.github.io/Programming-Fit-Navigator/"
   class="category-card active"
   style="--card-color:#00FF00"
-  aria-label="プログラミング診断。17問で自分に合うプログラミング分野を診断"
+  aria-label="プログラミング診断。17問｜約3分｜無料｜登録不要。カードをタップして診断を開始"
 >
   <div class="card-number">PROGRAMMING</div>
-
-  <div class="pinto-card-mascot" aria-hidden="true"><img src="./assets/pinto-friends/pinto-friends-programming-puropi.png" alt="" loading="lazy" decoding="async"></div>
-
-  <div class="focus-dots card-focus" aria-hidden="true">
-    <span style="--dot-color:#00FF00"></span>
-  </div>
-
+  <div aria-hidden="true" class="pinto-card-mascot"><img alt="" decoding="async" loading="lazy" src="./assets/pinto-friends/pinto-friends-programming-puropi.png"/></div>
   <h3>プログラミング診断</h3>
-
-  <p>目標や経験に合わせて、これから身につけたいデジタルスキルを探そう。</p>
-
-  <div class="card-benefit">
-    17問であなたに合う<br>
-    プログラミング分野を診断
-  </div>
-
-  <div class="card-action">
-    <span class="card-action-label">プログラミング分野を診断する</span>
-    <span aria-hidden="true">→</span>
-  </div>
+  <div class="card-meta" aria-label="診断情報">17問｜約3分｜無料｜登録不要</div>
 </a>
 
         </div>
