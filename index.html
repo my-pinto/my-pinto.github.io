@@ -1939,18 +1939,22 @@ footer > .container {
 ========================================= */
 
 #categories .category-card .card-description {
-  display: block !important;
+  display: -webkit-box !important;
   position: relative;
   z-index: 2;
-  width: 70%;
-  max-width: 70%;
-  margin: 7px 0 0 22px;
+  width: 68%;
+  max-width: 68%;
+  max-height: 2.8em;
+  margin: 5px 0 0 19px;
   color: #555555;
-  font-size: clamp(9px, 2.7vw, 11px);
-  font-weight: 650;
-  line-height: 1.45;
+  font-size: clamp(10px, 3.1vw, 12px);
+  font-weight: 700;
+  line-height: 1.4;
   letter-spacing: -0.02em;
+  overflow: hidden;
   overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 /* =========================================
@@ -1963,43 +1967,36 @@ footer > .container {
 
 #categories .category-card .pinto-mascot-name {
   position: absolute;
-  right: 1px;
-  bottom: 1px;
+  top: -18px;
+  right: 0;
   z-index: 5;
   display: inline-block;
-  padding: 2px 7px 3px;
-  border-radius: 999px;
-
-  color: var(--card-color);
-
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
   background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.98),
-    rgba(255, 255, 255, 0.78)
+    100deg,
+    #ff79b9 0%,
+    #ffad70 18%,
+    #f5d96d 34%,
+    #79d9a7 51%,
+    #65c8f1 68%,
+    #a58af5 84%,
+    #f18acb 100%
   );
-
-  border: 1px solid rgba(255, 255, 255, 0.95);
-
-  font-family:
-    "LINE Seed JP",
-    "Noto Sans JP",
-    sans-serif;
-
-  font-size: clamp(10px, 2.8vw, 13px);
+  background-size: 100% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  font-family: "LINE Seed JP", "Noto Sans JP", sans-serif;
+  font-size: clamp(11px, 3vw, 13px);
   font-weight: 900;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-
-  text-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.95),
-    0 2px 0 color-mix(in srgb, var(--card-color) 28%, white),
-    0 3px 5px rgba(0, 0, 0, 0.12);
-
-  box-shadow:
-    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.05),
-    0 2px 5px rgba(0, 0, 0, 0.10);
-
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  filter: drop-shadow(0 1px 1px rgba(255,255,255,.8));
+  box-shadow: none;
   pointer-events: none;
 }
 
@@ -2008,24 +2005,21 @@ footer > .container {
 ========================================= */
 
 @media (max-width: 650px) {
-
   #categories .category-card .card-description {
-    width: 68%;
-    max-width: 68%;
+    width: 67%;
+    max-width: 67%;
     margin-left: 19px;
-    font-size: clamp(8px, 2.55vw, 9.5px);
-    line-height: 1.45;
+    font-size: clamp(10px, 3.15vw, 11.5px);
+    line-height: 1.38;
+    max-height: 2.76em;
   }
 
   #categories .category-card .pinto-mascot-name {
+    top: -18px;
     right: 0;
-    bottom: 1px;
-    padding: 2px 6px;
-    font-size: 9.5px;
+    font-size: 11px;
   }
-
 }
-  </style>
   
   <script type="application/ld+json">
 {
@@ -2190,7 +2184,7 @@ footer > .container {
     <span class="pinto-mascot-name">アイピ</span>
   </div>
   <h3>AIツール診断</h3>
-  <p class="card-description">あなたに合うAIツールが見つかる</p>
+  <p class="card-description">あなたの使い方や目的に合うAIツールが見つかる</p>
   <div class="card-meta" aria-label="診断情報">20問｜約3分｜無料｜登録不要</div>
 </a>
 
@@ -2211,7 +2205,7 @@ footer > .container {
     <span class="pinto-mascot-name">セミピ</span>
   </div>
   <h3>半導体キャリア診断</h3>
-  <p class="card-description">半導体業界の向いている仕事が分かる</p>
+  <p class="card-description">半導体業界であなたの強みを活かせる仕事が分かる</p>
   <div class="card-meta" aria-label="診断情報">20問｜約3分｜無料｜登録不要</div>
 </a>
        
@@ -2229,7 +2223,7 @@ footer > .container {
     <span class="pinto-mascot-name">ヘルピ</span>
   </div>
   <h3>健康習慣診断</h3>
-  <p class="card-description">自分に合う健康習慣が見つかる</p>
+  <p class="card-description">毎日の生活に取り入れやすい健康習慣が見つかる</p>
   <div class="card-meta" aria-label="診断情報">12問｜約2分｜無料｜登録不要</div>
 </a>
 
@@ -2247,7 +2241,7 @@ footer > .container {
     <span class="pinto-mascot-name">リレピ</span>
   </div>
   <h3>人間関係診断</h3>
-  <p class="card-description">人との関わり方の傾向が分かる</p>
+  <p class="card-description">人との関わり方の特徴や傾向が分かる</p>
   <div class="card-meta" aria-label="診断情報">36問｜約5分｜無料｜登録不要</div>
 </a>
 
@@ -2268,7 +2262,7 @@ footer > .container {
     <span class="pinto-mascot-name">サイピ</span>
   </div>
   <h3>副業適性診断</h3>
-  <p class="card-description">強みを活かせる副業が見つかる</p>
+  <p class="card-description">あなたの得意なことを活かせる副業が見つかる</p>
   <div class="card-meta" aria-label="診断情報">16問｜約3分｜無料｜登録不要</div>
   </a>
 
@@ -2288,7 +2282,7 @@ footer > .container {
     <span class="pinto-mascot-name">クオピ</span>
   </div>
   <h3>資格適性診断</h3>
-  <p class="card-description">自分に向いている資格が分かる</p>
+  <p class="card-description">興味や得意分野から向いている資格が分かる</p>
   <div class="card-meta" aria-label="診断情報">15問｜約3分｜無料｜登録不要</div>
   </a>
 <!-- JOB FIT / CAREER CHANGE -->
@@ -2307,7 +2301,7 @@ footer > .container {
     <span class="pinto-mascot-name">ジョピ</span>
   </div>
   <h3>職業適性診断</h3>
-  <p class="card-description">自分の個性に合う仕事が見つかる</p>
+  <p class="card-description">あなたの個性や興味に合った仕事が見つかる</p>
   <div class="card-meta" aria-label="診断情報">30問｜約5分｜無料｜登録不要</div>
   </a>
 
@@ -2326,7 +2320,7 @@ footer > .container {
     <span class="pinto-mascot-name">パソピ</span>
   </div>
   <h3>性格・強み診断</h3>
-  <p class="card-description">自分の性格や強みを発見できる</p>
+  <p class="card-description">自分では気づきにくい性格や強みを発見できる</p>
   <div class="card-meta" aria-label="診断情報">27問｜約4分｜無料｜登録不要</div>
 </a>
 
@@ -2344,7 +2338,7 @@ footer > .container {
     <span class="pinto-mascot-name">ファピ</span>
   </div>
   <h3>ファッション診断</h3>
-  <p class="card-description">自分に似合う服の方向性が分かる</p>
+  <p class="card-description">好みや雰囲気から似合う服の方向性が分かる</p>
   <div class="card-meta" aria-label="診断情報">25問｜約4分｜無料｜登録不要</div>
 </a>
 
@@ -2362,7 +2356,7 @@ footer > .container {
     <span class="pinto-mascot-name">マネピ</span>
   </div>
   <h3>お金の知識診断</h3>
-  <p class="card-description">お金の知識や理解度をチェック</p>
+  <p class="card-description">お金に関する知識や理解度を楽しくチェック</p>
   <div class="card-meta" aria-label="診断情報">18問｜約3分｜無料｜登録不要</div>
 </a>
           
@@ -2380,7 +2374,7 @@ footer > .container {
     <span class="pinto-mascot-name">プロピ</span>
   </div>
   <h3>プログラミング診断</h3>
-  <p class="card-description">自分に合う学習分野が分かる</p>
+  <p class="card-description">興味や得意分野から合う学習分野が見つかる</p>
   <div class="card-meta" aria-label="診断情報">17問｜約3分｜無料｜登録不要</div>
 </a>
 
