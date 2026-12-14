@@ -6074,6 +6074,50 @@ if (hasWebMarketingInterest) {
   `);
 }
 
+/* 回答条件に合う場合のみ表示：ウェブ解析士 */
+const hasWebAnalyticsInterest =
+  (profile.marketing || 0) >= 0.25 &&
+  (
+    (profile.analysis || 0) >= 0.25 ||
+    (profile.data || 0) >= 0.25
+  );
+
+if (hasWebAnalyticsInterest) {
+  resultList.insertAdjacentHTML("beforeend", `
+    <section class="pr-section" aria-label="広告・PR">
+      <div class="pr-section-header">
+        <div class="pr-section-badge">PR</div>
+        <div class="pr-section-title">データ分析・Webマーケティングを学びたい方へ</div>
+        <div class="pr-section-description">
+          数値をもとにWebサイトやマーケティングの改善を考えたい方へ。
+        </div>
+      </div>
+
+      <div class="pr-card">
+        <div class="pr-label">Web解析・データ活用を学びたい方へ</div>
+        <div class="pr-text">
+          ウェブ解析士は、アクセス解析やデータに基づくWebサイト改善、
+          マーケティングの考え方を学ぶための資格です。
+          Web関連の副業や事業で、分析力を身につけたい方は
+          公式サイトで内容をご確認ください。
+        </div>
+        <a class="pr-link"
+           href="https://px.a8.net/svt/ejp?a8mat=4BIGB9+CZDBFE+5AE6+5YJRM"
+           target="_blank"
+           rel="nofollow sponsored noopener noreferrer">
+          詳しく見る・公式サイトへ →
+        </a>
+        <img
+          src="https://www10.a8.net/0.gif?a8mat=4BIGB9+CZDBFE+5AE6+5YJRM"
+          width="1"
+          height="1"
+          alt=""
+          aria-hidden="true">
+      </div>
+    </section>
+  `);
+}
+
 /* 結果位置へスクロール */
 
 document.getElementById("result").scrollIntoView({
