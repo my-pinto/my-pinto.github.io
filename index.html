@@ -1542,14 +1542,15 @@ footer {
       }
     }
     
-/* TOP PAGE DREAMY BUBBLE / CLOUD / RAINBOW ATMOSPHERE */
+/* TOP PAGE FLOATING SOAP BUBBLES */
+
 body {
   position: relative;
   isolation: isolate;
 }
 
 header {
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .bubble-field {
@@ -1558,7 +1559,6 @@ header {
   z-index: 2;
   overflow: hidden;
   pointer-events: none;
-  contain: layout paint;
 }
 
 .hero-content,
@@ -1569,82 +1569,82 @@ footer > .container {
   z-index: 3;
 }
 
-/* Individual soap bubbles: very low saturation/opacity to protect text contrast. */
+/* 透明な膜と虹色の光沢を持つシャボン玉 */
 .bubble-field .soap-bubble {
   position: absolute;
   top: 100%;
   display: block;
   border-radius: 50%;
   pointer-events: none;
-  background-image: url("./mypinto_real_soap_bubble_texture.png");
+
+  background-image:
+    radial-gradient(ellipse at 28% 22%, rgba(255,255,255,.78) 0%, rgba(255,255,255,.12) 18%, transparent 39%),
+    url("./mypinto_real_soap_bubble_texture.png");
   background-position: center;
   background-repeat: no-repeat;
   background-size: contain;
   background-color: transparent;
-  border: none;
-  box-shadow: none;
+
+  border: 1px solid rgba(164, 190, 224, .34);
+  box-shadow:
+    inset 2px 2px 5px rgba(255,255,255,.58),
+    inset -2px -2px 5px rgba(194,170,226,.16),
+    0 0 7px rgba(205,220,255,.16);
+
   opacity: 0;
-  filter: blur(var(--bubble-blur, 0px));
+  filter: saturate(1.12) blur(var(--bubble-blur, 0px));
   will-change: transform, opacity;
 }
 
-/* A small, softly blended trio: cottony cloud + faint rainbow + bubbles. */
-.dream-cluster {
+/* ふわふわの雲・淡い虹をランダムに浮かべる */
+.bubble-field .dream-cluster {
   position: absolute;
   top: 100%;
-  width: var(--cluster-width, 210px);
-  height: var(--cluster-height, 132px);
+  width: var(--cluster-size, 190px);
+  height: calc(var(--cluster-size, 190px) * .72);
   opacity: 0;
+  pointer-events: none;
   will-change: transform, opacity;
+  animation: dreamClusterFloat var(--cluster-duration, 52s) linear var(--cluster-delay, 0s) infinite;
 }
-
-.dream-cloud {
+.dream-cluster .dream-cloud {
   position: absolute;
   left: 9%;
-  bottom: 8%;
-  width: 78%;
-  height: 48%;
-  border-radius: 999px;
-  background:
-    radial-gradient(ellipse at 24% 64%, rgba(255,255,255,.88) 0 23%, transparent 48%),
-    radial-gradient(ellipse at 43% 35%, rgba(255,255,255,.84) 0 29%, transparent 55%),
-    radial-gradient(ellipse at 66% 49%, rgba(255,255,255,.82) 0 30%, transparent 57%),
-    radial-gradient(ellipse at 83% 69%, rgba(255,255,255,.78) 0 20%, transparent 48%);
-  filter: blur(5px);
-  opacity: .22;
-}
-
-.dream-rainbow {
-  position: absolute;
-  left: 17%;
-  top: 4%;
-  width: 66%;
-  height: 58%;
-  border: 5px solid transparent;
-  border-bottom: 0;
-  border-radius: 100px 100px 0 0;
-  border-image: linear-gradient(90deg,
-    rgba(255,190,211,.0),
-    rgba(255,190,211,.22),
-    rgba(255,226,173,.22),
-    rgba(204,239,218,.22),
-    rgba(185,224,255,.24),
-    rgba(218,201,255,.20),
-    rgba(255,190,211,.0)) 1;
-  filter: blur(2px);
-  opacity: .18;
-}
-
-.dream-cluster-bubble {
-  position: absolute;
-  display: block;
+  bottom: 7%;
+  width: 82%;
+  height: 39%;
   border-radius: 50%;
   background:
-    radial-gradient(circle at 31% 26%, rgba(255,255,255,.82) 0 5%, transparent 24%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.10) 0 48%, rgba(203,225,255,.12) 62%, rgba(245,205,231,.18) 78%, rgba(255,255,255,.48) 100%);
-  border: 1px solid rgba(255,255,255,.54);
-  box-shadow: inset 0 0 7px rgba(255,255,255,.36), 0 0 9px rgba(213,225,255,.12);
-  opacity: .28;
+    radial-gradient(ellipse at 22% 70%, rgba(255,255,255,.88) 0 24%, transparent 48%),
+    radial-gradient(ellipse at 42% 39%, rgba(255,255,255,.84) 0 29%, transparent 52%),
+    radial-gradient(ellipse at 66% 49%, rgba(255,255,255,.80) 0 30%, transparent 53%),
+    radial-gradient(ellipse at 83% 72%, rgba(255,255,255,.76) 0 22%, transparent 46%);
+  filter: blur(5px);
+  opacity: .62;
+}
+.dream-cluster .dream-rainbow {
+  position: absolute;
+  left: 16%;
+  top: 3%;
+  width: 68%;
+  height: 62%;
+  border-radius: 100% 100% 0 0;
+  border: 9px solid transparent;
+  border-bottom: 0;
+  background: linear-gradient(white, white) padding-box,
+    linear-gradient(90deg, rgba(255,160,196,.36), rgba(255,216,151,.38), rgba(255,244,166,.34), rgba(164,226,196,.34), rgba(153,207,246,.36), rgba(194,174,244,.36)) border-box;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  filter: blur(2px);
+  opacity: .58;
+}
+@keyframes dreamClusterFloat {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.88); }
+  9% { opacity: .72; }
+  48% { opacity: .78; }
+  88% { opacity: .66; }
+  100% { opacity: 0; transform: translate3d(var(--cluster-drift, 26px), -118vh, 0) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2607,92 +2607,160 @@ footer > .container {
 <script>
 (() => {
   const field = document.querySelector(".bubble-field");
-  if (!field || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  if (
+    !field ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    return;
+  }
 
   const isMobile = window.matchMedia("(max-width: 650px)").matches;
-  const random = (min, max) => Math.random() * (max - min) + min;
+
+  // スマートフォンの負荷を抑えながら、画面全体に配置
+  const count = isMobile ? 22 : 32;
+
+  const random = (min, max) =>
+    Math.random() * (max - min) + min;
+
+  // 7段階のサイズ
+  const sizeTypes = [
+    { min: 64, max: 78, weight: 4 },
+    { min: 49, max: 62, weight: 9 },
+    { min: 38, max: 48, weight: 15 },
+    { min: 29, max: 37, weight: 22 },
+    { min: 21, max: 28, weight: 21 },
+    { min: 14, max: 20, weight: 18 },
+    { min: 9, max: 13, weight: 11 }
+  ];
+
+  const totalWeight = sizeTypes.reduce(
+    (sum, item) => sum + item.weight,
+    0
+  );
+
+  function chooseSize() {
+    let value = random(0, totalWeight);
+
+    for (const item of sizeTypes) {
+      value -= item.weight;
+
+      if (value <= 0) {
+        return random(item.min, item.max);
+      }
+    }
+
+    return 24;
+  }
+
+  // 雲と虹は画面全体に少数ずつ配置し、文字の視認性を優先
+  const clusterCount = isMobile ? 5 : 8;
+  for (let i = 0; i < clusterCount; i++) {
+    const cluster = document.createElement("span");
+    cluster.className = "dream-cluster";
+    cluster.style.left = `${random(-8, 82)}%`;
+    cluster.style.setProperty("--cluster-size", `${random(135, 225)}px`);
+    cluster.style.setProperty("--cluster-duration", `${random(58, 88)}s`);
+    cluster.style.setProperty("--cluster-delay", `${-random(0, 80)}s`);
+    cluster.style.setProperty("--cluster-drift", `${random(-42, 42)}px`);
+    cluster.innerHTML = '<span class="dream-rainbow"></span><span class="dream-cloud"></span>';
+    field.appendChild(cluster);
+  }
+
   const style = document.createElement("style");
   let keyframes = "";
 
-  // まずは背景になじむ淡いシャボン玉を少数だけ浮遊させる。
-  const bubbleCount = isMobile ? 13 : 19;
-  for (let i = 0; i < bubbleCount; i++) {
+  for (let i = 0; i < count; i++) {
     const bubble = document.createElement("span");
     bubble.className = "soap-bubble";
-    const size = random(isMobile ? 16 : 20, isMobile ? 58 : 76);
-    const duration = random(62, 104);
+
+    const size = chooseSize();
+
+    // 泡ごとに透明度・光沢の見え方を調整
+    const opacity = random(0.40, 0.62);
+    const blur = random(0, 0.12);
+
+    // ゆっくりと自然に浮かぶ速度
+    const duration = random(48, 86);
     const delay = -random(0, duration);
-    const left = random(2, 98);
-    const opacity = random(0.10, 0.23);
-    const drift = random(-34, 34);
-    const rotation = random(-10, 10);
-    const name = `mypintoBubble${i}`;
+
+    // 画面の横方向に自然に散らす
+    const left = random(0, 100);
+
+    // 横揺れは控えめにして、浮遊感を出す
+    const drift = [
+      0,
+      random(-22, 22),
+      random(-38, 38),
+      random(-25, 25),
+      random(-48, 48),
+      random(-30, 30),
+      random(-18, 18)
+    ];
+
+    // 上昇位置
+    const heights = [
+      0,
+      -15,
+      -32,
+      -50,
+      -70,
+      -92,
+      -118
+    ];
+
+    // 回転もごくわずかに個別調整
+    const rotation = random(-12, 12);
+    const rotationEnd = rotation + random(-18, 18);
+
+    const name = `soapBubbleFlow${i}`;
+
     bubble.style.left = `${left}%`;
     bubble.style.width = `${size}px`;
     bubble.style.height = `${size}px`;
-    bubble.style.setProperty("--bubble-blur", `${random(0, .35)}px`);
-    bubble.style.animation = `${name} ${duration}s linear ${delay}s infinite`;
-    keyframes += `@keyframes ${name} {
-      0% { opacity:0; transform:translate3d(0,0,0) rotate(${rotation}deg); }
-      9% { opacity:${opacity}; }
-      48% { opacity:${opacity}; transform:translate3d(${drift}px,-52vh,0) rotate(${rotation+8}deg); }
-      88% { opacity:${opacity*.8}; }
-      100% { opacity:0; transform:translate3d(${drift*.55}px,-112vh,0) rotate(${rotation+15}deg); }
-    }`;
+
+    bubble.style.setProperty(
+      "--bubble-blur",
+      `${blur}px`
+    );
+
+    bubble.style.animation =
+      `${name} ${duration}s linear ${delay}s infinite`;
+
+    const frames = [
+      { p: 0, y: heights[0], x: drift[0], o: 0 },
+      { p: 8, y: heights[1], x: drift[1], o: opacity },
+      { p: 22, y: heights[2], x: drift[2], o: opacity },
+      { p: 38, y: heights[3], x: drift[3], o: opacity },
+      { p: 55, y: heights[4], x: drift[4], o: opacity },
+      { p: 72, y: heights[5], x: drift[5], o: opacity },
+      { p: 88, y: heights[6], x: drift[6], o: opacity },
+      { p: 96, y: heights[6] - 8, x: drift[6], o: opacity * 0.65 },
+      { p: 100, y: heights[6] - 14, x: drift[6], o: 0 }
+    ];
+
+    const frameText = frames.map((frame, index) => {
+      const rotate =
+        rotation +
+        (rotationEnd - rotation) * (index / (frames.length - 1));
+
+      return `
+        ${frame.p}% {
+          opacity: ${frame.o};
+          transform:
+            translate3d(${frame.x}px, ${frame.y}vh, 0)
+            rotate(${rotate}deg);
+        }
+      `;
+    }).join("\n");
+
+    keyframes += `
+      @keyframes ${name} {
+        ${frameText}
+      }
+    `;
+
     field.appendChild(bubble);
-  }
-
-  // 雲・虹・シャボン玉がひとまとまりで現れ、時々重なり合うランダムな融合演出。
-  const clusterCount = isMobile ? 3 : 5;
-  for (let i = 0; i < clusterCount; i++) {
-    const cluster = document.createElement("div");
-    cluster.className = "dream-cluster";
-    const width = random(isMobile ? 142 : 178, isMobile ? 218 : 286);
-    const height = width * random(.54, .68);
-    const duration = random(78, 126);
-    const delay = -random(0, duration);
-    const left = random(-4, 82);
-    const drift = random(-28, 28);
-    const opacity = random(.22, .38);
-    const name = `mypintoDreamCluster${i}`;
-    cluster.style.left = `${left}%`;
-    cluster.style.width = `${width}px`;
-    cluster.style.height = `${height}px`;
-    cluster.style.setProperty("--cluster-width", `${width}px`);
-    cluster.style.setProperty("--cluster-height", `${height}px`);
-    cluster.style.animation = `${name} ${duration}s ease-in-out ${delay}s infinite`;
-
-    const cloud = document.createElement("span");
-    cloud.className = "dream-cloud";
-    cluster.appendChild(cloud);
-
-    const rainbow = document.createElement("span");
-    rainbow.className = "dream-rainbow";
-    cluster.appendChild(rainbow);
-
-    const miniCount = Math.random() < .5 ? 2 : 3;
-    for (let j = 0; j < miniCount; j++) {
-      const mini = document.createElement("span");
-      mini.className = "dream-cluster-bubble";
-      const size = random(13, 35);
-      mini.style.width = `${size}px`;
-      mini.style.height = `${size}px`;
-      mini.style.left = `${random(18, 76)}%`;
-      mini.style.top = `${random(20, 62)}%`;
-      mini.style.opacity = random(.18, .34).toFixed(2);
-      cluster.appendChild(mini);
-    }
-
-    keyframes += `@keyframes ${name} {
-      0%, 100% { opacity:0; transform:translate3d(0,0,0) scale(.94); }
-      9% { opacity:${opacity}; }
-      18% { opacity:${opacity}; transform:translate3d(${drift*.35}px,-12vh,0) scale(1); }
-      38% { opacity:${opacity*.82}; transform:translate3d(${drift}px,-38vh,0) scale(1.035); }
-      56% { opacity:${opacity*.68}; transform:translate3d(${drift*.45}px,-59vh,0) scale(.99); }
-      73% { opacity:${opacity*.42}; transform:translate3d(${drift*.7}px,-82vh,0) scale(1.02); }
-      91% { opacity:0; transform:translate3d(${drift*.25}px,-112vh,0) scale(.96); }
-    }`;
-    field.appendChild(cluster);
   }
 
   style.textContent = keyframes;
