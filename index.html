@@ -1550,7 +1550,33 @@ body {
 }
 
 header {
+  z-index: 100;
   background: rgba(255, 255, 255, 0.92);
+}
+
+/* MY PINTO — SOFT CLOUDS: SLOW HORIZONTAL DRIFT */
+.cloud-field {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+}
+
+.cloud-field .passing-cloud {
+  position: absolute;
+  top: var(--cloud-top, 35%);
+  left: 0;
+  width: var(--cloud-width, 280px);
+  height: auto;
+  max-width: none;
+  display: block;
+  object-fit: contain;
+  opacity: 0;
+  filter: drop-shadow(0 8px 12px rgba(123, 166, 194, 0.13));
+  will-change: transform, opacity;
+  user-select: none;
 }
 
 .bubble-field {
@@ -1592,7 +1618,8 @@ footer > .container {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bubble-field {
+  .bubble-field,
+  .cloud-field {
     display: none !important;
   }
 }
@@ -2060,6 +2087,7 @@ footer > .container {
 
 <body>
 
+<div class="cloud-field" aria-hidden="true"></div>
 <div class="bubble-field" aria-hidden="true"></div>
 
   <!-- HEADER -->
@@ -2547,6 +2575,105 @@ footer > .container {
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", schedule);
   schedule();
+})();
+</script>
+
+
+<script>
+/* MY PINTO — eight individual transparent cloud shapes, drifting horizontally */
+(() => {
+  const field = document.querySelector(".cloud-field");
+  if (!field || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const isMobile = window.matchMedia("(max-width: 650px)").matches;
+  const activeLimit = isMobile ? 2 : 3;
+  const assets = [
+    "cloud_01.png", "cloud_02.png", "cloud_03.png", "cloud_04.png",
+    "cloud_05.png", "cloud_06.png", "cloud_07.png", "cloud_08.png"
+  ];
+  const random = (min, max) => Math.random() * (max - min) + min;
+  let active = 0;
+  let lastAsset = -1;
+  let sequence = 0;
+  let nextTimer = null;
+
+  function chooseAsset() {
+    let index = Math.floor(Math.random() * assets.length);
+    if (assets.length > 1 && index === lastAsset) {
+      index = (index + 1 + Math.floor(Math.random() * (assets.length - 1))) % assets.length;
+    }
+    lastAsset = index;
+    return assets[index];
+  }
+
+  function sendCloud() {
+    if (!field.isConnected || active >= activeLimit) return;
+    active++;
+    sequence++;
+
+    const cloud = document.createElement("img");
+    cloud.className = "passing-cloud";
+    cloud.alt = "";
+    cloud.draggable = false;
+    cloud.decoding = "async";
+
+    const width = isMobile ? random(118, 205) : random(190, 350);
+    const top = random(10, 80);
+    const duration = random(72, 104);
+    const peakOpacity = random(0.48, 0.66);
+    const direction = Math.random() < 0.5 ? 1 : -1;
+    const driftY = random(-0.8, 0.8);
+    const name = `myPintoCloudPass${sequence}`;
+    const startX = direction === 1 ? `-${width + 30}px` : `calc(100vw + 30px)`;
+    const endX = direction === 1 ? `calc(100vw + ${width + 30}px)` : `-${width + 30}px`;
+    let style = null;
+    let cleaned = false;
+
+    cloud.style.setProperty("--cloud-width", `${width}px`);
+    cloud.style.setProperty("--cloud-top", `${top}%`);
+
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      cloud.remove();
+      if (style) style.remove();
+      active = Math.max(0, active - 1);
+      scheduleNext();
+    };
+
+    cloud.addEventListener("load", () => {
+      if (cleaned) return;
+      style = document.createElement("style");
+      style.textContent = `
+        @keyframes ${name} {
+          0% { opacity: 0; transform: translate3d(${startX}, 0, 0); }
+          14% { opacity: ${peakOpacity}; }
+          84% { opacity: ${peakOpacity * 0.9}; }
+          100% { opacity: 0; transform: translate3d(${endX}, ${driftY}vh, 0); }
+        }
+      `;
+      document.head.appendChild(style);
+      cloud.style.animation = `${name} ${duration}s linear forwards`;
+    }, { once: true });
+    cloud.addEventListener("error", cleanup, { once: true });
+    cloud.addEventListener("animationend", cleanup, { once: true });
+
+    field.appendChild(cloud);
+    cloud.src = "./" + chooseAsset();
+  }
+
+  function scheduleNext() {
+    if (active >= activeLimit || nextTimer !== null) return;
+    nextTimer = window.setTimeout(() => {
+      nextTimer = null;
+      sendCloud();
+    }, random(7000, 15000));
+  }
+
+  // Start gradually so the clouds do not appear all at once.
+  window.setTimeout(sendCloud, 1800);
+  window.setTimeout(sendCloud, 8500);
+  if (!isMobile) window.setTimeout(sendCloud, 16500);
 })();
 </script>
 
