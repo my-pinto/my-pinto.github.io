@@ -435,19 +435,82 @@ header{border-bottom:1px solid #d8dfd8!important}
 @media(max-width:360px){.intro-grid{grid-template-columns:1fr!important}.intro-card{min-height:0}.body-map-layout{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr)}.human-visual{min-height:0!important;height:auto!important;aspect-ratio:520/1057!important}.region-chip{font-size:8px!important}.region-chip b{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.loading-ring,.loading-track span{animation:none}.loading-track span{width:100%}}
 
+
+/* MyPinto premium precision pass 2026-12 */
+.hero-visual{max-width:780px;margin:28px auto 0;border:1px solid #cbd8cc;border-radius:22px;background:#edf2ed;box-shadow:0 18px 32px rgba(22,55,29,.12),inset 0 1px 0 #fff;overflow:hidden}
+.hero-visual svg{display:block;width:100%;height:auto}.hero-visual:before,.hero-visual:after{display:none!important;content:none!important}
+.primary-btn{background:linear-gradient(180deg,#159238 0%,#00751a 54%,#005f14 100%)!important;border:1px solid #00530f!important;color:#fff!important;box-shadow:0 5px 0 #004c10,0 12px 22px rgba(0,83,16,.22),inset 0 1px 0 rgba(255,255,255,.5)!important;text-shadow:0 1px 2px rgba(0,0,0,.22);letter-spacing:.02em}
+.primary-btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 #004c10,inset 0 2px 5px rgba(0,0,0,.2)!important}
+.intro-card{background:#fff!important;background-image:none!important;box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 22px rgba(0,128,32,.12),0 8px 18px rgba(28,58,32,.10)!important;transition:opacity .65s ease,transform .65s ease,box-shadow .65s ease!important}
+.intro-card.reveal.visible{box-shadow:0 0 0 1px #fff,0 0 28px rgba(0,128,32,.28),0 10px 24px rgba(28,58,32,.13)!important}
+.domain-card{background:#087b24!important;background-image:none!important;border:1px solid #075d1b!important;box-shadow:0 18px 36px rgba(0,62,16,.22),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.domain-card h2{color:#fff!important;font-size:clamp(32px,7vw,48px)!important;text-shadow:0 2px 0 rgba(0,0,0,.14)!important}
+.domain-card p,.domain-card .count{color:#effff0!important;font-size:clamp(16px,3.5vw,19px)!important}
+.domain-card .count{font-weight:800!important;letter-spacing:.04em}
+.progress-wrap{padding:16px 18px 14px!important;margin:0 -18px 20px!important;border:1px solid #d3dfd4!important;border-radius:0 0 22px 22px!important;background:#fff!important;box-shadow:0 8px 18px rgba(20,55,25,.10)!important}
+.progress-wrap:after{content:"";display:block;height:3px;margin:12px 8px 0;border-radius:3px;background:linear-gradient(90deg,#e4eee5,#a8c9ac,#e4eee5)}
+.question-card{background:#fff!important;border:1px solid #b8cbb9!important;border-top:5px solid #168331!important;border-radius:18px!important;box-shadow:0 12px 24px rgba(18,53,25,.12),inset 0 1px 0 #fff!important}
+.answer-btn{background:#fff!important;border:1.5px solid #c4d2c5!important;box-shadow:0 4px 0 #d8e0d8,0 7px 13px rgba(18,48,24,.07)!important;transition:transform .12s ease,box-shadow .12s ease,background .12s ease!important}
+.answer-btn:active{transform:translateY(4px) scale(.99)!important;background:#e9f4e9!important;box-shadow:0 0 0 #d8e0d8,inset 0 3px 7px rgba(0,70,18,.18)!important}
+.answer-btn.selected{background:#e7f3e8!important;border-color:#087b20!important;box-shadow:inset 0 0 0 1px #087b20,0 2px 0 #9fbea3!important}
+.result-head{padding:18px 8px 12px!important}.result-head .eyebrow{background:linear-gradient(90deg,#e44d8d,#e6a53b,#5cbd79,#3e9de4,#9461d5);background-clip:text;-webkit-background-clip:text;color:transparent!important;font-size:clamp(13px,2vw,17px)!important;font-weight:900;letter-spacing:.14em!important}.result-head h2{font-size:clamp(30px,5vw,42px)!important;color:#17231a!important;margin:8px 0 0!important}
+.result-cards{perspective:1500px;transform-style:preserve-3d;display:flex!important;flex-direction:row!important;gap:0!important;overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;overscroll-behavior-x:contain!important;scrollbar-width:none!important;padding:4px 2px 14px!important}
+.result-cards::-webkit-scrollbar{display:none}
+.result-card{backface-visibility:hidden;transition:transform .08s linear,opacity .08s linear;flex:0 0 100%!important;width:100%!important;min-width:100%!important;height: min(690px,calc(100svh - 190px))!important;min-height:520px!important;max-height:690px!important;scroll-snap-align:start!important;scroll-snap-stop:always!important;justify-content:flex-start!important;background:#fff!important;border:1.5px solid #c4d2c5!important;border-radius:20px!important;box-shadow:0 12px 28px rgba(18,48,24,.13)!important;padding:clamp(14px,2.4vw,22px)!important}
+.result-card:before{width:5px!important;background:#087b20!important}
+.result-card-head{margin-bottom:12px!important;gap:11px!important}.result-card-head p{font-size:12px!important;color:#526054!important}
+.result-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin:4px auto 0;max-width:420px;color:#334b36;font-size:13px;font-weight:700}
+.result-carousel-controls button{border:1px solid #a9c2ac;background:#fff;color:#075f19;border-radius:999px;padding:9px 16px;font-weight:700;box-shadow:0 3px 0 #d6e2d7;cursor:pointer}
+.result-carousel-controls button:disabled{opacity:.35;box-shadow:none}
+.swipe-hint{display:flex;justify-content:center;align-items:center;gap:12px;color:#526653;font-size:11px;margin:8px 0 22px}
+.swipe-hint b{font-size:20px;letter-spacing:3px;color:#087b20;animation:signalFlow 1.2s steps(3,end) infinite}
+@keyframes signalFlow{0%{opacity:.2;transform:translateX(-5px)}50%{opacity:1}100%{opacity:.25;transform:translateX(5px)}}
+.body-map-layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;gap:14px!important;min-height:0!important;flex:1}
+.human-visual{aspect-ratio:1648/1024!important;min-height:230px!important;height:auto!important;max-height:390px!important;background:#041b36!important;border:1px solid #0b4b77!important;border-radius:14px!important;box-shadow:inset 0 0 22px rgba(0,185,255,.12),0 8px 18px rgba(0,24,50,.16)!important}
+.human-visual img{width:100%!important;height:100%!important;max-height:none!important;object-fit:contain!important;object-position:center!important}
+.body-hotspot{width:0!important;height:0!important;border:0!important;box-shadow:none!important;background:transparent!important}
+.body-hotspot.is-lit:after{content:"";position:absolute;width:11px;height:11px;left:-5.5px;top:-5.5px;border-radius:50%;background:var(--hot-color);box-shadow:0 0 0 3px rgba(255,255,255,.78),0 0 13px 5px var(--hot-color)}
+.region-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+.region-chip{min-height:40px!important;padding:7px 9px!important;background:#fff!important;border:1px solid #ccd8cd!important;border-left:4px solid var(--region-color,#18843a)!important;border-radius:9px!important;font-size:10px!important;line-height:1.35!important}
+.region-chip b{font-size:11px!important}.region-chip span{display:block;color:#637064;font-size:9px;margin-top:2px}.region-chip.active{background:#e8f3e9!important;border:2px solid #087b20!important;border-left:5px solid var(--region-color,#18843a)!important}
+.region-detail{background:#f6f9f6!important;border:1px solid #ccd8cd!important;padding:9px 11px!important;font-size:11px!important;min-height:72px!important;max-height:118px;overflow:auto}
+.map-legend{font-size:10px!important;line-height:1.5!important}
+.domain-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;align-content:start!important}
+.domain-tile{display:block!important;text-align:left!important;width:100%;cursor:pointer;background:#fff!important;border:1px solid #cbd8cc!important;border-radius:12px!important;padding:10px 11px!important;box-shadow:0 3px 8px rgba(20,50,24,.06)!important;color:#253328!important}
+.domain-tile-head{display:flex!important}.domain-tile-head b{font-size:13px!important}.domain-tile-head small{font-size:10px!important}.domain-feature{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;min-height:28px;font-size:10px!important}.domain-meter{height:7px!important}.domain-scale{display:block;color:#667368;font-size:9px;margin-top:4px}.domain-extra{display:none;color:#3d4b3f;font-size:10px;line-height:1.6;margin-top:8px;padding-top:7px;border-top:1px solid #dce6dd}.domain-tile.expanded .domain-extra{display:block}.domain-tap{display:block;text-align:right;color:#087b20;font-size:9px;font-weight:700;margin-top:4px}
+.essence-guide{display:grid;gap:5px;background:#f2f7f2;border:1px solid #cbd8cc;border-radius:12px;padding:12px 14px;color:#405044;font-size:11px;line-height:1.55;margin-bottom:10px}.essence-guide b{color:#145e23;font-size:13px}
+.relationship-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.relationship-card{padding:10px!important;border:1px solid #cbd8cc!important;border-radius:10px!important;background:#fff!important}.relationship-card b{font-size:12px!important;color:#183b20!important}.relationship-card div{font-size:10px!important;color:#46564a!important;margin-top:4px}.relationship-card small{font-size:9px!important;color:#6a756b!important;display:block;margin-top:4px;line-height:1.45}
+.strength-visual-grid,.environment-visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-content:start!important}.strength-visual-card,.environment-tile{background:#fff!important;border:1px solid #cbd8cc!important;border-radius:12px!important;padding:11px!important;box-shadow:0 3px 8px rgba(20,50,24,.06)!important}.strength-visual-card b,.environment-tile b{font-size:12px!important;color:#1d3a22!important}.strength-visual-card p{font-size:10px!important;line-height:1.5!important;color:#4c594e!important}.environment-row{font-size:10px!important}.environment-meter{height:6px!important}
+.roadmap-visual{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important;align-content:center!important;flex:1}.roadmap-step-visual{background:#fff!important;border:1px solid #cbd8cc!important;border-radius:14px!important;padding:13px 10px!important;box-shadow:0 5px 12px rgba(20,50,24,.07)!important}.roadmap-step-visual strong{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#087b20;color:#fff;font-size:13px;margin-bottom:9px}.roadmap-step-visual b{font-size:12px!important;color:#183b20!important}.roadmap-step-visual p{font-size:10px!important;line-height:1.5!important;color:#526054!important}
+.result-flash{position:fixed;inset:0;z-index:120;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,1) 0%,rgba(255,255,255,.96) 5%,rgba(255,250,218,.86) 16%,rgba(255,255,255,.28) 42%,rgba(255,255,255,0) 72%);opacity:0;pointer-events:none}
+.result-flash.fire{animation:morningBurst .72s ease-out forwards}
+@keyframes morningBurst{0%{opacity:0;transform:scale(.18)}35%{opacity:1;transform:scale(1.04)}100%{opacity:0;transform:scale(1.8)}}
+#result.result-arriving{animation:resultSoftReveal 4s ease forwards;filter:blur(18px);opacity:.05}
+@keyframes resultSoftReveal{0%{filter:blur(18px);opacity:.05}100%{filter:blur(0);opacity:1}}
+.result-loading{background:#eef2ee!important}.loading-core{background:#fff!important;border:1px solid #c4d2c5!important;border-radius:22px!important;box-shadow:0 20px 50px rgba(20,50,24,.18),inset 0 1px 0 #fff!important;padding:34px 28px!important}.loading-core b{font-size:19px!important;color:#163d20!important;white-space:nowrap}.loading-core p{color:#4e5b50!important;white-space:nowrap;font-size:12px!important}.loading-ring{border-color:#e0e9e1!important;border-top-color:#008000!important;border-right-color:#38a653!important;box-shadow:0 0 0 8px #f2f7f2,0 8px 18px rgba(0,80,20,.12)}.loading-track{background:#e3ebe3!important}.loading-track span{background:#087b20!important}
+@media(max-width:650px){.result-wrap{padding:12px 10px 34px!important}.result-card{height:calc(100svh - 170px)!important;min-height:520px!important;max-height:720px!important;padding:12px 11px!important}.result-card-head{margin-bottom:8px!important}.result-card-head h3{font-size:16px!important}.body-map-layout{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;gap:7px!important}.human-visual{width:100%;max-height:205px!important;min-height:150px!important;aspect-ratio:1648/1024!important}.body-side{gap:6px!important}.region-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}.region-chip{min-height:34px!important;padding:5px 4px!important;font-size:8px!important;text-align:center!important;border-left-width:3px!important}.region-chip b{font-size:9px!important}.region-chip span{font-size:8px!important}.region-detail{min-height:58px!important;max-height:84px!important;font-size:9px!important}.region-detail p{font-size:9px!important;margin:2px 0!important}.map-legend{font-size:8px!important;margin-top:3px!important}.domain-tiles{gap:6px!important}.domain-tile{padding:7px!important}.domain-tile-head b{font-size:11px!important}.domain-tile-head small{font-size:8px!important}.domain-feature{font-size:9px!important}.domain-scale,.domain-tap{font-size:8px!important}.relationship-list{gap:6px!important}.relationship-card{padding:7px!important}.relationship-card b{font-size:10px!important}.relationship-card div,.relationship-card small{font-size:8px!important}.strength-visual-grid,.environment-visual-grid{gap:6px!important}.strength-visual-card,.environment-tile{padding:8px!important}.strength-visual-card p{font-size:9px!important}.roadmap-visual{gap:6px!important}.roadmap-step-visual{padding:8px 6px!important}.roadmap-step-visual b{font-size:10px!important}.roadmap-step-visual p{font-size:8px!important}.loading-core{padding:28px 14px!important}.loading-core b{font-size:15px!important}.loading-core p{font-size:10px!important;white-space:normal!important}}
+@media(max-width:370px){.result-card{min-height:550px!important}.region-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}.result-carousel-controls{gap:9px}.result-carousel-controls button{padding:8px 11px}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
 <p>能力・性格・動機・ニーズ・価値観・行動・環境との相性を7つの領域から整理し、自分らしさや強みが発揮される条件を多角的に見つめます。</p>
-<div class="hero-visual" role="img" aria-label="7つの領域の特徴が中央の自分らしさにつながる分析イメージ">
-<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><linearGradient id="pv-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F7FCF7"/><stop offset="1" stop-color="#E5F3E8"/></linearGradient><linearGradient id="pv-core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5EED9"/></linearGradient><filter id="pv-shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#397B45" flood-opacity=".13"/></filter></defs>
-<rect x="5" y="5" width="750" height="290" rx="28" fill="url(#pv-bg)"/>
-<g stroke="#8FC99A" stroke-width="2.5" stroke-linecap="round" opacity=".72"><path d="M380 150L150 65M380 150L300 45M380 150L530 48M380 150L650 95M380 150L620 235M380 150L390 265M380 150L130 230"/></g>
-<g filter="url(#pv-shadow)"><circle cx="380" cy="150" r="75" fill="url(#pv-core)" stroke="#79B985" stroke-width="2.5"/><circle cx="380" cy="150" r="61" fill="none" stroke="#A6D6AD" stroke-width="1.5" stroke-dasharray="4 7"/></g>
-<text x="380" y="143" text-anchor="middle" fill="#236B31" font-size="24" font-weight="700">あなたらしさ</text><text x="380" y="172" text-anchor="middle" fill="#527B59" font-size="13">7つの視点から立体的に分析</text>
-<g font-size="17" font-weight="600" text-anchor="middle" fill="#285F34"><g><rect x="82" y="38" width="136" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="150" y="72">能力</text></g><g><rect x="236" y="18" width="128" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="300" y="52">性格・特性</text></g><g><rect x="464" y="20" width="132" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="530" y="54">動機</text></g><g><rect x="590" y="68" width="120" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="650" y="102">ニーズ</text></g><g><rect x="554" y="208" width="132" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="620" y="242">価値観</text></g><g><rect x="326" y="238" width="128" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="390" y="272">行動</text></g><g><rect x="64" y="203" width="132" height="54" rx="18" fill="#FFFFFF" stroke="#B7DDBD"/><text x="130" y="237">環境適合</text></g></g>
-<g fill="#65AB72"><circle cx="150" cy="65" r="5"/><circle cx="300" cy="45" r="5"/><circle cx="530" cy="48" r="5"/><circle cx="650" cy="95" r="5"/><circle cx="620" cy="235" r="5"/><circle cx="390" cy="265" r="5"/><circle cx="130" cy="230" r="5"/></g>
+<div class="hero-visual" role="img" aria-label="7つの視点が中央のあなたらしさにつながる分析図">
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><filter id="hero3d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#163d24" flood-opacity=".16"/></filter><linearGradient id="heroCore" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9f3e9"/></linearGradient></defs>
+<rect x="2" y="2" width="756" height="316" rx="22" fill="#edf2ed" stroke="#cbd8cc"/>
+<g fill="none" stroke="#78a982" stroke-width="2.5" stroke-linecap="round"><path d="M190 75 L270 75 L322 132"/><path d="M190 245 L270 245 L322 188"/><path d="M570 75 L490 75 L438 132"/><path d="M570 160 L490 160 L448 160"/><path d="M570 245 L490 245 L438 188"/><path d="M380 45 L380 90"/><path d="M380 275 L380 230"/></g>
+<g filter="url(#hero3d)" font-family="sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#214b2b">
+<rect x="40" y="48" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="115" y="82">能力</text>
+<rect x="40" y="218" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="115" y="252">性格・特性</text>
+<rect x="570" y="48" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="82">動機</text>
+<rect x="570" y="133" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="167">環境</text>
+<rect x="570" y="218" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="252">価値観</text>
+<rect x="305" y="14" width="150" height="42" rx="10" fill="#fff" stroke="#9bbba0"/><text x="380" y="41" font-size="15">ニーズ</text>
+<rect x="305" y="264" width="150" height="42" rx="10" fill="#fff" stroke="#9bbba0"/><text x="380" y="291" font-size="15">行動</text>
+</g>
+<circle cx="380" cy="160" r="68" fill="url(#heroCore)" stroke="#438650" stroke-width="3" filter="url(#hero3d)"/><circle cx="380" cy="160" r="57" fill="none" stroke="#a7c9aa" stroke-width="1.5" stroke-dasharray="3 5"/>
+<g fill="#175c27" text-anchor="middle" font-family="sans-serif"><text x="380" y="153" font-size="23" font-weight="800">あなたらしさ</text><text x="380" y="178" font-size="11">7つの視点から整理</text></g>
 </svg></div>
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
@@ -468,45 +531,46 @@ header{border-bottom:1px solid #d8dfd8!important}
  <div class="result-wrap">
   <header class="result-head">
    <div class="eyebrow">MYPINTO PERSONALITY REPORT</div>
-   <h2>あなたの特徴を、6つの視点で見える化</h2>
-   <p id="resultSummary"></p>
+   <h2>診断結果</h2>
   </header>
   <div class="result-cards">
    <section class="result-card result-body-card" aria-labelledby="bodyCardTitle">
     <div class="result-card-head"><span class="result-no">01</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>14の部位から、あなたの特徴を見える化</p></div></div>
     <div class="body-map-layout">
-     <div class="human-visual"><img src="assets/human-personality-map.jpg" alt="脳・心臓・神経・筋肉などを色分けした人体イメージ"/><div id="bodyHotspots" class="body-hotspots"></div></div>
+     <div class="human-visual"><img src="assets/human-personality-map.jpg" alt="顔のない人体の内部構造を部位別に色分けしたイメージ"/><div id="bodyHotspots" class="body-hotspots"></div></div>
      <div class="body-side"><div id="regionList" class="region-list"></div><div id="regionDetail" class="region-detail" aria-live="polite">部位を選ぶと、関連する特徴が表示されます。</div></div>
     </div>
-    <div class="map-legend"><span class="legend-dot"></span>点灯：関連する回答あり　<span class="legend-muted"></span>淡色：回答データなし</div>
+    <div class="map-legend"><span class="legend-dot"></span>色が明るい部位：関連する回答あり　<span class="legend-muted"></span>暗い部位：回答データなし。部位名を押すと内容を確認できます。</div>
    </section>
    <section class="result-card" aria-labelledby="domainCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="domainCardTitle">7領域プロフィール</h3><p>7つの視点を、それぞれ独立して確認</p></div></div>
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="domainCardTitle">7領域プロフィール</h3><p>7つの分野で、回答の傾向と回答数を確認</p></div></div>
     <div id="domainBars" class="domain-tiles"></div>
-    <p class="card-footnote">棒の長さは各領域の代表項目の自己評価です。領域同士の順位ではありません。</p>
+    <p class="card-footnote">棒は、その領域で最も高かった項目の自己評価（0〜4）です。長いほど本人の評価が高く、領域同士の優劣を示すものではありません。カードを押すと内訳が開きます。</p>
    </section>
    <section class="result-card" aria-labelledby="essenceCardTitle">
-    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="essenceCardTitle">本質・関係性マップ</h3><p>特徴同士のつながりを整理</p></div></div>
-    <div class="essence-visual" aria-hidden="true"><div class="essence-orbit"><span>能力</span><span>動機</span><span>価値観</span><span>行動</span><span>環境</span><b>あなたらしさ</b></div></div>
+    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="essenceCardTitle">本質・関係性マップ</h3><p>回答に表れた特徴の組み合わせを確認</p></div></div>
+    <div class="essence-guide"><b>このカードの見方</b><span>2つの特徴が同時に回答に表れた組み合わせを表示します。</span><span>「×」は組み合わせを表し、原因・結果や相関の証明ではありません。</span></div>
     <div id="relationshipList" class="relationship-list"></div>
     <p id="essenceText" class="card-footnote"></p>
    </section>
    <section class="result-card" aria-labelledby="strengthCardTitle">
-    <div class="result-card-head"><span class="result-no">04</span><div><h3 id="strengthCardTitle">強みの構造カード</h3><p>複数の特徴から見える組み合わせ</p></div></div>
+    <div class="result-card-head"><span class="result-no">04</span><div><h3 id="strengthCardTitle">強みの構造カード</h3><p>回答で高めに表れた特徴の組み合わせ</p></div></div>
     <div id="strengthList" class="strength-visual-grid"></div>
-    <p class="card-footnote">強みの候補です。実際の経験や成果と照らし合わせてください。</p>
+    <p class="card-footnote">複数の関連項目で高めの自己評価があった組み合わせです。実績を保証する判定ではなく、経験で確かめる「強みの候補」です。</p>
    </section>
    <section class="result-card" aria-labelledby="environmentCardTitle">
-    <div class="result-card-head"><span class="result-no">05</span><div><h3 id="environmentCardTitle">環境適合マップ</h3><p>心地よく取り組みやすい環境の好み</p></div></div>
+    <div class="result-card-head"><span class="result-no">05</span><div><h3 id="environmentCardTitle">環境適合マップ</h3><p>どのような環境を好むか、回答から確認</p></div></div>
     <div id="environmentFactors" class="environment-visual-grid"></div>
     <p id="environmentText" class="card-footnote"></p>
    </section>
    <section class="result-card" aria-labelledby="roadmapCardTitle">
-    <div class="result-card-head"><span class="result-no">06</span><div><h3 id="roadmapCardTitle">成長・活性化ロードマップ</h3><p>次に試せる、小さな3ステップ</p></div></div>
+    <div class="result-card-head"><span class="result-no">06</span><div><h3 id="roadmapCardTitle">成長・活性化ロードマップ</h3><p>診断結果を日常で試すための3段階</p></div></div>
     <div class="roadmap-visual" id="roadmapVisual"></div>
     <p class="card-footnote">一度にすべて変える必要はありません。できそうなことを一つ選びましょう。</p>
    </section>
   </div>
+  <div class="result-carousel-controls" aria-label="結果カードの移動"><button type="button" id="resultPrev" aria-label="前のカード">← 前へ</button><span id="resultCardPosition">1 / 6</span><button type="button" id="resultNext" aria-label="次のカード">次へ →</button></div>
+  <div class="swipe-hint" aria-hidden="true"><span>次のカードへ</span><b>› › ›</b></div>
   <section class="method result-method">この結果は、60問の自己回答を整理した自己理解のための参考情報です。医療・心理学的診断や客観的な能力測定ではありません。回答や経験、環境によって結果は変わります。</section>
   <h3 class="share-heading">診断結果をシェア</h3>
   <section class="share-preview" aria-label="シェアカードのプレビュー"><div class="share-preview-bubbles" aria-hidden="true"><span class="share-bubble b1"></span><span class="share-bubble b2"></span><span class="share-bubble b3"></span><span class="share-bubble b4"></span><span class="share-bubble b5"></span><span class="share-bubble b6"></span><span class="share-bubble b7"></span><span class="share-bubble b8"></span><span class="share-bubble b9"></span></div><div class="share-preview-content"><div class="share-preview-brand">MyPinto</div><strong>自分の特徴を、6つの視点から振り返る。</strong><p>性格・強み診断｜60問・無料・登録不要</p><small>my-pinto.github.io</small></div></section>
@@ -514,6 +578,7 @@ header{border-bottom:1px solid #d8dfd8!important}
   <footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer>
  </div>
 </div>
+<div id="resultFlash" class="result-flash hidden" aria-hidden="true"></div>
 <div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><p>60問の回答から、6つの視点を整理しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
@@ -557,26 +622,26 @@ function showResult(){
  clearTimeout(resultTimer);
  const r=makeResult();window.__mypintoResult=r;
  const done=r.analysis.domain_summary.reduce((n,d)=>n+d.answered_questions,0);
- $('resultSummary').textContent=`${done}問の回答をもとに、特徴・強み・環境の好みを6つの視点で整理しました。`;
+ $('resultSummary')?.remove();
  renderBody(r);renderDomains(r);renderEssence(r);renderStrengths(r);renderEnvironment(r);renderRoadmap(r);
  diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
- resultTimer=setTimeout(()=>{$('resultLoading').classList.add('hidden');result.classList.remove('hidden');window.scrollTo(0,0)},7000);
+ resultTimer=setTimeout(()=>{const loading=$('resultLoading'),flash=$('resultFlash');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');flash.classList.remove('hidden');flash.classList.add('fire');setTimeout(()=>{result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving');flash.classList.remove('fire');flash.classList.add('hidden')},4100)},360)},650)},7000);
 }
 const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
-const BODY_POSITIONS=[[50,5],[50,8],[39,9],[50,12],[50,25],[50,39],[31,20],[50,49],[26,37],[12,48],[50,54],[50,65],[39,79],[50,96]];
+const BODY_POSITIONS=[[50,4],[50,8],[46,9],[50,13],[50,24],[50,38],[42,19],[50,45],[37,34],[34,45],[50,49],[50,56],[47,70],[50,88]];
 function renderBody(r){
  const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');list.innerHTML='';hot.innerHTML='';
  const featureById=new Map(r.analysis.features.map(f=>[f.id,f]));
  const selectRegion=(region,i)=>{
-  document.querySelectorAll('.region-chip,.body-hotspot').forEach(x=>x.classList.remove('active'));
-  list.children[i]?.classList.add('active');hot.children[i]?.classList.add('active');
+  document.querySelectorAll('.region-chip').forEach(x=>x.classList.remove('active'));
+  list.children[i]?.classList.add('active');
   const usable=region.features.filter(f=>f.strength!==null).sort((a,b)=>b.strength-a.strength).slice(0,2);
   detail.innerHTML=`<b>${region.name}｜${region.focus}</b>${usable.length?usable.map(f=>`<p>${f.name}：${scoreText(f.strength)}</p>`).join(''):'関連する回答はまだありません。'}<p class="region-note">${region.note}</p>`;
  };
  r.body.forEach((region,i)=>{
   const usable=region.features.filter(f=>f.strength!==null);const color=BODY_COLORS[i];
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<b>${region.name}</b>${usable.length?'回答あり':'未回答'}`;item.style.borderLeft=`3px solid ${color}`;item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
-  const [x,y]=BODY_POSITIONS[i];const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-label',region.name);dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
+  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<b>${region.name}</b><span>${usable.length?'関連回答あり':'関連回答なし'}</span>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
+  const [x,y]=BODY_POSITIONS[i];const dot=document.createElement('span');dot.className='body-hotspot'+(usable.length?' is-lit':'');dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
  });
  if(r.body.length)selectRegion(r.body[0],0);
 }
@@ -584,8 +649,11 @@ function renderDomains(r){
  const host=$('domainBars');host.innerHTML='';
  r.domains.forEach(d=>{
   const summary=r.analysis.domain_summary.find(x=>x.domain===d.id);const usable=d.features.filter(f=>f.strength!==null).sort((a,b)=>b.strength-a.strength);const top=usable[0];
-  const tile=document.createElement('div');tile.className='domain-tile';
-  tile.innerHTML=`<div class="domain-tile-head"><b>${d.name}</b><small>${summary?.answered_questions||0}/${summary?.total_questions||0}問</small></div><div class="domain-feature">${top?top.name+'（'+scoreText(top.strength)+'）':'回答データなし'}</div><div class="domain-meter"><span style="width:${top?Math.max(0,Math.min(100,top.strength/4*100)):0}%"></span></div>`;host.appendChild(tile);
+  const tile=document.createElement('button');tile.type='button';tile.className='domain-tile';
+  const answered=summary?.answered_questions||0,total=summary?.total_questions||0;
+  const detail=usable.slice(0,3).map(f=>`${f.name}：${scoreText(f.strength)}`).join(' ／ ')||'まだ表示できる回答がありません';
+  tile.innerHTML=`<span class="domain-tile-head"><b>${d.name}</b><small>${answered} / ${total}問 回答</small></span><span class="domain-feature">${top?'代表項目：'+top.name:'回答データなし'}</span><span class="domain-meter"><span style="width:${top?Math.max(0,Math.min(100,top.strength/4*100)):0}%"></span></span><small class="domain-scale">棒の長さ：自己評価 0〜4</small><span class="domain-extra">${detail}</span><span class="domain-tap">タップして内訳を見る ＋</span>`;
+  tile.addEventListener('click',()=>{tile.classList.toggle('expanded');const tap=tile.querySelector('.domain-tap');tap.textContent=tile.classList.contains('expanded')?'内訳を閉じる −':'タップして内訳を見る ＋'});host.appendChild(tile);
  });
 }
 const STRENGTH_GROUPS=[
@@ -607,8 +675,8 @@ function renderStrengths(r){
 function renderEssence(r){
  const host=$('relationshipList');host.innerHTML='';const byId=new Map(r.analysis.features.map(f=>[f.id,f]));
  const rels=r.analysis.relationships.filter(rel=>rel.status!=='unknown').slice(0,4);
- rels.forEach(rel=>{const a=byId.get(rel.from),b=byId.get(rel.to);if(!a||!b)return;const card=document.createElement('div');card.className='relationship-card';card.innerHTML=`<b>${a.name} × ${b.name}</b><div>${labelStatus(rel.status)}｜関連の候補</div>`;host.appendChild(card)});
- $('essenceText').textContent=rels.length?'回答に表れた特徴の組み合わせです。つながりは傾向の候補で、因果関係を示すものではありません。':'関係を表示するための回答が不足しています。';
+ rels.forEach(rel=>{const a=byId.get(rel.from),b=byId.get(rel.to);if(!a||!b)return;const card=document.createElement('div');card.className='relationship-card';card.innerHTML=`<b>${a.name} ＋ ${b.name}</b><div>この2つの特徴が、回答の中に同時に表れています。</div><small>関連の目安：${labelStatus(rel.status)}。一方が他方の原因という意味ではありません。</small>`;host.appendChild(card)});
+ $('essenceText').textContent=rels.length?'読み方：各パネルは「一緒に表れた特徴」の組み合わせです。複数の特徴を見比べ、自分に当てはまる場面を振り返るために使います。':'組み合わせを表示するだけの回答がまだありません。回答が増えると候補が表示されます。';
 }
 const ENV_GROUPS=[
  {name:'人との関わり',items:[['協力して進める','EF02'],['関わり方を調整','EF08']]},
@@ -621,7 +689,7 @@ const ENV_GROUPS=[
 function renderEnvironment(r){
  const host=$('environmentFactors');host.innerHTML='';
  ENV_GROUPS.forEach(g=>{const card=document.createElement('div');card.className='environment-tile';card.innerHTML=`<b>${g.name}</b>`;g.items.forEach(([name,id])=>{const v=val(id);const row=document.createElement('div');row.className='environment-row';row.innerHTML=`<span>${name}</span><span>${v===null?'—':v+'/4'}</span>`;card.appendChild(row);const meter=document.createElement('div');meter.className='environment-meter';meter.innerHTML=`<span style="width:${v===null?0:v/4*100}%"></span>`;card.appendChild(meter)});host.appendChild(card)});
- $('environmentText').textContent='ここでは「好み」を表示しています。実際の成果や適性を判定するものではありません。';
+ $('environmentText').textContent='目盛りは0〜4（0＝好まない、4＝とても好む）です。ここでは環境の「好み」を表示しており、実際の成果や適性を判定するものではありません。';
 }
 function renderRoadmap(r){
  const host=$('roadmapVisual');host.innerHTML='';
@@ -647,6 +715,19 @@ async function saveImage(){
 function drawSoapBubble(ctx,x,y,r){const g=ctx.createRadialGradient(x-r*.35,y-r*.42,r*.08,x,y,r);g.addColorStop(0,'rgba(255,255,255,.02)');g.addColorStop(.72,'rgba(185,226,244,.06)');g.addColorStop(.88,'rgba(223,180,238,.20)');g.addColorStop(.96,'rgba(150,220,245,.36)');g.addColorStop(1,'rgba(255,255,255,.65)');ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.strokeStyle='rgba(150,205,230,.42)';ctx.lineWidth=2;ctx.stroke();ctx.beginPath();ctx.ellipse(x-r*.34,y-r*.48,r*.24,r*.09,-.5,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,.8)';ctx.fill()}
 function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split('');let line='';for(const ch of words){const test=line+ch;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=ch;y+=lineHeight}else line=test}if(line)ctx.fillText(line,x,y)}
+
+function setupResultCarousel(){
+ const rail=document.querySelector('.result-cards');if(!rail)return;
+ const cards=[...rail.querySelectorAll('.result-card')];const prev=$('resultPrev'),next=$('resultNext'),pos=$('resultCardPosition');
+ const current=()=>Math.max(0,Math.min(cards.length-1,Math.round(rail.scrollLeft/rail.clientWidth)));
+ const update=()=>{const i=current();pos.textContent=`${i+1} / ${cards.length}`;prev.disabled=i===0;next.disabled=i===cards.length-1};
+ prev.addEventListener('click',()=>rail.scrollTo({left:Math.max(0,(current()-1)*rail.clientWidth),behavior:'smooth'}));
+ next.addEventListener('click',()=>rail.scrollTo({left:Math.min((cards.length-1)*rail.clientWidth,(current()+1)*rail.clientWidth),behavior:'smooth'}));
+ let timer;rail.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(update,80)},{passive:true});
+ update();
+}
+setupResultCarousel();
+
 $('startBtn').addEventListener('click',start);$('startBtn2').addEventListener('click',start);$('backBtn').addEventListener('click',back);$('statusBtn').addEventListener('click',chooseStatus);$('statusSelect').addEventListener('change',setStatus);$('retakeBtn').addEventListener('click',retake);$('shareBtn').addEventListener('click',share);$('saveBtn').addEventListener('click',saveImage);
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
 </script></body></html>
