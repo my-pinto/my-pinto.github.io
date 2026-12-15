@@ -124,7 +124,163 @@ body{font-weight:400}
 .start-area .primary-btn{min-width:270px}
 @media(prefers-reduced-motion:reduce){.hero-visual,.primary-btn,.intro-card.reveal{transition:none;transform:none}.primary-btn:after{display:none}}
 
-</style></head><body>
+</style><style>
+
+/* MyPinto holographic interface layer — airy projection, green identity preserved */
+:root{
+ --holo-green:#008000;
+ --holo-cyan:rgba(105,235,221,.34);
+ --holo-pink:rgba(255,174,224,.24);
+ --holo-violet:rgba(183,169,255,.22);
+ --holo-edge:rgba(255,255,255,.94);
+ --holo-shadow:0 18px 42px rgba(22,103,62,.12),0 5px 16px rgba(57,143,132,.08);
+}
+body{
+ background:
+  radial-gradient(ellipse at 12% 16%,rgba(157,238,203,.13),transparent 34%),
+  radial-gradient(ellipse at 88% 30%,rgba(155,224,239,.12),transparent 36%),
+  linear-gradient(180deg,#fbfffc 0%,#f7fcfa 48%,#fff 100%);
+}
+header,.footer{
+ background:rgba(250,255,252,.68);
+ -webkit-backdrop-filter:blur(18px) saturate(155%);
+ backdrop-filter:blur(18px) saturate(155%);
+ border-color:rgba(109,180,137,.24);
+}
+.hero{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(130,240,191,.18),transparent 40%),
+  radial-gradient(ellipse at 18% 70%,rgba(140,229,226,.11),transparent 34%),
+  linear-gradient(145deg,rgba(255,255,255,.84),rgba(244,255,249,.76));
+}
+.hero-visual{
+ transform:perspective(1200px) rotateX(3deg) translateY(0);
+ border:1px solid rgba(255,255,255,.92);
+ border-radius:28px;
+ background:
+  linear-gradient(132deg,rgba(255,255,255,.62),rgba(213,255,232,.19) 38%,rgba(180,244,239,.16) 68%,rgba(255,255,255,.48)),
+  linear-gradient(145deg,rgba(255,255,255,.24),rgba(202,255,225,.12));
+ box-shadow:0 28px 58px rgba(36,121,74,.13),0 8px 24px rgba(67,160,157,.10),
+  inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(115,221,179,.24);
+ -webkit-backdrop-filter:blur(18px) saturate(165%);
+ backdrop-filter:blur(18px) saturate(165%);
+}
+.hero-visual:before{
+ background:linear-gradient(118deg,rgba(255,255,255,.78),transparent 24%,rgba(137,247,210,.08) 48%,transparent 70%,rgba(255,255,255,.5));
+}
+.hero-visual:after{
+ height:2px;
+ background:linear-gradient(90deg,transparent,rgba(142,255,204,.9),rgba(255,255,255,1),rgba(165,225,255,.72),transparent);
+ box-shadow:0 0 22px rgba(137,255,205,.68),0 0 34px rgba(168,226,255,.28);
+}
+.primary-btn,.secondary-btn,.answer-btn,.text-btn{
+ position:relative;
+ isolation:isolate;
+ overflow:hidden;
+ border-color:rgba(255,255,255,.88);
+ background:
+  linear-gradient(112deg,rgba(255,255,255,.72),rgba(205,255,222,.43) 34%,rgba(179,241,235,.35) 67%,rgba(255,255,255,.72)),
+  linear-gradient(180deg,rgba(226,250,231,.88),rgba(182,226,191,.78));
+ color:#174b29;
+ box-shadow:0 10px 24px rgba(30,121,63,.13),0 3px 8px rgba(74,172,160,.10),
+  inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(91,183,124,.20);
+ -webkit-backdrop-filter:blur(14px) saturate(170%);
+ backdrop-filter:blur(14px) saturate(170%);
+}
+.primary-btn{
+ border-radius:16px;
+ min-height:62px;
+ box-shadow:0 13px 0 rgba(0,112,43,.72),0 19px 32px rgba(18,117,61,.17),
+  inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -2px 0 rgba(67,165,101,.28);
+ text-shadow:0 1px 0 rgba(255,255,255,.78);
+}
+.primary-btn:before,.secondary-btn:before,.answer-btn:before{
+ content:"";position:absolute;z-index:-1;inset:1px;border-radius:inherit;pointer-events:none;
+ background:linear-gradient(125deg,rgba(255,255,255,.72),transparent 27%,rgba(152,255,220,.14) 52%,transparent 73%,rgba(255,255,255,.52));
+}
+.primary-btn:after,.secondary-btn:after,.answer-btn:after{
+ content:"";position:absolute;top:-80%;left:-45%;width:34%;height:260%;pointer-events:none;
+ transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),rgba(187,255,225,.32),transparent);
+ opacity:.75;transition:left .8s ease;
+}
+.primary-btn:active{transform:translateY(5px);box-shadow:0 5px 0 rgba(0,112,43,.72),0 9px 16px rgba(18,117,61,.13),inset 0 2px 5px rgba(29,106,56,.13)}
+.secondary-btn{border-radius:14px}
+.answer-btn{
+ border-radius:15px;
+ background:
+  linear-gradient(110deg,rgba(255,255,255,.88),rgba(227,255,237,.72) 45%,rgba(220,250,247,.64)),
+  rgba(255,255,255,.56);
+ border:1px solid rgba(145,210,170,.48);
+ box-shadow:0 7px 18px rgba(31,112,66,.075),inset 0 1px 0 rgba(255,255,255,.98);
+}
+.answer-btn.selected{
+ border:1.5px solid rgba(0,128,48,.72);
+ background:linear-gradient(110deg,rgba(210,255,220,.94),rgba(185,247,219,.86),rgba(197,245,241,.78));
+ box-shadow:0 0 0 3px rgba(102,215,148,.12),0 9px 24px rgba(0,128,55,.13),inset 0 1px 0 #fff;
+}
+.intro-card,.glass-card,.question-card,.domain-card,.method,.region-detail,.relationship-card,.environment-factor,.road-step{
+ position:relative;
+ overflow:hidden;
+ border:1px solid rgba(255,255,255,.92);
+ background:
+  linear-gradient(132deg,rgba(255,255,255,.78),rgba(225,255,237,.40) 35%,rgba(216,250,248,.32) 70%,rgba(255,255,255,.72)),
+  rgba(246,255,249,.48);
+ box-shadow:var(--holo-shadow),inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(119,219,163,.18);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);
+ backdrop-filter:blur(18px) saturate(160%);
+}
+.intro-card:before,.glass-card:before,.question-card:before,.domain-card:before,
+.method:before,.region-detail:before,.relationship-card:before,.environment-factor:before,.road-step:before{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;z-index:0;
+ background:linear-gradient(120deg,rgba(255,255,255,.66),transparent 26%,rgba(132,247,202,.10) 48%,transparent 72%,rgba(255,255,255,.42));
+}
+.intro-card:after,.glass-card:after,.question-card:after,.domain-card:after{
+ content:"";position:absolute;left:9%;right:9%;top:0;height:1px;pointer-events:none;z-index:2;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,1),rgba(145,255,202,.8),rgba(195,239,255,.65),transparent);
+ box-shadow:0 0 15px rgba(146,255,209,.34);
+}
+.intro-card>* ,.glass-card>* ,.question-card>* ,.domain-card>*,
+.method>* ,.region-detail>* ,.relationship-card>* ,.environment-factor>* ,.road-step>*{
+ position:relative;z-index:1;
+}
+.intro-card{border-top:1px solid rgba(255,255,255,.95);border-radius:20px}
+.intro-card h3,.glass-card h3{color:#174d2a}
+.question-card{border-radius:20px;padding-top:24px}
+.domain-card{
+ background:linear-gradient(135deg,rgba(230,255,237,.82),rgba(196,244,213,.72) 48%,rgba(193,245,237,.65));
+ box-shadow:0 28px 62px rgba(0,105,46,.16),0 8px 25px rgba(81,179,165,.12),inset 0 1.5px 0 #fff;
+}
+.domain-card:after{animation:domainHoloSweep 3.6s ease-in-out infinite}
+@keyframes domainHoloSweep{0%,100%{opacity:.4;transform:translateX(-15%)}50%{opacity:1;transform:translateX(15%)}}
+.progress-wrap{
+ background:rgba(249,255,251,.78);
+ border-bottom:1px solid rgba(128,210,160,.26);
+ -webkit-backdrop-filter:blur(18px) saturate(160%);
+ backdrop-filter:blur(18px) saturate(160%);
+}
+.overall-track{background:rgba(174,224,190,.24);box-shadow:inset 0 1px 3px rgba(31,113,62,.08)}
+.overall-fill{background:linear-gradient(90deg,#8fe7ac,#008000,#72d9c1);box-shadow:0 0 12px rgba(0,160,85,.28)}
+.domain-dots span.done{background:linear-gradient(90deg,#7edb9c,#008000,#69d8c2);box-shadow:0 0 8px rgba(0,150,76,.22)}
+.result-head{position:relative}
+.result-section{position:relative}
+.toast{background:rgba(22,65,43,.88);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(14px)}
+@media(hover:hover){
+ .primary-btn:hover,.secondary-btn:hover,.answer-btn:hover{transform:translateY(-3px);box-shadow:0 15px 28px rgba(25,122,65,.16),inset 0 1.5px 0 #fff}
+ .primary-btn:hover{box-shadow:0 13px 0 rgba(0,112,43,.72),0 23px 38px rgba(18,117,61,.20),inset 0 1.5px 0 #fff}
+ .primary-btn:hover:after,.secondary-btn:hover:after,.answer-btn:hover:after{left:120%}
+}
+@media(max-width:650px){
+ .hero-visual{transform:none;border-radius:21px}
+ .intro-card,.glass-card,.question-card,.domain-card{backdrop-filter:blur(12px) saturate(150%);-webkit-backdrop-filter:blur(12px) saturate(150%)}
+ .primary-btn{min-height:58px}
+}
+@media(prefers-reduced-motion:reduce){
+ .domain-card:after{animation:none}
+ .primary-btn:after,.secondary-btn:after,.answer-btn:after{display:none}
+}
+
+</style>
+</head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
 <p>能力・性格・動機・ニーズ・価値観・行動・環境との相性を7つの領域から整理し、自分らしさや強みが発揮される条件を多角的に見つめます。</p>
