@@ -78,6 +78,52 @@ body{font-weight:400}
 .progress-meta{gap:10px}.progress-meta #progressText{margin-left:auto;white-space:nowrap}.overall-fill{background:linear-gradient(90deg,#B9DDBF,#008000)}.domain-dots span.done{background:#008000}.answer-btn{font-weight:500}
 @media(max-width:650px){.hero{padding:52px 15px 54px}.hero h1{font-size:clamp(23px,7.2vw,29px);letter-spacing:-.045em}.hero p{font-size:13px;line-height:1.85}.hero-visual{margin-bottom:21px}.hero-visual svg{width:100%}.primary-btn{min-width:min(270px,90vw)}.preview-section{padding:42px 18px}.intro-grid{grid-template-columns:1fr;gap:12px}.intro-card{padding:18px 17px}.intro-card h3{font-size:16px;white-space:normal}.intro-card p{font-size:12px}.footer-links{gap:10px}.domain-card{padding:34px 18px}.progress-wrap{padding:10px 0 12px}.question-card{margin:13px auto 12px;padding:18px 16px 16px;border-radius:16px}.question-card p{font-size:16px;line-height:1.6}}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.visible{opacity:1;transform:none;filter:none;animation:none}.domain-card{opacity:1;transform:none;filter:none;animation:none}}
+
+/* Premium crystal / glassmorphism finish — preserve the existing green hue */
+.hero-visual{
+  position:relative;isolation:isolate;max-width:760px;margin:0 auto 30px;padding:10px;
+  border:1px solid rgba(255,255,255,.92);border-radius:30px;
+  background:linear-gradient(138deg,rgba(255,255,255,.72),rgba(224,244,228,.34) 48%,rgba(255,255,255,.58));
+  box-shadow:0 26px 58px rgba(34,103,51,.14),0 8px 20px rgba(36,92,51,.08),inset 0 2px 3px rgba(255,255,255,.98),inset 0 -1px 0 rgba(91,159,105,.16);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);backdrop-filter:blur(18px) saturate(145%);
+  transform:perspective(1100px) rotateX(2deg);transition:transform .45s ease,box-shadow .45s ease;
+}
+.hero-visual:before{content:"";position:absolute;inset:1px;border-radius:28px;pointer-events:none;z-index:2;background:linear-gradient(132deg,rgba(255,255,255,.72),transparent 24%,transparent 72%,rgba(255,255,255,.42));}
+.hero-visual:after{content:"";position:absolute;left:9%;right:9%;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);box-shadow:0 0 18px rgba(255,255,255,.8);}
+.hero-visual svg{position:relative;z-index:1;display:block;width:100%;height:auto;border-radius:22px;filter:drop-shadow(0 8px 16px rgba(34,103,51,.08));}
+.hero-visual svg>rect:first-of-type{fill:rgba(236,249,239,.34);stroke:rgba(255,255,255,.88);stroke-width:2;}
+.hero-visual svg g[font-size] rect{fill:rgba(255,255,255,.48);stroke:rgba(255,255,255,.96);stroke-width:1.7;filter:drop-shadow(0 5px 7px rgba(28,92,43,.12));}
+.hero-visual svg g[font-size] text{paint-order:stroke;stroke:rgba(255,255,255,.34);stroke-width:.8px;}
+.hero-visual svg circle{filter:drop-shadow(0 4px 7px rgba(29,106,47,.13));}
+@media(hover:hover){.hero-visual:hover{transform:perspective(1100px) rotateX(0) translateY(-3px);box-shadow:0 32px 68px rgba(34,103,51,.17),0 10px 24px rgba(36,92,51,.1),inset 0 2px 3px rgba(255,255,255,.98)}}
+.primary-btn{
+  overflow:hidden;border:1px solid rgba(40,119,57,.82);border-radius:16px;
+  background:linear-gradient(155deg,#D7EEDB 0%,#C3E4C9 24%,#B9DDBF 52%,#9ACAA2 100%);
+  color:#173B20;font-weight:650;letter-spacing:.025em;
+  box-shadow:0 8px 0 #3F7E49,0 16px 28px rgba(48,112,62,.19),inset 0 2px 2px rgba(255,255,255,.98),inset 0 -2px 5px rgba(49,119,64,.12);
+  text-shadow:0 1px 0 rgba(255,255,255,.72);
+  transition:transform .2s cubic-bezier(.2,.75,.25,1),box-shadow .2s ease,filter .2s ease;
+}
+.primary-btn:before{inset:2px 3px 48%;border-radius:13px;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.18) 70%,transparent);z-index:0;pointer-events:none;}
+.primary-btn:after{content:"";position:absolute;top:-55%;left:-42%;width:34%;height:210%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);opacity:.78;pointer-events:none;transition:left .75s cubic-bezier(.2,.7,.2,1);}
+.primary-btn{isolation:isolate}
+.primary-btn:active{transform:translateY(5px) scale(.995);filter:saturate(1.04);box-shadow:0 3px 0 #3F7E49,0 7px 14px rgba(48,112,62,.14),inset 0 2px 5px rgba(42,102,55,.16)}
+@media(hover:hover){.primary-btn:hover{transform:translateY(-2px);filter:saturate(1.06) brightness(1.025);box-shadow:0 10px 0 #3F7E49,0 20px 34px rgba(48,112,62,.22),inset 0 2px 2px rgba(255,255,255,.98),inset 0 -2px 5px rgba(49,119,64,.12)}.primary-btn:hover:after{left:115%}}
+.intro-card.reveal,.glass-card{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.92);border-radius:22px;
+  background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(236,247,239,.52) 48%,rgba(255,255,255,.68));
+  box-shadow:0 16px 38px rgba(34,91,48,.09),0 3px 10px rgba(34,91,48,.045),inset 0 1.5px 0 rgba(255,255,255,.98),inset 0 -1px 0 rgba(116,174,126,.12);
+  -webkit-backdrop-filter:blur(16px) saturate(138%);backdrop-filter:blur(16px) saturate(138%);
+}
+.intro-card.reveal:before,.glass-card:before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(132deg,rgba(255,255,255,.66),transparent 35%,transparent 76%,rgba(255,255,255,.28));}
+.intro-card.reveal:after,.glass-card:after{content:"";position:absolute;left:10%;right:10%;top:0;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.98),transparent);}
+.intro-card.reveal>* ,.glass-card>*{position:relative;z-index:1}
+.intro-card.reveal{transform:translateY(24px) scale(.985);transition:opacity .8s ease,transform .8s cubic-bezier(.18,.72,.22,1),box-shadow .35s ease;}
+.intro-card.reveal.visible{transform:translateY(0) scale(1)}
+@media(hover:hover){.intro-card.reveal:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(34,91,48,.13),0 4px 12px rgba(34,91,48,.06),inset 0 1.5px 0 rgba(255,255,255,.98)}}
+.start-area .primary-btn{min-width:270px}
+@media(prefers-reduced-motion:reduce){.hero-visual,.primary-btn,.intro-card.reveal{transition:none;transform:none}.primary-btn:after{display:none}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
