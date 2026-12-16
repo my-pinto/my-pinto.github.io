@@ -838,6 +838,41 @@ header{border-bottom:1px solid #d8dfd8!important}
   #questionStage .answers .answer-btn {transition:none!important}
 }
 
+
+/* v10: result-page refinements */
+#result .result-method::before,#result .result-method::after{content:none!important;display:none!important;background:none!important;background-image:none!important}
+#result .result-method{display:block!important;background:#fff!important;background-image:none!important;border:1px solid #d2ddd3!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important}
+#result .result-save-button{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:max-content;max-width:100%;min-height:64px;margin:0 auto 22px;padding:16px 30px;border:1px solid rgba(255,255,255,.95);border-radius:999px;background:radial-gradient(ellipse at 24% 12%,rgba(255,255,255,.96) 0%,rgba(255,255,255,.36) 19%,transparent 43%),radial-gradient(ellipse at 78% 88%,rgba(102,255,35,.66) 0%,rgba(102,255,35,.12) 47%,transparent 70%),linear-gradient(135deg,rgba(176,255,92,.66) 0%,rgba(130,245,48,.52) 42%,rgba(91,218,28,.60) 100%);color:#174d08;font:850 16px/1.4 "LINE Seed JP",sans-serif;letter-spacing:-.025em;white-space:nowrap;box-shadow:0 13px 27px rgba(72,170,25,.20),0 3px 8px rgba(47,132,16,.16),inset 0 4px 9px rgba(255,255,255,.98),inset 0 -7px 13px rgba(47,151,12,.24),inset 3px 0 8px rgba(255,255,255,.48);-webkit-backdrop-filter:blur(15px) saturate(1.8);backdrop-filter:blur(15px) saturate(1.8);cursor:pointer;-webkit-tap-highlight-color:transparent;transform-origin:center;animation:gel-puff 2.35s ease-in-out infinite;transition:box-shadow .2s ease,filter .2s ease}
+#result .result-save-button::before{content:"";position:absolute;z-index:1;inset:2px 3px 43%;border-radius:999px 999px 58% 58%;background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.36) 48%,transparent);filter:blur(1.2px);pointer-events:none}
+#result .result-save-button::after{content:"";position:absolute;z-index:2;top:-65%;left:-48%;width:34%;height:230%;border-radius:999px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.24) 25%,rgba(255,255,255,.96) 50%,rgba(255,255,255,.30) 75%,transparent);filter:blur(1.5px);transform:rotate(22deg);pointer-events:none;animation:gel-reflection 3.6s ease-in-out infinite}
+@keyframes gel-puff{0%,100%{transform:scale(1,1)}14%{transform:scale(1.055,.965)}28%{transform:scale(.965,1.065)}43%{transform:scale(1.045,.975)}58%{transform:scale(.975,1.045)}74%{transform:scale(1.025,.985)}88%{transform:scale(.99,1.02)}}
+@keyframes gel-reflection{0%,10%{left:-48%;opacity:0}20%{opacity:1}58%{left:118%;opacity:.88}68%,100%{left:118%;opacity:0}}
+@keyframes gel-press{0%{transform:scale(1,1)}30%{transform:scale(.90,.84)}66%{transform:scale(1.07,1.10)}100%{transform:scale(.91,.86)}}
+#result .result-save-button:hover{filter:saturate(1.2) brightness(1.06);box-shadow:0 17px 32px rgba(72,170,25,.26),0 4px 10px rgba(47,132,16,.18),inset 0 5px 10px #fff,inset 0 -8px 15px rgba(47,151,12,.27)}
+#result .result-save-button:active{animation:gel-press .48s ease-out;transform:scale(.91,.86);box-shadow:0 5px 12px rgba(72,170,25,.16),inset 0 7px 15px rgba(47,151,12,.28),inset 0 -2px 5px rgba(255,255,255,.82)}
+#result .result-save-button:disabled{opacity:.65;cursor:wait;animation:none;transform:none}
+#result .result-save-note{margin:-10px 0 18px;color:#697477;font-size:11px;line-height:1.7;text-align:center}
+#result .result-save-note span{display:block}
+#result .share-social-panel{position:relative;isolation:isolate;overflow:hidden;min-height:250px;margin:14px -5px 0;padding:8px 4px 6px;border-radius:16px}
+#result .share-social-panel .share-heading,#result .share-social-panel .share-grid{position:relative;z-index:2}
+#result .share-social-panel .share-heading{margin:12px 0 17px}
+#result .share-social-panel .share-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important;max-width:390px}
+#result .share-social-panel .share-button{position:relative;z-index:2}
+#result .share-bubble{z-index:1;bottom:-34px;animation:shareBubbleRise var(--duration) linear var(--delay) infinite;will-change:bottom,transform,opacity}
+#result .share-bubble.b1{--left:8%;--size:12px;--duration:8.6s;--delay:-2s;--drift:15px}
+#result .share-bubble.b2{--left:20%;--size:20px;--duration:10.2s;--delay:-6s;--drift:-12px}
+#result .share-bubble.b3{--left:34%;--size:29px;--duration:9.5s;--delay:-3s;--drift:18px}
+#result .share-bubble.b4{--left:47%;--size:15px;--duration:11.2s;--delay:-8s;--drift:-16px}
+#result .share-bubble.b5{--left:60%;--size:38px;--duration:12s;--delay:-5s;--drift:13px}
+#result .share-bubble.b6{--left:73%;--size:23px;--duration:9.2s;--delay:-1s;--drift:-17px}
+#result .share-bubble.b7{--left:86%;--size:10px;--duration:8.9s;--delay:-4s;--drift:11px}
+#result .share-bubble.b8{--left:94%;--size:31px;--duration:11.5s;--delay:-9s;--drift:-12px}
+#result .share-bubble.b9{--left:4%;--size:26px;--duration:10.8s;--delay:-7s;--drift:20px}
+@keyframes shareBubbleRise{0%{bottom:-34px;transform:translate3d(0,0,0) scale(.82);opacity:0}8%{opacity:.54}88%{bottom:calc(100% - var(--size) - 20px);transform:translate3d(var(--drift),0,0) scale(1.04);opacity:.48}99%{bottom:calc(100% - var(--size) - 20px);opacity:.48}100%{bottom:calc(100% - var(--size) - 20px);opacity:0}}
+#result .result-actions{margin:24px 0 38px!important}
+@media(max-width:650px){#result .result-save-button{display:flex;width:100%;max-width:360px;min-height:60px;padding:13px 8px;font-size:clamp(12px,3.8vw,15px);letter-spacing:-.04em}#result .share-social-panel{min-height:250px;margin-left:-2px;margin-right:-2px}#result .share-social-panel .share-grid{gap:14px 6px!important}#result .result-actions{margin-bottom:40px!important}}
+@media(prefers-reduced-motion:reduce){#result .result-save-button,#result .result-save-button::after,#result .share-bubble{animation:none!important;transition:none!important}#result .share-bubble{opacity:.18;bottom:12px}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -920,10 +955,14 @@ header{border-bottom:1px solid #d8dfd8!important}
   <div class="swipe-hint" aria-hidden="true"><span>次のカードへ</span><b>› › ›</b></div>
   <section class="method result-method">この結果は、60問の自己回答を整理した自己理解のための参考情報です。医療・心理学的診断や客観的な能力測定ではありません。回答や経験、環境によって結果は変わります。</section>
   <section class="result-share-area" aria-label="診断結果の保存と共有">
-    <button class="result-save-button" id="saveBtn" type="button">6つの結果を1枚の画像で保存</button>
-    <p class="result-save-note">6枚の診断カードを1枚にまとめて端末へ保存します。SNSには投稿されません。</p>
-    <h3 class="share-heading">診断結果をシェア</h3>
-    <div class="share-grid" aria-label="SNSでMyPintoを紹介">
+    <button class="result-save-button" id="saveBtn" type="button">診断結果を画像で保存</button>
+    <p class="result-save-note"><span>1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
+    <div class="share-social-panel">
+      <span class="share-bubble b1" aria-hidden="true"></span><span class="share-bubble b2" aria-hidden="true"></span><span class="share-bubble b3" aria-hidden="true"></span>
+      <span class="share-bubble b4" aria-hidden="true"></span><span class="share-bubble b5" aria-hidden="true"></span><span class="share-bubble b6" aria-hidden="true"></span>
+      <span class="share-bubble b7" aria-hidden="true"></span><span class="share-bubble b8" aria-hidden="true"></span><span class="share-bubble b9" aria-hidden="true"></span>
+      <h3 class="share-heading">診断結果をシェア</h3>
+      <div class="share-grid" aria-label="SNSでMyPintoを紹介">
       <button class="share-button" type="button" data-share="line" aria-label="LINEで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
       <button class="share-button" type="button" data-share="youtube" aria-label="YouTubeで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/youtube/FF0033" alt="YouTube"></span><span class="share-name">YouTube</span></button>
       <button class="share-button" type="button" data-share="x" aria-label="Xで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/x/000000" alt="X"></span><span class="share-name">X</span></button>
@@ -933,6 +972,7 @@ header{border-bottom:1px solid #d8dfd8!important}
       <button class="share-button" type="button" data-share="threads" aria-label="Threadsで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/threads/000000" alt="Threads"></span><span class="share-name">Threads</span></button>
       <button class="share-button" type="button" data-share="pinterest" aria-label="Pinterestで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/pinterest/BD081C" alt="Pinterest"></span><span class="share-name">Pinterest</span></button>
       <button class="share-button" type="button" data-share="note" aria-label="noteで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/note/41C9A2" alt="note"></span><span class="share-name">note</span></button>
+      </div>
     </div>
   </section>
   <div class="result-actions"><button class="primary-btn" id="retakeBtn">もう一度診断する</button></div>
