@@ -853,22 +853,39 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .result-save-button:disabled{opacity:.65;cursor:wait;animation:none;transform:none}
 #result .result-save-note{margin:-10px 0 18px;color:#697477;font-size:11px;line-height:1.7;text-align:center}
 #result .result-save-note span{display:block}
-#result .share-social-panel{position:relative;isolation:isolate;overflow:hidden;min-height:250px;margin:14px -5px 0;padding:8px 4px 6px;border-radius:16px}
-#result .share-social-panel .share-heading,#result .share-social-panel .share-grid{position:relative;z-index:2}
-#result .share-social-panel .share-heading{margin:12px 0 17px}
-#result .share-social-panel .share-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important;max-width:390px}
+
+#result .share-social-panel{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:250px;margin:14px -5px 0;padding:8px 4px 6px;border-radius:16px}
+#result .share-social-panel > :not(.share-bubble-layer){position:relative;z-index:2}
+#result .share-bubble-layer{position:absolute;z-index:0;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit}
+#result .share-social-panel .share-heading{margin:12px 0 17px;z-index:2}
+#result .share-social-panel .share-grid{position:relative;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:16px 10px!important;max-width:390px}
 #result .share-social-panel .share-button{position:relative;z-index:2}
-#result .share-bubble{z-index:1;bottom:-34px;animation:shareBubbleRise var(--duration) linear var(--delay) infinite;will-change:bottom,transform,opacity}
-#result .share-bubble.b1{--left:8%;--size:12px;--duration:8.6s;--delay:-2s;--drift:15px}
-#result .share-bubble.b2{--left:20%;--size:20px;--duration:10.2s;--delay:-6s;--drift:-12px}
-#result .share-bubble.b3{--left:34%;--size:29px;--duration:9.5s;--delay:-3s;--drift:18px}
-#result .share-bubble.b4{--left:47%;--size:15px;--duration:11.2s;--delay:-8s;--drift:-16px}
-#result .share-bubble.b5{--left:60%;--size:38px;--duration:12s;--delay:-5s;--drift:13px}
-#result .share-bubble.b6{--left:73%;--size:23px;--duration:9.2s;--delay:-1s;--drift:-17px}
-#result .share-bubble.b7{--left:86%;--size:10px;--duration:8.9s;--delay:-4s;--drift:11px}
-#result .share-bubble.b8{--left:94%;--size:31px;--duration:11.5s;--delay:-9s;--drift:-12px}
-#result .share-bubble.b9{--left:4%;--size:26px;--duration:10.8s;--delay:-7s;--drift:20px}
-@keyframes shareBubbleRise{0%{bottom:-34px;transform:translate3d(0,0,0) scale(.82);opacity:0}8%{opacity:.54}88%{bottom:calc(100% - var(--size) - 20px);transform:translate3d(var(--drift),0,0) scale(1.04);opacity:.48}99%{bottom:calc(100% - var(--size) - 20px);opacity:.48}100%{bottom:calc(100% - var(--size) - 20px);opacity:0}}
+#result .share-social-panel .share-bubble{position:absolute;z-index:1;bottom:calc(-1 * var(--bubble-size));display:block;width:var(--bubble-size);height:var(--bubble-size);border-radius:50%;pointer-events:none;opacity:0;will-change:bottom,transform,opacity;background:radial-gradient(ellipse at 27% 23%,rgba(255,255,255,.98) 0%,rgba(255,255,255,.65) 5%,transparent 17%),radial-gradient(ellipse at 70% 78%,rgba(255,255,255,0) 35%,rgba(255,255,255,.48) 65%,transparent 72%),conic-gradient(from 25deg,rgba(255,174,207,.48),rgba(255,226,165,.42),rgba(178,239,211,.42),rgba(157,216,255,.48),rgba(202,180,255,.46),rgba(255,174,207,.48));border:1px solid rgba(255,255,255,.88);box-shadow:inset -4px -5px 10px rgba(150,170,210,.08),inset 3px 3px 9px rgba(255,255,255,.95),0 3px 10px rgba(160,180,210,.08);animation:career-bubble-float 22s ease-in-out infinite}
+#result .share-social-panel .share-bubble::after{content:none}
+#result .share-social-panel .share-bubble::before{content:"";position:absolute;width:24%;height:11%;top:17%;left:19%;border-radius:50%;background:rgba(255,255,255,.88);filter:blur(1px);transform:rotate(-35deg)}
+#result .share-social-panel .career-bubble-1{--bubble-size:25px}
+#result .share-social-panel .career-bubble-2{--bubble-size:36px}
+#result .share-social-panel .career-bubble-3{--bubble-size:50px}
+#result .share-social-panel .career-bubble-4{--bubble-size:68px}
+#result .share-social-panel .career-bubble-5{--bubble-size:88px}
+#result .share-social-panel .share-bubble:nth-child(1){left:5%;--drift:18px;--tilt:12deg;animation-duration:23s;animation-delay:-7s}
+#result .share-social-panel .share-bubble:nth-child(2){left:15%;--drift:-20px;--tilt:-9deg;animation-duration:27s;animation-delay:-12s}
+#result .share-social-panel .share-bubble:nth-child(3){left:26%;--drift:25px;--tilt:15deg;animation-duration:20s;animation-delay:-4s}
+#result .share-social-panel .share-bubble:nth-child(4){left:38%;--drift:-16px;--tilt:-12deg;animation-duration:25s;animation-delay:-15s}
+#result .share-social-panel .share-bubble:nth-child(5){left:49%;--drift:22px;--tilt:10deg;animation-duration:29s;animation-delay:-9s}
+#result .share-social-panel .share-bubble:nth-child(6){left:61%;--drift:-24px;--tilt:-15deg;animation-duration:21s;animation-delay:-17s}
+#result .share-social-panel .share-bubble:nth-child(7){left:72%;--drift:17px;--tilt:8deg;animation-duration:26s;animation-delay:-6s}
+#result .share-social-panel .share-bubble:nth-child(8){left:84%;--drift:-19px;--tilt:-11deg;animation-duration:24s;animation-delay:-13s}
+#result .share-social-panel .share-bubble:nth-child(9){left:94%;--drift:15px;--tilt:13deg;animation-duration:28s;animation-delay:-3s}
+#result .share-social-panel .share-bubble:nth-child(10){left:10%;--drift:-23px;--tilt:-8deg;animation-duration:22s;animation-delay:-18s}
+#result .share-social-panel .share-bubble:nth-child(11){left:33%;--drift:20px;--tilt:14deg;animation-duration:27s;animation-delay:-10s}
+#result .share-social-panel .share-bubble:nth-child(12){left:55%;--drift:-17px;--tilt:-13deg;animation-duration:19s;animation-delay:-5s}
+#result .share-social-panel .share-bubble:nth-child(13){left:68%;--drift:24px;--tilt:9deg;animation-duration:29s;animation-delay:-20s}
+#result .share-social-panel .share-bubble:nth-child(14){left:79%;--drift:-21px;--tilt:-10deg;animation-duration:23s;animation-delay:-11s}
+#result .share-social-panel .share-bubble:nth-child(15){left:90%;--drift:16px;--tilt:12deg;animation-duration:26s;animation-delay:-2s}
+@keyframes career-bubble-float{0%{bottom:calc(-1 * var(--bubble-size));transform:translate3d(0,0,0) rotate(0deg) scale(.78);opacity:0}10%{opacity:.55}78%{opacity:.42}94%{opacity:.35}100%{bottom:calc(100% - 20px - var(--bubble-size));transform:translate3d(var(--drift),0,0) rotate(var(--tilt)) scale(1.08);opacity:0}}
+@media(max-width:650px){#result .share-social-panel{min-height:250px;margin-left:-2px;margin-right:-2px;padding:19px 10px 16px;border-radius:16px}#result .share-social-panel .share-grid{gap:14px 6px!important}}
+@media(prefers-reduced-motion:reduce){#result .share-social-panel .share-bubble{animation:none!important;transition:none!important;bottom:12%;opacity:.12;transform:none}}
 #result .result-actions{margin:24px 0 38px!important}
 @media(max-width:650px){#result .result-save-button{display:flex;width:100%;max-width:360px;min-height:60px;padding:13px 8px;font-size:clamp(12px,3.8vw,15px);letter-spacing:-.04em}#result .share-social-panel{min-height:250px;margin-left:-2px;margin-right:-2px}#result .share-social-panel .share-grid{gap:14px 6px!important}#result .result-actions{margin-bottom:40px!important}}
 @media(prefers-reduced-motion:reduce){#result .result-save-button,#result .result-save-button::after,#result .share-bubble{animation:none!important;transition:none!important}#result .share-bubble{opacity:.18;bottom:12px}}
@@ -1026,9 +1043,13 @@ header{border-bottom:1px solid #d8dfd8!important}
     <button class="result-save-button" id="saveBtn" type="button">診断結果を画像で保存</button>
     <p class="result-save-note"><span>1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
     <div class="share-social-panel">
-      <span class="share-bubble b1" aria-hidden="true"></span><span class="share-bubble b2" aria-hidden="true"></span><span class="share-bubble b3" aria-hidden="true"></span>
-      <span class="share-bubble b4" aria-hidden="true"></span><span class="share-bubble b5" aria-hidden="true"></span><span class="share-bubble b6" aria-hidden="true"></span>
-      <span class="share-bubble b7" aria-hidden="true"></span><span class="share-bubble b8" aria-hidden="true"></span><span class="share-bubble b9" aria-hidden="true"></span>
+      <div class="share-bubble-layer" aria-hidden="true">
+        <span class="share-bubble career-bubble-3"></span><span class="share-bubble career-bubble-1"></span><span class="share-bubble career-bubble-4"></span>
+        <span class="share-bubble career-bubble-2"></span><span class="share-bubble career-bubble-5"></span><span class="share-bubble career-bubble-3"></span>
+        <span class="share-bubble career-bubble-1"></span><span class="share-bubble career-bubble-4"></span><span class="share-bubble career-bubble-2"></span>
+        <span class="share-bubble career-bubble-5"></span><span class="share-bubble career-bubble-3"></span><span class="share-bubble career-bubble-1"></span>
+        <span class="share-bubble career-bubble-4"></span><span class="share-bubble career-bubble-2"></span><span class="share-bubble career-bubble-5"></span>
+      </div>
       <h3 class="share-heading">診断結果をシェア</h3>
       <div class="share-grid" aria-label="SNSでMyPintoを紹介">
       <button class="share-button" type="button" data-share="line" aria-label="LINEで共有"><span class="share-icon"><img src="https://cdn.simpleicons.org/line/06C755" alt="LINE"></span><span class="share-name">LINE</span></button>
