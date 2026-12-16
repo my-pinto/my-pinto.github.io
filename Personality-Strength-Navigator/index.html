@@ -943,6 +943,75 @@ header{border-bottom:1px solid #d8dfd8!important}
     transform: none !important;
   }
 }
+
+
+/* v15: 職業適性診断の球体シャボン玉を、共有パネルの実DOMへ専用クラスで適用 */
+#result .share-social-panel .career-share-bubble{
+  position:absolute!important;
+  z-index:1;
+  bottom:calc(-1 * var(--bubble-size));
+  display:block;
+  width:var(--bubble-size);
+  height:var(--bubble-size);
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  will-change:bottom,transform,opacity;
+  background:
+    radial-gradient(ellipse at 27% 23%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.78) 5%,rgba(255,255,255,0) 19%),
+    radial-gradient(ellipse at 70% 78%,rgba(255,255,255,0) 28%,rgba(255,255,255,.42) 58%,rgba(255,255,255,0) 73%),
+    radial-gradient(circle at 48% 48%,rgba(224,242,255,.42) 0%,rgba(246,226,245,.32) 48%,rgba(198,218,255,.26) 72%,rgba(255,255,255,.10) 100%),
+    conic-gradient(from 25deg,rgba(255,174,207,.58),rgba(255,226,165,.50),rgba(178,239,211,.50),rgba(157,216,255,.58),rgba(202,180,255,.54),rgba(255,174,207,.58));
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:
+    inset -5px -6px 12px rgba(135,157,199,.16),
+    inset 3px 3px 10px rgba(255,255,255,.98),
+    inset 0 0 7px rgba(177,199,230,.20),
+    0 4px 12px rgba(145,166,202,.13);
+  animation:career-bubble-float 22s ease-in-out infinite;
+}
+#result .share-social-panel .career-share-bubble::before{
+  content:"";
+  position:absolute;
+  width:24%;height:11%;top:17%;left:19%;
+  border-radius:50%;
+  background:rgba(255,255,255,.96);
+  filter:blur(1px);
+  transform:rotate(-35deg);
+}
+#result .share-social-panel .career-share-bubble::after{
+  content:"";
+  position:absolute;
+  width:34%;height:13%;right:15%;bottom:19%;
+  border-radius:50%;
+  background:rgba(255,255,255,.34);
+  filter:blur(2px);
+  transform:rotate(-34deg);
+}
+
+#result .share-social-panel .career-share-bubble:nth-child(1) {left:5%;  --drift:18px;  --tilt:12deg;  animation-duration:23s; animation-delay:-7s}
+#result .share-social-panel .career-share-bubble:nth-child(2) {left:15%; --drift:-20px; --tilt:-9deg;  animation-duration:27s; animation-delay:-12s}
+#result .share-social-panel .career-share-bubble:nth-child(3) {left:26%; --drift:25px;  --tilt:15deg;  animation-duration:20s; animation-delay:-4s}
+#result .share-social-panel .career-share-bubble:nth-child(4) {left:38%; --drift:-16px; --tilt:-12deg; animation-duration:25s; animation-delay:-15s}
+#result .share-social-panel .career-share-bubble:nth-child(5) {left:49%; --drift:22px;  --tilt:10deg;  animation-duration:29s; animation-delay:-9s}
+#result .share-social-panel .career-share-bubble:nth-child(6) {left:61%; --drift:-24px; --tilt:-15deg; animation-duration:21s; animation-delay:-17s}
+#result .share-social-panel .career-share-bubble:nth-child(7) {left:72%; --drift:17px;  --tilt:8deg;   animation-duration:26s; animation-delay:-6s}
+#result .share-social-panel .career-share-bubble:nth-child(8) {left:84%; --drift:-19px; --tilt:-11deg; animation-duration:24s; animation-delay:-13s}
+#result .share-social-panel .career-share-bubble:nth-child(9) {left:94%; --drift:15px;  --tilt:13deg;  animation-duration:28s; animation-delay:-3s}
+#result .share-social-panel .career-share-bubble:nth-child(10){left:10%; --drift:-23px; --tilt:-8deg;  animation-duration:22s; animation-delay:-18s}
+#result .share-social-panel .career-share-bubble:nth-child(11){left:33%; --drift:20px;  --tilt:14deg;  animation-duration:27s; animation-delay:-10s}
+#result .share-social-panel .career-share-bubble:nth-child(12){left:55%; --drift:-17px; --tilt:-13deg; animation-duration:19s; animation-delay:-5s}
+#result .share-social-panel .career-share-bubble:nth-child(13){left:68%; --drift:24px;  --tilt:9deg;   animation-duration:29s; animation-delay:-20s}
+#result .share-social-panel .career-share-bubble:nth-child(14){left:79%; --drift:-21px; --tilt:-10deg; animation-duration:23s; animation-delay:-11s}
+#result .share-social-panel .career-share-bubble:nth-child(15){left:90%; --drift:16px;  --tilt:12deg;  animation-duration:26s; animation-delay:-2s}
+
+
+@media(prefers-reduced-motion:reduce){
+  #result .share-social-panel .career-share-bubble{
+    animation:none!important;transition:none!important;bottom:12%!important;opacity:.18!important;transform:none!important;
+  }
+}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1029,11 +1098,11 @@ header{border-bottom:1px solid #d8dfd8!important}
     <p class="result-save-note"><span>1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
     <div class="share-social-panel">
       <div class="share-bubble-layer" aria-hidden="true">
-        <span class="share-bubble career-bubble-3"></span><span class="share-bubble career-bubble-1"></span><span class="share-bubble career-bubble-4"></span>
-        <span class="share-bubble career-bubble-2"></span><span class="share-bubble career-bubble-5"></span><span class="share-bubble career-bubble-3"></span>
-        <span class="share-bubble career-bubble-1"></span><span class="share-bubble career-bubble-4"></span><span class="share-bubble career-bubble-2"></span>
-        <span class="share-bubble career-bubble-5"></span><span class="share-bubble career-bubble-3"></span><span class="share-bubble career-bubble-1"></span>
-        <span class="share-bubble career-bubble-4"></span><span class="share-bubble career-bubble-2"></span><span class="share-bubble career-bubble-5"></span>
+        <span class="career-share-bubble career-bubble-3"></span><span class="career-share-bubble career-bubble-1"></span><span class="career-share-bubble career-bubble-4"></span>
+        <span class="career-share-bubble career-bubble-2"></span><span class="career-share-bubble career-bubble-5"></span><span class="career-share-bubble career-bubble-3"></span>
+        <span class="career-share-bubble career-bubble-1"></span><span class="career-share-bubble career-bubble-4"></span><span class="career-share-bubble career-bubble-2"></span>
+        <span class="career-share-bubble career-bubble-5"></span><span class="career-share-bubble career-bubble-3"></span><span class="career-share-bubble career-bubble-1"></span>
+        <span class="career-share-bubble career-bubble-4"></span><span class="career-share-bubble career-bubble-2"></span><span class="career-share-bubble career-bubble-5"></span>
       </div>
       <h3 class="share-heading">診断結果をシェア</h3>
       <div class="share-grid" aria-label="SNSでMyPintoを紹介">
