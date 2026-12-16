@@ -37,7 +37,7 @@
 .share-preview-content strong{display:block;font-size:clamp(19px,4vw,26px);color:#253d49;line-height:1.55}
 .share-preview-content p{margin:8px 0;color:#657781;font-size:13px}.share-preview-content small{color:#84939a;font-size:11px}
 .share-preview-bubbles{position:absolute;inset:0;overflow:hidden;z-index:1;pointer-events:none}
-.share-bubble{position:absolute;bottom:-34px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;opacity:0;background:radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.28) 10%,transparent 27%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.02) 48%,rgba(255,183,226,.32) 65%,rgba(133,221,255,.42) 78%,rgba(202,166,255,.38) 88%,rgba(255,255,255,.88) 97%,rgba(255,255,255,.10) 100%);border:1px solid rgba(169,205,226,.42);box-shadow:inset 0 0 10px rgba(255,255,255,.65),0 0 12px rgba(190,220,240,.12);animation:shareBubbleRise var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
+.share-bubble{position:absolute;bottom:-34px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;opacity:0;background:transparent;border:0;box-shadow:none;animation:shareBubbleRise var(--duration) linear var(--delay) infinite;will-change:transform,opacity}
 .share-bubble:after{content:"";position:absolute;left:22%;top:16%;width:20%;height:9%;border-radius:50%;background:rgba(255,255,255,.72);filter:blur(1px);transform:rotate(-35deg)}
 .b1{--rise:calc(219px - 12px);--left:8%;--size:12px;--duration:8.6s;--delay:-2s;--drift:15px}.b2{--rise:calc(219px - 20px);--left:20%;--size:20px;--duration:10.2s;--delay:-6s;--drift:-12px}.b3{--rise:calc(219px - 29px);--left:34%;--size:29px;--duration:9.5s;--delay:-3s;--drift:18px}.b4{--rise:calc(219px - 15px);--left:47%;--size:15px;--duration:11.2s;--delay:-8s;--drift:-16px}.b5{--rise:calc(219px - 38px);--left:60%;--size:38px;--duration:12s;--delay:-5s;--drift:13px}.b6{--rise:calc(219px - 23px);--left:73%;--size:23px;--duration:9.2s;--delay:-1s;--drift:-17px}.b7{--rise:calc(219px - 10px);--left:86%;--size:10px;--duration:8.9s;--delay:-4s;--drift:11px}.b8{--rise:calc(219px - 31px);--left:94%;--size:31px;--duration:11.5s;--delay:-9s;--drift:-12px}.b9{--rise:calc(219px - 26px);--left:4%;--size:26px;--duration:10.8s;--delay:-7s;--drift:20px}
 @keyframes shareBubbleRise{0%{transform:translate3d(0,0,0) scale(.82);opacity:0}8%{opacity:.54}88%{opacity:.48}100%{transform:translate3d(var(--drift),calc(0px - var(--rise)),0) scale(1.04);opacity:0}}
@@ -910,54 +910,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 @media (max-width: 650px) {
   #result .result-save-button { font-size: 16.5px !important; }
 }
-#result .share-bubble {
-  background:
-    radial-gradient(ellipse at 27% 19%, rgba(255,255,255,.98) 0 4%, rgba(255,255,255,.58) 7%, transparent 22%),
-    radial-gradient(ellipse at 72% 78%, rgba(255,255,255,.22) 0 9%, transparent 31%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,.015) 48%, rgba(255,190,225,.25) 59%, rgba(255,226,164,.28) 67%, rgba(154,235,210,.30) 74%, rgba(135,213,255,.38) 81%, rgba(190,164,255,.34) 88%, rgba(255,255,255,.92) 96%, rgba(255,255,255,.12) 100%) !important;
-  border: 1px solid rgba(255,255,255,.88) !important;
-  box-shadow:
-    inset 0 0 5px rgba(255,255,255,.95),
-    inset 0 0 11px rgba(174,221,255,.26),
-    0 0 8px rgba(255,255,255,.48),
-    0 0 15px rgba(160,213,255,.18) !important;
-  animation: shareBubbleRiseV11 var(--duration) linear var(--delay) infinite !important;
-  will-change: bottom, transform, opacity;
-}
-#result .share-bubble::after {
-  left: 20% !important;
-  top: 14% !important;
-  width: 25% !important;
-  height: 11% !important;
-  background: rgba(255,255,255,.92) !important;
-  filter: blur(.7px) !important;
-  box-shadow: 0 0 4px rgba(255,255,255,.75);
-}
-#result .share-bubble.b1{--duration:10.8s;--delay:-2.4s;--drift:13px}
-#result .share-bubble.b2{--duration:12.6s;--delay:-7.1s;--drift:-10px}
-#result .share-bubble.b3{--duration:11.7s;--delay:-4.2s;--drift:15px}
-#result .share-bubble.b4{--duration:13.2s;--delay:-9.4s;--drift:-13px}
-#result .share-bubble.b5{--duration:14s;--delay:-5.8s;--drift:11px}
-#result .share-bubble.b6{--duration:11.4s;--delay:-1.5s;--drift:-14px}
-#result .share-bubble.b7{--duration:12.1s;--delay:-6.3s;--drift:9px}
-#result .share-bubble.b8{--duration:13.6s;--delay:-10.2s;--drift:-11px}
-#result .share-bubble.b9{--duration:12.9s;--delay:-8s;--drift:16px}
-@keyframes shareBubbleRiseV11 {
-  0% { bottom: -34px; transform: translate3d(0,0,0) scale(.78); opacity: 0; }
-  9% { opacity: .62; }
-  72% { opacity: .56; }
-  84% { opacity: .42; }
-  94% { opacity: .16; }
-  100% {
-    bottom: calc(100% - var(--size) - 20px);
-    transform: translate3d(var(--drift),0,0) scale(1.035);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  #result .share-bubble { animation: none !important; opacity: .16; bottom: 12px; }
-}
-
+/* v14: obsolete v11 ring-style bubble CSS removed; generic bubble base has no ring styling. The exact career-page sphere styling is authoritative. */
 
 /* v13 FIX: career-style share bubbles must override legacy v11 animation declarations */
 #result .share-social-panel .share-bubble {
