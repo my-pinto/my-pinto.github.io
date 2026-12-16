@@ -591,6 +591,85 @@ header{border-bottom:1px solid #d8dfd8!important}
 }
 @media(prefers-reduced-motion:reduce){.result-save-button,.result-share-area .share-icon{transition:none!important}}
 
+
+/* MyPinto precision correction v5 — crisp white surfaces, readable intro, radiant reveal */
+/* The hero center contains only the main label; remove the secondary caption entirely. */
+.hero-visual svg g[fill="#175c27"] text{dominant-baseline:middle}
+.hero-visual svg g[fill="#175c27"] text:first-child{font-size:17px!important;font-weight:800!important;letter-spacing:-.04em}
+/* White means white: remove every inherited gradient layer from the six preview cards. */
+.intro-grid .intro-card,
+.intro-grid .intro-card::before,
+.intro-grid .intro-card::after{
+  background:#fff!important;background-image:none!important;
+}
+.intro-grid .intro-card::before,.intro-grid .intro-card::after{content:none!important;display:none!important}
+/* Question prompt and all answer states use clean white surfaces, never green gradients. */
+.question-card,.question-card::before,.answer-btn,.answer-btn.selected{
+  background:#fff!important;background-image:none!important;
+}
+.question-card::before{content:none!important;display:none!important}
+.answer-btn.selected{border:2px solid #087b20!important;color:#173b20!important;box-shadow:inset 0 0 0 1px #087b20,0 3px 0 #cbd9cc!important}
+/* Make the domain description visibly easier to read on narrow phones too. */
+.domain-card p{font-size:clamp(15px,4.1vw,18px)!important;line-height:1.75!important;letter-spacing:0!important;white-space:normal!important;max-width:36em!important}
+.domain-card .count{font-size:15px!important;font-weight:700!important}
+/* Brighter, sacred sunrise-like light expanding from the center before the report appears. */
+.result-flash{
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 50%,rgba(255,255,255,1) 0%,rgba(255,255,255,.99) 4%,rgba(255,249,218,.98) 12%,rgba(255,236,174,.82) 23%,rgba(255,255,255,.38) 43%,rgba(255,255,255,0) 72%),
+    radial-gradient(circle at 50% 50%,rgba(255,255,255,.9),rgba(255,255,255,0) 68%)!important;
+  opacity:0;isolation:isolate;
+}
+.result-flash::before{
+  content:"";position:absolute;inset:-45%;pointer-events:none;z-index:1;
+  background:repeating-conic-gradient(from -7deg at 50% 50%,rgba(255,255,255,0) 0deg 5deg,rgba(255,255,238,.88) 5.4deg 6.2deg,rgba(255,255,255,0) 6.8deg 12deg);
+  -webkit-mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.9) 28%,transparent 67%);
+  mask-image:radial-gradient(circle at center,#000 0%,rgba(0,0,0,.9) 28%,transparent 67%);
+  transform:scale(.18) rotate(-8deg);opacity:0;
+}
+.result-flash::after{
+  content:"";position:absolute;left:50%;top:50%;width:min(44vw,420px);aspect-ratio:1;transform:translate(-50%,-50%) scale(.08);border-radius:50%;
+  border:2px solid rgba(255,255,255,.98);box-shadow:0 0 30px 12px rgba(255,255,255,.95),0 0 90px 42px rgba(255,235,174,.78),0 0 180px 90px rgba(255,255,255,.65);
+  opacity:0;pointer-events:none;
+}
+.result-flash.fire{animation:divineLightWash 1.45s cubic-bezier(.14,.72,.2,1) forwards!important}
+.result-flash.fire::before{animation:divineRays 1.45s cubic-bezier(.12,.68,.2,1) forwards}
+.result-flash.fire::after{animation:divineHalo 1.45s ease-out forwards}
+@keyframes divineLightWash{
+  0%{opacity:0;filter:brightness(1)}
+  20%{opacity:1;filter:brightness(1.8)}
+  48%{opacity:1;filter:brightness(1.35)}
+  100%{opacity:0;filter:brightness(1);}
+}
+@keyframes divineRays{
+  0%{opacity:0;transform:scale(.16) rotate(-8deg)}
+  28%{opacity:1;transform:scale(.72) rotate(8deg)}
+  62%{opacity:.9;transform:scale(1.08) rotate(20deg)}
+  100%{opacity:0;transform:scale(1.42) rotate(32deg)}
+}
+@keyframes divineHalo{
+  0%{opacity:0;transform:translate(-50%,-50%) scale(.08)}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(.72)}
+  65%{opacity:.9;transform:translate(-50%,-50%) scale(1.25)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}
+}
+/* The image and hotspot layer share the exact same aspect ratio, so these
+   coordinates refer to the visible anatomy, not to the surrounding frame. */
+.human-visual{aspect-ratio:1672/941!important;position:relative!important;overflow:hidden!important}
+.human-visual img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:fill!important;object-position:center!important}
+.body-hotspots{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+.body-hotspot{transform:translate(-50%,-50%)!important}
+.body-hotspot.active{animation:bodyBreathV5 1.7s ease-in-out infinite!important}
+.body-hotspot.active::after{left:-11px!important;top:-11px!important;width:22px!important;height:22px!important;border-width:2.5px!important;background:rgba(255,255,255,.10)!important}
+@keyframes bodyBreathV5{0%,100%{transform:translate(-50%,-50%) scale(.88)!important;opacity:.78}50%{transform:translate(-50%,-50%) scale(1.28)!important;opacity:1}}
+@media(max-width:650px){
+ .domain-card p{font-size:15px!important;line-height:1.7!important}
+ .intro-grid .intro-card{background:#fff!important;background-image:none!important}
+ .question-card,.answer-btn,.answer-btn.selected{background:#fff!important;background-image:none!important}
+ .human-visual{aspect-ratio:1672/941!important;min-height:150px!important;max-height:205px!important}
+}
+@media(prefers-reduced-motion:reduce){.result-flash.fire,.result-flash.fire::before,.result-flash.fire::after{animation:none!important;opacity:0!important}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -610,7 +689,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 <rect x="305" y="264" width="150" height="42" rx="10" fill="#fff" stroke="#9bbba0"/><text x="380" y="291" font-size="17">行動</text>
 </g>
 <circle cx="380" cy="160" r="68" fill="url(#heroCore)" stroke="#438650" stroke-width="3" filter="url(#hero3d)"/><circle cx="380" cy="160" r="57" fill="none" stroke="#a7c9aa" stroke-width="1.5" stroke-dasharray="3 5"/>
-<g fill="#175c27" text-anchor="middle" font-family="sans-serif"><text x="380" y="153" font-size="18" font-weight="800">あなたらしさ</text><text x="380" y="176" font-size="10">7つの視点から整理</text></g>
+<g fill="#175c27" text-anchor="middle" font-family="sans-serif"><text x="380" y="153" font-size="18" font-weight="800">あなたらしさ</text></g>
 </svg></div>
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
@@ -739,11 +818,20 @@ function showResult(){
  $('resultSummary')?.remove();
  renderBody(r);renderDomains(r);renderEssence(r);renderStrengths(r);renderEnvironment(r);renderRoadmap(r);
  diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
- resultTimer=setTimeout(()=>{const loading=$('resultLoading'),flash=$('resultFlash');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');flash.classList.remove('hidden');flash.classList.add('fire');setTimeout(()=>{result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving');flash.classList.remove('fire');flash.classList.add('hidden')},4100)},360)},650)},7000);
+ resultTimer=setTimeout(()=>{const loading=$('resultLoading'),flash=$('resultFlash');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');flash.classList.remove('hidden');flash.classList.add('fire');setTimeout(()=>{result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving');flash.classList.remove('fire');flash.classList.add('hidden')},4100)},850)},650)},7000);
 }
 const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
 // 新しい横長人体画像に合わせた座標（画像内の比率）。
-const BODY_POSITIONS=[[50,4],[50,6.5],[44,7.5],[50,10],[50,24],[50,38],[40,19],[50,42],[34,34],[38,49],[50,31],[50,53],[47,70],[50,88]];
+const BODY_POSITIONS=[
+ // 脳・目・耳・口と喉
+ [50,3.8],[50,6.0],[44.5,7.2],[50,10.0],
+ // 胸・心臓周辺・腹部・肩・背骨
+ [52.5,23.5],[50,39.0],[42.8,20.5],[50,47.0],
+ // 腕・手指・神経ネットワーク・皮膚／身体表面
+ [38.0,34.5],[36.5,49.0],[50,14.0],[61.0,31.5],
+ // 脚・膝・足
+ [46.0,73.0],[50,94.0]
+];
 function renderBody(r){
  const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');list.innerHTML='';hot.innerHTML='';
  const selectRegion=(region,i)=>{
