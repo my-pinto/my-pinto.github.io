@@ -958,6 +958,38 @@ header{border-bottom:1px solid #d8dfd8!important}
   #result .share-bubble { animation: none !important; opacity: .16; bottom: 12px; }
 }
 
+
+/* v13 FIX: career-style share bubbles must override legacy v11 animation declarations */
+#result .share-social-panel .share-bubble {
+  animation-name: career-bubble-float !important;
+  animation-timing-function: ease-in-out !important;
+  animation-iteration-count: infinite !important;
+  animation-fill-mode: none !important;
+  animation-play-state: running !important;
+}
+#result .share-social-panel .share-bubble:nth-child(1){animation-duration:23s !important;animation-delay:-7s !important;}
+#result .share-social-panel .share-bubble:nth-child(2){animation-duration:27s !important;animation-delay:-12s !important;}
+#result .share-social-panel .share-bubble:nth-child(3){animation-duration:20s !important;animation-delay:-4s !important;}
+#result .share-social-panel .share-bubble:nth-child(4){animation-duration:25s !important;animation-delay:-15s !important;}
+#result .share-social-panel .share-bubble:nth-child(5){animation-duration:29s !important;animation-delay:-9s !important;}
+#result .share-social-panel .share-bubble:nth-child(6){animation-duration:21s !important;animation-delay:-17s !important;}
+#result .share-social-panel .share-bubble:nth-child(7){animation-duration:26s !important;animation-delay:-6s !important;}
+#result .share-social-panel .share-bubble:nth-child(8){animation-duration:24s !important;animation-delay:-13s !important;}
+#result .share-social-panel .share-bubble:nth-child(9){animation-duration:28s !important;animation-delay:-3s !important;}
+#result .share-social-panel .share-bubble:nth-child(10){animation-duration:22s !important;animation-delay:-18s !important;}
+#result .share-social-panel .share-bubble:nth-child(11){animation-duration:27s !important;animation-delay:-10s !important;}
+#result .share-social-panel .share-bubble:nth-child(12){animation-duration:19s !important;animation-delay:-5s !important;}
+#result .share-social-panel .share-bubble:nth-child(13){animation-duration:29s !important;animation-delay:-20s !important;}
+#result .share-social-panel .share-bubble:nth-child(14){animation-duration:23s !important;animation-delay:-11s !important;}
+#result .share-social-panel .share-bubble:nth-child(15){animation-duration:26s !important;animation-delay:-2s !important;}
+@media (prefers-reduced-motion: reduce) {
+  #result .share-social-panel .share-bubble {
+    animation: none !important;
+    opacity: .34 !important;
+    bottom: 8% !important;
+    transform: none !important;
+  }
+}
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
