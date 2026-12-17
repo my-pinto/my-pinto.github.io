@@ -1055,6 +1055,104 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .result-compatibility-card .compatibility-note{margin-top:14px}
 @media(max-width:520px){#result .personal-emblem-panel{min-height:0;padding:18px 10px 15px!important;border-radius:23px!important}#result .emblem-seal{width:min(78vw,310px)!important;height:min(78vw,310px)!important}#result .emblem-kanji-panel{padding:16px 10px 13px}#result .emblem-kanji-item{padding:12px 4px 10px!important}#result .emblem-kanji-item span{font-size:10px!important}#result .result-cards.result-cards-vertical{gap:16px!important}}
 
+
+
+/* v16: Premium emblem material pass — precision metal, optical glass and deep relief */
+#result .personal-emblem-panel{
+  background:
+    radial-gradient(ellipse at 50% 7%,rgba(255,255,255,.99) 0%,rgba(250,252,255,.98) 28%,rgba(231,239,250,.97) 66%,rgba(211,224,241,.98) 100%)!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:
+    0 28px 62px rgba(24,43,72,.22),
+    0 9px 20px rgba(50,72,106,.14),
+    inset 0 2px 2px rgba(255,255,255,1),
+    inset 0 -15px 28px rgba(91,119,157,.16),
+    inset 0 0 0 1px rgba(151,174,207,.24)!important;
+}
+#result .personal-emblem-panel:before{
+  inset:9px!important;
+  border:1px solid rgba(255,255,255,.98)!important;
+  box-shadow:inset 0 0 26px rgba(255,255,255,.92),0 0 0 1px rgba(137,161,194,.16)!important;
+}
+#result .personal-emblem-panel:after{
+  width:min(88vw,500px)!important;
+  background:radial-gradient(circle,rgba(255,255,255,.98) 0%,rgba(229,239,253,.72) 38%,rgba(183,207,239,.22) 63%,transparent 74%)!important;
+  filter:blur(1px)!important;
+}
+#result .emblem-kicker{
+  position:relative!important;z-index:3!important;
+  margin:2px 0 15px!important;
+  font-size:clamp(17px,4vw,23px)!important;
+  letter-spacing:.28em!important;
+  color:#263d5b!important;
+  text-shadow:0 1px 0 #fff,0 2px 0 rgba(255,255,255,.9),0 5px 15px rgba(44,66,101,.22)!important;
+}
+#result .emblem-seal{
+  width:clamp(278px,76vw,440px)!important;
+  height:clamp(278px,76vw,440px)!important;
+  filter:
+    drop-shadow(0 30px 24px rgba(20,36,62,.30))
+    drop-shadow(0 13px 12px rgba(40,62,96,.24))
+    drop-shadow(0 2px 2px rgba(255,255,255,.9))!important;
+  transform:translateZ(0);
+}
+#result .emblem-seal:before{
+  inset:2.5%!important;
+  background:
+    radial-gradient(ellipse at 30% 16%,rgba(255,255,255,.99) 0%,rgba(255,255,255,.68) 8%,rgba(255,255,255,.08) 24%,transparent 42%),
+    radial-gradient(ellipse at 73% 83%,rgba(49,69,104,.22),transparent 46%),
+    linear-gradient(145deg,rgba(255,255,255,.42),rgba(129,153,188,.12) 48%,rgba(255,255,255,.38))!important;
+  border:2px solid rgba(255,255,255,.98)!important;
+  box-shadow:
+    inset 0 5px 9px rgba(255,255,255,1),
+    inset 0 -14px 22px rgba(48,67,100,.20),
+    inset 4px 0 12px rgba(255,255,255,.68),
+    0 0 0 2px rgba(117,142,179,.42),
+    0 0 0 6px rgba(255,255,255,.78),
+    0 0 0 8px rgba(105,130,169,.26),
+    0 0 22px rgba(255,255,255,.88)!important;
+}
+#result .emblem-seal:after{
+  inset:8%!important;
+  border:1px solid rgba(255,255,255,.96)!important;
+  box-shadow:
+    0 0 0 1px rgba(111,137,176,.22),
+    0 0 24px rgba(255,255,255,.88),
+    inset 0 0 20px rgba(255,255,255,.72),
+    inset 0 -5px 12px rgba(65,88,126,.12)!important;
+}
+#result .emblem-artwork{
+  filter:
+    drop-shadow(0 2px 1px rgba(255,255,255,.98))
+    drop-shadow(0 8px 5px rgba(22,39,67,.28))
+    drop-shadow(0 19px 18px rgba(39,59,91,.26))!important;
+}
+#result .emblem-artwork svg{
+  overflow:visible!important;
+  filter:
+    drop-shadow(0 1px 0 rgba(255,255,255,.98))
+    drop-shadow(1px 3px 2px rgba(255,255,255,.68))
+    drop-shadow(0 7px 6px rgba(25,43,73,.28))
+    drop-shadow(0 16px 16px rgba(42,62,97,.22))!important;
+}
+#result .emblem-footnote{
+  position:relative!important;z-index:2!important;
+  margin-top:14px!important;
+  color:#526782!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.92)!important;
+}
+#result .emblem-kanji-panel{
+  border:1px solid rgba(139,162,194,.62)!important;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.99),transparent 68%),
+    linear-gradient(145deg,#fff 0%,#f4f7fc 48%,#e5edf8 100%)!important;
+  box-shadow:0 16px 34px rgba(39,60,94,.14),inset 0 2px 0 #fff,inset 0 -5px 12px rgba(105,132,172,.10)!important;
+}
+@media(max-width:520px){
+ #result .emblem-seal{width:min(84vw,350px)!important;height:min(84vw,350px)!important}
+ #result .emblem-kicker{font-size:17px!important;letter-spacing:.20em!important}
+}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
