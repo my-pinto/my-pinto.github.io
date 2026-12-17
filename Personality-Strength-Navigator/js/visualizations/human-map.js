@@ -13,6 +13,8 @@ export const HUMAN_MAP_REGIONS = [
       "ideation",
       "judgment",
       "planning",
+      "planning_behavior",
+      "foresight",
       "holistic_view",
       "depth_interest",
       "inquiry_motivation"
@@ -25,7 +27,8 @@ export const HUMAN_MAP_REGIONS = [
     "focus": "観察・気づき・情報への注目",
     "feature_ids": [
       "information_finding",
-      "information_seeking_behavior"
+      "information_seeking_behavior",
+      "focus_environment"
     ],
     "note": "視力や視覚機能を評価するものではありません。"
   },
@@ -123,6 +126,7 @@ export const HUMAN_MAP_REGIONS = [
     "feature_ids": [
       "coordination",
       "collaboration_environment",
+      "support_environment",
       "contribution_motivation",
       "connection_motivation"
     ],
@@ -148,6 +152,7 @@ export const HUMAN_MAP_REGIONS = [
     "feature_ids": [
       "emotion_awareness",
       "emotion_regulation",
+      "openness_to_change",
       "switching_behavior",
       "improvement_behavior"
     ],
@@ -198,34 +203,99 @@ export const HUMAN_MAP_REGIONS = [
 
 export function buildHumanMap(analysis) {
   const featureById = new Map(analysis.features.map(feature => [feature.id, feature]));
-  return HUMAN_MAP_REGIONS.map(region => {
-    const linked = region.feature_ids.map(id => featureById.get(id)).filter(Boolean);
-    const usable = linked.filter(feature => feature.strength !== null && feature.confidence !== "insufficient");
-    const strongest = usable.length ? Math.max(...usable.map(feature => feature.strength)) : null;
-    // 別々の特徴IDを「独立した証拠」と誤認しない。
-    // 現在の質問票は各特徴につき原則1問のため、確信度は保守的に扱う。
-    const confidence = usable.length === 0 ? "insufficient" : "limited";
-    // 部位全体の点数は作らない。構成特徴のうち根拠のあるものだけを返す。
+
+  // 同じ特徴が複数部位に関連づけられている場合、その証拠を部位数で按分する。
+  // これにより、同じ回答が複数部位の得点を重複して押し上げる影響を抑える。
+  const regionUseCount = new Map();
+  for (const region of HUMAN_MAP_REGIONS) {
+    for (const featureId of new Set(region.feature_ids)) {
+      regionUseCount.set(featureId, (regionUseCount.get(featureId) || 0) + 1);
+    }
+  }
+
+  const scoredRegions = HUMAN_MAP_REGIONS.map((region, sourceIndex) => {
+    const linked = [...new Set(region.feature_ids)]
+      .map(id => featureById.get(id))
+      .filter(Boolean);
+    const usable = linked.filter(feature =>
+      Number.isFinite(feature.strength) && feature.confidence !== "insufficient"
+    );
+
+    // 部位内で質問数の多い領域だけが得点を支配しないよう、まず領域別平均を算出し、
+    // その後、回答根拠のある領域スコアを等しい比重で平均する。
+    const byDomain = new Map();
+    for (const feature of usable) {
+      const domain = feature.domain || "other";
+      if (!byDomain.has(domain)) byDomain.set(domain, []);
+      byDomain.get(domain).push({
+        feature,
+        weight: 1 / (regionUseCount.get(feature.id) || 1)
+      });
+    }
+    const domainResults = [...byDomain.values()].map(items => {
+      const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
+      const score = items.reduce((sum, item) => sum + item.feature.strength * item.weight, 0) / totalWeight;
+      const squaredWeightSum = items.reduce((sum, item) => sum + item.weight ** 2, 0);
+      const effectiveCount = squaredWeightSum > 0 ? totalWeight ** 2 / squaredWeightSum : 0;
+      return {score, effectiveCount};
+    });
+    const rawScore = domainResults.length
+      ? domainResults.reduce((sum, item) => sum + item.score, 0) / domainResults.length
+      : null;
+    // 実効証拠数は領域内の重複補正後の回答根拠を合算。未回答等は含めない。
+    const effectiveEvidenceCount = domainResults.reduce((sum, item) => sum + item.effectiveCount, 0);
+    const evidenceCount = new Set(usable.flatMap(feature =>
+      (feature.evidence || [])
+        .filter(item => item.status === "scored")
+        .map(item => item.question_id)
+    )).size;
+
     return {
       id: region.id,
       name: region.name,
       focus: region.focus,
       note: region.note,
+      source_index: sourceIndex,
+      score: rawScore === null ? null : Math.round(rawScore * 100) / 100,
+      evidence_count: evidenceCount,
+      effective_evidence_count: effectiveEvidenceCount,
+      evidence_confidence: effectiveEvidenceCount >= 4 ? "consistent"
+        : effectiveEvidenceCount >= 2 ? "multiple"
+        : effectiveEvidenceCount > 0 ? "limited" : "insufficient",
       features: linked.map(feature => ({
         id: feature.id,
         name: feature.name,
+        domain: feature.domain,
         strength: feature.strength,
         confidence: feature.confidence,
         status: feature.status,
         evidence: feature.evidence
       })),
-      // 単一質問の自己回答だけでは「明確」「顕著」にしない。
-      // 反応の強さが高い場合も、現段階では可能性を示す控えめな点灯に限定。
-      display: usable.length === 0 ? "neutral"
-        : strongest >= 3 ? "subtle"
-        : "neutral",
-      evidence_confidence: confidence,
       is_medical_assessment: false
     };
+  }).filter(region => region.score !== null);
+
+  // 得点を第一基準に順位づけ。同点時のみ、独立した回答根拠が多い部位を先にする。
+  scoredRegions.sort((a, b) =>
+    b.score - a.score ||
+    b.effective_evidence_count - a.effective_evidence_count ||
+    a.source_index - b.source_index
+  );
+
+  let previousScore = null;
+  let previousRank = 0;
+  scoredRegions.forEach((region, index) => {
+    if (previousScore === null || region.score !== previousScore) previousRank = index + 1;
+    region.rank = previousRank;
+    previousScore = region.score;
   });
+  const tieCounts = new Map();
+  for (const region of scoredRegions) tieCounts.set(region.score, (tieCounts.get(region.score) || 0) + 1);
+
+  // 根拠のある部位だけを返す。回答が不足している場合は、無理に3部位を作らない。
+  return scoredRegions.slice(0, 3).map(region => ({
+    ...region,
+    rank_label: tieCounts.get(region.score) > 1 ? `同率${region.rank}位` : `第${region.rank}位`,
+    display: region.score >= 3 ? "subtle" : "neutral"
+  }));
 }
