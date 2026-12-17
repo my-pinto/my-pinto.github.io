@@ -1205,15 +1205,11 @@ header{border-bottom:1px solid #d8dfd8!important}
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
 </section><section class="container preview-section">
-<h2 class="section-title">診断結果でわかる6つのこと</h2>
-<p class="section-lead">60問の回答をもとに、性格を一つのタイプに決めつけず、特徴の組み合わせや発揮しやすい条件、これから試せる行動まで整理します。</p>
+<h2 class="section-title">診断結果でわかる2つのこと</h2>
+<p class="section-lead">60問の回答をもとに、あなたの特徴と関係性の傾向を整理します。</p>
 <div class="intro-grid">
 <article class="intro-card reveal"><span class="preview-number">01</span><h3>人間性マップ</h3><p>14の象徴的な領域に、特徴や根拠の確かさを配置して可視化します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">02</span><h3>7領域プロフィール</h3><p>能力・性格・動機・ニーズ・価値観・行動・環境適合を、それぞれ独立して確認します。</p></article>
 <article class="intro-card reveal"><span class="preview-number">03</span><h3>本質・関係性マップ</h3><p>特徴同士のつながりや、意欲と行動の違い、両立する個性を整理します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">04</span><h3>強みの構造カード</h3><p>複数の特徴から見える強みの候補と、活かしやすい場面・注意点を紹介します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">05</span><h3>環境適合マップ</h3><p>人間関係や裁量、安心感、挑戦など、力を発揮しやすい環境の好みを確認します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">06</span><h3>成長・活性化ロードマップ</h3><p>結果を日常に活かすための、小さな行動や環境調整のステップを提案します。</p></article>
 </div><p class="preview-note">※結果は自己回答に基づく振り返りです。医療・心理学的診断や客観的な能力証明ではありません。</p>
 </section><div class="start-area"><button class="primary-btn" id="startBtn2">無料で診断をはじめる</button></div><footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer></div>
 <div id="diagnosis" class="hidden"><div class="diagnosis-shell"><div id="introStage" class="domain-intro hidden"><div class="domain-card"><h2 id="introName">能力</h2><p id="introDesc">能力・理解・実行に関する質問</p><div class="count" id="introCount">12 QUESTIONS</div></div></div><div id="questionStage" class="hidden"><div class="progress-wrap"><div class="progress-meta"><span id="domainLabel">能力</span><span id="progressText">0 / 60</span></div><div class="overall-track"><div class="overall-fill" id="overallFill"></div></div><div class="domain-dots" id="domainDots"></div></div><div class="question-card"><p id="questionText"></p></div><div class="answers" id="answerButtons"></div><button class="status-link" id="statusBtn" type="button">この質問に当てはまらない場合はこちら</button><select id="statusSelect" class="status-select hidden" aria-label="回答できない理由を選択"><option value="">理由を選択してください</option><option value="no_experience">経験がない</option><option value="no_opportunity">機会がなかった</option><option value="context_dependent">場面によって異なる</option><option value="uncertain">判断が難しい</option><option value="declined">回答を控える</option></select><div class="question-nav"><button class="text-btn" id="backBtn">← 前の質問</button></div></div></div></div>
@@ -1244,10 +1240,6 @@ header{border-bottom:1px solid #d8dfd8!important}
      <div class="human-visual"><img src="assets/human-personality-map.jpg" alt="顔のない人体の内部構造を部位別に色分けしたイメージ"/><div id="bodyHotspots" class="body-hotspots"></div></div>
      <div class="body-side"><div id="regionList" class="region-list"></div><div id="regionDetail" class="region-detail" aria-live="polite">部位を選ぶと、関連する特徴が表示されます。</div></div>
     </div>
-    <section class="profile-subsection"><h4>7領域プロフィール</h4><p class="subsection-intro">回答分析から見られた7つの領域の特徴です。</p><div id="domainBars" class="domain-tiles"></div></section>
-    <section class="profile-subsection"><h4>強みの構造</h4><p class="subsection-intro">経験で確かめる「強みの候補」です。</p><div id="strengthList" class="strength-visual-grid"></div><div class="cluster-summary-head"><b>14の特徴クラスター</b><span>異なる領域の得点は混ぜずに表示</span></div><div id="clusterSummary" class="cluster-summary-list"></div></section>
-    <section class="profile-subsection"><h4>環境適合マップ</h4><p class="subsection-intro">どのような環境を好むか、回答から確認します。</p><div id="environmentFactors" class="environment-visual-grid"></div><p id="environmentText" class="card-footnote"></p></section>
-    <section class="profile-subsection"><h4>成長・活性化ロードマップ</h4><div class="roadmap-visual" id="roadmapVisual"></div><p class="card-footnote">一度にすべて変える必要はありません。できそうなことを一つ選びましょう。</p></section>
    </section>
 
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
@@ -1414,7 +1406,7 @@ function showResult(){
  const r=makeResult();window.__mypintoResult=r;
  const done=r.analysis.domain_summary.reduce((n,d)=>n+d.answered_questions,0);
  $('resultSummary')?.remove();
- renderPersonalEmblem(r);renderBody(r);renderDomains(r);renderEssence(r);renderStrengths(r);renderClusterSummary(r);renderEnvironment(r);renderRoadmap(r);
+ renderPersonalEmblem(r);renderBody(r);renderEssence(r);
  diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
  resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},7000);
 }
