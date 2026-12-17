@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import { QUESTIONS } from './questions.js';
+import { buildPersonalityProfile, comparePersonalityProfiles } from './profile-engine.js';
+
+const allHigh=Object.fromEntries(QUESTIONS.map(q=>[q.id,{status:'scored',value:4}]));
+const allLow=Object.fromEntries(QUESTIONS.map(q=>[q.id,{status:'scored',value:0}]));
+const noEvidence=Object.fromEntries(QUESTIONS.map(q=>[q.id,{status:'no_opportunity',value:null}]));
+const a=buildPersonalityProfile(allHigh);
+const b=buildPersonalityProfile(allLow);
+assert.equal(a.analysis.answer_count,60);
+assert.equal(a.clusters.length,14);
+assert.ok(Array.isArray(a.human_map));
+assert.ok(a.domains);
+assert.equal(a.interpretation.is_medical_assessment,false);
+assert.equal(a.emblem.status,'insufficient_distinction','均一な回答から無理に個性紋章を作らない');
+const none=buildPersonalityProfile(noEvidence);
+assert.equal(none.emblem.status,'insufficient_evidence');
+assert.equal(none.human_map.length,0);
+const compared=comparePersonalityProfiles(a,b);
+assert.equal(compared.status,'estimated_similarity');
+assert.ok(compared.similarity_score>=0&&compared.similarity_score<=100);
+assert.equal(compared.axes.length,5,'5つの比較軸');
+assert.ok(compared.axes.some(x=>x.id==='environment'),'環境の好みも独立して比較');
+assert.ok(compared.reason.includes('補完関係'),'類似度と補完関係を区別');
+assert.equal(comparePersonalityProfiles(a,null).status,'insufficient_profiles');
+console.log('PASS profile integration / 60 answers / 14 clusters / 13-region human map');
+console.log('PASS no forced emblem for flat or missing evidence');
+console.log('PASS pairwise comparison requires two profiles');

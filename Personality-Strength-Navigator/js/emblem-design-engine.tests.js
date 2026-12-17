@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import { buildEmblemDesign } from './emblem-design-engine.js';
+const make=(id,score=85)=>({id,score,core_feature_count:2,evidence_count:3,confidence:'multiple_answers'});
+const analytical=buildEmblemDesign([make('inquiry_structure'),make('planning_outlook',72)],'provisional');
+const creative=buildEmblemDesign([make('creation_change'),make('growth_learning',78)],'provisional');
+const relational=buildEmblemDesign([make('interpersonal_understanding'),make('expression_collaboration',75)],'provisional');
+assert.notEqual(analytical.outline,creative.outline,'外形が特徴に応じて変わる');
+assert.notEqual(analytical.pattern,creative.pattern,'内側の幾何学が特徴に応じて変わる');
+assert.notEqual(analytical.flow,creative.flow,'光の流れが特徴に応じて変わる');
+assert.notEqual(analytical.metal,creative.metal,'素材表現が特徴に応じて変わる');
+assert.notDeepEqual(analytical.colors,creative.colors,'配色が特徴に応じて変わる');
+assert.notDeepEqual(analytical.glow,relational.glow,'発光位置が特徴に応じて変わる');
+assert.equal(buildEmblemDesign([], 'insufficient_evidence').status,'held','根拠不足時は造形を保留');
+assert.ok(analytical.glow_intensity>=0.28&&analytical.glow_intensity<=0.85,'発光強度を範囲内に制限');
+console.log('PASS individual emblem geometry: outline, pattern, flow, material, palette, glow');
+console.log('PASS insufficient evidence holds personalized design');

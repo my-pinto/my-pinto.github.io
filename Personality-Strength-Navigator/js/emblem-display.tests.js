@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
+assert.match(html,/id="emblemArtwork"/,'紋章SVGの専用表示領域');
+assert.match(html,/id="emblemName"/,'漢字3文字の独立表示領域');
+assert.match(html,/個性称号/,'漢字は称号として紋章外に表示');
+assert.doesNotMatch(html,/id="emblemGlyph"|class="emblem-glyph"/,'紋章中央の漢字レイヤーを撤去');
+const start=html.indexOf('function emblemSvgMarkup(d){');
+const end=html.indexOf('\nfunction renderPersonalEmblem(r){',start);
+assert.ok(start>=0&&end>start,'紋章SVG生成関数');
+const svgFn=html.slice(start,end);
+assert.doesNotMatch(svgFn,/<text\b|emblemGlyph|kanji/i,'SVG自体に文字・漢字を埋め込まない');
+assert.match(html,/name\.textContent=e\.kanji\.map\(k=>k\.kanji\)\.join\(''\)/,'3文字称号を独立DOMに表示');
+console.log('PASS emblem display: text-free geometric badge + separate three-kanji title');
