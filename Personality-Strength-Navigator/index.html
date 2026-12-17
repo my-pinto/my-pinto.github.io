@@ -1012,6 +1012,25 @@ header{border-bottom:1px solid #d8dfd8!important}
   }
 }
 
+
+/* 個性紋章・クラスター・相性表示 */
+.compat-crest{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid rgba(144,169,198,.36);border-radius:18px;background:linear-gradient(140deg,#fff 0%,#f1f5fb 55%,#f5f0fb 100%);box-shadow:0 8px 24px rgba(66,89,120,.08);margin:12px 0}.compat-crest-mark{width:124px;height:124px;flex:0 0 124px;position:relative;display:grid;place-items:center}.compat-crest-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 12px rgba(90,111,150,.2))}.compat-crest-mark span{position:relative;z-index:1;font-size:0;color:transparent}.compat-crest-mark.is-pending img{opacity:.38;filter:grayscale(.5)}.compat-crest-copy{min-width:0}.compat-crest-copy small{font-size:9px;letter-spacing:.12em;color:#8492a7;font-weight:800}.compat-crest-copy h4{font-size:19px;margin:4px 0;color:#40536b}.compat-crest-copy p{margin:0;font-size:12px;line-height:1.6;color:#62748a}.compat-insight{padding:10px 12px;margin:9px 0;border-radius:12px;background:rgba(255,255,255,.72);border:1px solid #e6ebf2}.compat-insight>b{font-size:12px;color:#455a73}.compat-insight>p{margin:5px 0 0}.compatibility-note .compat-result small{font-size:10px;color:#8592a2}
+.compat-share-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 8px}.compatibility-note button{border:1px solid #cbd7e5;border-radius:12px;background:#fff;color:#40556c;padding:11px 13px;font:inherit;font-size:12px;font-weight:700}.compatibility-note button:disabled{opacity:.45}.compatibility-note textarea{display:block;width:100%;box-sizing:border-box;border:1px solid #d8e1eb;border-radius:12px;background:#fff;padding:10px;font:12px/1.5 ui-monospace,monospace;margin:7px 0 12px;overflow-wrap:anywhere}.compatibility-note label{display:block;font-size:12px;font-weight:700;color:#45596e;margin-top:12px}.compat-result{margin-top:12px}.compat-axis{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #e7edf3;font-size:12px;color:#536477}.compat-score{font-size:22px;font-weight:800;color:#435c78;margin:10px 0}.compat-result p{font-size:12px;line-height:1.7;color:#536477}
+
+.personal-emblem-panel{margin:18px 0 22px;padding:20px;border:1px solid rgba(132,163,190,.28);border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(239,245,252,.94));box-shadow:0 12px 32px rgba(42,73,105,.08);}
+.emblem-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:#71849b;margin-bottom:12px}
+.emblem-main{display:flex;align-items:center;gap:16px}
+.emblem-seal{position:relative;width:158px;height:158px;flex:0 0 158px;display:grid;place-items:center;isolation:isolate}.emblem-artwork{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 8px 12px rgba(80,105,145,.22));overflow:visible}.emblem-artwork svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(255,255,255,.8)) drop-shadow(0 9px 13px rgba(61,83,112,.24))}.emblem-name{display:inline-block;margin:2px 0 8px;padding:5px 13px;border-radius:999px;border:1px solid rgba(130,155,190,.35);background:linear-gradient(120deg,rgba(255,255,255,.96),rgba(232,240,251,.9));color:#40556c;font-family:"LINE Seed JP",sans-serif;font-size:25px;font-weight:800;letter-spacing:.24em;text-indent:.24em;box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(70,92,125,.08)}
+.emblem-name-label{font-size:10px;letter-spacing:.16em;font-weight:800;color:#8292a5;margin:4px 0 2px}.emblem-copy{min-width:0}.emblem-copy h4{font-size:clamp(24px,6vw,34px);letter-spacing:.12em;margin:0 0 6px;color:#34465b}.emblem-copy p{font-size:13px;line-height:1.8;margin:0;color:#536477}
+.emblem-kanji-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.emblem-kanji-item{padding:11px 8px;border-radius:14px;background:rgba(255,255,255,.78);border:1px solid rgba(135,158,184,.2);text-align:center}
+.emblem-kanji-item strong{display:block;font-size:24px;color:#40556c}.emblem-kanji-item span{display:block;font-size:11px;line-height:1.55;color:#627387;margin-top:3px}
+.emblem-footnote{font-size:10px;line-height:1.65;color:#788797;margin:12px 0 0}
+.cluster-summary-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:5px;margin:20px 0 10px}.cluster-summary-head b{font-size:14px;color:#40536a}.cluster-summary-head span{font-size:10px;color:#8290a0}
+.cluster-summary-list{display:grid;gap:8px}.cluster-row{padding:11px 12px;border:1px solid rgba(135,158,184,.2);border-radius:13px;background:rgba(248,251,254,.9)}
+.cluster-row-head{display:flex;justify-content:space-between;gap:8px;align-items:center}.cluster-row-head b{font-size:12px;color:#40536a}.cluster-row-head span{font-size:11px;color:#64788d;white-space:nowrap}.cluster-meter{height:5px;border-radius:99px;background:#e9eef4;margin-top:8px;overflow:hidden}.cluster-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8fc7d8,#a9a0d4)}.cluster-row small{display:block;font-size:10px;line-height:1.6;color:#8793a0;margin-top:5px}
+.compatibility-note{margin-top:16px;padding:16px;border-radius:16px;background:#f7f9fc;border:1px solid #e5ebf2}.compatibility-note b{display:block;font-size:13px;color:#45596e}.compatibility-note p{font-size:12px;line-height:1.75;color:#536477;margin:7px 0}.compatibility-note span{font-size:10px;line-height:1.7;color:#8491a0;display:block}
+@media(max-width:520px){.compat-crest-mark{width:96px;height:96px;flex-basis:96px}.personal-emblem-panel{padding:16px;border-radius:18px}.emblem-main{flex-direction:column;gap:10px;text-align:center}.emblem-seal{width:128px;height:128px;flex-basis:128px}.emblem-copy{width:100%}.emblem-name{font-size:22px}.emblem-copy p{font-size:12px}.emblem-kanji-item{padding:9px 4px}.emblem-kanji-item strong{font-size:21px}}
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1056,7 +1075,13 @@ header{border-bottom:1px solid #d8dfd8!important}
   </header>
   <div class="result-cards">
    <section class="result-card result-body-card" aria-labelledby="bodyCardTitle">
-    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>14の部位から、あなたの特徴を見える化</p></div></div>
+    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>回答傾向スコアの上位3部位を表示</p></div></div>
+    <section class="personal-emblem-panel" id="personalEmblemPanel" aria-label="個性紋章">
+     <div class="emblem-kicker">YOUR PERSONAL EMBLEM</div>
+     <div class="emblem-main"><div class="emblem-seal is-pending" id="emblemSeal" aria-hidden="true"><div class="emblem-artwork" id="emblemArtwork"></div></div><div class="emblem-copy"><h4 id="emblemTitle">個性紋章</h4><div class="emblem-name-label">個性称号</div><div class="emblem-name" id="emblemName">分析中</div><p id="emblemNarrative">回答の特徴を整理しています。</p></div></div>
+     <div class="emblem-kanji-list" id="emblemKanjiList"></div>
+     <p class="emblem-footnote" id="emblemFootnote">回答に基づく自己理解のための象徴表現です。</p>
+    </section>
     <div class="body-map-layout">
      <div class="human-visual"><img src="assets/human-personality-map.jpg" alt="顔のない人体の内部構造を部位別に色分けしたイメージ"/><div id="bodyHotspots" class="body-hotspots"></div></div>
      <div class="body-side"><div id="regionList" class="region-list"></div><div id="regionDetail" class="region-detail" aria-live="polite">部位を選ぶと、関連する特徴が表示されます。</div></div>
@@ -1072,11 +1097,13 @@ header{border-bottom:1px solid #d8dfd8!important}
     <div class="result-card-head"><span class="result-no">03</span><div><h3 id="essenceCardTitle">本質・関係性マップ</h3><p>同時に表れた組み合わせの特徴</p></div></div>
 
     <div id="relationshipList" class="relationship-list"></div>
+    <section class="compatibility-note" id="compatibilityNote"><b>相性紋章について</b><p>相手の方も診断を完了したら、共有コードを交換して比較できます。コードは本人が操作して作成・入力します。</p><span>共有コードには診断の回答値のみが含まれ、氏名・メールアドレスなどの個人情報は含みません。コードを受け取った相手だけに共有してください。</span><div class="compat-share-actions"><button type="button" id="makeShareCode">自分の回答から共有コードを作成</button><button type="button" id="copyShareCode" disabled>コードをコピー</button></div><textarea id="myShareCode" rows="3" readonly placeholder="作成した共有コードがここに表示されます"></textarea><label for="partnerShareCode">相手から受け取った共有コード</label><textarea id="partnerShareCode" rows="3" placeholder="相手の共有コードを貼り付けてください"></textarea><button type="button" id="comparePartner">2人の回答を比較する</button><div id="compatibilityResult" class="compat-result" aria-live="polite"></div><small>比較値は回答傾向の近さを示す参考情報です。関係の良し悪し、将来の相性、補完関係を保証・判定するものではありません。</small></section>
 
    </section>
    <section class="result-card" aria-labelledby="strengthCardTitle">
     <div class="result-card-head"><span class="result-no">04</span><div><h3 id="strengthCardTitle">強みの構造カード</h3><p>経験で確かめる「強みの候補」</p></div></div>
     <div id="strengthList" class="strength-visual-grid"></div>
+    <div class="cluster-summary-head"><b>14の特徴クラスター</b><span>異なる領域の得点は混ぜずに表示</span></div><div id="clusterSummary" class="cluster-summary-list"></div>
 
    </section>
    <section class="result-card" aria-labelledby="environmentCardTitle">
@@ -1126,9 +1153,9 @@ header{border-bottom:1px solid #d8dfd8!important}
 <div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><p>60問の回答から、6つの視点を整理しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
-import { analyzeAnswers } from "./js/analysis-engine.js";
-import { buildHumanMap } from "./js/visualizations/human-map.js";
-import { buildDomainProfile } from "./js/visualizations/domain-profile.js";
+import { buildPersonalityProfile, comparePersonalityProfiles } from "./js/profile-engine.js";
+import { encodeCompatibilityAnswers, decodeCompatibilityAnswers } from "./js/compatibility-share.js";
+import { buildCompatibilityNarrative } from "./js/compatibility-narrative.js";
 const QUESTIONS=[{"id":"A01","domain":0,"domainName":"能力","text":"初めて触れる情報の中から、重要な情報や必要なポイントを見つけられますか？"},{"id":"A02","domain":0,"domainName":"能力","text":"物事について、表面的な内容だけでなく、その背景や理由まで理解できますか？"},{"id":"A03","domain":0,"domainName":"能力","text":"一度理解した知識や方法を、別の場面でも応用できますか？"},{"id":"A04","domain":0,"domainName":"能力","text":"複雑な問題に直面したとき、原因や要素を分けて整理できますか？"},{"id":"A05","domain":0,"domainName":"能力","text":"既存の方法だけに頼らず、新しい解決策やアイデアを考えられますか？"},{"id":"A06","domain":0,"domainName":"能力","text":"複数の選択肢について、それぞれの利点や問題点を比較して判断できますか？"},{"id":"A07","domain":0,"domainName":"能力","text":"目標を達成するために、必要な手順や優先順位を組み立てられますか？"},{"id":"A08","domain":0,"domainName":"能力","text":"必要な作業を具体的な行動に移し、一定の形にまで進められますか？"},{"id":"X01","domain":0,"domainName":"能力","text":"相手の話を聞き、相手が伝えたい内容や意図を理解できますか？"},{"id":"X02","domain":0,"domainName":"能力","text":"自分の考えや意図を、相手に伝わるように説明できますか？"},{"id":"X03","domain":0,"domainName":"能力","text":"意見が異なる相手とも、互いの考えを踏まえて調整できますか？"},{"id":"X04","domain":0,"domainName":"能力","text":"強い感情が生じたとき、自分の状態を落ち着かせたり、行動を調整したりできますか？"},{"id":"T01","domain":1,"domainName":"特性","text":"物事を考えるとき、個々の情報だけでなく、全体のつながりにも自然と目が向きますか？"},{"id":"T02","domain":1,"domainName":"特性","text":"自分が今どのような気持ちなのか、感情の変化に気づくことが多いですか？"},{"id":"T03","domain":1,"domainName":"特性","text":"人と関わるとき、相手との距離感や自分にとって心地よい関わり方を意識しますか？"},{"id":"T04","domain":1,"domainName":"特性","text":"何かを始める前に、ある程度の見通しを立てておきたいと感じますか？"},{"id":"T05","domain":1,"domainName":"特性","text":"周囲の意見や状況が変わっても、自分が大切にしている判断基準を保とうとしますか？"},{"id":"T06","domain":1,"domainName":"特性","text":"慣れた方法を続けるより、新しい方法や変化に関心が向きやすいですか？"},{"id":"T07","domain":1,"domainName":"特性","text":"興味を持ったことについて、納得できるまで深く考え続ける傾向がありますか？"},{"id":"T08","domain":1,"domainName":"特性","text":"相手や場面に応じて、自分の話し方や振る舞いを自然に調整することがありますか？"},{"id":"M01","domain":2,"domainName":"動機","text":"目標を達成し、目に見える成果を得られることが、次の行動への意欲につながりますか？"},{"id":"M02","domain":2,"domainName":"動機","text":"新しい知識や技術を身につけ、自分の成長を実感できることが意欲につながりますか？"},{"id":"M03","domain":2,"domainName":"動機","text":"疑問を解決したり、物事の仕組みを深く理解したりすることが意欲につながりますか？"},{"id":"M04","domain":2,"domainName":"動機","text":"自分のアイデアを活かして、新しいものや方法を生み出すことが意欲につながりますか？"},{"id":"M05","domain":2,"domainName":"動機","text":"自分で方法や進め方を選び、主体的に取り組めることが意欲につながりますか？"},{"id":"M06","domain":2,"domainName":"動機","text":"自分の行動が誰かの役に立つことを実感できると、意欲が高まりますか？"},{"id":"M07","domain":2,"domainName":"動機","text":"人と交流したり、誰かと協力したりすることが意欲につながりますか？"},{"id":"M08","domain":2,"domainName":"動機","text":"自分の努力や成果を周囲に認めてもらえることが、次の行動への意欲につながりますか？"},{"id":"N01","domain":3,"domainName":"ニーズ","text":"日常生活や仕事で、先の見通しが立つ安心感を大切にしたいですか？"},{"id":"N02","domain":3,"domainName":"ニーズ","text":"自分の意思で選択できる余地を、できるだけ確保したいですか？"},{"id":"N03","domain":3,"domainName":"ニーズ","text":"自分の存在や努力を、周囲から認めてもらえることを大切にしたいですか？"},{"id":"N04","domain":3,"domainName":"ニーズ","text":"信頼できる人とのつながりや、安心して関われる関係を持ちたいですか？"},{"id":"N05","domain":3,"domainName":"ニーズ","text":"今よりも知識や能力を高められる機会を持ちたいですか？"},{"id":"N06","domain":3,"domainName":"ニーズ","text":"自分の得意なことや能力を、実際に活用できる機会を持ちたいですか？"},{"id":"N07","domain":3,"domainName":"ニーズ","text":"日々の生活の中で、楽しさや充実感を感じられる時間を確保したいですか？"},{"id":"N08","domain":3,"domainName":"ニーズ","text":"自分の考えや個人的な領域を尊重され、無理に踏み込まれない状態を大切にしたいですか？"},{"id":"V01","domain":4,"domainName":"価値観","text":"周囲に合わせることよりも、自分の本心や信念に沿って選ぶことを大切にしますか？"},{"id":"V02","domain":4,"domainName":"価値観","text":"自分に利益がある場合でも、誠実さや正直さを守ることを大切にしますか？"},{"id":"V03","domain":4,"domainName":"価値観","text":"自分にとって都合がよいかどうかにかかわらず、公平であることを重視しますか？"},{"id":"V04","domain":4,"domainName":"価値観","text":"他人に決められるよりも、自分で選択する自由を大切にしますか？"},{"id":"V05","domain":4,"domainName":"価値観","text":"大きな変化や不確実性よりも、安定して継続できる状態を重視しますか？"},{"id":"V06","domain":4,"domainName":"価値観","text":"現状を維持することよりも、学びや成長につながる選択を大切にしますか？"},{"id":"V07","domain":4,"domainName":"価値観","text":"取り組む過程だけでなく、最終的に成果を出すことを重視しますか？"},{"id":"V08","domain":4,"domainName":"価値観","text":"自分の利益だけでなく、社会や周囲にとっての意味も考えて選択しますか？"},{"id":"BH01","domain":5,"domainName":"行動傾向","text":"必要だと感じたことについて、誰かに促される前に自分から動くことがありましたか？"},{"id":"BH02","domain":5,"domainName":"行動傾向","text":"選択が必要な場面で、他人に任せきりにせず、自分で決めることがありましたか？"},{"id":"BH03","domain":5,"domainName":"行動傾向","text":"作業や予定を進める際、実際に手順や優先順位を書き出したり整理したりしましたか？"},{"id":"BH04","domain":5,"domainName":"行動傾向","text":"判断に必要な情報が足りないとき、自分から調べたり確認したりしましたか？"},{"id":"BH05","domain":5,"domainName":"行動傾向","text":"やると決めたことを、実際の作業や行動に移しましたか？"},{"id":"BH06","domain":5,"domainName":"行動傾向","text":"複数の作業が重なったとき、状況に応じて取り組む対象を切り替えましたか？"},{"id":"BH07","domain":5,"domainName":"行動傾向","text":"一度始めたことを途中で中断した場合、再び取り組むことがありましたか？"},{"id":"BH08","domain":5,"domainName":"行動傾向","text":"うまくいかなかったとき、原因を振り返り、方法を変えることがありましたか？"},{"id":"EF01","domain":6,"domainName":"環境適合","text":"周囲から話しかけられず、自分の作業に集中できる時間がある環境を好みますか？"},{"id":"EF02","domain":6,"domainName":"環境適合","text":"他の人と意見を出し合い、協力して進められる環境を好みますか？"},{"id":"EF03","domain":6,"domainName":"環境適合","text":"仕事や作業の進め方について、自分で決められる範囲が広い環境を好みますか？"},{"id":"EF04","domain":6,"domainName":"環境適合","text":"自分の役割や担当範囲が明確になっている環境を好みますか？"},{"id":"EF05","domain":6,"domainName":"環境適合","text":"困ったときに相談したり、必要な支援を受けたりできる環境を好みますか？"},{"id":"EF06","domain":6,"domainName":"環境適合","text":"少し難しい課題や、新しい挑戦に取り組める環境を好みますか？"},{"id":"EF07","domain":6,"domainName":"環境適合","text":"周囲のペースに合わせるよりも、自分のペースで進められる環境を好みますか？"},{"id":"EF08","domain":6,"domainName":"環境適合","text":"人との関わり方や距離感を、自分に合うように調整できる環境を好みますか？"}];
 const DOMAINS=[{"name": "能力", "desc": "能力・理解・実行に関する質問", "count": 12}, {"name": "特性", "desc": "思考・感情・対人の傾向", "count": 8}, {"name": "動機", "desc": "行動への意欲につながるもの", "count": 8}, {"name": "ニーズ", "desc": "大切にしたい状態や経験", "count": 8}, {"name": "価値観", "desc": "選択・判断の基準", "count": 8}, {"name": "行動傾向", "desc": "直近3か月の実際の行動", "count": 8}, {"name": "環境適合", "desc": "力を発揮しやすいと感じる環境", "count": 8}];
 const SCALES=[['ほとんどできない','あまり得意ではない','ある程度できる','比較的得意','非常に得意'],['ほとんどない','あまりない','どちらともいえない','比較的よくある','非常によくある'],['ほとんど意欲につながらない','あまりつながらない','どちらともいえない','意欲につながる','非常に強くつながる'],['ほとんど重視しない','あまり重視しない','どちらともいえない','大切にしたい','非常に大切にしたい'],['ほとんど重視しない','あまり重視しない','どちらともいえない','大切にしたい','非常に大切にしたい'],['ほとんどない','あまりない','ときどきある','よくある','非常によくある'],['まったく好まない','あまり好まない','どちらともいえない','好む','非常に好む']];
@@ -1160,14 +1187,97 @@ function labelConfidence(v){return ({insufficient:'根拠不足',limited:'仮説
 function labelExpression(v){return ({unverified:'実際の場面では未確認',self_reported:'本人による行動の振り返り',self_reported_low_frequency:'本人による行動の振り返り'})[v]||'未確認'}
 function labelStatus(v){return ({hold:'保留',hypothesis:'可能性・仮説',strong:'複数の根拠あり',confirmed:'確認済み'})[v]||'保留'}
 function scoreText(v){return v===null||v===undefined?'回答なし':`${Number(v).toFixed(1)} / 4`}
-function makeResult(){const analysis=analyzeAnswers(engineAnswers());return {analysis,body:buildHumanMap(analysis),domains:buildDomainProfile(analysis),count:analysis.answer_count}}
+function makeResult(){const profile=buildPersonalityProfile(engineAnswers());return {...profile,body:profile.human_map,count:profile.answer_count}}
 let resultTimer=null;
+function emblemSvgMarkup(d){
+ const c=d?.colors||['#6EAED0','#8F9ED4','#C6D8E8'];
+ const intensity=Number.isFinite(d?.glow_intensity)?d.glow_intensity:.25;
+ const outline={
+  'precision-orbit':'M110 14 C160 14 196 50 196 100 C196 150 160 186 110 186 C60 186 24 150 24 100 C24 50 60 14 110 14Z',
+  'open-orbit':'M110 13 C164 17 194 54 191 99 C188 145 154 183 105 187 C57 190 22 153 27 108 C31 68 55 42 83 29',
+  'octagonal-frame':'M75 15 L145 15 L195 65 L195 135 L145 185 L75 185 L25 135 L25 65Z',
+  'radial-shield':'M110 12 L174 38 L195 100 L174 162 L110 188 L46 162 L25 100 L46 38Z',
+  'independent-orbits':'M110 15 C159 15 194 50 194 100 C194 150 159 185 110 185 C61 185 26 150 26 100 C26 50 61 15 110 15Z',
+  'interlocking-rings':'M110 17 C154 17 190 53 190 97 C190 141 154 177 110 177 C66 177 30 141 30 97 C30 53 66 17 110 17Z',
+  'spiral-orbit':'M110 16 C164 16 194 55 190 103 C186 151 151 183 105 184 C63 185 29 155 28 115',
+  'balanced-diamond':'M110 12 L190 100 L110 188 L30 100Z',
+  'star-orbit':'M110 10 L132 62 L190 42 L158 94 L198 128 L142 135 L132 190 L96 148 L42 174 L61 119 L15 83 L75 76Z',
+  'nested-circle':'M110 18 C155 18 192 55 192 100 C192 145 155 182 110 182 C65 182 28 145 28 100 C28 55 65 18 110 18Z',
+  'nested-frame':'M55 18 L165 18 L192 45 L192 155 L165 182 L55 182 L28 155 L28 45Z'
+ };
+ const path=outline[d?.outline]||outline['precision-orbit'];
+ const pattern=d?.pattern||'concentric-grid';
+ let inner='';
+ if(pattern.includes('radial')||pattern==='radiant-facets'||pattern==='target-rings'){
+  inner=Array.from({length:12},(_,i)=>`<path d="M110 42 L${110+Math.cos(i*Math.PI/6)*66} ${100+Math.sin(i*Math.PI/6)*66}"/>`).join('');
+ }else if(pattern.includes('grid')||pattern.includes('lattice')){
+  inner='<path d="M55 55L165 145M165 55L55 145M110 38V162M38 100H182M72 42L148 158M148 42L72 158"/>';
+ }else if(pattern.includes('facet')||pattern==='protected-core'){
+  inner='<path d="M110 42L157 72L157 128L110 158L63 128L63 72Z M110 55L145 100L110 145L75 100Z M63 72L157 128M157 72L63 128"/>';
+ }else{
+  inner='<circle cx="110" cy="100" r="58"/><circle cx="110" cy="100" r="42"/><circle cx="110" cy="100" r="26"/><path d="M110 34V166M44 100H176"/>';
+ }
+ const flow=d?.flow||'balanced-orbit';
+ const flowPath=flow.includes('cross')||flow.includes('interwoven')?'<path d="M35 92C70 28 150 28 185 108M35 108C70 172 150 172 185 92"/>':flow.includes('ascending')||flow.includes('expanding')?'<path d="M40 145C72 132 73 82 110 78C147 74 145 42 180 34"/>':flow.includes('outward')||flow.includes('radiating')?'<path d="M110 100L110 22M110 100L178 62M110 100L178 138M110 100L110 178M110 100L42 138M110 100L42 62"/>':'<path d="M34 100C52 48 168 48 186 100C168 152 52 152 34 100Z"/>';
+ const glowPoints={'center':[[110,100]],'top':[[110,24]],'bottom':[[110,176]],'left':[[34,100]],'right':[[186,100]],'upper-left':[[58,53]],'upper-right':[[162,53]],'lower-left':[[58,147]],'lower-right':[[162,147]],'four-corners':[[55,45],[165,45],[55,155],[165,155]],'outer-nodes':[[110,22],[178,62],[178,138],[110,178],[42,138],[42,62]],'vertical-axis':[[110,30],[110,100],[110,170]],'inner-ring':[[110,55],[145,100],[110,145],[75,100]],'inner-frame':[[55,55],[165,55],[165,145],[55,145]],'outer-star':[[110,10],[190,42],[198,128],[132,190],[15,83]]};
+ const points=(d?.glow||['center']).flatMap(k=>glowPoints[k]||[]);
+ const glows=points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${5+intensity*5}" fill="${c[0]}" opacity="${.28+intensity*.45}" filter="url(#emGlow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity=".95"/>`).join('');
+ const orbitRadius=72+Math.round(intensity*8);
+ const microNodes=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=110+Math.cos(a)*orbitRadius,y=100+Math.sin(a)*orbitRadius;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/>`}).join('');
+ return `<svg viewBox="0 0 220 200" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#66788B"/><stop offset=".18" stop-color="#F9FCFF"/><stop offset=".38" stop-color="${c[2]}"/><stop offset=".62" stop-color="#FFFFFF"/><stop offset=".82" stop-color="${c[1]}"/><stop offset="1" stop-color="#65788E"/></linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity=".08"/><stop offset=".48" stop-color="${c[1]}" stop-opacity=".3"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".08"/></linearGradient><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="${c[0]}" stop-opacity=".28"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".04"/></radialGradient><filter id="emGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2+intensity*4}"/></filter></defs><circle cx="110" cy="100" r="91" fill="none" stroke="url(#emMetal)" stroke-width="1.2" opacity=".55" stroke-dasharray="2 5"/><path d="${path}" fill="url(#emGlass)" stroke="#53677D" stroke-opacity=".24" stroke-width="12" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="url(#emMetal)" stroke-width="7" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.35" stroke-linejoin="round"/><g fill="none" stroke="${c[0]}" stroke-width="1.35" opacity=".82">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="4" opacity=".28">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.25" opacity=".9">${flowPath}</g><g>${microNodes}${glows}</g><circle cx="110" cy="100" r="25" fill="url(#emCore)"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/></svg>`;
+}
+function renderPersonalEmblem(r){
+ const e=r.emblem||{};const title=$('emblemTitle'),name=$('emblemName'),narrative=$('emblemNarrative'),seal=$('emblemSeal'),art=$('emblemArtwork'),list=$('emblemKanjiList'),foot=$('emblemFootnote');
+ title.textContent='個性紋章';narrative.textContent=e.status==='provisional'?'回答から見られた特徴の組み合わせを、固有の幾何学シンボルとして表現しています。':(e.narrative||'今回の回答からは、紋章を作る十分な根拠がありません。');list.innerHTML='';
+ const design=e.design||{};const colors=design.colors||e.palette?.colors||['#d9e8f5','#c9c0e5','#eee5f2'];seal.style.setProperty('--emblem-c1',colors[0]);seal.style.setProperty('--emblem-c2',colors[1]);seal.classList.toggle('is-pending',e.status!=='provisional');art.innerHTML=emblemSvgMarkup(design);
+ if(e.status==='provisional'&&Array.isArray(e.kanji)&&e.kanji.length===3){
+  name.textContent=e.kanji.map(k=>k.kanji).join('');name.hidden=false;
+  e.kanji.forEach(k=>{const item=document.createElement('div');item.className='emblem-kanji-item';const strong=document.createElement('strong');strong.textContent=k.kanji;const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)});
+  const axes=design.design_axes||{};foot.textContent=`紋章の輪郭・内部幾何学・光の流れ・配色・素材表現は、回答傾向に基づいて構成しています。漢字3文字は紋章とは別の称号です。心理学的に検証されたタイプ分類ではありません。`;
+ }else{
+  name.textContent=e.status==='insufficient_distinction'?'称号・紋章は保留中':'分析中';name.hidden=false;
+  const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent=e.status==='insufficient_distinction'?'回答の傾向に大きな差が見られないため、漢字の組み合わせを保留しています。':'有効な回答根拠が不足しているため、紋章と称号をまだ確定できません。';list.appendChild(item);foot.textContent='回答や経験が増えたときに、改めて振り返るための参考情報です。';
+ }
+}
+function renderClusterSummary(r){
+ const host=$('clusterSummary');host.innerHTML='';const rows=(r.clusters||[]).filter(c=>c.score!==null).slice(0,6);
+ if(!rows.length){host.textContent='クラスターを表示できる回答根拠がまだありません。';return}
+ const domainNames={ability:'能力',traits:'特性',motivation:'動機',needs:'ニーズ',values:'価値観',behavior:'行動傾向',environment:'環境適合'};
+ rows.forEach(c=>{const row=document.createElement('article');row.className='cluster-row';const head=document.createElement('div');head.className='cluster-row-head';const name=document.createElement('b');name.textContent=c.name;const value=document.createElement('span');value.textContent=`参考値 ${Math.round(c.score)} / 100`;head.append(name,value);const meter=document.createElement('div');meter.className='cluster-meter';const fill=document.createElement('i');fill.style.width=`${Math.max(0,Math.min(100,c.score))}%`;meter.appendChild(fill);const small=document.createElement('small');small.textContent=`主な側面：${domainNames[c.lead_domain]||'回答特徴'}｜根拠回答 ${c.evidence_count}件｜${c.confidence==='limited_self_report'?'根拠は限定的':'自己回答に基づく参考情報'}`;row.append(head,meter,small);host.appendChild(row)});
+}
+function setupCompatibilityShare(){
+ const make=$('makeShareCode'),copy=$('copyShareCode'),mine=$('myShareCode'),partner=$('partnerShareCode'),compare=$('comparePartner'),out=$('compatibilityResult');
+ make?.addEventListener('click',()=>{try{mine.value=encodeCompatibilityAnswers(engineAnswers());copy.disabled=false;toast('共有コードを作成しました。相手に送る前に内容を確認してください。')}catch(e){toast(e.message)}});
+ copy?.addEventListener('click',async()=>{try{if(!mine.value)throw new Error('先に共有コードを作成してください。');if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(mine.value);toast('共有コードをコピーしました。')}else{mine.focus();mine.select();toast('コードを選択しました。長押ししてコピーしてください。')}}catch(e){toast(e.message||'コピーできませんでした。コードを長押ししてコピーしてください。')}});
+ compare?.addEventListener('click',()=>{try{
+  const partnerAnswers=decodeCompatibilityAnswers(partner.value);
+  const partnerProfile=buildPersonalityProfile(partnerAnswers);
+  const comparison=comparePersonalityProfiles(window.__mypintoResult,partnerProfile);
+  const narrative=buildCompatibilityNarrative(comparison);out.innerHTML='';
+  const crest=document.createElement('section');crest.className='compat-crest';
+  const mark=document.createElement('div');mark.className='compat-crest-mark'+(narrative.status!=='estimated'?' is-pending':'');mark.setAttribute('aria-hidden','true');const crestImage=document.createElement('img');crestImage.src='assets/compatibility-crystal-crest.png';crestImage.alt='';crestImage.decoding='async';const crestGlyph=document.createElement('span');crestGlyph.textContent='✧';mark.append(crestImage,crestGlyph);
+  const copy=document.createElement('div');copy.className='compat-crest-copy';
+  const kicker=document.createElement('small');kicker.textContent='MY PINTO · RELATIONSHIP EMBLEM';
+  const title=document.createElement('h4');title.textContent=narrative.title;
+  const sub=document.createElement('p');sub.textContent=narrative.subtitle;
+  copy.append(kicker,title,sub);crest.append(mark,copy);out.appendChild(crest);
+  if(comparison.similarity_score===null){const p=document.createElement('p');p.textContent=comparison.reason||'比較できる根拠が不足しています。回答を確認してから、もう一度お試しください。';out.appendChild(p);return;}
+  const score=document.createElement('div');score.className='compat-score';score.textContent=`回答傾向の類似度（参考）：${comparison.similarity_score} / 100`;out.appendChild(score);
+  const note=document.createElement('p');note.textContent=comparison.reason;out.appendChild(note);
+  const section=(heading,items,empty)=>{const wrap=document.createElement('div');wrap.className='compat-insight';const h=document.createElement('b');h.textContent=heading;wrap.appendChild(h);const p=document.createElement('p');p.textContent=items.length?items.join('・'):empty;wrap.appendChild(p);out.appendChild(wrap)};
+  section('共通点として表れた領域',narrative.highlights,'今回の比較では、特に強い共通領域は特定されませんでした。');
+  section('違いが見られた領域',narrative.differences,'大きな差が見られる領域はありませんでした。');
+  section('関係を深める会話のヒント',narrative.prompts,'互いの感じ方を具体的な経験とともに話してみましょう。');
+  comparison.axes.forEach(axis=>{const row=document.createElement('div');row.className='compat-axis';const name=document.createElement('b');name.textContent=axis.name;const value=document.createElement('span');value.textContent=axis.score===null?'比較根拠不足':`${axis.score} / 100`;row.append(name,value);out.appendChild(row)});
+ }catch(e){out.textContent=e.message||'共有コードを確認してください。'}});
+}
+setupCompatibilityShare();
 function showResult(){
  clearTimeout(resultTimer);
  const r=makeResult();window.__mypintoResult=r;
  const done=r.analysis.domain_summary.reduce((n,d)=>n+d.answered_questions,0);
  $('resultSummary')?.remove();
- renderBody(r);renderDomains(r);renderEssence(r);renderStrengths(r);renderEnvironment(r);renderRoadmap(r);
+ renderPersonalEmblem(r);renderBody(r);renderDomains(r);renderEssence(r);renderStrengths(r);renderClusterSummary(r);renderEnvironment(r);renderRoadmap(r);
  diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
  resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},7000);
 }
@@ -1190,23 +1300,24 @@ function renderBody(r){
   document.querySelectorAll('.body-hotspot').forEach(x=>x.classList.remove('active'));
   list.children[i]?.classList.add('active');
   hot.children[i]?.classList.add('active');
-  const usable=region.features.filter(f=>f.strength!==null).sort((a,b)=>b.strength-a.strength).slice(0,3);
-  const highest=usable.length?Math.max(...usable.map(f=>Number(f.strength))):null;
-  const level=highest===null?'回答データなし':highest>=3?'強特徴':highest<=1.5?'弱特徴':'中程度';
-  const levelColor=highest===null?'#66736a':highest>=3?'#087b20':highest<=1.5?'#65717b':'#946000';
+  const usable=region.features.filter(f=>Number.isFinite(f.strength)).sort((a,b)=>b.strength-a.strength).slice(0,3);
+  const score=Number(region.score);
+  const level=score>=3?'高め':score<=1.5?'控えめ':'中間';
+  const levelColor=score>=3?'#087b20':score<=1.5?'#65717b':'#946000';
+  const confidence=region.evidence_confidence==='consistent'?'複数の回答根拠':region.evidence_confidence==='multiple'?'複数の回答根拠':'回答根拠は限定的';
   const rows=usable.length?usable.map(f=>{
     const v=Number(f.strength);const strong=v>=3;
-    const explanation=strong?'この項目は、今回の回答で高めに表れています。日常の具体的な場面でも活かせているか振り返ると、特徴をつかみやすくなります。':v<=1.5?'今回の回答では控えめな評価です。場面や経験によって変わるため、必要な機会があったかも含めて振り返ってみましょう。':'今回の回答では中程度の評価です。どのような場面で表れやすいかを振り返ると、自分の傾向を整理できます。';
-    return `<div class="region-feature-row"><b>${f.name}</b><span class="region-score">自己評価：${v.toFixed(1)} / 4点</span><p class="${strong?'feature-high':''}">${explanation}</p></div>`;
-  }).join(''):'<p>この部位に関連する回答はありません。経験や機会がなかった場合もあります。</p>';
-  detail.innerHTML=`<div class="region-detail-head"><b>${region.name}｜${region.focus}</b><strong style="color:${levelColor}">${level}</strong></div>${rows}<p class="region-note">${region.note}</p>`;
+    const explanation=strong?'今回の回答では高めに表れています。実際の場面でも同じ傾向があるか振り返ると、特徴をより具体的に捉えられます。':v<=1.5?'今回の回答では控えめに表れています。経験や場面によって変わる可能性もあります。':'今回の回答では中間的に表れています。どのような場面で表れるかを振り返ってみましょう。';
+    return `<div class="region-feature-row"><b>${f.name}</b><span class="region-score">回答値：${v.toFixed(1)} / 4点</span><p class="${strong?'feature-high':''}">${explanation}</p></div>`;
+  }).join(''):'<p>この部位に関連する回答はありません。</p>';
+  detail.innerHTML=`<div class="region-detail-head"><b>${region.rank_label}｜${region.name}・${region.focus}</b><strong style="color:${levelColor}">${level}</strong></div><p class="region-score-summary">部位スコア：${score.toFixed(2)} / 4点｜根拠回答：${region.evidence_count}件（${confidence}）</p>${rows}<p class="region-note">${region.note}</p>`;
  };
  r.body.forEach((region,i)=>{
-  const color=BODY_COLORS[i];
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<b>${region.name}</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
-  const [x,y]=BODY_POSITIONS[i];const dot=document.createElement('span');dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
+  const color=BODY_COLORS[region.source_index];
+  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<b>${region.rank_label} ${region.name}</b><span>${region.score.toFixed(2)} / 4</span>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
+  const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('span');dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
  });
- detail.innerHTML='部位ボタンを選ぶと、対応する位置だけが点灯し、関連する特徴と評価の説明が表示されます。';
+ detail.innerHTML=r.body.length?'回答傾向スコア上位の3部位を表示しています。部位を選ぶと、根拠となった回答傾向を確認できます。':'採点できる回答が不足しているため、人体マップの順位を表示できません。';
 }
 function renderDomains(r){
  const host=$('domainBars');host.innerHTML='';
