@@ -1153,6 +1153,34 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .emblem-kicker{font-size:17px!important;letter-spacing:.20em!important}
 }
 
+
+
+/* v17: iOS Safari stability pass — keep depth, avoid GPU-heavy filter stacks */
+#result .emblem-seal,
+#result .emblem-artwork,
+#result .emblem-artwork svg,
+#result .emblem-artwork svg *{
+  filter:none!important;
+  transform:none!important;
+}
+#result .emblem-seal{
+  width:min(82vw,350px)!important;
+  height:min(82vw,350px)!important;
+  box-shadow:0 18px 30px rgba(20,36,62,.18),0 5px 12px rgba(40,62,96,.12),inset 0 1px 2px rgba(255,255,255,.95)!important;
+}
+#result .emblem-artwork svg{overflow:visible!important}
+#result .personal-emblem-panel,
+#result .emblem-kanji-panel,
+#result .result-card{
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+}
+#result .personal-emblem-panel:after{filter:none!important;opacity:.55!important}
+@media(max-width:520px){
+  #result .personal-emblem-panel{box-shadow:0 12px 26px rgba(24,43,72,.14),inset 0 1px 2px #fff!important}
+  #result .emblem-seal{width:min(82vw,330px)!important;height:min(82vw,330px)!important}
+}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1330,10 +1358,10 @@ function emblemSvgMarkup(d){
  const flowPath=flow.includes('cross')||flow.includes('interwoven')?'<path d="M35 92C70 28 150 28 185 108M35 108C70 172 150 172 185 92"/>':flow.includes('ascending')||flow.includes('expanding')?'<path d="M40 145C72 132 73 82 110 78C147 74 145 42 180 34"/>':flow.includes('outward')||flow.includes('radiating')?'<path d="M110 100L110 22M110 100L178 62M110 100L178 138M110 100L110 178M110 100L42 138M110 100L42 62"/>':'<path d="M34 100C52 48 168 48 186 100C168 152 52 152 34 100Z"/>';
  const glowPoints={'center':[[110,100]],'top':[[110,24]],'bottom':[[110,176]],'left':[[34,100]],'right':[[186,100]],'upper-left':[[58,53]],'upper-right':[[162,53]],'lower-left':[[58,147]],'lower-right':[[162,147]],'four-corners':[[55,45],[165,45],[55,155],[165,155]],'outer-nodes':[[110,22],[178,62],[178,138],[110,178],[42,138],[42,62]],'vertical-axis':[[110,30],[110,100],[110,170]],'inner-ring':[[110,55],[145,100],[110,145],[75,100]],'inner-frame':[[55,55],[165,55],[165,145],[55,145]],'outer-star':[[110,10],[190,42],[198,128],[132,190],[15,83]]};
  const points=(d?.glow||['center']).flatMap(k=>glowPoints[k]||[]);
- const glows=points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${5+intensity*5}" fill="${c[0]}" opacity="${.28+intensity*.45}" filter="url(#emGlow)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity=".95"/>`).join('');
+ const glows=points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${5+intensity*5}" fill="${c[0]}" opacity="${.28+intensity*.45}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity=".95"/>`).join('');
  const orbitRadius=72+Math.round(intensity*8);
  const microNodes=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=110+Math.cos(a)*orbitRadius,y=100+Math.sin(a)*orbitRadius;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/>`}).join('');
- return `<svg viewBox="0 0 220 200" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34465F"/><stop offset=".12" stop-color="#FDFEFF"/><stop offset=".27" stop-color="${c[2]}"/><stop offset=".43" stop-color="#FFFFFF"/><stop offset=".61" stop-color="${c[1]}"/><stop offset=".78" stop-color="#F8FCFF"/><stop offset="1" stop-color="#42566F"/></linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity=".08"/><stop offset=".48" stop-color="${c[1]}" stop-opacity=".3"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".08"/></linearGradient><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="${c[0]}" stop-opacity=".28"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".04"/></radialGradient><filter id="emGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2+intensity*4}"/></filter><filter id="emDepth" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="edgeBlur"/><feOffset in="edgeBlur" dx="0" dy="5" result="edgeShadow"/><feComposite in="edgeShadow" in2="SourceAlpha" operator="out" result="edgeShade"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="softEdge"/><feSpecularLighting in="softEdge" surfaceScale="6" specularConstant=".72" specularExponent="24" lighting-color="#ffffff" result="edgeLight"><fePointLight x="-120" y="-150" z="180"/></feSpecularLighting><feComposite in="edgeLight" in2="SourceAlpha" operator="in" result="edgeHighlight"/><feMerge><feMergeNode in="edgeShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="edgeHighlight"/></feMerge></filter></defs><circle cx="110" cy="100" r="91" fill="none" stroke="url(#emMetal)" stroke-width="1.2" opacity=".55" stroke-dasharray="2 5"/><path d="${path}" fill="none" stroke="#2E4058" stroke-opacity=".38" stroke-width="19" stroke-linejoin="round" transform="translate(0 6)"/><path d="${path}" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="11" stroke-linejoin="round" filter="url(#emDepth)"/><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".96" stroke-width="2.1" stroke-linejoin="round" transform="translate(-1 -1)"/><path d="${path}" fill="none" stroke="${c[0]}" stroke-opacity=".5" stroke-width="1.1" stroke-linejoin="round" transform="translate(1 2)"/><g fill="none" stroke="${c[0]}" stroke-width="1.35" opacity=".82">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="4" opacity=".28">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.25" opacity=".9">${flowPath}</g><g>${microNodes}${glows}</g><circle cx="110" cy="100" r="25" fill="url(#emCore)"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/></svg>`;
+ return `<svg viewBox="0 0 220 200" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34465F"/><stop offset=".12" stop-color="#FDFEFF"/><stop offset=".27" stop-color="${c[2]}"/><stop offset=".43" stop-color="#FFFFFF"/><stop offset=".61" stop-color="${c[1]}"/><stop offset=".78" stop-color="#F8FCFF"/><stop offset="1" stop-color="#42566F"/></linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity=".08"/><stop offset=".48" stop-color="${c[1]}" stop-opacity=".3"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".08"/></linearGradient><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="${c[0]}" stop-opacity=".28"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".04"/></radialGradient><filter id="emGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2+intensity*4}"/></filter><filter id="emDepth" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="edgeBlur"/><feOffset in="edgeBlur" dx="0" dy="5" result="edgeShadow"/><feComposite in="edgeShadow" in2="SourceAlpha" operator="out" result="edgeShade"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="softEdge"/><feSpecularLighting in="softEdge" surfaceScale="6" specularConstant=".72" specularExponent="24" lighting-color="#ffffff" result="edgeLight"><fePointLight x="-120" y="-150" z="180"/></feSpecularLighting><feComposite in="edgeLight" in2="SourceAlpha" operator="in" result="edgeHighlight"/><feMerge><feMergeNode in="edgeShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="edgeHighlight"/></feMerge></filter></defs><circle cx="110" cy="100" r="91" fill="none" stroke="url(#emMetal)" stroke-width="1.2" opacity=".55" stroke-dasharray="2 5"/><path d="${path}" fill="none" stroke="#2E4058" stroke-opacity=".38" stroke-width="19" stroke-linejoin="round" transform="translate(0 6)"/><path d="${path}" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="11" stroke-linejoin="round" /><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".96" stroke-width="2.1" stroke-linejoin="round" transform="translate(-1 -1)"/><path d="${path}" fill="none" stroke="${c[0]}" stroke-opacity=".5" stroke-width="1.1" stroke-linejoin="round" transform="translate(1 2)"/><g fill="none" stroke="${c[0]}" stroke-width="1.35" opacity=".82">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="4" opacity=".28">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.25" opacity=".9">${flowPath}</g><g>${microNodes}${glows}</g><circle cx="110" cy="100" r="25" fill="url(#emCore)"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/></svg>`;
 }
 function renderPersonalEmblem(r){
  const e=r.emblem||{};const title=$('emblemTitle'),name=$('emblemName'),narrative=$('emblemNarrative'),seal=$('emblemSeal'),art=$('emblemArtwork'),list=$('emblemKanjiList'),foot=$('emblemFootnote');
