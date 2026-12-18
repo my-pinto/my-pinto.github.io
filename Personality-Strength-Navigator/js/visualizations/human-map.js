@@ -293,7 +293,7 @@ export function buildHumanMap(analysis) {
   for (const region of scoredRegions) tieCounts.set(region.score, (tieCounts.get(region.score) || 0) + 1);
 
   // 根拠のある部位だけを返す。回答が不足している場合は、無理に3部位を作らない。
-  return scoredRegions.slice(0, 3).map(region => ({
+  return scoredRegions.map(region => ({
     ...region,
     rank_label: tieCounts.get(region.score) > 1 ? `同率${region.rank}位` : `第${region.rank}位`,
     display: region.score >= 3 ? "subtle" : "neutral"
