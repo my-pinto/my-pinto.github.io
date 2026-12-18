@@ -2,15 +2,27 @@ import assert from 'node:assert/strict';
 import { buildEmblemDesign } from './emblem-design-engine.js';
 const make=(id,score=85)=>({id,score,core_feature_count:2,evidence_count:3,confidence:'multiple_answers'});
 const analytical=buildEmblemDesign([make('inquiry_structure'),make('planning_outlook',72)],'provisional');
-const creative=buildEmblemDesign([make('creation_change'),make('growth_learning',78)],'provisional');
-const relational=buildEmblemDesign([make('interpersonal_understanding'),make('expression_collaboration',75)],'provisional');
-assert.notEqual(analytical.outline,creative.outline,'外形が特徴に応じて変わる');
-assert.notEqual(analytical.pattern,creative.pattern,'内側の幾何学が特徴に応じて変わる');
-assert.notEqual(analytical.flow,creative.flow,'光の流れが特徴に応じて変わる');
-assert.notEqual(analytical.metal,creative.metal,'素材表現が特徴に応じて変わる');
-assert.notDeepEqual(analytical.colors,creative.colors,'配色が特徴に応じて変わる');
-assert.notDeepEqual(analytical.glow,relational.glow,'発光位置が特徴に応じて変わる');
 assert.equal(buildEmblemDesign([], 'insufficient_evidence').status,'held','根拠不足時は造形を保留');
-assert.ok(analytical.glow_intensity>=0.28&&analytical.glow_intensity<=0.85,'発光強度を範囲内に制限');
-console.log('PASS individual emblem geometry: outline, pattern, flow, material, palette, glow');
+assert.ok(analytical.glow_intensity>=0.3&&analytical.glow_intensity<=0.82,'発光強度を範囲内に制限');
+assert.ok(Number.isInteger(analytical.design_index)&&analytical.design_index>=0&&analytical.design_index<1024,'1024デザイン番号');
+assert.ok(analytical.frame_style&&analytical.background_style&&analytical.shape_family,'枠・背景・外形を必ず持つ');
+assert.ok(analytical.background_stops?.length===3,'背景色を3段階で保持');
+assert.deepEqual(analytical,buildEmblemDesign([make('inquiry_structure'),make('planning_outlook',72)],'provisional'),'同じ回答傾向は同じデザインを再現');
+const ids=['inquiry_structure','planning_outlook','creation_change','growth_learning','interpersonal_understanding','execution_improvement','autonomy_decision','achievement_results','security_pace','integrity_consistency'];
+const samples=[];
+for(let j=0;j<120;j++){
+ const clusters=ids.map((id,i)=>make(id,((j*17+i*23)%97)+1)).sort((a,b)=>b.score-a.score);
+ const features=ids.map((id,i)=>({id,strength:((j*3+i*7)%5),confidence:'multiple_answers'}));
+ samples.push(buildEmblemDesign(clusters,'provisional',{features}));
+}
+for(const key of ['shape_family','frame_style']){
+ assert.equal(new Set(samples.map(x=>x[key])).size,8,`${key}は8系統すべてを使用`);
+}
+for(const key of ['background_style','pattern']){
+ assert.equal(new Set(samples.map(x=>x[key])).size,4,`${key}は4系統すべてを使用`);
+}
+assert.ok(new Set(samples.map(x=>x.material)).size>=3,'素材系統も回答傾向に応じて変化');
+assert.ok(new Set(samples.map(x=>x.design_index)).size>100,'プロフィール変化でデザインコードが十分に分散');
+console.log('PASS 1024 signature range and deterministic regeneration');
+console.log('PASS silhouette, frame, background, inner geometry and material silhouette and frame each have 8 families; background and inner geometry each have 4 families');
 console.log('PASS insufficient evidence holds personalized design');

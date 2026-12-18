@@ -69,6 +69,6 @@ export function buildPersonalEmblem(analysis,providedClusters=null){
  const leading=selected.map((item,index)=>({...item,position:index+1}));
  const narrative=leading.length?`「${leading.map(x=>x.kanji).join('')}」は、${leading.map(x=>`${x.kanji}（${x.meaning}）`).join('、')}という特徴を組み合わせた、回答に基づく個性の象徴です。`:indistinct?'回答の傾向が全体的に均等なため、現時点では特徴を無理に順位づけせず、個性紋章を保留します。':'有効な回答根拠が不足しているため、個性紋章はまだ確定できません。';
  const status=enough?'provisional':indistinct?'insufficient_distinction':'insufficient_evidence';
- const design=buildEmblemDesign(clusters,status);
+ const design=buildEmblemDesign(clusters,status,analysis);
  return {schema_version:'1.1.0',status,title:enough?leading.map(x=>x.kanji).join(''):'紋章準備中',kanji:leading,palette,narrative,design,selection_method:'回答根拠のあるクラスターから候補を生成し、同一クラスター内の重複と意味の近い漢字を避けて選出。造形は上位特徴クラスターに基づく決定論的な象徴表現です。',limitations:['漢字の選出はMyPinto独自の表現ルールによるもので、標準化された心理尺度ではありません。','回答根拠が少ない場合、3文字を無理に確定しません。','色名・配色は象徴的なデザイン表現であり、心理特性を測定するものではありません。'],candidate_count:candidates.length,clusters_used:[...new Set(leading.map(x=>x.cluster_id))],clusters};
 }
