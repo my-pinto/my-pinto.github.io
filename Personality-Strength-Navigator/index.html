@@ -1552,7 +1552,7 @@ function renderBody(r){
  const topRegions=(r.body||[]).slice(0,3);
 topRegions.forEach((region,i)=>{
   const color=BODY_COLORS[region.source_index],imageStyle=partStyle(region.id);
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-image" style="${imageStyle}" aria-hidden="true"></span><span class="region-chip-name">${esc(region.name)}</span><b>${Number(region.score).toFixed(2)}点</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
+  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-image" style="${imageStyle}" aria-hidden="true"></span><span class="region-chip-name">${esc(region.name)}</span><b>${(Number(region.score)*25).toFixed(0)}点</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
   const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-label',region.name+'を選択');dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
  });
  if(topRegions.length)selectRegion(topRegions[0],0);
