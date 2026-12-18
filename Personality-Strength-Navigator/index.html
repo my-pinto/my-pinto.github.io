@@ -1191,6 +1191,19 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .emblem-kanji-item strong{font-family:"Yuji Syuku","HGP行書体","游教科書体", "Yu Mincho", "Hiragino Mincho ProN",serif!important;font-weight:400!important;letter-spacing:.08em!important;font-size:clamp(31px,7vw,43px)!important;line-height:1.25!important;text-shadow:0 1px 0 #fff,0 2px 5px rgba(54,77,111,.14)!important}
 #result .emblem-kanji-heading{font-family:"LINE Seed JP",sans-serif!important}
 @media(max-width:520px){#result .personal-emblem-panel{padding:18px 10px 14px!important}#result .emblem-seal{width:min(68vw,250px)!important;height:min(68vw,250px)!important;max-width:100%!important}#result .emblem-main{overflow:hidden!important}#result .emblem-kanji-item strong{font-size:clamp(29px,8vw,38px)!important}}
+
+/* v20: centered one-line label, precisely centered emblem, premium relief and brush title */
+#result .emblem-kicker{display:block!important;white-space:nowrap!important;word-break:keep-all!important;width:100%!important;text-align:center!important;font-size:clamp(11px,3.1vw,17px)!important;letter-spacing:clamp(.06em,.20vw,.14em)!important;line-height:1.2!important;margin:0 auto 12px!important;padding:0 2px!important;}
+#result .personal-emblem-panel{overflow:hidden!important;min-width:0!important;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.99),rgba(248,251,255,.98) 36%,rgba(226,235,248,.98) 100%)!important;border:1px solid rgba(128,151,184,.62)!important;box-shadow:0 18px 36px rgba(32,52,82,.16),inset 0 2px 0 rgba(255,255,255,.98),inset 0 -8px 18px rgba(86,111,151,.12)!important;}
+#result .emblem-main{display:grid!important;place-items:center!important;width:100%!important;min-width:0!important;overflow:hidden!important;margin:0 auto!important;}
+#result .emblem-seal{display:grid!important;place-items:center!important;position:relative!important;width:clamp(190px,52vw,270px)!important;height:clamp(190px,52vw,270px)!important;max-width:100%!important;min-width:0!important;flex:0 1 auto!important;margin:0 auto!important;border-radius:50%!important;overflow:hidden!important;background:radial-gradient(circle at 32% 20%,#fff 0%,#f5f8ff 22%,#dce6f5 58%,#b7c7df 100%)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 16px 28px rgba(28,46,75,.22),0 4px 9px rgba(39,58,88,.16),inset 0 3px 5px rgba(255,255,255,.98),inset 0 -8px 14px rgba(53,75,111,.2)!important;}
+#result .emblem-seal:before{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.96);box-shadow:0 0 0 2px rgba(100,126,165,.48),0 0 0 6px rgba(255,255,255,.78),0 0 0 8px rgba(76,99,137,.24),inset 0 2px 4px #fff,inset 0 -4px 9px rgba(51,73,108,.2);pointer-events:none;z-index:2;}
+#result .emblem-seal:after{content:"";position:absolute;inset:13px;border-radius:50%;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 0 12px rgba(255,255,255,.55),0 0 12px rgba(255,255,255,.5);pointer-events:none;z-index:2;}
+#result .emblem-artwork{position:relative!important;inset:auto!important;display:grid!important;place-items:center!important;width:88%!important;height:88%!important;max-width:88%!important;max-height:88%!important;overflow:hidden!important;z-index:1!important;filter:none!important;}
+#result .emblem-artwork svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:hidden!important;preserveAspectRatio:xMidYMid meet;filter:none!important;}
+#result .emblem-kanji-item strong{font-family:"Yuji Syuku",serif!important;font-weight:400!important;letter-spacing:.08em!important;font-size:clamp(31px,7vw,43px)!important;line-height:1.25!important;text-shadow:0 1px 0 #fff,0 2px 5px rgba(54,77,111,.14)!important;}
+@media(max-width:520px){#result .emblem-kicker{font-size:clamp(10px,3.3vw,14px)!important;letter-spacing:.06em!important;margin-bottom:9px!important}#result .emblem-seal{width:min(68vw,238px)!important;height:min(68vw,238px)!important}#result .emblem-artwork{width:88%!important;height:88%!important}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1231,7 +1244,7 @@ header{border-bottom:1px solid #d8dfd8!important}
   </header>
   <div class="result-cards result-cards-vertical">
    <section class="result-card result-emblem-card" aria-labelledby="emblemCardTitle">
-    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="emblemCardTitle">個性紋章</h3><p>固有の幾何学シンボルとして表現しています。</p></div></div>
+    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="emblemCardTitle">個性紋章</h3><p>あなたの幾何学シンボルです。</p></div></div>
     <section class="personal-emblem-panel" id="personalEmblemPanel" aria-label="あなた固有の幾何学シンボル">
      <div class="emblem-kicker">YOUR PERSONAL EMBLEM</div>
      <div class="emblem-main"><div class="emblem-seal is-pending" id="emblemSeal" aria-hidden="true"><div class="emblem-artwork" id="emblemArtwork"></div></div></div>
@@ -1330,44 +1343,63 @@ function makeResult(){const profile=buildPersonalityProfile(engineAnswers());ret
 let resultTimer=null;
 function emblemSvgMarkup(d){
  const c=d?.colors||['#6EAED0','#8F9ED4','#C6D8E8'];
- const intensity=Number.isFinite(d?.glow_intensity)?d.glow_intensity:.25;
- const outline={
-  'precision-orbit':'M110 14 C160 14 196 50 196 100 C196 150 160 186 110 186 C60 186 24 150 24 100 C24 50 60 14 110 14Z',
-  'open-orbit':'M110 13 C164 17 194 54 191 99 C188 145 154 183 105 187 C57 190 22 153 27 108 C31 68 55 42 83 29',
-  'octagonal-frame':'M75 15 L145 15 L195 65 L195 135 L145 185 L75 185 L25 135 L25 65Z',
-  'radial-shield':'M110 12 L174 38 L195 100 L174 162 L110 188 L46 162 L25 100 L46 38Z',
-  'independent-orbits':'M110 15 C159 15 194 50 194 100 C194 150 159 185 110 185 C61 185 26 150 26 100 C26 50 61 15 110 15Z',
-  'interlocking-rings':'M110 17 C154 17 190 53 190 97 C190 141 154 177 110 177 C66 177 30 141 30 97 C30 53 66 17 110 17Z',
-  'spiral-orbit':'M110 16 C164 16 194 55 190 103 C186 151 151 183 105 184 C63 185 29 155 28 115',
-  'balanced-diamond':'M110 12 L190 100 L110 188 L30 100Z',
-  'star-orbit':'M110 10 L132 62 L190 42 L158 94 L198 128 L142 135 L132 190 L96 148 L42 174 L61 119 L15 83 L75 76Z',
-  'nested-circle':'M110 18 C155 18 192 55 192 100 C192 145 155 182 110 182 C65 182 28 145 28 100 C28 55 65 18 110 18Z',
-  'nested-frame':'M55 18 L165 18 L192 45 L192 155 L165 182 L55 182 L28 155 L28 45Z'
+ const intensity=Math.max(0,Math.min(1,Number.isFinite(d?.glow_intensity)?d.glow_intensity:.35));
+ const outlines={
+  'precision-orbit':'M110 12 C160 12 198 50 198 100 C198 150 160 188 110 188 C60 188 22 150 22 100 C22 50 60 12 110 12Z',
+  'open-orbit':'M110 12 C163 15 197 52 194 101 C191 151 154 185 105 188 C57 191 22 153 26 106 C29 69 55 38 86 25',
+  'octagonal-frame':'M72 12 L148 12 L198 62 L198 138 L148 188 L72 188 L22 138 L22 62Z',
+  'radial-shield':'M110 10 L177 37 L200 100 L177 163 L110 190 L43 163 L20 100 L43 37Z',
+  'independent-orbits':'M110 14 C157 14 193 50 193 100 C193 150 157 186 110 186 C63 186 27 150 27 100 C27 50 63 14 110 14Z',
+  'interlocking-rings':'M110 12 C154 12 190 46 190 90 C190 134 154 168 110 168 C66 168 30 134 30 90 C30 46 66 12 110 12Z',
+  'spiral-orbit':'M110 12 C163 12 198 52 194 103 C190 153 153 188 105 188 C60 188 25 155 25 111 C25 72 52 43 84 30',
+  'balanced-diamond':'M110 8 L198 100 L110 192 L22 100Z',
+  'star-orbit':'M110 8 L133 57 L190 35 L160 91 L204 128 L146 137 L133 192 L96 151 L39 179 L60 120 L13 82 L75 73Z',
+  'nested-circle':'M110 18 C155 18 190 53 190 100 C190 147 155 182 110 182 C65 182 30 147 30 100 C30 53 65 18 110 18Z',
+  'nested-frame':'M54 12 L166 12 L198 44 L198 156 L166 188 L54 188 L22 156 L22 44Z'
  };
- const path=outline[d?.outline]||outline['precision-orbit'];
- const pattern=d?.pattern||'concentric-grid';
+ const outlineKey=d?.outline||'precision-orbit';
+ const path=outlines[outlineKey]||outlines['precision-orbit'];
+ const pattern=String(d?.pattern||'concentric-grid').toLowerCase();
  let inner='';
- if(pattern.includes('radial')||pattern==='radiant-facets'||pattern==='target-rings'){
-  inner=Array.from({length:12},(_,i)=>`<path d="M110 42 L${110+Math.cos(i*Math.PI/6)*66} ${100+Math.sin(i*Math.PI/6)*66}"/>`).join('');
+ if(pattern.includes('radial')||pattern.includes('radiant')||pattern.includes('sun')){
+  inner=Array.from({length:16},(_,i)=>{const a=i*Math.PI/8;return `<path d="M110 100 L${(110+Math.cos(a)*69).toFixed(1)} ${(100+Math.sin(a)*69).toFixed(1)}"/>`}).join('')+'<circle cx="110" cy="100" r="48"/><circle cx="110" cy="100" r="28"/>';
  }else if(pattern.includes('grid')||pattern.includes('lattice')){
-  inner='<path d="M55 55L165 145M165 55L55 145M110 38V162M38 100H182M72 42L148 158M148 42L72 158"/>';
- }else if(pattern.includes('facet')||pattern==='protected-core'){
-  inner='<path d="M110 42L157 72L157 128L110 158L63 128L63 72Z M110 55L145 100L110 145L75 100Z M63 72L157 128M157 72L63 128"/>';
+  inner='<path d="M48 55L172 145M172 55L48 145M110 30V170M30 100H190M68 35L152 165M152 35L68 165M42 72L178 128M42 128L178 72"/><path d="M72 45L148 45L172 100L148 155L72 155L48 100Z"/>';
+ }else if(pattern.includes('facet')||pattern.includes('protected')||pattern.includes('crystal')){
+  inner='<path d="M110 30L166 66L166 134L110 170L54 134L54 66Z M110 42L148 100L110 158L72 100Z M54 66L166 134M166 66L54 134M110 30V170"/>';
+ }else if(pattern.includes('hex')){
+  inner='<path d="M110 34L145 54L145 94L110 114L75 94L75 54Z M110 106L145 126L145 166L110 186L75 166L75 126Z M40 70L75 90L75 130L40 150L22 140M180 70L145 90L145 130L180 150L198 140"/>';
+ }else if(pattern.includes('spiral')){
+  inner='<path d="M110 100 C110 78 140 78 140 100 C140 130 98 137 82 111 C61 76 94 48 126 53 C169 59 181 111 153 143 C119 181 55 160 45 111"/>';
+ }else if(pattern.includes('wave')||pattern.includes('flow')){
+  inner='<path d="M34 68C58 42 82 42 110 68S162 94 186 68M34 100C58 74 82 74 110 100S162 126 186 100M34 132C58 106 82 106 110 132S162 158 186 132"/>';
+ }else if(pattern.includes('cross')||pattern.includes('axis')){
+  inner='<path d="M110 28V172M38 100H182M60 50L160 150M160 50L60 150"/><path d="M88 52H132V148H88Z M60 78H160V122H60Z"/>';
+ }else if(pattern.includes('star')){
+  inner='<path d="M110 30L127 78L178 61L145 101L180 141L128 126L110 174L92 126L40 141L75 101L42 61L93 78Z"/><circle cx="110" cy="100" r="24"/>';
+ }else if(pattern.includes('target')||pattern.includes('concentric')||pattern.includes('ring')){
+  inner='<circle cx="110" cy="100" r="68"/><circle cx="110" cy="100" r="52"/><circle cx="110" cy="100" r="36"/><circle cx="110" cy="100" r="20"/><path d="M110 24V176M34 100H186"/>';
  }else{
-  inner='<circle cx="110" cy="100" r="58"/><circle cx="110" cy="100" r="42"/><circle cx="110" cy="100" r="26"/><path d="M110 34V166M44 100H176"/>';
+  inner='<path d="M110 30L170 100L110 170L50 100Z M110 48L152 100L110 152L68 100Z M110 30V170M50 100H170"/><circle cx="110" cy="100" r="18"/>';
  }
- const flow=d?.flow||'balanced-orbit';
- const flowPath=flow.includes('cross')||flow.includes('interwoven')?'<path d="M35 92C70 28 150 28 185 108M35 108C70 172 150 172 185 92"/>':flow.includes('ascending')||flow.includes('expanding')?'<path d="M40 145C72 132 73 82 110 78C147 74 145 42 180 34"/>':flow.includes('outward')||flow.includes('radiating')?'<path d="M110 100L110 22M110 100L178 62M110 100L178 138M110 100L110 178M110 100L42 138M110 100L42 62"/>':'<path d="M34 100C52 48 168 48 186 100C168 152 52 152 34 100Z"/>';
- const glowPoints={'center':[[110,100]],'top':[[110,24]],'bottom':[[110,176]],'left':[[34,100]],'right':[[186,100]],'upper-left':[[58,53]],'upper-right':[[162,53]],'lower-left':[[58,147]],'lower-right':[[162,147]],'four-corners':[[55,45],[165,45],[55,155],[165,155]],'outer-nodes':[[110,22],[178,62],[178,138],[110,178],[42,138],[42,62]],'vertical-axis':[[110,30],[110,100],[110,170]],'inner-ring':[[110,55],[145,100],[110,145],[75,100]],'inner-frame':[[55,55],[165,55],[165,145],[55,145]],'outer-star':[[110,10],[190,42],[198,128],[132,190],[15,83]]};
- const points=(d?.glow||['center']).flatMap(k=>glowPoints[k]||[]);
- const glows=points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${5+intensity*5}" fill="${c[0]}" opacity="${.28+intensity*.45}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#fff" opacity=".95"/>`).join('');
- const orbitRadius=72+Math.round(intensity*8);
- const microNodes=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=110+Math.cos(a)*orbitRadius,y=100+Math.sin(a)*orbitRadius;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" fill="#fff" stroke="${c[1]}" stroke-width="1.2"/>`}).join('');
- return `<svg viewBox="0 0 220 200" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34465F"/><stop offset=".12" stop-color="#FDFEFF"/><stop offset=".27" stop-color="${c[2]}"/><stop offset=".43" stop-color="#FFFFFF"/><stop offset=".61" stop-color="${c[1]}"/><stop offset=".78" stop-color="#F8FCFF"/><stop offset="1" stop-color="#42566F"/></linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity=".08"/><stop offset=".48" stop-color="${c[1]}" stop-opacity=".3"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".08"/></linearGradient><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".42" stop-color="${c[0]}" stop-opacity=".28"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".04"/></radialGradient><filter id="emGlow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="${2+intensity*4}"/></filter><filter id="emDepth" x="-35%" y="-35%" width="170%" height="180%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="edgeBlur"/><feOffset in="edgeBlur" dx="0" dy="5" result="edgeShadow"/><feComposite in="edgeShadow" in2="SourceAlpha" operator="out" result="edgeShade"/><feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="softEdge"/><feSpecularLighting in="softEdge" surfaceScale="6" specularConstant=".72" specularExponent="24" lighting-color="#ffffff" result="edgeLight"><fePointLight x="-120" y="-150" z="180"/></feSpecularLighting><feComposite in="edgeLight" in2="SourceAlpha" operator="in" result="edgeHighlight"/><feMerge><feMergeNode in="edgeShade"/><feMergeNode in="SourceGraphic"/><feMergeNode in="edgeHighlight"/></feMerge></filter></defs><circle cx="110" cy="100" r="91" fill="none" stroke="url(#emMetal)" stroke-width="1.2" opacity=".55" stroke-dasharray="2 5"/><path d="${path}" fill="none" stroke="#2E4058" stroke-opacity=".38" stroke-width="19" stroke-linejoin="round" transform="translate(0 6)"/><path d="${path}" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="11" stroke-linejoin="round" /><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".96" stroke-width="2.1" stroke-linejoin="round" transform="translate(-1 -1)"/><path d="${path}" fill="none" stroke="${c[0]}" stroke-opacity=".5" stroke-width="1.1" stroke-linejoin="round" transform="translate(1 2)"/><g fill="none" stroke="${c[0]}" stroke-width="1.35" opacity=".82">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="4" opacity=".28">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.25" opacity=".9">${flowPath}</g><g>${microNodes}${glows}</g><circle cx="110" cy="100" r="25" fill="url(#emCore)"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="11" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width=".8"/></svg>`;
+ const flow=String(d?.flow||'balanced-orbit').toLowerCase();
+ let flowPath='';
+ if(flow.includes('cross')||flow.includes('interwoven')) flowPath='<path d="M34 88C68 24 152 24 186 112M34 112C68 176 152 176 186 88"/>';
+ else if(flow.includes('ascending')||flow.includes('expanding')) flowPath='<path d="M38 150C72 134 76 82 110 78C144 74 150 44 182 28"/>';
+ else if(flow.includes('outward')||flow.includes('radiating')) flowPath='<path d="M110 100L110 22M110 100L178 60M110 100L178 140M110 100L110 178M110 100L42 140M110 100L42 60"/>';
+ else if(flow.includes('spiral')) flowPath='<path d="M110 100C110 68 152 68 152 100C152 145 88 154 66 112"/>';
+ else flowPath='<path d="M30 100C52 42 168 42 190 100C168 158 52 158 30 100Z"/>';
+ const glowPoints={'center':[[110,100]],'top':[[110,24]],'bottom':[[110,176]],'left':[[30,100]],'right':[[190,100]],'upper-left':[[55,48]],'upper-right':[[165,48]],'lower-left':[[55,152]],'lower-right':[[165,152]],'four-corners':[[55,45],[165,45],[55,155],[165,155]],'outer-nodes':[[110,18],[184,58],[184,142],[110,182],[36,142],[36,58]],'vertical-axis':[[110,28],[110,100],[110,172]],'inner-ring':[[110,52],[158,100],[110,148],[62,100]],'inner-frame':[[55,55],[165,55],[165,145],[55,145]],'outer-star':[[110,8],[190,35],[204,128],[133,192],[13,82]]};
+ const glowKeys=Array.isArray(d?.glow)?d.glow:['center'];
+ const points=glowKeys.flatMap(k=>glowPoints[k]||[]);
+ const glows=points.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${4+intensity*5}" fill="${c[0]}" opacity="${.32+intensity*.42}"/><circle cx="${x}" cy="${y}" r="2.4" fill="#fff" opacity=".98"/>`).join('');
+ const nodes=Array.from({length:8},(_,i)=>{const a=i*Math.PI/4-Math.PI/2,x=110+Math.cos(a)*76,y=100+Math.sin(a)*76;return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i%2?2.2:3.1}" fill="#fff" stroke="${c[1]}" stroke-width="1.4"/>`}).join('');
+ const shapeFill=outlineKey.includes('diamond')||outlineKey.includes('star')?'#ffffff':'url(#emGlass)';
+ return `<svg viewBox="0 0 220 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#26364d"/><stop offset=".12" stop-color="#fff"/><stop offset=".28" stop-color="${c[2]}"/><stop offset=".46" stop-color="#fff"/><stop offset=".66" stop-color="${c[1]}"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#344862"/></linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity=".42"/><stop offset=".5" stop-color="${c[1]}" stop-opacity=".16"/><stop offset="1" stop-color="${c[2]}" stop-opacity=".46"/></linearGradient><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".38" stop-color="${c[0]}" stop-opacity=".58"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".06"/></radialGradient><clipPath id="emInside"><path d="${path}"/></clipPath></defs><circle cx="110" cy="100" r="94" fill="none" stroke="url(#emMetal)" stroke-width="2.4" opacity=".8" stroke-dasharray="${outlineKey.includes('open')?'3 7':'none'}"/><path d="${path}" fill="none" stroke="#17283f" stroke-opacity=".5" stroke-width="21" stroke-linejoin="round" transform="translate(0 6)"/><path d="${path}" fill="${shapeFill}" stroke="#233750" stroke-opacity=".5" stroke-width="15" stroke-linejoin="round"/><path d="${path}" fill="url(#emGlass)" stroke="url(#emMetal)" stroke-width="9" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".98" stroke-width="2.2" stroke-linejoin="round" transform="translate(-1 -1)"/><path d="${path}" fill="none" stroke="${c[0]}" stroke-opacity=".82" stroke-width="1.4" stroke-linejoin="round" transform="translate(1 2)"/><g clip-path="url(#emInside)"><path d="M22 62H198M22 138H198" stroke="#fff" stroke-opacity=".18" stroke-width="12"/><g fill="none" stroke="${c[0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".96">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="5" opacity=".48" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".98" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g></g><g>${nodes}${glows}</g><circle cx="110" cy="100" r="27" fill="url(#emCore)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="#fff" stroke-opacity=".95" stroke-width="1.5"/><circle cx="110" cy="100" r="8" fill="none" stroke="url(#emMetal)" stroke-width="2"/></svg>`;
 }
 function renderPersonalEmblem(r){
  const e=r.emblem||{};const title=$('emblemTitle'),name=$('emblemName'),narrative=$('emblemNarrative'),seal=$('emblemSeal'),art=$('emblemArtwork'),list=$('emblemKanjiList'),foot=$('emblemFootnote');
- if(title)title.textContent='';if(narrative)narrative.textContent=e.status==='provisional'?'回答から見られた特徴の組み合わせを、固有の幾何学シンボルとして表現しています。':(e.narrative||'今回の回答からは、紋章を作る十分な根拠がありません。');list.innerHTML='';
+ if(title)title.textContent='';if(narrative)narrative.textContent=e.status==='provisional'?'あなたの幾何学シンボルです。':(e.narrative||'今回の回答からは、紋章を作る十分な根拠がありません。');list.innerHTML='';
  const design=e.design||{};const colors=design.colors||e.palette?.colors||['#d9e8f5','#c9c0e5','#eee5f2'];seal.style.setProperty('--emblem-c1',colors[0]);seal.style.setProperty('--emblem-c2',colors[1]);seal.classList.toggle('is-pending',e.status!=='provisional');art.innerHTML=emblemSvgMarkup(design);
  if(e.status==='provisional'&&Array.isArray(e.kanji)&&e.kanji.length===3){
   name.textContent='';name.hidden=true;
