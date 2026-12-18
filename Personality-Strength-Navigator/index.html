@@ -1204,6 +1204,13 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .emblem-kanji-item strong{font-family:"Yuji Syuku",serif!important;font-weight:400!important;letter-spacing:.08em!important;font-size:clamp(31px,7vw,43px)!important;line-height:1.25!important;text-shadow:0 1px 0 #fff,0 2px 5px rgba(54,77,111,.14)!important;}
 @media(max-width:520px){#result .emblem-kicker{font-size:clamp(10px,3.3vw,14px)!important;letter-spacing:.06em!important;margin-bottom:9px!important}#result .emblem-seal{width:min(68vw,238px)!important;height:min(68vw,238px)!important}#result .emblem-artwork{width:88%!important;height:88%!important}}
 
+
+/* Human-map anatomy assets: separate transparent 3D renders, never a sprite atlas */
+#result .region-selected-image,#result .region-chip-image,#result .region-detail-image{background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:transparent!important}
+#result .region-selected-image{filter:drop-shadow(0 0 13px rgba(93,185,255,.7))!important}
+#result .region-chip-image{filter:drop-shadow(0 0 6px rgba(82,161,255,.65))!important}
+#result .region-detail-image{background-size:contain!important}
+@media(max-width:650px){#result .region-list-v2 .region-chip{min-height:42px!important}}
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1258,11 +1265,15 @@ header{border-bottom:1px solid #d8dfd8!important}
    </section>
 
    <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>13の部位と7つの視点から、回答に表れた特徴を整理します。</p></div></div>
-    <div class="body-map-layout">
-     <div class="human-visual"><img src="assets/human-personality-map.jpg" alt="顔のない人体の内部構造を部位別に色分けしたイメージ"/><div id="bodyHotspots" class="body-hotspots"></div></div>
-     <div class="body-side"><div id="regionList" class="region-list"></div><div id="regionDetail" class="region-detail" aria-live="polite">部位を選ぶと、関連する特徴が表示されます。</div></div>
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>14の部位と7つの視点から、回答に表れた特徴を整理します。</p></div></div>
+    <div class="body-map-layout body-map-layout-v2">
+     <div class="human-visual human-visual-portrait"><img src="assets/human-personality-map-portrait.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots"></div></div>
+     <div class="body-side body-side-v2">
+      <div id="regionSelected" class="region-selected" aria-live="polite"><div class="region-selected-top"><span class="region-selected-rank">部位を選択</span><span class="region-selected-score">—</span></div><div class="region-selected-main"><span class="region-selected-image" aria-label="部位イメージ"></span><div><b>人体マップ</b><small>右側の順位から部位を選択してください</small></div></div></div>
+      <div id="regionList" class="region-list region-list-v2"></div>
+     </div>
     </div>
+    <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite">部位を選択すると、回答傾向に基づく個別の説明が表示されます。</div>
    </section>
 
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
@@ -1491,40 +1502,60 @@ function showResult(){
 const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
 // 新しい横長人体画像に合わせた座標（画像内の比率）。
 const BODY_POSITIONS=[
- // 脳・目・耳・口と喉
- [50,3.8],[50,6.0],[44.5,7.2],[50,10.0],
- // 胸・心臓周辺・腹部・肩・背骨
- [52.5,23.5],[50,39.0],[42.8,20.5],[50,47.0],
- // 腕・手指・神経ネットワーク・皮膚／身体表面
- [38.0,34.5],[36.5,49.0],[50,14.0],[61.0,31.5],
- // 脚・膝・足
- [46.0,73.0],[50,94.0]
+ [50,5],[49,7],[43,8],[50,11],[50,25],[50,42],[35,25],[50,40],[28,39],[24,53],[50,16],[50,56],[43,76],[50,95]
 ];
 function renderBody(r){
- const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');list.innerHTML='';hot.innerHTML='';
+ const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail'),selected=$('regionSelected');list.innerHTML='';hot.innerHTML='';
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const PART_IMAGE_FILE={brain:'brain',eyes:'eye',ears:'ear',mouth_throat:'mouth',chest_heart:'heart',abdomen_torso:'digestive',shoulders:'shoulder',spine:'spine',arms:'arm',hands_fingers:'hand',neural_network:'neuron',skin_surface:'skin',legs_knees:'leg',feet:'foot'};
+ const partStyle=id=>`background-image:url('assets/body-parts/${PART_IMAGE_FILE[id]||'brain'}.png');background-position:center;background-size:contain;background-repeat:no-repeat`;
+ const rationaleTemplates={
+  brain:(n)=>`思考・理解・分析に関係する回答で、${n}が目立ちました。情報を整理して意味をつかむ傾向が、この部位のスコアに反映されています。`,
+  eyes:(n)=>`情報を見つけたり、周囲の変化に気づいたりする回答で、${n}が確認されました。観察や情報への注目に関する傾向が、この部位の順位につながっています。`,
+  ears:(n)=>`相手の話を聞き、意図を受け取ることに関する回答で、${n}が表れました。傾聴・理解に関する自己評価が、この部位の特徴として反映されています。`,
+  mouth_throat:(n)=>`自分の考えを言葉にして伝えることに関する回答で、${n}が確認されました。表現や説明のしやすさが、この部位のスコアを形づくっています。`,
+  chest_heart:(n)=>`感情への向き合い方や、行動を動かす理由・大切にしたい価値に関する回答で、${n}が目立ちました。内側の動機や価値観の傾向が、この部位に集約されています。`,
+  abdomen_torso:(n)=>`安心・自律・成長・つながりなど、日々の充足に関わる回答で、${n}が表れました。何を大切にしたいかというニーズの傾向が、この部位の順位に反映されています。`,
+  shoulders:(n)=>`役割や責任の範囲が明確な環境をどう感じるかについて、${n}が確認されました。この部位は責任感の強さではなく、役割の明確さに対する環境上の好みを表しています。`,
+  spine:(n)=>`判断のよりどころとなる価値観と、自分で決めて動く行動に関する回答で、${n}が見られました。何を基準に選択するかという一貫性が、この部位の特徴に反映されています。`,
+  arms:(n)=>`人と協力する場面や、意見を調整して進めることに関する回答で、${n}が表れました。協力への動機と調整に関する回答を分けて整理した結果が、この部位のスコアです。`,
+  hands_fingers:(n)=>`考えを実際の行動に移すことや、工夫して形にする回答で、${n}が確認されました。実行・応用・改善に関する傾向が、この部位の順位を支えています。`,
+  neural_network:(n)=>`気持ちや状況を整えること、変化に合わせて切り替えることに関する回答で、${n}が表れました。自己調整に関わる回答傾向が、この部位の特徴として反映されています。`,
+  skin_surface:(n)=>`人との距離感や、自分にとって心地よい境界に関する回答で、${n}が確認されました。対人関係でどのような距離や関わり方を好むかが、この部位のスコアにつながっています。`,
+  legs_knees:(n)=>`取り組みを続けること、止まった後に再開すること、やり方を変えることに関する回答で、${n}が表れました。行動の継続や適応に関する自己回答が、この部位の順位を形づくっています。`,
+  feet:(n)=>`自分から動き出すことや、挑戦・自律に関わる動機と環境の好みに、${n}が見られました。どのような方向へ踏み出しやすいかという回答傾向が、この部位に反映されています。`
+ };
  const selectRegion=(region,i)=>{
   document.querySelectorAll('.region-chip').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.body-hotspot').forEach(x=>x.classList.remove('active'));
-  list.children[i]?.classList.add('active');
-  hot.children[i]?.classList.add('active');
-  const usable=region.features.filter(f=>Number.isFinite(f.strength)).sort((a,b)=>b.strength-a.strength).slice(0,3);
-  const score=Number(region.score);
-  const level=score>=3?'高め':score<=1.5?'控えめ':'中間';
-  const levelColor=score>=3?'#087b20':score<=1.5?'#65717b':'#946000';
-  const confidence=region.evidence_confidence==='consistent'?'複数の回答根拠':region.evidence_confidence==='multiple'?'複数の回答根拠':'回答根拠は限定的';
+  list.children[i]?.classList.add('active');hot.children[i]?.classList.add('active');
+  const score=Number(region.score),confidence=region.evidence_confidence==='consistent'?'複数の回答根拠で一貫':region.evidence_confidence==='multiple'?'複数の回答根拠':'回答根拠は限定的';
+  const imageStyle=partStyle(region.id);
+  selected.innerHTML=`<div class="region-selected-top"><span class="region-selected-rank">${esc(region.rank_label)}</span><span class="region-selected-score">${score.toFixed(2)} <small>/ 4点</small></span></div><div class="region-selected-main"><span class="region-selected-image" style="${imageStyle}" role="img" aria-label="${esc(region.name)}のイメージ"></span><div><b>${esc(region.name)}</b><small>${esc(region.focus)}</small></div></div>`;
+  const allUsable=region.features.filter(f=>Number.isFinite(f.strength)&&f.confidence!=='insufficient').sort((a,b)=>b.strength-a.strength);
+  const usable=allUsable.slice(0,4);
+  const leadFeatures=allUsable.slice(0,2);
+  const leadNames=leadFeatures.map(f=>`「${esc(f.name)}」（${Number(f.strength).toFixed(1)}点）`);
+  const leadSummary=leadFeatures.length?leadFeatures.map(f=>`「${esc(f.name)}」（${Number(f.strength).toFixed(1)} / 4点）`).join('、'):'';
+  const rationale=leadFeatures.length===0
+   ? 'この部位に結びつく採点済みの回答根拠がないため、特徴として表れた理由は説明できません。'
+   : `${rationaleTemplates[region.id]?.(leadSummary)||`関連する回答では${leadSummary}が確認されました。`} ${allUsable.length}個の特徴を領域ごとに整理して算出した結果、今回の対象部位の中で${esc(region.rank_label)}となりました。点数は身体機能ではなく、関連する自己回答の傾向を示す参考値です。`;
   const rows=usable.length?usable.map(f=>{
-    const v=Number(f.strength);const strong=v>=3;
-    const explanation=strong?'今回の回答では高めに表れています。実際の場面でも同じ傾向があるか振り返ると、特徴をより具体的に捉えられます。':v<=1.5?'今回の回答では控えめに表れています。経験や場面によって変わる可能性もあります。':'今回の回答では中間的に表れています。どのような場面で表れるかを振り返ってみましょう。';
-    return `<div class="region-feature-row"><b>${f.name}</b><span class="region-score">回答値：${v.toFixed(1)} / 4点</span><p class="${strong?'feature-high':''}">${explanation}</p></div>`;
-  }).join(''):'<p>この部位に関連する回答はありません。</p>';
-  detail.innerHTML=`<div class="region-detail-head"><b>${region.rank_label}｜${region.name}・${region.focus}</b><strong style="color:${levelColor}">${level}</strong></div><p class="region-score-summary">部位スコア：${score.toFixed(2)} / 4点｜根拠回答：${region.evidence_count}件（${confidence}）</p>${rows}<p class="region-note">${region.note}</p>`;
+   const v=Number(f.strength),evidence=(f.evidence||[]).filter(x=>x.status==='scored');
+   const qids=[...new Set(evidence.map(x=>x.question_id).filter(Boolean))];
+   const level=v>=3?'高め':v<=1.5?'控えめ':'中間';
+   const sentence=v>=3?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴が今回の部位スコアを押し上げた根拠の一つです。`:v<=1.5?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴は今回の部位スコアを強く押し上げる要因にはなっていません。`:`「${f.name}」に関する自己回答は${level}の水準で、今回の部位スコアには中程度に反映されています。`;
+   return `<div class="region-feature-row"><b>${esc(f.name)}</b><span class="region-score">回答値：${v.toFixed(1)} / 4点${qids.length?`｜根拠回答 ${qids.length}件`:''}</span><p>${sentence}</p></div>`;
+  }).join(''):'<p>この部位に関連する採点済みの回答根拠はありません。</p>';
+  detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div><b>${esc(region.rank_label)}｜${esc(region.name)}</b><span>${esc(region.focus)}</span></div><strong>${score.toFixed(2)} / 4点</strong></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div><p class="region-score-summary">根拠となった回答：${region.evidence_count}件（${confidence}）</p>${rows}<p class="region-note">${esc(region.note)}</p>`;
  };
  r.body.forEach((region,i)=>{
-  const color=BODY_COLORS[region.source_index];
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<b>${region.rank_label} ${region.name}</b><span>${region.score.toFixed(2)} / 4</span>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
-  const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('span');dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
+  const color=BODY_COLORS[region.source_index],imageStyle=partStyle(region.id);
+  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-image" style="${imageStyle}" aria-hidden="true"></span><span class="region-chip-name">${esc(region.name)}</span><b>${Number(region.score).toFixed(2)}点</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
+  const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-label',region.name+'を選択');dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
  });
- detail.innerHTML=r.body.length?'回答傾向スコア上位の3部位を表示しています。部位を選ぶと、根拠となった回答傾向を確認できます。':'採点できる回答が不足しているため、人体マップの順位を表示できません。';
+ if(r.body.length)selectRegion(r.body[0],0);
+ else {selected.innerHTML='<div class="region-selected-main"><b>採点できる回答が不足しています</b></div>';detail.textContent='回答根拠が不足しているため、部位の順位と説明を表示できません。';}
 }
 function renderDomains(r){
  const host=$('domainBars');host.innerHTML='';
@@ -1658,6 +1689,29 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .personal-emblem-panel[data-emblem-frame="stepped"]{border-style:groove!important;border-width:5px!important;border-radius:4px!important;box-shadow:0 18px 32px rgba(40,63,95,.2),inset 0 0 0 2px rgba(255,255,255,.72)!important}
 #result .personal-emblem-panel[data-emblem-frame="halo"]{border-style:solid!important;border-width:1px!important;border-radius:24px!important;box-shadow:0 0 0 3px rgba(255,255,255,.8),0 0 0 9px rgba(125,158,202,.24),0 18px 34px rgba(40,63,95,.15)!important}
 #result .personal-emblem-panel[data-emblem-bg="nocturne"] .emblem-kicker,#result .personal-emblem-panel[data-emblem-bg="nocturne"] #emblemNarrative{color:#f5f8ff!important}
+
+/* Human map v2 — editorial split layout matching the approved reference */
+.body-map-layout-v2{display:grid!important;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-rows:auto!important;align-items:stretch!important;gap:14px!important;min-height:0!important}
+.human-visual-portrait{aspect-ratio:2/3!important;width:100%!important;height:auto!important;min-height:0!important;max-height:520px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 35%,#173d72 0%,#071c39 62%,#041329 100%)!important;border:1px solid rgba(122,203,255,.55)!important;border-radius:16px!important;box-shadow:inset 0 0 30px rgba(61,174,255,.18),0 10px 25px rgba(14,35,68,.18)!important;position:relative!important}
+.human-visual-portrait img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;opacity:.96!important}
+.human-visual-portrait:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,25,52,.02),rgba(7,25,52,.05) 70%,rgba(7,25,52,.22))}
+.body-hotspot{position:absolute!important;width:15px!important;height:15px!important;transform:translate(-50%,-50%)!important;border:2px solid rgba(255,255,255,.95)!important;border-radius:50%!important;background:var(--hot-color)!important;box-shadow:0 0 0 4px rgba(112,205,255,.22),0 0 18px 7px var(--hot-color)!important;z-index:3!important;cursor:pointer!important;padding:0!important}
+.body-hotspot.active{width:21px!important;height:21px!important;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 25px 11px var(--hot-color)!important}
+.body-side-v2{display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0!important}
+.region-selected{border:1px solid rgba(135,190,255,.45)!important;border-radius:15px!important;padding:12px!important;background:radial-gradient(ellipse at 50% 0%,#173f78,#071a36 80%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px rgba(7,30,65,.16)!important;min-height:180px!important}
+.region-selected-top{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:8px;margin-bottom:8px}
+.region-selected-rank{font-size:clamp(15px,2vw,22px)!important;font-weight:850!important;color:#ffe08a!important}
+.region-selected-score{font-size:clamp(20px,3vw,30px)!important;font-weight:850!important;color:#ffe08a!important;white-space:nowrap}.region-selected-score small{font-size:11px;color:#d5e7ff}
+.region-selected-main{display:flex;align-items:center;gap:12px;min-height:112px}.region-selected-image{display:block;flex:0 0 clamp(88px,14vw,150px);width:clamp(88px,14vw,150px);height:clamp(88px,14vw,150px);background-size:400% 400%;background-repeat:no-repeat;filter:drop-shadow(0 0 12px rgba(104,196,255,.45))}.region-selected-main div{min-width:0}.region-selected-main b{display:block;font-size:clamp(17px,2.3vw,25px);line-height:1.3;color:#fff}.region-selected-main small{display:block;margin-top:7px;font-size:11px;line-height:1.55;color:#c9dcf5}
+.region-list-v2{display:flex!important;flex-direction:column!important;gap:6px!important;overflow:visible!important}
+.region-list-v2 .region-chip{display:grid!important;grid-template-columns:auto 42px minmax(0,1fr) auto!important;align-items:center!important;gap:7px!important;width:100%!important;min-height:48px!important;padding:6px 9px!important;border:1px solid #d8e2ef!important;border-left:4px solid var(--region-color)!important;border-radius:11px!important;background:linear-gradient(110deg,#fff,#f5f8ff)!important;color:#233b59!important;text-align:left!important;font-size:11px!important;box-shadow:0 3px 9px rgba(28,55,91,.06)!important}
+.region-list-v2 .region-chip.active{border-color:#78b9ed!important;background:linear-gradient(110deg,#eaf5ff,#f4efff)!important;box-shadow:0 0 0 2px rgba(88,166,231,.16),0 5px 14px rgba(42,95,150,.12)!important}
+.region-chip-image{display:block;width:38px;height:38px;border-radius:9px;background-color:#0b2344;background-size:400% 400%;background-repeat:no-repeat;filter:drop-shadow(0 0 4px rgba(100,180,255,.25))}
+.region-rank{font-size:10px!important;font-weight:800!important;color:#45698f!important;white-space:nowrap}.region-chip-name{font-weight:750!important;font-size:11px!important;min-width:0!important}.region-list-v2 .region-chip b{font-size:12px!important;color:#254b77!important;white-space:nowrap}
+.region-detail-v2{margin-top:14px!important;padding:16px!important;border:1px solid #d9e5f3!important;border-radius:16px!important;background:linear-gradient(135deg,#fff 0%,#f5f8ff 55%,#f7f2ff 100%)!important;color:#263c58!important;max-height:none!important;min-height:0!important;overflow:visible!important;font-size:13px!important;line-height:1.75!important;box-shadow:0 8px 20px rgba(36,65,105,.07)!important}
+.region-detail-heading{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:9px;border-bottom:1px solid #dce6f2}.region-detail-image{display:block;flex:0 0 54px;width:54px;height:54px;border-radius:12px;background-color:#0b2344;background-size:400% 400%;background-repeat:no-repeat}.region-detail-heading div{flex:1;min-width:0}.region-detail-heading b{display:block;font-size:16px;color:#244c7a}.region-detail-heading span{display:block;font-size:11px;color:#647b98}.region-detail-heading strong{font-size:14px;color:#9a6c17;white-space:nowrap}.region-rationale{padding:10px 12px;margin:8px 0 10px;border-radius:11px;background:linear-gradient(120deg,rgba(222,239,255,.9),rgba(243,235,255,.85));border:1px solid #d9e5f3}.region-rationale b{display:block;font-size:12px;color:#315a85}.region-rationale p{font-size:12px;line-height:1.75;color:#405875;margin:5px 0 0}.region-score-summary{font-size:11px!important;color:#627995!important;margin:4px 0 10px!important}.region-feature-row{padding:9px 0;border-bottom:1px solid #e4ebf4}.region-feature-row b{display:block;color:#294f79;font-size:13px}.region-feature-row .region-score{display:block;font-size:10px;color:#72849a;margin-top:2px}.region-feature-row p{font-size:12px;line-height:1.7;margin:5px 0 0;color:#405875}.region-note{font-size:10px!important;color:#78899d!important;margin:10px 0 0!important}
+@media(max-width:650px){.body-map-layout-v2{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:8px!important;align-items:start!important}.human-visual-portrait{aspect-ratio:2/3!important;min-height:0!important;max-height:340px!important}.body-side-v2{gap:6px!important}.region-selected{padding:8px!important;min-height:125px!important;border-radius:12px!important}.region-selected-top{padding-bottom:5px;margin-bottom:5px}.region-selected-rank{font-size:13px!important}.region-selected-score{font-size:19px!important}.region-selected-score small{font-size:9px}.region-selected-main{gap:6px;min-height:82px}.region-selected-image{flex-basis:70px!important;width:70px!important;height:70px!important}.region-selected-main b{font-size:15px}.region-selected-main small{font-size:9px;margin-top:3px}.region-list-v2{gap:4px!important}.region-list-v2 .region-chip{grid-template-columns:auto 28px minmax(0,1fr) auto!important;gap:4px!important;min-height:39px!important;padding:4px 5px!important;border-radius:8px!important;font-size:9px!important}.region-chip-image{width:27px!important;height:27px!important;border-radius:6px}.region-rank{font-size:8px!important}.region-chip-name{font-size:9px!important}.region-list-v2 .region-chip b{font-size:9px!important}.region-detail-v2{margin-top:9px!important;padding:11px!important;font-size:12px!important}.region-detail-image{flex-basis:42px;width:42px;height:42px}.region-detail-heading b{font-size:14px}.region-detail-heading span{font-size:9px}.region-detail-heading strong{font-size:11px}.region-feature-row{padding:7px 0}.region-feature-row b{font-size:12px}.region-feature-row p{font-size:11px}.region-rationale{padding:8px 9px}.region-rationale b{font-size:11px}.region-rationale p{font-size:11px}.region-score-summary{font-size:10px!important}}
+
 </style>
 
 </body></html>
