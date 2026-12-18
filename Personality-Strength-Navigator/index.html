@@ -1547,7 +1547,7 @@ function renderBody(r){
    const sentence=v>=3?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴が今回の部位スコアを押し上げた根拠の一つです。`:v<=1.5?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴は今回の部位スコアを強く押し上げる要因にはなっていません。`:`「${f.name}」に関する自己回答は${level}の水準で、今回の部位スコアには中程度に反映されています。`;
    return `<div class="region-feature-row"><b>${esc(f.name)}</b><span class="region-score">回答値：${v.toFixed(1)} / 4点${qids.length?`｜根拠回答 ${qids.length}件`:''}</span><p>${sentence}</p></div>`;
   }).join(''):'<p>この部位に関連する採点済みの回答根拠はありません。</p>';
-  detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div><b>${esc(region.rank_label)}｜${esc(region.name)}</b><span>${esc(region.focus)}</span></div><strong>${score.toFixed(2)} / 4点</strong></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div><p class="region-score-summary">根拠となった回答：${region.evidence_count}件（${confidence}）</p>${rows}<p class="region-note">${esc(region.note)}</p>`;
+  detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div><b>${esc(region.rank_label)}｜${esc(region.name)}</b><span>${esc(region.focus)}</span></div><strong>${score.toFixed(0)} / 100点</strong></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div>`;
  };
  const topRegions=(r.body||[]).slice(0,3);
 topRegions.forEach((region,i)=>{
