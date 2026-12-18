@@ -1718,19 +1718,14 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 
 
 <style id="human-map-final-layout">
-/* 02 人体マップ：人体画像の枠だけを細くし、画像自体は縦横比を維持 */
+/* 人体マップ：人体画像と順位パネルの既存配置を維持 */
 .body-map-layout-v2{
- display:grid!important;
- grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
- grid-template-rows:1fr!important;
- align-items:stretch!important;
- gap:10px!important;
- min-height:0!important;
+ display:grid!important;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+ grid-template-rows:1fr!important;align-items:stretch!important;gap:10px!important;min-height:0!important;
 }
 .human-visual-portrait{
- width:100%!important;height:auto!important;aspect-ratio:2/3!important;
- min-height:0!important;max-height:520px!important;overflow:hidden!important;
- align-self:stretch!important;
+ width:100%!important;height:auto!important;aspect-ratio:2/3!important;min-height:0!important;
+ max-height:520px!important;overflow:hidden!important;align-self:stretch!important;
 }
 .human-visual-portrait img{
  display:block!important;width:100%!important;height:100%!important;
@@ -1740,103 +1735,100 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  display:flex!important;flex-direction:column!important;align-self:stretch!important;
  height:100%!important;min-height:0!important;min-width:0!important;gap:0!important;
 }
-/* 旧・紺色の選択情報パネルは表示しない。JS互換のため要素は残す */
 .region-selected{display:none!important}
-/* 右側の順位パネル3枚を人体画像の高さに合わせて均等配置 */
 .region-list-v2{
  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
- justify-content:stretch!important;align-items:stretch!important;
- gap:8px!important;width:100%!important;height:100%!important;min-height:0!important;
- overflow:visible!important;
+ justify-content:stretch!important;align-items:stretch!important;gap:8px!important;
+ width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important;
 }
+/* 順位で固定色：1位ゴールド、2位シルバー、3位ブロンズ */
 .region-list-v2 .region-chip{
  display:grid!important;
- grid-template-columns:minmax(2.6em,.8fr) minmax(0,2fr) minmax(3.5em,.9fr)!important;
- align-items:center!important;justify-items:center!important;
- flex:1 1 0!important;min-height:0!important;width:100%!important;
- gap:5px!important;padding:7px 8px!important;
- border:1px solid color-mix(in srgb,var(--region-color) 58%,#ffffff)!important;
- border-left:5px solid var(--region-color)!important;border-radius:11px!important;
- background:linear-gradient(115deg,color-mix(in srgb,var(--region-color) 24%,#ffffff),color-mix(in srgb,var(--region-color) 10%,#ffffff))!important;
- color:#20354c!important;text-align:center!important;
- font-size:clamp(12px,1.6vw,15px)!important;font-weight:750!important;
- white-space:nowrap!important;box-shadow:0 4px 11px rgba(23,43,67,.08)!important;
+ grid-template-columns:minmax(2.7em,.78fr) minmax(0,2fr) minmax(3.5em,.9fr)!important;
+ align-items:center!important;justify-items:center!important;flex:1 1 0!important;
+ min-height:0!important;width:100%!important;gap:5px!important;padding:8px 8px!important;
+ border:1px solid rgba(255,255,255,.82)!important;border-radius:13px!important;
+ color:#17314b!important;text-align:center!important;
+ font-size:clamp(12px,1.6vw,15px)!important;font-weight:800!important;
+ white-space:nowrap!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.92),inset 0 -7px 15px rgba(35,48,65,.12),0 7px 16px rgba(4,18,38,.2)!important;
+ position:relative!important;overflow:hidden!important;
+}
+.region-list-v2 .region-chip:nth-child(1){
+ background:linear-gradient(132deg,#fff8d9 0%,#f2d889 22%,#fff2b5 43%,#c99a36 68%,#f9e8a8 100%)!important;
+ border-color:#fff0b5!important;
+}
+.region-list-v2 .region-chip:nth-child(2){
+ background:linear-gradient(132deg,#ffffff 0%,#dce5ee 23%,#f9fcff 45%,#9eafc0 70%,#edf2f7 100%)!important;
+ border-color:#f7fbff!important;
+}
+.region-list-v2 .region-chip:nth-child(3){
+ background:linear-gradient(132deg,#ffe7d2 0%,#c98c61 24%,#f3d0ae 46%,#986044 72%,#e9b98f 100%)!important;
+ border-color:#ffe4cc!important;
 }
 .region-list-v2 .region-chip .region-rank,
 .region-list-v2 .region-chip .region-chip-name,
 .region-list-v2 .region-chip b{
  display:block!important;min-width:0!important;margin:0!important;
  white-space:nowrap!important;word-break:keep-all!important;overflow:hidden!important;
- text-overflow:clip!important;line-height:1.25!important;
+ text-overflow:clip!important;line-height:1.25!important;color:#17314b!important;
 }
-.region-list-v2 .region-chip .region-rank{
- color:#334c65!important;font-size:clamp(12px,1.55vw,15px)!important;font-weight:850!important;
-}
+.region-list-v2 .region-chip .region-rank{font-size:clamp(12px,1.55vw,15px)!important;font-weight:900!important}
 .region-list-v2 .region-chip .region-chip-name{
- width:100%!important;text-align:center!important;
- color:#18334d!important;font-size:clamp(12px,1.65vw,15px)!important;font-weight:850!important;
+ width:100%!important;text-align:center!important;font-size:clamp(12px,1.65vw,15px)!important;font-weight:900!important;
 }
-.region-list-v2 .region-chip b{
- color:#17334e!important;font-size:clamp(12px,1.65vw,15px)!important;font-weight:900!important;
-}
-.region-list-v2 .region-chip b small{
- display:inline!important;font-size:.82em!important;font-weight:850!important;color:inherit!important;
- white-space:nowrap!important;
-}
-/* 選択状態は青にせず、濃い輪郭と白い内側の縁で識別 */
+.region-list-v2 .region-chip b{font-size:clamp(12px,1.65vw,15px)!important;font-weight:900!important}
+.region-list-v2 .region-chip b small{display:inline!important;font-size:.82em!important;font-weight:850!important;color:inherit!important;white-space:nowrap!important}
+/* 選択中も順位の金銀銅は変えず、白いクリスタル光で識別 */
 .region-list-v2 .region-chip.active{
- border:2px solid #26343e!important;
- border-left:6px solid var(--region-color)!important;
- background:linear-gradient(115deg,color-mix(in srgb,var(--region-color) 30%,#ffffff),color-mix(in srgb,var(--region-color) 14%,#ffffff))!important;
- box-shadow:inset 0 0 0 2px #ffffff,0 0 0 1px #26343e,0 5px 13px rgba(20,35,48,.16)!important;
+ border:2px solid #ffffff!important;
+ box-shadow:inset 0 0 0 2px rgba(255,255,255,.72),inset 0 1px 0 #fff,
+ 0 0 0 1px rgba(120,207,255,.85),0 0 18px rgba(145,220,255,.48),0 7px 16px rgba(4,18,38,.2)!important;
 }
-/* 部位詳細：左に拡大画像、右に保存済み補足コメントだけを表示 */
+/* 部位詳細：画像と補足コメントを横並びのまま幅を最適化 */
 .region-detail-heading{
  display:grid!important;
- grid-template-columns:clamp(120px,27vw,190px) minmax(0,1fr)!important;
- align-items:center!important;gap:14px!important;
- min-height:150px!important;padding:14px!important;margin:0 0 12px!important;
- border:1px solid rgba(142,194,235,.42)!important;border-radius:15px!important;
+ grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+ align-items:center!important;gap:12px!important;
+ min-height:150px!important;padding:10px!important;margin:0 0 12px!important;
+ border:1px solid rgba(142,194,235,.5)!important;border-radius:15px!important;
  background:radial-gradient(ellipse at 25% 45%,#173b65 0%,#0a2443 55%,#06172e 100%)!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 20px rgba(5,20,40,.18)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 20px rgba(5,20,40,.2)!important;
 }
 .region-detail-image{
- display:block!important;flex:none!important;width:100%!important;height:clamp(120px,27vw,190px)!important;
- min-width:0!important;border-radius:12px!important;background-color:transparent!important;
- background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
- filter:drop-shadow(0 0 12px rgba(160,220,255,.38))!important;
+ display:block!important;width:100%!important;height:clamp(126px,22vw,174px)!important;
+ min-width:0!important;min-height:0!important;border-radius:10px!important;
+ background-color:transparent!important;background-position:center!important;
+ background-size:contain!important;background-repeat:no-repeat!important;
+ filter:drop-shadow(0 0 10px rgba(160,220,255,.42))!important;
 }
 .region-detail-comment{
- min-width:0!important;color:#fff0bd!important;
- font-size:clamp(16px,2.15vw,21px)!important;font-weight:850!important;
- line-height:1.65!important;letter-spacing:.015em!important;
- overflow-wrap:anywhere!important;text-shadow:0 1px 8px rgba(0,0,0,.28)!important;
+ min-width:0!important;max-width:100%!important;color:#fff4d6!important;
+ font-size:clamp(16px,2.05vw,21px)!important;font-weight:850!important;
+ line-height:1.55!important;letter-spacing:.01em!important;
+ overflow-wrap:normal!important;word-break:normal!important;line-break:strict!important;
+ text-wrap:pretty!important;text-shadow:0 1px 8px rgba(0,0,0,.3)!important;
 }
 @media(max-width:650px){
- .body-map-layout-v2{
-  grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
-  grid-template-rows:1fr!important;gap:7px!important;align-items:stretch!important;
- }
+ .body-map-layout-v2{grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;grid-template-rows:1fr!important;gap:7px!important;align-items:stretch!important}
  .human-visual-portrait{aspect-ratio:2/3!important;max-height:340px!important;min-height:0!important}
  .human-visual-portrait img{object-fit:contain!important;object-position:center center!important}
  .body-side-v2{height:100%!important;min-height:0!important}
  .region-list-v2{gap:5px!important;height:100%!important}
  .region-list-v2 .region-chip{
-  grid-template-columns:minmax(2.5em,.8fr) minmax(0,2fr) minmax(3.35em,.9fr)!important;
-  gap:3px!important;padding:5px 4px!important;border-radius:9px!important;
-  font-size:clamp(12px,3.5vw,14px)!important;
+  grid-template-columns:minmax(2.5em,.78fr) minmax(0,2fr) minmax(3.35em,.9fr)!important;
+  gap:3px!important;padding:5px 4px!important;border-radius:10px!important;font-size:clamp(12px,3.5vw,14px)!important;
  }
  .region-list-v2 .region-chip .region-rank,
  .region-list-v2 .region-chip .region-chip-name,
  .region-list-v2 .region-chip b{font-size:clamp(12px,3.5vw,14px)!important}
- .region-list-v2 .region-chip.active{border-left-width:5px!important}
  .region-detail-v2{margin-top:9px!important;padding:10px!important}
  .region-detail-heading{
-  grid-template-columns:108px minmax(0,1fr)!important;gap:10px!important;
-  min-height:126px!important;padding:10px!important;margin-bottom:10px!important;
+  grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)!important;
+  gap:9px!important;min-height:126px!important;padding:8px!important;margin-bottom:10px!important;
  }
- .region-detail-image{width:100%!important;height:108px!important}
- .region-detail-comment{font-size:16px!important;line-height:1.6!important}
+ .region-detail-image{width:100%!important;height:clamp(112px,34vw,145px)!important}
+ .region-detail-comment{font-size:clamp(14px,3.8vw,17px)!important;line-height:1.55!important}
 }
 </style>
 
