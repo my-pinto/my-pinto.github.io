@@ -1505,7 +1505,8 @@ const BODY_POSITIONS=[
  [50,5],[49,7],[43,8],[50,11],[50,25],[50,42],[35,25],[50,40],[28,39],[24,53],[50,16],[50,56],[43,76],[50,95]
 ];
 function renderBody(r){
- const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail'),selected=$('regionSelected');list.innerHTML='';hot.innerHTML='';
+ const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail'),selected=$('regionSelected');
+ list.innerHTML='';hot.innerHTML='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const PART_IMAGE_FILE={brain:'brain',eyes:'eye',ears:'ear',mouth_throat:'mouth',chest_heart:'heart',abdomen_torso:'digestive',shoulders:'shoulder',spine:'spine',arms:'arm',hands_fingers:'hand',neural_network:'neuron',skin_surface:'skin',legs_knees:'leg',feet:'foot'};
  const partStyle=id=>`background-image:url('assets/body-parts/${PART_IMAGE_FILE[id]||'brain'}.png');background-position:center;background-size:contain;background-repeat:no-repeat`;
@@ -1531,32 +1532,32 @@ function renderBody(r){
   list.children[i]?.classList.add('active');hot.children[i]?.classList.add('active');
   const score=Math.max(0,Math.min(100,Number(region.score)*25));
   const imageStyle=partStyle(region.id);
-  selected.innerHTML=`<div class="region-selected-top"><span class="region-selected-rank">${esc(region.rank_label)}</span><span class="region-selected-score">${score.toFixed(0)} <small>/ 100点</small></span></div><div class="region-selected-main"><span class="region-selected-image" style="${imageStyle}" role="img" aria-label="${esc(region.name)}のイメージ"></span><div><b>${esc(region.name)}</b><small>${esc(region.focus)}</small></div></div>`;
-  const allUsable=region.features.filter(f=>Number.isFinite(f.strength)&&f.confidence!=='insufficient').sort((a,b)=>b.strength-a.strength);
-  const usable=allUsable.slice(0,4);
+  if(selected)selected.innerHTML=`<div class="region-selected-top"><span class="region-selected-rank">${esc(region.rank_label)}</span><span class="region-selected-score">${score.toFixed(0)} <small>/ 100点</small></span></div><div class="region-selected-main"><span class="region-selected-image" style="${imageStyle}" role="img" aria-label="${esc(region.name)}のイメージ"></span><div><b>${esc(region.name)}</b><small>${esc(region.focus)}</small></div></div>`;
+  const allUsable=(region.features||[]).filter(f=>Number.isFinite(Number(f.strength))&&f.confidence!=='insufficient').sort((a,b)=>Number(b.strength)-Number(a.strength));
   const leadFeatures=allUsable.slice(0,2);
-  const leadNames=leadFeatures.map(f=>`「${esc(f.name)}」（${Number(f.strength).toFixed(1)}点）`);
   const leadSummary=leadFeatures.length?leadFeatures.map(f=>`「${esc(f.name)}」（${Number(f.strength).toFixed(1)} / 4点）`).join('、'):'';
   const rationale=leadFeatures.length===0
    ? 'この部位に結びつく採点済みの回答根拠がないため、特徴として表れた理由は説明できません。'
    : `${rationaleTemplates[region.id]?.(leadSummary)||`関連する回答では${leadSummary}が確認されました。`} ${allUsable.length}個の特徴を領域ごとに整理して算出した結果、今回の対象部位の中で${esc(region.rank_label)}となりました。点数は身体機能ではなく、関連する自己回答の傾向を示す参考値です。`;
-  const rows=usable.length?usable.map(f=>{
-   const v=Number(f.strength),evidence=(f.evidence||[]).filter(x=>x.status==='scored');
-   const qids=[...new Set(evidence.map(x=>x.question_id).filter(Boolean))];
-   const level=v>=3?'高め':v<=1.5?'控えめ':'中間';
-   const sentence=v>=3?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴が今回の部位スコアを押し上げた根拠の一つです。`:v<=1.5?`「${f.name}」に関する自己回答は${level}の水準でした。この特徴は今回の部位スコアを強く押し上げる要因にはなっていません。`:`「${f.name}」に関する自己回答は${level}の水準で、今回の部位スコアには中程度に反映されています。`;
-   return `<div class="region-feature-row"><b>${esc(f.name)}</b><span class="region-score">回答値：${v.toFixed(1)} / 4点${qids.length?`｜根拠回答 ${qids.length}件`:''}</span><p>${sentence}</p></div>`;
-  }).join(''):'<p>この部位に関連する採点済みの回答根拠はありません。</p>';
-  detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div><b>${esc(region.rank_label)}｜${esc(region.name)}</b><span>${esc(region.focus)}</span></div><strong>${score.toFixed(0)} / 100点</strong></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div>`;
+  detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div class="region-detail-comment">${esc(region.focus||'')}</div></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div>`;
  };
  const topRegions=(r.body||[]).slice(0,3);
-topRegions.forEach((region,i)=>{
-  const color=BODY_COLORS[region.source_index],imageStyle=partStyle(region.id);
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-image" style="${imageStyle}" aria-hidden="true"></span><span class="region-chip-name">${esc(region.name)}</span><b>${(Number(region.score)*25).toFixed(0)}点</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
-  const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-label',region.name+'を選択');dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
+ topRegions.forEach((region,i)=>{
+  const color=BODY_COLORS[region.source_index];
+  const score=Math.max(0,Math.min(100,Number(region.score)*25));
+  const item=document.createElement('button');
+  item.type='button';item.className='region-chip';
+  item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-name">${esc(region.name)}</span><b>${score.toFixed(0)} <small>pt</small></b>`;
+  item.style.setProperty('--region-color',color);
+  item.setAttribute('aria-label',`${region.rank_label} ${region.name} ${score.toFixed(0)}ポイント`);
+  item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
+  const [x,y]=BODY_POSITIONS[region.source_index];
+  const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';
+  dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);
+  dot.setAttribute('aria-label',region.name+'を選択');dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
  });
  if(topRegions.length)selectRegion(topRegions[0],0);
- else {selected.innerHTML='<div class="region-selected-main"><b>採点できる回答が不足しています</b></div>';detail.textContent='回答根拠が不足しているため、部位の順位と説明を表示できません。';}
+ else {if(selected)selected.innerHTML='<div class="region-selected-main"><b>採点できる回答が不足しています</b></div>';detail.textContent='回答根拠が不足しているため、部位の順位と説明を表示できません。';}
 }
 function renderDomains(r){
  const host=$('domainBars');host.innerHTML='';
@@ -1696,9 +1697,8 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 .human-visual-portrait{aspect-ratio:2/3!important;width:100%!important;height:auto!important;min-height:0!important;max-height:520px!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 35%,#173d72 0%,#071c39 62%,#041329 100%)!important;border:1px solid rgba(122,203,255,.55)!important;border-radius:16px!important;box-shadow:inset 0 0 30px rgba(61,174,255,.18),0 10px 25px rgba(14,35,68,.18)!important;position:relative!important}
 .human-visual-portrait img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 48%!important;opacity:.96!important}
 .human-visual-portrait:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,25,52,.02),rgba(7,25,52,.05) 70%,rgba(7,25,52,.22))}
-.body-hotspot{position:absolute!important;width:17px!important;height:17px!important;box-sizing:border-box!important;transform:translate(-50%,-50%)!important;border:2px solid var(--hot-color)!important;border-radius:50%!important;background:transparent!important;box-shadow:0 0 12px 3px var(--hot-color)!important;z-index:3!important;cursor:pointer!important;padding:0!important}
-.body-hotspot.active{width:21px!important;height:21px!important;border:2px solid var(--hot-color)!important;background:transparent!important;box-shadow:0 0 15px 4px var(--hot-color)!important}
-#result .human-visual-portrait .body-hotspot::before,#result .human-visual-portrait .body-hotspot::after{content:none!important;display:none!important}
+.body-hotspot{position:absolute!important;width:15px!important;height:15px!important;transform:translate(-50%,-50%)!important;border:2px solid rgba(255,255,255,.95)!important;border-radius:50%!important;background:var(--hot-color)!important;box-shadow:0 0 0 4px rgba(112,205,255,.22),0 0 18px 7px var(--hot-color)!important;z-index:3!important;cursor:pointer!important;padding:0!important}
+.body-hotspot.active{width:21px!important;height:21px!important;box-shadow:0 0 0 6px rgba(255,255,255,.25),0 0 25px 11px var(--hot-color)!important}
 .body-side-v2{display:flex!important;flex-direction:column!important;gap:9px!important;min-width:0!important}
 .region-selected{border:1px solid rgba(135,190,255,.45)!important;border-radius:15px!important;padding:12px!important;background:radial-gradient(ellipse at 50% 0%,#173f78,#071a36 80%)!important;color:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px rgba(7,30,65,.16)!important;min-height:180px!important}
 .region-selected-top{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:8px;margin-bottom:8px}
@@ -1714,6 +1714,130 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 .region-detail-heading{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:9px;border-bottom:1px solid #dce6f2}.region-detail-image{display:block;flex:0 0 54px;width:54px;height:54px;border-radius:12px;background-color:#0b2344;background-size:400% 400%;background-repeat:no-repeat}.region-detail-heading div{flex:1;min-width:0}.region-detail-heading b{display:block;font-size:16px;color:#244c7a}.region-detail-heading span{display:block;font-size:11px;color:#647b98}.region-detail-heading strong{font-size:14px;color:#9a6c17;white-space:nowrap}.region-rationale{padding:10px 12px;margin:8px 0 10px;border-radius:11px;background:linear-gradient(120deg,rgba(222,239,255,.9),rgba(243,235,255,.85));border:1px solid #d9e5f3}.region-rationale b{display:block;font-size:12px;color:#315a85}.region-rationale p{font-size:12px;line-height:1.75;color:#405875;margin:5px 0 0}.region-score-summary{font-size:11px!important;color:#627995!important;margin:4px 0 10px!important}.region-feature-row{padding:9px 0;border-bottom:1px solid #e4ebf4}.region-feature-row b{display:block;color:#294f79;font-size:13px}.region-feature-row .region-score{display:block;font-size:10px;color:#72849a;margin-top:2px}.region-feature-row p{font-size:12px;line-height:1.7;margin:5px 0 0;color:#405875}.region-note{font-size:10px!important;color:#78899d!important;margin:10px 0 0!important}
 @media(max-width:650px){.body-map-layout-v2{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:8px!important;align-items:start!important}.human-visual-portrait{aspect-ratio:2/3!important;min-height:0!important;max-height:340px!important}.body-side-v2{gap:6px!important}.region-selected{padding:8px!important;min-height:125px!important;border-radius:12px!important}.region-selected-top{padding-bottom:5px;margin-bottom:5px}.region-selected-rank{font-size:13px!important}.region-selected-score{font-size:19px!important}.region-selected-score small{font-size:9px}.region-selected-main{gap:6px;min-height:82px}.region-selected-image{flex-basis:70px!important;width:70px!important;height:70px!important}.region-selected-main b{font-size:15px}.region-selected-main small{font-size:9px;margin-top:3px}.region-list-v2{gap:4px!important}.region-list-v2 .region-chip{grid-template-columns:auto 28px minmax(0,1fr) auto!important;gap:4px!important;min-height:39px!important;padding:4px 5px!important;border-radius:8px!important;font-size:9px!important}.region-chip-image{width:27px!important;height:27px!important;border-radius:6px}.region-rank{font-size:8px!important}.region-chip-name{font-size:9px!important}.region-list-v2 .region-chip b{font-size:9px!important}.region-detail-v2{margin-top:9px!important;padding:11px!important;font-size:12px!important}.region-detail-image{flex-basis:42px;width:42px;height:42px}.region-detail-heading b{font-size:14px}.region-detail-heading span{font-size:9px}.region-detail-heading strong{font-size:11px}.region-feature-row{padding:7px 0}.region-feature-row b{font-size:12px}.region-feature-row p{font-size:11px}.region-rationale{padding:8px 9px}.region-rationale b{font-size:11px}.region-rationale p{font-size:11px}.region-score-summary{font-size:10px!important}}
 
+</style>
+
+
+<style id="human-map-final-layout">
+/* 02 人体マップ：人体画像の枠だけを細くし、画像自体は縦横比を維持 */
+.body-map-layout-v2{
+ display:grid!important;
+ grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+ grid-template-rows:1fr!important;
+ align-items:stretch!important;
+ gap:10px!important;
+ min-height:0!important;
+}
+.human-visual-portrait{
+ width:100%!important;height:auto!important;aspect-ratio:2/3!important;
+ min-height:0!important;max-height:520px!important;overflow:hidden!important;
+ align-self:stretch!important;
+}
+.human-visual-portrait img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center center!important;
+}
+.body-side-v2{
+ display:flex!important;flex-direction:column!important;align-self:stretch!important;
+ height:100%!important;min-height:0!important;min-width:0!important;gap:0!important;
+}
+/* 旧・紺色の選択情報パネルは表示しない。JS互換のため要素は残す */
+.region-selected{display:none!important}
+/* 右側の順位パネル3枚を人体画像の高さに合わせて均等配置 */
+.region-list-v2{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ justify-content:stretch!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;height:100%!important;min-height:0!important;
+ overflow:visible!important;
+}
+.region-list-v2 .region-chip{
+ display:grid!important;
+ grid-template-columns:minmax(2.6em,.8fr) minmax(0,2fr) minmax(3.5em,.9fr)!important;
+ align-items:center!important;justify-items:center!important;
+ flex:1 1 0!important;min-height:0!important;width:100%!important;
+ gap:5px!important;padding:7px 8px!important;
+ border:1px solid color-mix(in srgb,var(--region-color) 58%,#ffffff)!important;
+ border-left:5px solid var(--region-color)!important;border-radius:11px!important;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--region-color) 24%,#ffffff),color-mix(in srgb,var(--region-color) 10%,#ffffff))!important;
+ color:#20354c!important;text-align:center!important;
+ font-size:clamp(12px,1.6vw,15px)!important;font-weight:750!important;
+ white-space:nowrap!important;box-shadow:0 4px 11px rgba(23,43,67,.08)!important;
+}
+.region-list-v2 .region-chip .region-rank,
+.region-list-v2 .region-chip .region-chip-name,
+.region-list-v2 .region-chip b{
+ display:block!important;min-width:0!important;margin:0!important;
+ white-space:nowrap!important;word-break:keep-all!important;overflow:hidden!important;
+ text-overflow:clip!important;line-height:1.25!important;
+}
+.region-list-v2 .region-chip .region-rank{
+ color:#334c65!important;font-size:clamp(12px,1.55vw,15px)!important;font-weight:850!important;
+}
+.region-list-v2 .region-chip .region-chip-name{
+ width:100%!important;text-align:center!important;
+ color:#18334d!important;font-size:clamp(12px,1.65vw,15px)!important;font-weight:850!important;
+}
+.region-list-v2 .region-chip b{
+ color:#17334e!important;font-size:clamp(12px,1.65vw,15px)!important;font-weight:900!important;
+}
+.region-list-v2 .region-chip b small{
+ display:inline!important;font-size:.82em!important;font-weight:850!important;color:inherit!important;
+ white-space:nowrap!important;
+}
+/* 選択状態は青にせず、濃い輪郭と白い内側の縁で識別 */
+.region-list-v2 .region-chip.active{
+ border:2px solid #26343e!important;
+ border-left:6px solid var(--region-color)!important;
+ background:linear-gradient(115deg,color-mix(in srgb,var(--region-color) 30%,#ffffff),color-mix(in srgb,var(--region-color) 14%,#ffffff))!important;
+ box-shadow:inset 0 0 0 2px #ffffff,0 0 0 1px #26343e,0 5px 13px rgba(20,35,48,.16)!important;
+}
+/* 部位詳細：左に拡大画像、右に保存済み補足コメントだけを表示 */
+.region-detail-heading{
+ display:grid!important;
+ grid-template-columns:clamp(120px,27vw,190px) minmax(0,1fr)!important;
+ align-items:center!important;gap:14px!important;
+ min-height:150px!important;padding:14px!important;margin:0 0 12px!important;
+ border:1px solid rgba(142,194,235,.42)!important;border-radius:15px!important;
+ background:radial-gradient(ellipse at 25% 45%,#173b65 0%,#0a2443 55%,#06172e 100%)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 8px 20px rgba(5,20,40,.18)!important;
+}
+.region-detail-image{
+ display:block!important;flex:none!important;width:100%!important;height:clamp(120px,27vw,190px)!important;
+ min-width:0!important;border-radius:12px!important;background-color:transparent!important;
+ background-position:center!important;background-size:contain!important;background-repeat:no-repeat!important;
+ filter:drop-shadow(0 0 12px rgba(160,220,255,.38))!important;
+}
+.region-detail-comment{
+ min-width:0!important;color:#fff0bd!important;
+ font-size:clamp(16px,2.15vw,21px)!important;font-weight:850!important;
+ line-height:1.65!important;letter-spacing:.015em!important;
+ overflow-wrap:anywhere!important;text-shadow:0 1px 8px rgba(0,0,0,.28)!important;
+}
+@media(max-width:650px){
+ .body-map-layout-v2{
+  grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr)!important;
+  grid-template-rows:1fr!important;gap:7px!important;align-items:stretch!important;
+ }
+ .human-visual-portrait{aspect-ratio:2/3!important;max-height:340px!important;min-height:0!important}
+ .human-visual-portrait img{object-fit:contain!important;object-position:center center!important}
+ .body-side-v2{height:100%!important;min-height:0!important}
+ .region-list-v2{gap:5px!important;height:100%!important}
+ .region-list-v2 .region-chip{
+  grid-template-columns:minmax(2.5em,.8fr) minmax(0,2fr) minmax(3.35em,.9fr)!important;
+  gap:3px!important;padding:5px 4px!important;border-radius:9px!important;
+  font-size:clamp(12px,3.5vw,14px)!important;
+ }
+ .region-list-v2 .region-chip .region-rank,
+ .region-list-v2 .region-chip .region-chip-name,
+ .region-list-v2 .region-chip b{font-size:clamp(12px,3.5vw,14px)!important}
+ .region-list-v2 .region-chip.active{border-left-width:5px!important}
+ .region-detail-v2{margin-top:9px!important;padding:10px!important}
+ .region-detail-heading{
+  grid-template-columns:108px minmax(0,1fr)!important;gap:10px!important;
+  min-height:126px!important;padding:10px!important;margin-bottom:10px!important;
+ }
+ .region-detail-image{width:100%!important;height:108px!important}
+ .region-detail-comment{font-size:16px!important;line-height:1.6!important}
+}
 </style>
 
 </body></html>
