@@ -1529,7 +1529,7 @@ function renderBody(r){
   document.querySelectorAll('.region-chip').forEach(x=>x.classList.remove('active'));
   document.querySelectorAll('.body-hotspot').forEach(x=>x.classList.remove('active'));
   list.children[i]?.classList.add('active');hot.children[i]?.classList.add('active');
-  const score=Number(region.score),confidence=region.evidence_confidence==='consistent'?'複数の回答根拠で一貫':region.evidence_confidence==='multiple'?'複数の回答根拠':'回答根拠は限定的';
+  const score=Math.max(0,Math.min(100,Number(region.score)*25));
   const imageStyle=partStyle(region.id);
   selected.innerHTML=`<div class="region-selected-top"><span class="region-selected-rank">${esc(region.rank_label)}</span><span class="region-selected-score">${score.toFixed(2)} <small>/ 4点</small></span></div><div class="region-selected-main"><span class="region-selected-image" style="${imageStyle}" role="img" aria-label="${esc(region.name)}のイメージ"></span><div><b>${esc(region.name)}</b><small>${esc(region.focus)}</small></div></div>`;
   const allUsable=region.features.filter(f=>Number.isFinite(f.strength)&&f.confidence!=='insufficient').sort((a,b)=>b.strength-a.strength);
