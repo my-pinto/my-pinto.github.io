@@ -1549,7 +1549,8 @@ function renderBody(r){
   }).join(''):'<p>この部位に関連する採点済みの回答根拠はありません。</p>';
   detail.innerHTML=`<div class="region-detail-heading"><span class="region-detail-image" style="${imageStyle}" aria-hidden="true"></span><div><b>${esc(region.rank_label)}｜${esc(region.name)}</b><span>${esc(region.focus)}</span></div><strong>${score.toFixed(2)} / 4点</strong></div><div class="region-rationale"><b>なぜこの部位が特徴として表れたのか</b><p>${rationale}</p></div><p class="region-score-summary">根拠となった回答：${region.evidence_count}件（${confidence}）</p>${rows}<p class="region-note">${esc(region.note)}</p>`;
  };
- r.body.forEach((region,i)=>{
+ const topRegions=(r.body||[]).slice(0,3);
+topRegions.forEach((region,i)=>{
   const color=BODY_COLORS[region.source_index],imageStyle=partStyle(region.id);
   const item=document.createElement('button');item.type='button';item.className='region-chip';item.innerHTML=`<span class="region-rank">${esc(region.rank_label)}</span><span class="region-chip-image" style="${imageStyle}" aria-hidden="true"></span><span class="region-chip-name">${esc(region.name)}</span><b>${Number(region.score).toFixed(2)}点</b>`;item.style.setProperty('--region-color',color);item.addEventListener('click',()=>selectRegion(region,i));list.appendChild(item);
   const [x,y]=BODY_POSITIONS[region.source_index];const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-label',region.name+'を選択');dot.addEventListener('click',()=>selectRegion(region,i));hot.appendChild(dot);
