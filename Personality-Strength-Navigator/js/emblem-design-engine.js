@@ -15,14 +15,14 @@ const PALETTES=[
  ['#8A5A13','#E4B64F','#FFF0BF'],['#3B4658','#AAB7C8','#F2F6FC'],['#075C70','#39B8C8','#D1FAFA'],['#874B27','#DB9562','#FBE2C8']
 ];
 const SHAPES=[
- {name:'orbital',path:'M110 12C162 12 198 49 198 100S162 188 110 188 22 151 22 100 58 12 110 12Z'},
- {name:'octagonal',path:'M70 8L150 8L202 60L202 140L150 192L70 192L18 140L18 60Z'},
- {name:'diamond',path:'M110 5L203 100 110 195 17 100Z'},
- {name:'crest',path:'M110 7L184 32L197 105Q187 165 110 194Q33 165 23 105L36 32Z'},
- {name:'starburst',path:'M110 5L133 58L190 30L164 88L213 112L158 132L174 190L119 158L82 202L76 145L18 158L49 105L8 66L70 65Z'},
- {name:'hexagonal',path:'M110 8L180 48L180 152L110 192L40 152L40 48Z'},
- {name:'asymmetric',path:'M111 10C157 3 205 44 194 91C218 137 169 188 121 181C77 205 22 166 31 119C9 76 57 26 91 31Z'},
- {name:'architectural',path:'M48 10H172L210 48V152L172 190H48L10 152V48Z'}
+ {name:'orbital',path:'M110 12C158 12 198 52 198 100S158 188 110 188 22 148 22 100 62 12 110 12Z'},
+ {name:'octagonal',path:'M72 10H148L200 62V138L148 190H72L20 138V62Z'},
+ {name:'diamond',path:'M110 8L198 100 110 192 22 100Z'},
+ {name:'crest',path:'M110 8L184 34L194 104Q184 164 110 192Q36 164 26 104L36 34Z'},
+ {name:'starburst',path:'M110 8L132 58L184 36L162 88L202 110L162 132L184 184L132 162L110 192L88 162L36 184L58 132L18 110L58 88L36 36L88 58Z'},
+ {name:'hexagonal',path:'M110 8L180 48V152L110 192L40 152V48Z'},
+ {name:'quatrefoil',path:'M110 12C132 12 145 25 145 45C165 25 195 35 195 58C195 80 182 93 162 100C182 107 195 120 195 142C195 165 165 175 145 155C145 175 132 188 110 188C88 188 75 175 75 155C55 175 25 165 25 142C25 120 38 107 58 100C38 93 25 80 25 58C25 35 55 25 75 45C75 25 88 12 110 12Z'},
+ {name:'architectural',path:'M48 10H172L202 40V160L172 190H48L18 160V40Z'}
 ];
 const FRAMES=[
  {name:'bezel',width:12,dash:'none',inset:0},
@@ -68,8 +68,8 @@ export function buildEmblemDesign(clusters=[],status='provisional',analysis=null
  // 8 silhouettes × 8 frame constructions × 4 backgrounds × 4 inner geometries = 1,024.
  const shapeId=index%8,frameId=Math.floor(index/8)%8,bgId=Math.floor(index/64)%4,motifId=Math.floor(index/256)%4;
  const shape=SHAPES[shapeId],frame=FRAMES[frameId],bg=BACKGROUNDS[bgId],pattern=MOTIFS[motifId];
- const secondary=second?.id||lead.id,material=materialFor(lead.id,secondary,index),colors=paletteFor(lead.id,index);
- const backgroundStops=bg.stops.map((stop,i)=>blendHex(stop,colors[i],.24));
+ const secondary=second?.id||lead.id,material=MATERIALS[Math.floor(index/2)%MATERIALS.length],colors=paletteFor(lead.id,index);
+ const backgroundStops=bg.stops.map((stop,i)=>blendHex(stop,colors[i],.42));
  const flow=['inward-orbit','cross-current','ascending-wave','radiating-beam'][Math.floor(index/4)%4];
  const glowOptions=['top','center','bottom','left','right','upper-left','lower-right','upper-right','lower-left'];
  const glow=[glowOptions[(index>>2)%glowOptions.length],glowOptions[(index>>5)%glowOptions.length],glowOptions[(index>>7)%glowOptions.length]];

@@ -18,10 +18,11 @@ for(let j=0;j<120;j++){
 for(const key of ['shape_family','frame_style']){
  assert.equal(new Set(samples.map(x=>x[key])).size,8,`${key}は8系統すべてを使用`);
 }
+assert.deepEqual(new Set(samples.map(x=>x.shape_family)),new Set(['orbital','octagonal','diamond','crest','starburst','hexagonal','quatrefoil','architectural']),'外形は整った8種類に限定し、意図しない非対称形を使わない');
 for(const key of ['background_style','pattern']){
  assert.equal(new Set(samples.map(x=>x[key])).size,4,`${key}は4系統すべてを使用`);
 }
-assert.ok(new Set(samples.map(x=>x.material)).size>=3,'素材系統も回答傾向に応じて変化');
+assert.equal(new Set(samples.map(x=>x.material)).size,4,'光学ガラス・エナメル・鏡面金属・ホログラムの4素材を使う');
 assert.ok(new Set(samples.map(x=>x.design_index)).size>100,'プロフィール変化でデザインコードが十分に分散');
 console.log('PASS 1024 signature range and deterministic regeneration');
 console.log('PASS silhouette, frame, background, inner geometry and material silhouette and frame each have 8 families; background and inner geometry each have 4 families');
