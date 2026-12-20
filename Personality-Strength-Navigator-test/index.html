@@ -1211,27 +1211,30 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .region-chip-image{filter:drop-shadow(0 0 6px rgba(82,161,255,.65))!important}
 #result .region-detail-image{background-size:contain!important}
 @media(max-width:650px){#result .region-list-v2 .region-chip{min-height:42px!important}}
+
+/* MyPinto 60問リニューアル：性格診断として伝わる6テーマ導入 */
+.diagnosis-overview{width:min(100%,690px);margin:28px auto 31px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
+.diagnosis-overview>div{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid #dce6e0;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(34,66,48,.06)}
+.diagnosis-overview b{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:10px;background:#edf3ee;color:#39754a;font-size:12px}
+.diagnosis-overview span{font-size:clamp(11px,2.2vw,14px);font-weight:700;line-height:1.4;color:#263b2c}
+.stage-kicker{position:relative;margin:0 auto 12px;color:#356f43;font-size:12px;font-weight:800;letter-spacing:.16em}
+.stage-track{position:relative;display:flex;gap:6px;width:min(100%,320px);margin:20px auto 0}
+.stage-track span{height:5px;flex:1;border-radius:8px;background:rgba(255,255,255,.48)}
+.stage-track span.active{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75)}
+.domain-card{background:linear-gradient(145deg,#f4f8ff,#e7f0fb 52%,#d9e8f7)!important;border-color:#c8d9ed!important;box-shadow:0 20px 45px rgba(59,91,132,.15),inset 0 2px 4px #fff!important}
+.domain-card h2{color:#294b72!important}.domain-card p,.domain-card .count,.stage-kicker{color:#496987!important}
+.stage-track span{background:#c9d8e9}.stage-track span.active{background:#5d8fc0}
+@media(max-width:650px){.diagnosis-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:21px auto 25px}.diagnosis-overview>div{min-height:51px;padding:8px}.diagnosis-overview b{flex-basis:27px;width:27px;height:27px;font-size:10px}.diagnosis-overview span{font-size:11px}.stage-kicker{font-size:11px}}
+
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
-<p>13部位の特徴を中心に、動機・欲求・価値観・最近の行動・好む環境という5つの視点も分けて整理し、自分らしさや強みが発揮される条件を多角的に見つめます。</p>
-<div class="hero-visual" role="img" aria-label="能力・性格・動機・ニーズ・価値観・行動・環境の関係を示す概念図">
-<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<defs><filter id="hero3d" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="7" stdDeviation="5" flood-color="#163d24" flood-opacity=".16"/></filter><linearGradient id="heroCore" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e9f3e9"/></linearGradient></defs>
-<rect x="2" y="2" width="756" height="316" rx="22" fill="#edf2ed" stroke="#cbd8cc"/>
-<g fill="none" stroke="#78a982" stroke-width="2.5" stroke-linecap="round"><path d="M190 75 L270 75 L322 132"/><path d="M190 245 L270 245 L322 188"/><path d="M570 75 L490 75 L438 132"/><path d="M570 160 L490 160 L448 160"/><path d="M570 245 L490 245 L438 188"/><path d="M380 58 L380 91"/><path d="M380 229 L380 262"/></g>
-<g filter="url(#hero3d)" font-family="sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#214b2b">
-<rect x="40" y="48" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="115" y="82">能力</text>
-<rect x="40" y="218" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="115" y="252">性格・特性</text>
-<rect x="570" y="48" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="82">動機</text>
-<rect x="570" y="133" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="167">環境</text>
-<rect x="570" y="218" width="150" height="54" rx="12" fill="#fff" stroke="#9bbba0"/><text x="645" y="252">価値観</text>
-<rect x="305" y="14" width="150" height="42" rx="10" fill="#fff" stroke="#9bbba0"/><text x="380" y="41" font-size="17">ニーズ</text>
-<rect x="305" y="264" width="150" height="42" rx="10" fill="#fff" stroke="#9bbba0"/><text x="380" y="291" font-size="17">行動</text>
-</g>
-<circle cx="380" cy="160" r="68" fill="url(#heroCore)" stroke="#438650" stroke-width="3" filter="url(#hero3d)"/><circle cx="380" cy="160" r="57" fill="none" stroke="#a7c9aa" stroke-width="1.5" stroke-dasharray="3 5"/>
-<g fill="#175c27" text-anchor="middle" font-family="sans-serif"><text x="380" y="160" font-size="18" font-weight="800" dominant-baseline="middle">あなたらしさ</text></g>
-</svg></div>
+<p>考え方・感情・人との関わり・行動・価値観など、6つのテーマからあなたらしさと強みの傾向を読み解きます。</p>
+<div class="diagnosis-overview" aria-label="6つの診断テーマ">
+  <div><b>01</b><span>考え方・情報</span></div><div><b>02</b><span>感情・内面</span></div>
+  <div><b>03</b><span>人との関わり</span></div><div><b>04</b><span>価値観・判断</span></div>
+  <div><b>05</b><span>行動・実行</span></div><div><b>06</b><span>変化・環境</span></div>
+ </div>
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
 </section><section class="container preview-section">
@@ -1243,7 +1246,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 <article class="intro-card reveal"><span class="preview-number">03</span><h3>相性紋章</h3><p>相手の方と共有コードを交換して回答傾向を比較し、2人の関係性に表れる特徴を確認できます。</p></article>
 </div><p class="preview-note">※結果は自己回答に基づく振り返りです。医療・心理学的診断や客観的な能力証明ではありません。</p>
 </section><div class="start-area"><button class="primary-btn" id="startBtn2">無料で診断をはじめる</button></div><footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer></div>
-<div id="diagnosis" class="hidden"><div class="diagnosis-shell"><div id="introStage" class="domain-intro hidden"><div class="domain-card"><h2 id="introName">能力</h2><p id="introDesc">能力・理解・実行に関する質問</p><div class="count" id="introCount">12 QUESTIONS</div></div></div><div id="questionStage" class="hidden"><div class="progress-wrap"><div class="progress-meta"><span id="domainLabel">能力</span><span id="progressText">0 / 60</span></div><div class="overall-track"><div class="overall-fill" id="overallFill"></div></div><div class="domain-dots" id="domainDots"></div></div><div class="question-card"><div id="questionInstruction" class="question-instruction">次の文章が、普段のあなたにどの程度当てはまるかを選んでください。</div><p id="questionText"></p></div><div class="answers" id="answerButtons"></div><button class="status-link" id="statusBtn" type="button">この質問に当てはまらない場合はこちら</button><select id="statusSelect" class="status-select hidden" aria-label="回答できない理由を選択"><option value="">理由を選択してください</option><option value="no_experience">経験・機会がない</option><option value="varies_by_situation">状況によって異なる</option><option value="cannot_judge">判断できない</option><option value="prefer_not_to_answer">回答を控える</option></select><div class="question-nav"><button class="text-btn" id="backBtn">← 前の質問</button></div></div></div></div>
+<div id="diagnosis" class="hidden"><div class="diagnosis-shell"><div id="introStage" class="domain-intro hidden"><div class="domain-card"><div class="stage-kicker" id="introStep">STEP 01 / 06</div><h2 id="introName">考え方・情報の捉え方</h2><p id="introDesc">情報の受け取り方や、考えを整理する傾向を確認します。</p><div class="count" id="introCount">全10問</div><div class="stage-track" id="stageTrack" aria-hidden="true"></div></div></div><div id="questionStage" class="hidden"><div class="progress-wrap"><div class="progress-meta"><span id="domainLabel">能力</span><span id="progressText">0 / 60</span></div><div class="overall-track"><div class="overall-fill" id="overallFill"></div></div><div class="domain-dots" id="domainDots"></div></div><div class="question-card"><div id="questionInstruction" class="question-instruction">次の文章が、普段のあなたにどの程度当てはまるかを選んでください。</div><p id="questionText"></p></div><div class="answers" id="answerButtons"></div><button class="status-link" id="statusBtn" type="button">この質問に当てはまらない場合はこちら</button><select id="statusSelect" class="status-select hidden" aria-label="回答できない理由を選択"><option value="">理由を選択してください</option><option value="no_experience">経験・機会がない</option><option value="varies_by_situation">状況によって異なる</option><option value="cannot_judge">判断できない</option><option value="prefer_not_to_answer">回答を控える</option></select><div class="question-nav"><button class="text-btn" id="backBtn">← 前の質問</button></div></div></div></div>
 <div id="result" class="hidden">
  <div class="result-wrap">
   <header class="result-head">
@@ -1275,7 +1278,6 @@ header{border-bottom:1px solid #d8dfd8!important}
      </div>
     </div>
     <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite">部位を選択すると、回答傾向に基づく個別の説明が表示されます。</div>
-    <section id="supplementalSummary" class="supplemental-summary" aria-label="補助分析"></section>
    </section>
 
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
@@ -1284,7 +1286,7 @@ header{border-bottom:1px solid #d8dfd8!important}
     <section class="compatibility-note" id="compatibilityNote"><b>2人の回答から相性紋章をつくる</b><p>相手の方も診断を完了したら、共有コードを交換して比較できます。コードは本人が操作して作成・入力します。</p><span>共有コードには診断の回答値のみが含まれ、氏名・メールアドレスなどの個人情報は含みません。コードを受け取った相手だけに共有してください。</span><div class="compat-share-actions"><button type="button" id="makeShareCode">自分の回答から共有コードを作成</button><button type="button" id="copyShareCode" disabled>コードをコピー</button></div><textarea id="myShareCode" rows="3" readonly placeholder="作成した共有コードがここに表示されます"></textarea><label for="partnerShareCode">相手から受け取った共有コード</label><textarea id="partnerShareCode" rows="3" placeholder="相手の共有コードを貼り付けてください"></textarea><button type="button" id="comparePartner">2人の回答を比較する</button><div id="compatibilityResult" class="compat-result" aria-live="polite"></div><small>比較値は回答傾向の近さを示す参考情報です。関係の良し悪し、将来の相性、補完関係を保証・判定するものではありません。</small></section>
    </section>
   </div>
-  <section class="method result-method">この結果は、60問の自己回答を整理した自己理解のための参考情報です。人体性格マップは13部位それぞれに対応する3問の有効回答がそろった場合のみ正式順位に含め、同点は同順位として扱います。補助分析の5領域はそれぞれ別に集計し、領域間の合算や人体性格マップの順位には使用しません。補助質問は各領域を代表する一部の項目であり、選ばれていない動機・欲求・価値観が存在しないことを意味しません。医療・心理学的診断や客観的な能力測定ではなく、回答や経験、環境によって結果は変わります。</section>
+  <section class="method result-method">この結果は、60問の自己回答を整理した自己理解のための参考情報です。人体性格マップは13部位それぞれに対応する3問の有効回答がそろった場合に順位対象となります。順位は39問の部位別基本スコアを中心に、意味的に関連する21問の回答を補助情報として統合し、3問の回答分布も確認して算出します。回答傾向が完全に一致する場合は同順位となることがあります。医療・心理学的診断や客観的な能力測定ではなく、回答や経験、環境によって結果は変わります。</section>
   <section class="result-share-area" aria-label="診断結果の保存と共有">
     <button class="result-save-button" id="saveBtn" type="button">診断結果を画像で保存</button>
     <p class="result-save-note"><span>1枚の画像にして端末に保存します。</span><span>SNSには投稿されません。</span></p>
@@ -1315,24 +1317,26 @@ header{border-bottom:1px solid #d8dfd8!important}
  </div>
 </div>
 <div id="resultFlash" class="result-flash hidden" aria-hidden="true"></div>
-<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><p>60問の回答から、6つの視点を整理しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
+<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><p>60問の回答から、6つのテーマを整理しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
 import { buildPersonalityProfile, comparePersonalityProfiles } from "./js/profile-engine.js";
 import { QUESTIONS as QUESTION_DATA, SUPPLEMENTAL_DOMAINS } from "./js/questions.js";
 import { encodeCompatibilityAnswers, decodeCompatibilityAnswers } from "./js/compatibility-share.js";
 import { buildCompatibilityNarrative } from "./js/compatibility-narrative.js";
-const DOMAIN_META=[
- {name:'人体性格マップ',desc:'13部位の特徴を、各3問の回答から整理します。',count:39},
- {name:'動機',desc:'どのようなことが行動への意欲につながるかを確認します。',count:5},
- {name:'欲求',desc:'日々の活動で大切にしたい状態を確認します。',count:4},
- {name:'価値観',desc:'選択や判断で重視することを確認します。',count:5},
- {name:'最近の行動',desc:'直近3か月の実際の行動を振り返ります。',count:3},
- {name:'好む環境',desc:'自分が好む環境や条件を確認します。',count:4}
+const STAGE_META=[
+ {name:'考え方・得意の活かし方',desc:'情報の受け取り方や考えの整理に加え、学びや発想、得意な力を活かせる条件を確認します。',count:10,bodyParts:['brain','eyes'],supplementalIds:['M02','M04','N06','EF01']},
+ {name:'感情・自分の内面',desc:'自分の気持ちや意欲の源、安心感や成長など、内面で大切にしたいことを振り返ります。',count:10,bodyParts:['chest','abdomen'],supplementalIds:['M01','N01','V05','V06']},
+ {name:'人との関わり・伝え方',desc:'相手の話の受け止め方や、考えを伝え、協力して関係を築く傾向を確認します。',count:10,bodyParts:['ears','mouth_throat','shoulders'],supplementalIds:['M07']},
+ {name:'価値観・大切にしたいこと',desc:'誠実さや公平さ、自分で選ぶこと、人とのつながり、周囲への貢献など、判断の軸を振り返ります。',count:10,bodyParts:['spine'],supplementalIds:['V02','V03','V08','N02','N04','M06','EF04']},
+ {name:'行動・実行スタイル',desc:'自分から動くことや、計画を具体的な行動に移す傾向を確認します。',count:10,bodyParts:['arms','hands_fingers','feet'],supplementalIds:['BH01']},
+ {name:'変化・環境への対応',desc:'状況に応じた切り替えや改善、周囲と協力する環境、自分で進め方を決められる環境への好みを確認します。',count:10,bodyParts:['skin','legs_knees'],supplementalIds:['BH06','BH08','EF02','EF03']}
 ];
-const DOMAIN_INDEX={motivation:1,needs:2,values:3,behavior:4,environment:5};
-const QUESTIONS=QUESTION_DATA.map(q=>({...q,domain:q.section==='body'?0:DOMAIN_INDEX[q.domain],domainName:q.section==='body'?'人体性格マップ':q.domainName}));
-const DOMAINS=DOMAIN_META;
+const BODY_STAGE=Object.fromEntries(STAGE_META.flatMap((stage,i)=>stage.bodyParts.map(id=>[id,i])));
+const SUPPLEMENTAL_STAGE=Object.fromEntries(STAGE_META.flatMap((stage,i)=>stage.supplementalIds.map(id=>[id,i])));
+const SCALE_INDEX={motivation:1,needs:2,values:3,behavior:4,environment:5};
+const QUESTIONS=QUESTION_DATA.map(q=>({...q,stage:q.section==='body'?BODY_STAGE[q.bodyPart]:SUPPLEMENTAL_STAGE[q.id],scaleIndex:q.section==='body'?0:SCALE_INDEX[q.domain]})).sort((a,b)=>a.stage-b.stage);
+const DOMAINS=STAGE_META;
 const SCALES=[
  ['まったく当てはまらない','あまり当てはまらない','どちらともいえない','よく当てはまる','非常によく当てはまる'],
  SUPPLEMENTAL_DOMAINS.find(x=>x.id==='motivation').scaleLabels,
@@ -1351,15 +1355,15 @@ let answers={};let index=0;let introTimer=null;let introExitTimer=null;let activ
 const $=id=>document.getElementById(id);const landing=$('landing'),diagnosis=$('diagnosis'),result=$('result');
 function toast(t){const e=$('toast');e.textContent=t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2200)}
 function start(){clearTimeout(resultTimer);$('resultLoading').classList.add('hidden');clearTimeout(introTimer);clearTimeout(introExitTimer);answers={};index=0;activeDomain=-1;landing.classList.add('hidden');diagnosis.classList.remove('hidden');result.classList.add('hidden');showIntro(0,0);window.scrollTo(0,0)}
-function showIntro(d,targetIndex=null){activeDomain=d;clearTimeout(introTimer);clearTimeout(introExitTimer);const card=$('introStage').querySelector('.domain-card');card.classList.remove('is-leaving');void card.offsetWidth;$('introStage').classList.remove('hidden');$('questionStage').classList.add('hidden');$('introName').textContent=DOMAINS[d].name;$('introDesc').textContent=DOMAINS[d].desc;$('introCount').textContent='全'+DOMAINS[d].count+'問';$('domainLabel').textContent=DOMAINS[d].name;updateProgress();window.scrollTo(0,0);introTimer=setTimeout(()=>{card.classList.add('is-leaving');introExitTimer=setTimeout(()=>{index=targetIndex===null?QUESTIONS.findIndex(q=>q.domain===d):targetIndex;renderQuestion()},480)},3500)}
-function updateProgress(){const q=QUESTIONS[index];const done=Object.keys(answers).length;$('progressText').textContent=done+' / 60';$('overallFill').style.width=(done/60*100)+'%';$('domainLabel').textContent=q?DOMAINS[q.domain].name:(DOMAINS[5].name);const d=q?q.domain:activeDomain;$('domainDots').innerHTML='';QUESTIONS.filter(x=>x.domain===d).forEach(x=>{const dot=document.createElement('span');if(answers[x.id]!==undefined)dot.classList.add('done');$('domainDots').appendChild(dot)})}
-function renderQuestion(){clearTimeout(introTimer);clearTimeout(introExitTimer);const q=QUESTIONS[index];if(!q){showResult();return}activeDomain=q.domain;$('introStage').classList.add('hidden');$('questionStage').classList.remove('hidden');$('questionText').textContent=q.text;$('questionInstruction').textContent=q.section==='body'?'次の文章が、普段のあなたにどの程度当てはまるかを選んでください。理想の自分ではなく、実際の自分に近い回答を選んでください。':'次の質問について、あなたの考えや経験に最も近い回答を選んでください。';$('answerButtons').innerHTML='';SCALES[q.domain].forEach((label,v)=>{const b=document.createElement('button');b.className='answer-btn'+(answers[q.id]===v+1?' selected':'');b.textContent=label;b.type='button';b.addEventListener('click',()=>choose(v));$('answerButtons').appendChild(b)});const statusNow=answers[q.id]&&typeof answers[q.id]==='object'?STATUS_OPTIONS.find(x=>x.id===answers[q.id].status):null;$('statusBtn').textContent=statusNow?'回答状態：'+statusNow.label+'（変更）':'この質問に当てはまらない場合はこちら';$('statusSelect').value=statusNow?statusNow.id:'';$('statusSelect').classList.add('hidden');$('backBtn').disabled=index===0;$('backBtn').style.opacity=index===0?'.35':'1';updateProgress();window.scrollTo(0,0)}
+function showIntro(d,targetIndex=null){activeDomain=d;clearTimeout(introTimer);clearTimeout(introExitTimer);const card=$('introStage').querySelector('.domain-card');card.classList.remove('is-leaving');void card.offsetWidth;$('introStage').classList.remove('hidden');$('questionStage').classList.add('hidden');$('introName').textContent=DOMAINS[d].name;$('introDesc').textContent=DOMAINS[d].desc;$('introCount').textContent='全'+DOMAINS[d].count+'問';$('introStep').textContent='STEP '+String(d+1).padStart(2,'0')+' / 06';$('domainLabel').textContent=DOMAINS[d].name;$('stageTrack').innerHTML=DOMAINS.map((x,i)=>'<span class="'+(i<=d?'active':'')+'"></span>').join('');updateProgress();window.scrollTo(0,0);introTimer=setTimeout(()=>{card.classList.add('is-leaving');introExitTimer=setTimeout(()=>{index=targetIndex===null?QUESTIONS.findIndex(q=>q.stage===d):targetIndex;renderQuestion()},480)},3500)}
+function updateProgress(){const q=QUESTIONS[index];const done=Object.keys(answers).length;$('progressText').textContent=done+' / 60';$('overallFill').style.width=(done/60*100)+'%';$('domainLabel').textContent=q?DOMAINS[q.stage].name:(DOMAINS[5].name);const d=q?q.stage:activeDomain;$('domainDots').innerHTML='';QUESTIONS.filter(x=>x.stage===d).forEach(x=>{const dot=document.createElement('span');if(answers[x.id]!==undefined)dot.classList.add('done');$('domainDots').appendChild(dot)})}
+function renderQuestion(){clearTimeout(introTimer);clearTimeout(introExitTimer);const q=QUESTIONS[index];if(!q){showResult();return}activeDomain=q.stage;$('introStage').classList.add('hidden');$('questionStage').classList.remove('hidden');$('questionText').textContent=q.text;$('questionInstruction').textContent=q.section==='body'?'次の文章が、普段のあなたにどの程度当てはまるかを選んでください。理想の自分ではなく、実際の自分に近い回答を選んでください。':'次の質問について、あなたの考えや経験に最も近い回答を選んでください。';$('answerButtons').innerHTML='';SCALES[q.scaleIndex].forEach((label,v)=>{const b=document.createElement('button');b.className='answer-btn'+(answers[q.id]===v+1?' selected':'');b.textContent=label;b.type='button';b.addEventListener('click',()=>choose(v));$('answerButtons').appendChild(b)});const statusNow=answers[q.id]&&typeof answers[q.id]==='object'?STATUS_OPTIONS.find(x=>x.id===answers[q.id].status):null;$('statusBtn').textContent=statusNow?'回答状態：'+statusNow.label+'（変更）':'この質問に当てはまらない場合はこちら';$('statusSelect').value=statusNow?statusNow.id:'';$('statusSelect').classList.add('hidden');$('backBtn').disabled=index===0;$('backBtn').style.opacity=index===0?'.35':'1';updateProgress();window.scrollTo(0,0)}
 function choose(v){const q=QUESTIONS[index];answers[q.id]=v+1;const bs=[...$('answerButtons').children];bs.forEach((b,i)=>{b.classList.toggle('selected',i===v);b.disabled=true});setTimeout(()=>next(),170)}
 function chooseStatus(){const select=$('statusSelect');select.classList.toggle('hidden');if(!select.classList.contains('hidden'))select.focus()}
 function setStatus(){const q=QUESTIONS[index];const id=$('statusSelect').value;if(!id)return;const option=STATUS_OPTIONS.find(x=>x.id===id);answers[q.id]={status:id};$('statusBtn').textContent='回答状態：'+option.label+'（変更）';$('statusSelect').classList.add('hidden');toast('回答状態を「'+option.label+'」にしました');setTimeout(nextQuestion,450)}
-function nextQuestion(){if(index<59){const nd=QUESTIONS[index+1].domain;index++;if(nd!==activeDomain)showIntro(nd);else renderQuestion()}else showResult()}
+function nextQuestion(){if(index<59){const nd=QUESTIONS[index+1].stage;index++;if(nd!==activeDomain)showIntro(nd);else renderQuestion()}else showResult()}
 function next(){nextQuestion()}
-function back(){if(index<=0)return;const prevDomain=QUESTIONS[index-1].domain;index--;if(prevDomain!==activeDomain)showIntro(prevDomain,index);else renderQuestion()}
+function back(){if(index<=0)return;const prevDomain=QUESTIONS[index-1].stage;index--;if(prevDomain!==activeDomain)showIntro(prevDomain,index);else renderQuestion()}
 function engineAnswers(){const out={};for(const [id,a] of Object.entries(answers)){if(typeof a==='number')out[id]={status:'scored',value:a};else if(a&&typeof a==='object'&&STATUS_OPTIONS.some(x=>x.id===a.status))out[id]={status:a.status,value:null}}return out}
 function scoreText(v){return v===null||v===undefined?'回答なし':`${Number(v).toFixed(2)} / 5`}
 function makeResult(){const profile=buildPersonalityProfile(engineAnswers());return {...profile,body:profile.human_map,count:profile.answer_count}}
@@ -1534,7 +1538,7 @@ function renderBody(r){
  const activeColor=p=>p.color||'#8CBFE0';
  const integrated=r.integrated_profile||{};
  const makeDetail=(part)=>{
-  const focus=part.focus||part.purpose||'';const score=part.score===null?'—':Number(part.score).toFixed(2)+' / 5';
+  const focus=part.focus||part.purpose||'';const displayScore=part.rank_score??part.score;const score=displayScore===null?'—':Number(displayScore).toFixed(2)+' / 5';
   const explanation={brain:'背景や理由、情報同士のつながりを考える回答が、この部位の特徴に反映されています。',eyes:'重要な情報や小さな変化、具体的な違いに気づく回答が反映されています。',ears:'相手の話を最後まで聞き、意図を確かめる回答が反映されています。',mouth_throat:'考えを言葉にし、相手に合わせて説明する回答が反映されています。',chest:'感情の変化や理由に気づき、自分の状態を整える回答が反映されています。',abdomen:'自分の原動力や意欲を保ちやすい条件を把握する回答が反映されています。',shoulders:'異なる意見や事情を整理し、協力しやすい進め方を考える回答が反映されています。',spine:'自分の価値観や判断基準を理解し、新しい情報を踏まえて見直す回答が反映されています。',arms:'必要な相手に声をかけ、協力を求めたり次の行動を提案したりする回答が反映されています。',hands_fingers:'手順を組み立て、作業に落とし込み、結果を改善につなげる回答が反映されています。',skin:'自分の負担や引き受ける範囲に気づき、対人距離を調整する回答が反映されています。',legs_knees:'状況に応じて順番や方法を切り替え、中断後に再開する回答が反映されています。',feet:'最初の行動を自分で決め、できる範囲から取りかかる回答が反映されています.'};
   return `<div class="region-selected-top"><span class="region-selected-rank">${esc(part.rank_label||'順位なし')}</span><span class="region-selected-score">${score}</span></div><div class="region-selected-main"><span class="region-selected-image" role="img" aria-label="${esc(part.name)}"></span><div><b>${esc(part.name)}</b><small>${esc(focus)}</small></div></div><div class="region-rationale"><p>${esc(explanation[part.id]||'関連する回答の傾向を整理しています。')}</p><small>本人の自己回答に基づく参考情報です。</small></div>`;
  };
@@ -1546,7 +1550,7 @@ function renderBody(r){
  };
  top.forEach(part=>{
   const item=document.createElement('button');item.type='button';item.className='region-chip';item.dataset.region=part.id;item.style.setProperty('--region-color',activeColor(part));
-  const score=part.score===null?'—':Number(part.score).toFixed(2);
+  const displayScore=part.rank_score??part.score;const score=displayScore===null?'—':Number(displayScore).toFixed(2);
   item.innerHTML=`<span class="region-rank">${esc(part.rank_label)}</span><span class="region-chip-name">${esc(part.name)}</span><b>${score} <small>/5</small></b>`;
   item.setAttribute('aria-label',`${part.rank_label} ${part.name} ${score} / 5`);item.addEventListener('click',()=>selectRegion(part));list.appendChild(item);
   (positions[part.id]||[]).forEach(([x,y])=>{const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.dataset.region=part.id;dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',activeColor(part));dot.setAttribute('aria-label',part.name+'を選択');dot.addEventListener('click',()=>selectRegion(part));hot.appendChild(dot)});
@@ -1554,8 +1558,6 @@ function renderBody(r){
  });
  if(top.length){selectRegion(top[0])}else{if(selected)selected.innerHTML='<div class="region-selected-main"><b>正式順位を表示できません</b></div>';detail.innerHTML=`<div class="integrated-profile"><b>${esc(integrated.title||'回答根拠が不足しています')}</b><p>${esc(integrated.text||'各部位の3問すべてに有効回答がそろっていないため、正式順位を表示できません。')}</p></div>`}
  if(top.some(x=>x.id==='spine')){const note=document.createElement('small');note.className='map-note';note.textContent='背骨は正面図に正確な位置を示せないため、部位一覧から選択できます。';detail.appendChild(note)}
- const supplementHost=$('supplementalSummary');
- if(supplementHost){supplementHost.innerHTML='<h4>補助分析｜5つの視点</h4><p class="supplemental-note">人体性格マップの順位には加算せず、それぞれ別の尺度で集計しています。</p>';(r.domains||[]).forEach(d=>{const card=document.createElement('article');card.className='supplemental-tile';const score=d.score===null?'算出対象外':`${Number(d.score).toFixed(2)} / 5`;const coverage=`有効回答 ${d.valid_count} / ${d.question_count}`;card.innerHTML=`<div class="supplemental-tile-head"><b>${esc(d.name)}</b><strong>${score}</strong></div><small>${coverage}</small><p>${esc(d.interpretation||'回答に表れた傾向を整理しています。')}</p>`;supplementHost.appendChild(card)})}
 }
 function renderEssence(r){ /* 既存の相性紋章UIと比較機能を維持します。 */ }
 function retake(){clearTimeout(resultTimer);$('resultLoading').classList.add('hidden');answers={};index=0;activeDomain=-1;clearTimeout(introTimer);clearTimeout(introExitTimer);diagnosis.classList.add('hidden');result.classList.add('hidden');landing.classList.remove('hidden');window.scrollTo(0,0)}
@@ -1895,7 +1897,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .human-visual-portrait img{
   position:absolute!important; inset:0!important; display:block!important;
   width:100%!important; height:100%!important; max-height:none!important;
-  object-fit:fill!important; object-position:center!important; margin:0!important;
+  object-fit:contain!important; object-position:center!important; margin:0!important;
 }
 #result .human-visual-portrait:after{display:none!important;content:none!important}
 #result .human-visual-portrait .body-hotspots{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
