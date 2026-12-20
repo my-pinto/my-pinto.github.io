@@ -1212,29 +1212,17 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .region-detail-image{background-size:contain!important}
 @media(max-width:650px){#result .region-list-v2 .region-chip{min-height:42px!important}}
 
-/* MyPinto 60問リニューアル：性格診断として伝わる6テーマ導入 */
-.diagnosis-overview{width:min(100%,690px);margin:28px auto 31px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:left}
-.diagnosis-overview>div{display:flex;align-items:center;gap:10px;min-height:58px;padding:10px 12px;border:1px solid #dce6e0;border-radius:14px;background:rgba(255,255,255,.9);box-shadow:0 5px 14px rgba(34,66,48,.06)}
-.diagnosis-overview b{display:grid;place-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:10px;background:#edf3ee;color:#39754a;font-size:12px}
-.diagnosis-overview span{font-size:clamp(11px,2.2vw,14px);font-weight:700;line-height:1.4;color:#263b2c}
-.stage-kicker{position:relative;margin:0 auto 12px;color:#356f43;font-size:12px;font-weight:800;letter-spacing:.16em}
-.stage-track{position:relative;display:flex;gap:6px;width:min(100%,320px);margin:20px auto 0}
-.stage-track span{height:5px;flex:1;border-radius:8px;background:rgba(255,255,255,.48)}
-.stage-track span.active{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.75)}
-.domain-card{background:linear-gradient(145deg,#f4f8ff,#e7f0fb 52%,#d9e8f7)!important;border-color:#c8d9ed!important;box-shadow:0 20px 45px rgba(59,91,132,.15),inset 0 2px 4px #fff!important}
-.domain-card h2{color:#294b72!important}.domain-card p,.domain-card .count,.stage-kicker{color:#496987!important}
-.stage-track span{background:#c9d8e9}.stage-track span.active{background:#5d8fc0}
-@media(max-width:650px){.diagnosis-overview{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:21px auto 25px}.diagnosis-overview>div{min-height:51px;padding:8px}.diagnosis-overview b{flex-basis:27px;width:27px;height:27px;font-size:10px}.diagnosis-overview span{font-size:11px}.stage-kicker{font-size:11px}}
+/* Restore the previously approved green diagnostic intro panel. */
+.stage-kicker,.stage-track{display:none!important}
+.domain-card{background:#087b24!important;background-image:none!important;border:1px solid #075d1b!important;box-shadow:0 18px 36px rgba(0,62,16,.22),inset 0 1px 0 rgba(255,255,255,.45)!important}
+.domain-card h2{color:#fff!important;font-size:clamp(32px,7vw,48px)!important;text-shadow:0 2px 0 rgba(0,0,0,.14)!important}
+.domain-card p,.domain-card .count{color:#effff0!important;font-size:clamp(16px,3.5vw,19px)!important}
+.domain-card .count{font-weight:800!important;letter-spacing:.04em}
 
 </style></head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
 <p>考え方・感情・人との関わり・行動・価値観など、6つのテーマからあなたらしさと強みの傾向を読み解きます。</p>
-<div class="diagnosis-overview" aria-label="6つの診断テーマ">
-  <div><b>01</b><span>考え方・情報</span></div><div><b>02</b><span>感情・内面</span></div>
-  <div><b>03</b><span>人との関わり</span></div><div><b>04</b><span>価値観・判断</span></div>
-  <div><b>05</b><span>行動・実行</span></div><div><b>06</b><span>変化・環境</span></div>
- </div>
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
 </section><section class="container preview-section">
