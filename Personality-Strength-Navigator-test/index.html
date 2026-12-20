@@ -1969,3 +1969,53 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #diagnosis .domain-card .count{margin-top:12px!important;font-size:13px!important}
 @media(max-width:360px){#diagnosis .domain-card{padding:34px 14px!important}#diagnosis .domain-card h2{font-size:clamp(23px,7vw,28px)!important}#diagnosis .domain-card p{font-size:14px!important}}
 </style>
+
+<style id="human-map-layout-correction-final">
+/* 02カード最終補正：人体画像を左、上位3パネルを右に同じ高さで縦配置 */
+#result .body-map-layout-v2{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:1fr!important;align-items:stretch!important;gap:9px!important;
+ height:clamp(245px,76vw,330px)!important;min-height:0!important;
+}
+#result .human-visual-portrait{
+ display:block!important;position:relative!important;width:100%!important;height:100%!important;
+ min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
+ overflow:hidden!important;align-self:stretch!important;
+}
+#result .human-map-inner{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:scaleX(1.18)!important;transform-origin:center!important}
+#result .human-map-inner>img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+#result .body-side-v2{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-height:0!important;gap:0!important}
+#result .region-list-v2{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:stretch!important;align-items:stretch!important;gap:7px!important;width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important}
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important;
+ grid-template-rows:auto auto!important;align-content:center!important;justify-items:center!important;
+ flex:1 1 0!important;min-height:0!important;width:100%!important;gap:3px 5px!important;
+ padding:5px 4px!important;text-align:center!important;white-space:nowrap!important;
+}
+#result .region-list-v2 .region-chip-static .region-rank{grid-column:1!important;grid-row:1!important;font-size:clamp(10px,2.8vw,13px)!important}
+#result .region-list-v2 .region-chip-static .region-chip-name{grid-column:2!important;grid-row:1!important;width:100%!important;font-size:clamp(11px,3vw,14px)!important}
+#result .region-list-v2 .region-chip-static>b{grid-column:1/-1!important;grid-row:2!important;font-size:clamp(16px,4.4vw,21px)!important;font-weight:900!important}
+#result .region-detail-v2{display:block!important;width:100%!important;margin:10px 0 0!important}
+/* 上位3部位のマーカーは同時表示。円の中心は透明 */
+#result .human-visual-portrait .body-hotspot,
+#result .human-visual-portrait .body-hotspot.active{
+ display:block!important;width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;
+ border:2px solid var(--hot-color)!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:0 0 10px 2px var(--hot-color)!important;
+ opacity:1!important;animation:none!important;pointer-events:none!important;
+}
+#result .human-visual-portrait .body-hotspot:after,
+#result .human-visual-portrait .body-hotspot.active:after{content:none!important;display:none!important}
+@media(min-width:651px){#result .body-map-layout-v2{height:clamp(300px,36vw,410px)!important;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important}}
+@media(max-width:650px){
+ #result .body-map-layout-v2{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)!important;grid-template-rows:1fr!important;height:clamp(245px,76vw,310px)!important;gap:7px!important}
+ #result .human-visual-portrait{aspect-ratio:auto!important;max-height:none!important}
+ #result .human-map-inner{transform:scaleX(1.2)!important}
+ #result .region-list-v2{gap:5px!important}
+ #result .region-list-v2 .region-chip-static{padding:4px 3px!important;gap:2px 3px!important;border-radius:9px!important}
+ #result .region-list-v2 .region-chip-static .region-rank{font-size:clamp(9px,2.8vw,12px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-name{font-size:clamp(10px,3vw,13px)!important}
+ #result .region-list-v2 .region-chip-static>b{font-size:clamp(15px,4.2vw,19px)!important}
+ #result .human-visual-portrait .body-hotspot,#result .human-visual-portrait .body-hotspot.active{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important}
+}
+</style>
