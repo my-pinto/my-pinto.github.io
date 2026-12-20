@@ -1219,7 +1219,74 @@ header{border-bottom:1px solid #d8dfd8!important}
 .domain-card p,.domain-card .count{color:#effff0!important;font-size:clamp(16px,3.5vw,19px)!important}
 .domain-card .count{font-weight:800!important;letter-spacing:.04em}
 
-</style></head><body>
+</style>
+<style id="human-map-top3-integrated-layout">
+/* 02カード：左に人体、右に同じ高さの上位3パネル、下に統合説明 */
+#result .body-map-layout-v2{
+ display:grid!important;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr)!important;
+ grid-template-rows:auto!important;align-items:stretch!important;gap:12px!important;
+ min-height:0!important;height:clamp(270px,42vw,390px)!important;
+}
+#result .human-visual-portrait{
+ position:relative!important;width:100%!important;height:100%!important;min-height:0!important;
+ max-height:none!important;aspect-ratio:auto!important;overflow:hidden!important;align-self:stretch!important;
+}
+#result .human-map-inner{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ transform:scaleX(1.14)!important;transform-origin:center center!important;
+}
+#result .human-map-inner>img{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+ object-position:center center!important;
+}
+#result .body-hotspots{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+#result .body-side-v2{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
+#result .region-list-v2{display:flex!important;flex-direction:column!important;justify-content:stretch!important;align-items:stretch!important;gap:9px!important;width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important}
+#result .region-chip-static{
+ display:grid!important;grid-template-columns:3.2em minmax(0,1fr) auto!important;align-items:center!important;
+ justify-items:center!important;flex:1 1 0!important;min-height:0!important;width:100%!important;
+ gap:6px!important;padding:8px 9px!important;border:1px solid rgba(255,255,255,.86)!important;
+ border-radius:14px!important;color:#17314b!important;text-align:center!important;white-space:nowrap!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -7px 15px rgba(35,48,65,.12),0 6px 14px rgba(4,18,38,.16)!important;
+}
+#result .region-chip-static:nth-child(1){background:linear-gradient(132deg,#fff8d9 0%,#f2d889 22%,#fff2b5 43%,#c99a36 68%,#f9e8a8 100%)!important}
+#result .region-chip-static:nth-child(2){background:linear-gradient(132deg,#fff 0%,#dce5ee 23%,#f9fcff 45%,#9eafc0 70%,#edf2f7 100%)!important}
+#result .region-chip-static:nth-child(3){background:linear-gradient(132deg,#ffe7d2 0%,#c98c61 24%,#f3d0ae 46%,#986044 72%,#e9b98f 100%)!important}
+#result .region-chip-static .region-rank,#result .region-chip-static .region-chip-name,#result .region-chip-static>b{
+ display:block!important;min-width:0!important;margin:0!important;color:#17314b!important;
+ font-size:clamp(12px,1.75vw,16px)!important;font-weight:900!important;line-height:1.25!important;
+ white-space:nowrap!important;word-break:keep-all!important;overflow:hidden!important;text-overflow:clip!important;
+}
+#result .region-chip-static .region-chip-name{width:100%!important;text-align:center!important}
+#result .region-chip-static>b small{font-size:.78em!important;font-weight:800!important}
+#result .region-chip-static.is-empty{opacity:.55!important}
+#result .region-detail-v2{display:block!important;width:100%!important;margin:12px 0 0!important;padding:15px 17px!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(126,164,198,.28)!important;color:#18334d!important}
+#result .region-detail-v2 .integrated-profile b{display:block!important;margin:0 0 7px!important;font-size:clamp(15px,2vw,19px)!important;font-weight:900!important;color:#17314b!important}
+#result .region-detail-v2 .integrated-profile p{margin:0!important;font-size:clamp(13px,1.75vw,16px)!important;line-height:1.8!important;color:#263d53!important;overflow-wrap:anywhere!important}
+#result .region-detail-v2 .integrated-profile small{display:block!important;margin-top:8px!important;font-size:11px!important;color:#718195!important}
+/* 3部位の丸は同時表示。中心は透明で人体画像が見える */
+#result .body-hotspot,#result .body-hotspot.active{
+ position:absolute!important;display:block!important;width:22px!important;height:22px!important;
+ min-width:22px!important;min-height:22px!important;margin:0!important;padding:0!important;
+ border:2px solid var(--hot-color)!important;border-radius:50%!important;
+ background:transparent!important;box-shadow:0 0 10px 2px var(--hot-color)!important;
+ opacity:.95!important;pointer-events:none!important;transform:translate(-50%,-50%)!important;animation:none!important;
+}
+#result .body-hotspot::before,#result .body-hotspot::after{content:none!important;display:none!important}
+@media(max-width:650px){
+ #result .body-map-layout-v2{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;gap:7px!important;height:clamp(235px,70vw,300px)!important}
+ #result .human-map-inner{transform:scaleX(1.16)!important}
+ #result .region-list-v2{gap:6px!important}
+ #result .region-chip-static{grid-template-columns:2.8em minmax(0,1fr)!important;gap:3px!important;padding:6px 4px!important;border-radius:10px!important}
+ #result .region-chip-static>b{grid-column:2!important;font-size:10px!important;justify-self:center!important}
+ #result .region-chip-static .region-rank,#result .region-chip-static .region-chip-name{font-size:clamp(11px,3.25vw,13px)!important}
+ #result .region-detail-v2{margin-top:9px!important;padding:11px 12px!important}
+ #result .region-detail-v2 .integrated-profile p{font-size:13px!important;line-height:1.72!important}
+ #result .body-hotspot,#result .body-hotspot.active{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
+}
+</style>
+
+</head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
 <p>考え方・感情・人との関わり・行動・価値観など、6つのテーマからあなたらしさと強みの傾向を読み解きます。</p>
@@ -1259,13 +1326,10 @@ header{border-bottom:1px solid #d8dfd8!important}
    <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
     <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>回答から特徴が表れた部位を表示します。同点の部位も省略しません。</p></div></div>
     <div class="body-map-layout body-map-layout-v2">
-     <div class="human-visual human-visual-portrait"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots"></div></div>
-     <div class="body-side body-side-v2">
-      <div id="regionSelected" class="region-selected" aria-live="polite"><div class="region-selected-top"><span class="region-selected-rank">部位を選択</span><span class="region-selected-score">—</span></div><div class="region-selected-main"><span class="region-selected-image" aria-label="部位イメージ"></span><div><b>人体マップ</b><small>右側の順位から部位を選択してください</small></div></div></div>
-      <div id="regionList" class="region-list region-list-v2"></div>
-     </div>
+     <div class="human-visual human-visual-portrait"><div class="human-map-inner"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots" aria-label="上位3部位の位置"></div></div></div>
+     <div class="body-side body-side-v2"><div id="regionList" class="region-list region-list-v2" aria-label="人体性格マップ上位3部位"></div></div>
     </div>
-    <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite">部位を選択すると、回答傾向に基づく個別の説明が表示されます。</div>
+    <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite"><div class="integrated-profile"><b>3部位を統合した特徴</b><p>診断結果を表示します。</p></div></div>
    </section>
 
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
@@ -1503,49 +1567,41 @@ const BODY_POSITIONS=[
  [50,5],[49,7],[43,8],[50,11],[50,25],[50,42],[35,25],[50,40],[28,39],[24,53],[50,16],[50,56],[43,76],[50,95]
 ];
 function renderBody(r){
- const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail'),selected=$('regionSelected');
+ const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');
  list.innerHTML='';hot.innerHTML='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const map=r.human_map||r.body||{};const regions=map.regions||[];const top=regions.filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank);
- // トリミング済み人体画像（615×1490）に対する座標。左右の部位は左右それぞれの解剖位置に配置。
- const positions={
-  brain:[[50,4.5]],
-  eyes:[[44.7,7.3],[55.3,7.3]],
-  ears:[[39.5,7.8],[60.5,7.8]],
-  mouth_throat:[[50,10.2]],
-  chest:[[50,20.5]],
-  abdomen:[[50,34.5]],
-  shoulders:[[27,17.2],[73,17.2]],
-  spine:[[50,47]],
-  arms:[[22,34.5],[78,34.5]],
-  hands_fingers:[[11.5,47.5],[88.5,47.5]],
-  skin:[[50,39.5]],
-  legs_knees:[[36,67.5],[64,67.5]],
-  feet:[[34,96],[66,96]]
- };
- const activeColor=p=>p.color||'#8CBFE0';
+ const map=r.human_map||r.body||{};
+ const regions=map.regions||[];
+ const top=regions.filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank).slice(0,3);
  const integrated=r.integrated_profile||{};
- const makeDetail=(part)=>{
-  const focus=part.focus||part.purpose||'';const displayScore=part.rank_score??part.score;const score=displayScore===null?'—':Number(displayScore).toFixed(2)+' / 5';
-  const explanation={brain:'背景や理由、情報同士のつながりを考える回答が、この部位の特徴に反映されています。',eyes:'重要な情報や小さな変化、具体的な違いに気づく回答が反映されています。',ears:'相手の話を最後まで聞き、意図を確かめる回答が反映されています。',mouth_throat:'考えを言葉にし、相手に合わせて説明する回答が反映されています。',chest:'感情の変化や理由に気づき、自分の状態を整える回答が反映されています。',abdomen:'自分の原動力や意欲を保ちやすい条件を把握する回答が反映されています。',shoulders:'異なる意見や事情を整理し、協力しやすい進め方を考える回答が反映されています。',spine:'自分の価値観や判断基準を理解し、新しい情報を踏まえて見直す回答が反映されています。',arms:'必要な相手に声をかけ、協力を求めたり次の行動を提案したりする回答が反映されています。',hands_fingers:'手順を組み立て、作業に落とし込み、結果を改善につなげる回答が反映されています。',skin:'自分の負担や引き受ける範囲に気づき、対人距離を調整する回答が反映されています。',legs_knees:'状況に応じて順番や方法を切り替え、中断後に再開する回答が反映されています。',feet:'最初の行動を自分で決め、できる範囲から取りかかる回答が反映されています.'};
-  return `<div class="region-selected-top"><span class="region-selected-rank">${esc(part.rank_label||'順位なし')}</span><span class="region-selected-score">${score}</span></div><div class="region-selected-main"><span class="region-selected-image" role="img" aria-label="${esc(part.name)}"></span><div><b>${esc(part.name)}</b><small>${esc(focus)}</small></div></div><div class="region-rationale"><p>${esc(explanation[part.id]||'関連する回答の傾向を整理しています。')}</p><small>本人の自己回答に基づく参考情報です。</small></div>`;
+ const positions={
+  brain:[[50,4.5]],eyes:[[44.7,7.3],[55.3,7.3]],ears:[[39.5,7.8],[60.5,7.8]],
+  mouth_throat:[[50,10.2]],chest:[[50,20.5]],abdomen:[[50,34.5]],
+  shoulders:[[27,17.2],[73,17.2]],spine:[[50,47]],arms:[[22,34.5],[78,34.5]],
+  hands_fingers:[[11.5,47.5],[88.5,47.5]],skin:[[50,39.5]],
+  legs_knees:[[36,67.5],[64,67.5]],feet:[[34,96],[66,96]]
  };
- const selectRegion=(part)=>{
-  document.querySelectorAll('.region-chip').forEach(x=>x.classList.toggle('active',x.dataset.region===part.id));
-  document.querySelectorAll('.body-hotspot').forEach(x=>x.classList.toggle('active',x.dataset.region===part.id));
-  if(selected)selected.innerHTML=makeDetail(part);
-  if(detail)detail.innerHTML=`<div class="integrated-profile"><b>${esc(integrated.title||'あなたの特徴')}</b><p>${esc(integrated.text||'')}</p></div><div class="region-rationale"><b>${esc(part.name)}に表れた傾向</b><p>${esc(({brain:'背景や理由、情報同士のつながりを考える回答が反映されています。',eyes:'重要な情報や小さな変化、具体的な違いに気づく回答が反映されています。',ears:'相手の話を最後まで聞き、意図を確かめる回答が反映されています。',mouth_throat:'考えを言葉にし、相手に合わせて説明する回答が反映されています。',chest:'感情の変化や理由に気づき、自分の状態を整える回答が反映されています。',abdomen:'自分の原動力や意欲を保ちやすい条件を把握する回答が反映されています。',shoulders:'異なる意見や事情を整理し、協力しやすい進め方を考える回答が反映されています。',spine:'自分の価値観や判断基準を理解し、新しい情報を踏まえて見直す回答が反映されています。',arms:'必要な相手に声をかけ、協力を求めたり次の行動を提案したりする回答が反映されています。',hands_fingers:'手順を組み立て、作業に落とし込み、結果を改善につなげる回答が反映されています。',skin:'自分の負担や引き受ける範囲に気づき、対人距離を調整する回答が反映されています。',legs_knees:'状況に応じて順番や方法を切り替え、中断後に再開する回答が反映されています。',feet:'最初の行動を自分で決め、できる範囲から取りかかる回答が反映されています.'})[part.id]||'関連する回答の傾向を整理しています。')}</p>${part.id==='spine'?'<div class="spine-aux"><svg viewBox="0 0 80 120" role="img" aria-label="背面から見た背骨の補助図"><path d="M29 8 Q40 2 51 8 L57 24 L66 39 L58 55 L55 75 L50 110 L30 110 L25 75 L22 55 L14 39 L23 24 Z" fill="#edf1f4" stroke="#9aa8b2" stroke-width="2"/><path d="M40 15 C37 30 43 38 40 50 C37 63 43 73 40 86 L40 103" fill="none" stroke="#8A9DE8" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="50" r="3" fill="#fff"/></svg><span>背面の補助図</span></div>':''}<small>自己回答に基づく参考情報です。身体機能を示すものではありません。</small></div>`;
- };
- top.forEach(part=>{
-  const item=document.createElement('button');item.type='button';item.className='region-chip';item.dataset.region=part.id;item.style.setProperty('--region-color',activeColor(part));
-  const displayScore=part.rank_score??part.score;const score=displayScore===null?'—':Number(displayScore).toFixed(2);
-  item.innerHTML=`<span class="region-rank">${esc(part.rank_label)}</span><span class="region-chip-name">${esc(part.name)}</span><b>${score} <small>/5</small></b>`;
-  item.setAttribute('aria-label',`${part.rank_label} ${part.name} ${score} / 5`);item.addEventListener('click',()=>selectRegion(part));list.appendChild(item);
-  (positions[part.id]||[]).forEach(([x,y])=>{const dot=document.createElement('button');dot.type='button';dot.className='body-hotspot';dot.dataset.region=part.id;dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',activeColor(part));dot.setAttribute('aria-label',part.name+'を選択');dot.addEventListener('click',()=>selectRegion(part));hot.appendChild(dot)});
-  if(part.id==='skin'){const outline=document.createElement('button');outline.type='button';outline.className='body-hotspot skin-outline';outline.dataset.region=part.id;outline.style.left='50%';outline.style.top='50%';outline.style.setProperty('--hot-color',activeColor(part));outline.setAttribute('aria-label','皮膚の特徴を選択');outline.addEventListener('click',()=>selectRegion(part));hot.appendChild(outline)}
- });
- if(top.length){selectRegion(top[0])}else{if(selected)selected.innerHTML='<div class="region-selected-main"><b>正式順位を表示できません</b></div>';detail.innerHTML=`<div class="integrated-profile"><b>${esc(integrated.title||'回答根拠が不足しています')}</b><p>${esc(integrated.text||'各部位の3問すべてに有効回答がそろっていないため、正式順位を表示できません。')}</p></div>`}
- if(top.some(x=>x.id==='spine')){const note=document.createElement('small');note.className='map-note';note.textContent='背骨は正面図に正確な位置を示せないため、部位一覧から選択できます。';detail.appendChild(note)}
+ const medals=['1位','2位','3位'];
+ for(let i=0;i<3;i++){
+  const part=top[i];
+  const item=document.createElement('div');
+  item.className='region-chip region-chip-static'+(part?'':' is-empty');
+  if(part){
+   const scoreValue=part.rank_score??part.score;
+   // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
+   const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
+   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b>`;
+   item.setAttribute('aria-label',`${medals[i]} ${part.name}`);
+   const color=part.color||'#8CBFE0';
+   (positions[part.id]||[]).forEach(([x,y])=>{
+    const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
+   });
+  }else{
+   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-name">—</span><b></b>`;
+  }
+  list.appendChild(item);
+ }
+ detail.innerHTML=`<div class="integrated-profile"><b>${esc(integrated.title||'3部位を統合した特徴')}</b><p>${esc(integrated.text||'各部位の有効回答がそろっていないため、統合した説明を表示できません。')}</p><small>上位3部位の回答傾向を一つの人物像としてまとめています。</small></div>`;
 }
 function renderEssence(r){ /* 既存の相性紋章UIと比較機能を維持します。 */ }
 function retake(){clearTimeout(resultTimer);$('resultLoading').classList.add('hidden');answers={};index=0;activeDomain=-1;clearTimeout(introTimer);clearTimeout(introExitTimer);diagnosis.classList.add('hidden');result.classList.add('hidden');landing.classList.remove('hidden');window.scrollTo(0,0)}
