@@ -1,83 +1,79 @@
 import { buildEmblemDesign } from './emblem-design-engine.js';
-import { buildClusters } from './cluster-engine.js';
 
-export const KANJI_DICTIONARY = {
- inquiry_structure:[['探','探究する'],['究','深く掘り下げる'],['理','構造や道理を捉える'],['察','細かな兆しを読み取る'],['識','知識を結び付ける']],
- creation_change:[['創','新しいものを生み出す'],['想','自由に発想する'],['拓','可能性や道を切り開く'],['新','変化を受け入れる']],
- planning_outlook:[['計','順序立てて考える'],['策','方法を組み立てる'],['先','先を見通す'],['整','物事を整理する']],
- execution_improvement:[['行','考えを行動に移す'],['進','前へ進める'],['遂','最後までやり遂げる'],['磨','工夫して改善する'],['貫','継続して取り組む']],
- autonomy_decision:[['自','自分の意思を持つ'],['律','自分を整える'],['志','意志を持って選ぶ'],['選','自ら選択する']],
- interpersonal_understanding:[['聴','相手の声を受け止める'],['心','感情や気持ちを理解する'],['察','相手の意図を汲み取る'],['和','関係の調和を図る'],['調','関係を調整する']],
- expression_collaboration:[['伝','考えを伝える'],['結','人や意見を結び付ける'],['響','思いを届ける'],['協','力を合わせる']],
- achievement_results:[['成','成果へつなげる'],['達','目標に到達する'],['実','形にして実現する'],['標','目標を定める']],
- growth_learning:[['学','学び続ける'],['伸','能力を伸ばす'],['育','可能性を育てる'],['開','新しい可能性を開く']],
- integrity_consistency:[['誠','誠実さを大切にする'],['真','真実や本質を重んじる'],['信','信念を持つ'],['芯','自分の軸を保つ'],['義','筋を通す']],
- recognition_orientation:[['認','認め合うことを大切にする'],['輝','努力や個性を輝かせる'],['証','努力の証を大切にする']],
- security_pace:[['安','安心できる状態を大切にする'],['穏','穏やかさを保つ'],['静','落ち着いて集中する'],['守','大切なものを守る']],
- information_decision:[['見','要点を見極める'],['集','情報を集める'],['読','情報の意味を読み解く'],['照','複数の情報を照らし合わせる']],
- personal_boundaries:[['境','適切な境界を意識する'],['間','心地よい距離を保つ'],['尊','互いの領域を尊重する'],['守','自分の領域を守る']]
+// 漢字3文字は正式順位とは分け、回答根拠のある特徴を組み合わせて選ぶ。
+const BODY_EMBLEM = {
+ brain:['inquiry_structure','探','背景や仕組みを深く理解する'],
+ eyes:['information_decision','見','情報の要点や違いを見極める'],
+ ears:['interpersonal_understanding','聴','相手の話を受け止め意図を捉える'],
+ mouth_throat:['expression_collaboration','伝','考えを相手に伝わる形にする'],
+ chest:['security_pace','心','自分の感情や内側の状態に気づく'],
+ abdomen:['autonomy_decision','志','自分の原動力や望みを理解する'],
+ shoulders:['expression_collaboration','調','異なる意見や事情を調整する'],
+ spine:['integrity_consistency','芯','大切な価値観や判断基準を持つ'],
+ arms:['achievement_results','進','周囲に働きかけ物事を進める'],
+ hands_fingers:['execution_improvement','磨','計画し実行し方法を改善する'],
+ skin:['personal_boundaries','境','適切な距離や境界を整える'],
+ legs_knees:['growth_learning','転','状況に応じて切り替え再び進む'],
+ feet:['execution_improvement','拓','自分で最初の一歩を切り開く']
 };
-
-const CLUSTER_KANJI = {
- inquiry_structure:['探','究','理','察','識'],creation_change:['創','想','拓','新'],planning_outlook:['計','策','先','整'],execution_improvement:['行','進','遂','磨','貫'],autonomy_decision:['自','律','志','選'],interpersonal_understanding:['聴','心','察','和','調'],expression_collaboration:['伝','結','響','協'],achievement_results:['成','達','実','標'],growth_learning:['学','伸','育','開'],integrity_consistency:['誠','真','信','芯','義'],recognition_orientation:['認','輝','証'],security_pace:['安','穏','静','守'],information_decision:['見','集','読','照'],personal_boundaries:['境','間','尊','守']
+const DOMAIN_EMBLEM = {
+ motivation:['achievement_results','志','意欲につながるものを大切にする'],
+ needs:['security_pace','安','大切にしたい状態を持つ'],
+ values:['integrity_consistency','誠','選択や判断で誠実さを重んじる'],
+ behavior:['execution_improvement','行','最近の行動として実際に動く'],
+ environment:['planning_outlook','環','力を発揮しやすい環境を意識する']
 };
-const GENERIC_FALLBACK = [['芯','自分の軸を保つ'],['拓','可能性を切り開く'],['結','異なるものを結び付ける']];
+const STATUS_EMBLEM = {
+ no_experience:['response_no_experience','未','経験や機会がないことを回答で示す'],
+ varies_by_situation:['response_varies','柔','状況によって異なると回答する'],
+ cannot_judge:['response_uncertain','慎','現時点では判断が難しいと回答する'],
+ prefer_not_to_answer:['response_private','守','回答を控える選択をする']
+};
+const LAST_RESORT = [
+ ['reflection_now','今','今回の回答をもとに自分を振り返る'],
+ ['reflection_thought','考','自分の考えを確かめる'],
+ ['reflection_choice','選','自分の判断で回答を選ぶ']
+];
 
-function normalizedFeatureStrength(feature){return feature?.strength==null?null:Math.max(0,Math.min(100,feature.strength*25));}
-function buildCandidates(clusters){
- const sorted=clusters.filter(c=>c.score!==null && c.core_feature_count>0).sort((a,b)=>b.score-a.score||b.evidence_count-a.evidence_count);
- const candidates=[];
- for(const c of sorted){
-  // A one-item feature can suggest a candidate, but is marked as limited evidence.
-  for(const [kanji,meaning] of (KANJI_DICTIONARY[c.id]||[])){
-   candidates.push({kanji,meaning,cluster_id:c.id,cluster_name:c.name,score:c.score,evidence_count:c.evidence_count,confidence:c.confidence,feature_ids:c.core_feature_ids,source_question_ids:c.evidence_question_ids});
-  }
- }
- return candidates;
+function buildCandidates(analysis){
+ const out=[];
+ (analysis?.body||[]).forEach((part,index)=>{
+  const def=BODY_EMBLEM[part.id];
+  if(!def||part.score==null||!(part.valid_count>0))return;
+  out.push({cluster_id:def[0],kanji:def[1],meaning:def[2],cluster_name:part.name,score:part.score*20,evidence_count:part.valid_count,confidence:part.eligible_for_rank?'three_answer_basis':'partial_answer_basis',source_question_ids:[],source_order:index});
+ });
+ (analysis?.supplemental||[]).forEach((domain,index)=>{
+  const def=DOMAIN_EMBLEM[domain.id];
+  if(!def||domain.score==null||!(domain.valid_count>0))return;
+  out.push({cluster_id:def[0],kanji:def[1],meaning:def[2],cluster_name:domain.name,score:domain.score*20,evidence_count:domain.valid_count,confidence:'supplemental_answer_basis',source_question_ids:[],source_order:20+index});
+ });
+ out.sort((a,b)=>b.score-a.score||b.evidence_count-a.evidence_count||a.source_order-b.source_order);
+ return out;
 }
-function semanticOverlap(a,b){
- const pairs=[['探','究'],['探','察'],['究','理'],['創','想'],['計','策'],['先','計'],['行','進'],['遂','貫'],['自','律'],['聴','察'],['心','和'],['伝','響'],['成','達'],['学','伸'],['誠','真'],['信','芯'],['安','穏'],['見','読'],['境','間'],['守','境'],['守','安']];
- return pairs.some(([x,y])=>(a===x&&b===y)||(a===y&&b===x));
-}
-function chooseDistinct(candidates){
+function selectThree(analysis,candidates){
  const selected=[];
- // First pass: prefer three different evidence clusters and non-overlapping meanings.
- for(const c of candidates){
-  if(selected.some(s=>s.kanji===c.kanji||semanticOverlap(s.kanji,c.kanji))) continue;
-  if(selected.some(s=>s.cluster_id===c.cluster_id)) continue;
-  selected.push(c);
-  if(selected.length===3) return selected;
+ const add=item=>{if(item&&!selected.some(x=>x.kanji===item.kanji||x.cluster_id===item.cluster_id))selected.push(item)};
+ candidates.forEach(add);
+ // 採点対象外の回答状態も、性格を断定せず「回答の仕方」として反映する。
+ if(selected.length<3){
+  const counts={};
+  Object.values(analysis?.answers||{}).forEach(a=>{if(a?.status&&a.status!=='scored')counts[a.status]=(counts[a.status]||0)+1});
+  Object.entries(STATUS_EMBLEM).sort((a,b)=>(counts[b[0]]||0)-(counts[a[0]]||0)).forEach(([status,def])=>{
+   if((counts[status]||0)>0)add({cluster_id:def[0],kanji:def[1],meaning:def[2],cluster_name:'回答状態',score:50,evidence_count:counts[status],confidence:'response_status_basis',source_question_ids:[]});
+  });
  }
- // Second pass: when fewer than three clusters have evidence, allow multiple
- // kanji from the same strongest cluster rather than suppressing the title.
- for(const c of candidates){
-  if(selected.some(s=>s.kanji===c.kanji)) continue;
-  selected.push(c);
-  if(selected.length===3) return selected;
- }
- return selected;
-}
-function paletteFor(selected){
- const ids=new Set(selected.map(x=>x.cluster_id));
- if(ids.has('creation_change')&&ids.has('inquiry_structure')) return {name:'星彩クリスタル',colors:['#75BDE8','#B9A7E8','#E8D9F5'],concept:'知性と創造性が交差する透明感のある色彩'};
- if(ids.has('execution_improvement')&&ids.has('achievement_results')) return {name:'暁光アンバー',colors:['#E9B86B','#E9D9A8','#B8D6D0'],concept:'前進と実現を感じさせる温かな色彩'};
- if(ids.has('interpersonal_understanding')&&ids.has('expression_collaboration')) return {name:'共鳴オパール',colors:['#86CFC6','#B7B5E8','#F0D6E7'],concept:'理解とつながりを表す柔らかな色彩'};
- if(ids.has('integrity_consistency')&&ids.has('autonomy_decision')) return {name:'深碧ジェイド',colors:['#75B9AA','#9DCFC5','#D9E8D9'],concept:'信念と自律を表す落ち着いた色彩'};
- return {name:'個性の光彩',colors:['#8CBFE0','#B9B0DD','#E5D8EA'],concept:'選出された特徴を調和させた専用色彩'};
+ // すべての回答が採点対象外でも、診断への回答行動を表す中立的な3文字を確定する。
+ LAST_RESORT.forEach(([cluster_id,kanji,meaning])=>{if(selected.length<3)add({cluster_id,kanji,meaning,cluster_name:'回答の振り返り',score:50,evidence_count:1,confidence:'answer_reflection_basis',source_question_ids:[]})});
+ return selected.slice(0,3);
 }
 
-export function buildPersonalEmblem(analysis,providedClusters=null){
- const clusters=providedClusters||buildClusters(analysis);
- const candidates=buildCandidates(clusters);
- const selected=chooseDistinct(candidates);
- const enough=selected.length===3;
- const finalSelection=enough?selected:GENERIC_FALLBACK.map(([kanji,meaning],index)=>({kanji,meaning,cluster_id:'answer_insufficient_fallback',cluster_name:'回答根拠不足時の補助候補',score:null,evidence_count:0,confidence:'insufficient',feature_ids:[],source_question_ids:[]}));
- const palette=paletteFor(finalSelection);
- const leading=finalSelection;
- const narrative=enough
-  ?`「${leading.map(x=>x.kanji).join('')}」は、${leading.map(x=>`${x.kanji}（${x.meaning}）`).join('、')}という、回答に表れた3つの特徴を組み合わせた個性の象徴です。3文字に順位はなく、組み合わせとして表示しています。`
-  :'回答から有効な特徴を十分に抽出できなかったため、漢字3文字は補助的な組み合わせとして表示しています。';
- const status=enough?'provisional':'fallback';
- const design=buildEmblemDesign(clusters,enough?'provisional':'fallback',analysis);
- return {schema_version:'1.2.0',status,title:leading.map(x=>x.kanji).join(''),kanji:leading,palette,narrative,design,selection_method:'回答根拠のある特徴クラスターから3文字を選出。まず異なるクラスターを優先し、候補が足りない場合は同じクラスター内の異なる漢字で補完します。順位付けではなく、回答に表れた特徴の組み合わせです。',limitations:['漢字の選出はMyPinto独自の表現ルールによるもので、標準化された心理尺度ではありません。','回答から有効な特徴を抽出できない場合に限り、補助的な3文字を表示します。','色名・配色は象徴的なデザイン表現であり、心理特性を測定するものではありません。'],candidate_count:candidates.length,clusters_used:[...new Set(leading.map(x=>x.cluster_id))],clusters};
+export function buildPersonalEmblem(analysis){
+ const candidates=buildCandidates(analysis);
+ const selected=selectThree(analysis,candidates);
+ const designClusters=selected.map((x,index)=>({id:x.cluster_id,name:x.cluster_name,score:x.score,core_feature_count:1,evidence_count:x.evidence_count,confidence:x.confidence,lead_domain:x.cluster_id,position:index+1}));
+ const design=buildEmblemDesign(designClusters,'provisional',analysis);
+ const kanji=selected.map((x,index)=>({...x,position:index+1}));
+ const title=kanji.map(x=>x.kanji).join('');
+ const narrative=`「${title}」は、${kanji.map(x=>`${x.kanji}（${x.meaning}）`).join('、')}という、今回の回答に表れた特徴や回答傾向を組み合わせた個性の象徴です。漢字の並びは順位を示すものではありません。`;
+ return {schema_version:'mypinto-emblem-13-v2',status:'provisional',title,kanji,palette:{name:'個性の光彩',colors:design.colors||['#8CBFE0','#B9B0DD','#E5D8EA']},narrative,design,selection_method:'有効な部位・補助領域の回答傾向を基に3文字を選びます。十分な採点根拠がない場合は、回答状態または回答行動を表す中立的な文字で補います。漢字は順位ではありません。',limitations:['漢字と造形はMyPinto独自の象徴表現であり、標準化された心理尺度ではありません。','採点対象外の回答しかない場合は、性格を推定せず回答の仕方・振り返りを表す文字を表示します。','自己回答に基づく振り返りであり、客観的な能力や実績を確定するものではありません。']};
 }
