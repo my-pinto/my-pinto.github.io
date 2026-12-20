@@ -56,7 +56,7 @@ function buildIntegratedNarrative(parts){
  if(action.length) themes.push('手順を組み立てて行動に移し、状況が変われば方法を切り替えながら進める');
  let middle=themes.length>1?`${themes.slice(0,-1).map(x=>'「'+x+'こと」').join('、')}と、「${themes.at(-1)}こと」が組み合わさっています。`:themes.length===1?`「${themes[0]}こと」が表れています。`:'複数の行動傾向が重なっています。';
  const caution=parts.some(p=>p.score<3.75)?'ただし、今回の結果は自己回答に基づく傾向の整理であり、実際の能力やあらゆる状況での行動を断定するものではありません。':'これらの傾向は、いつでも同じように表れるという意味ではなく、経験や環境によって発揮のされ方が変わります。';
- return {title,text:[lead,middle,caution].join(' '),evidence:`統合対象：${names.join('・')}。各部位3問の有効回答を基に算出。`};
+ return {title,text:[lead,middle,caution].join(' '),evidence:`統合対象：${names.join('・')}。各部位3問の基本回答に、意味的に関連する補助回答を加味して算出。`};
 }
 
 export function buildPersonalityProfile(answerMap={}){
@@ -67,7 +67,7 @@ export function buildPersonalityProfile(answerMap={}){
  const selected=analysis.ranked_body.map(part=>({...part,focus:PROFILE[part.id]?.focus||part.purpose}));
  const narrative=buildIntegratedNarrative(selected);
  return {
-  version:'mypinto-profile-13body-60q-v1', analysis, body:selected, human_map, domains, emblem,
+  version:'mypinto-profile-13body-60q-v2', analysis, body:selected, human_map, domains, emblem,
   answer_count:analysis.answer_count,
   integrated_profile:narrative,
   interpretation:{is_self_report:true,is_medical_assessment:false,is_objective_ability_test:false,body_map_is_metaphor:true,note:'本人の自己回答から傾向を整理したもので、身体機能・医学的状態・客観的能力を測定するものではありません。'},
