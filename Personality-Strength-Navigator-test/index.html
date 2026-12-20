@@ -1458,17 +1458,18 @@ function emblemSvgMarkup(d){
 }
 function renderPersonalEmblem(r){
  const e=r.emblem||{};const title=$('emblemTitle'),name=$('emblemName'),narrative=$('emblemNarrative'),seal=$('emblemSeal'),art=$('emblemArtwork'),list=$('emblemKanjiList'),foot=$('emblemFootnote');
- if(title)title.textContent='';if(narrative)narrative.textContent=e.status==='provisional'?'あなたの幾何学シンボルです。':(e.narrative||'今回の回答からは、紋章を作る十分な根拠がありません。');list.innerHTML='';
+ if(title)title.textContent='';if(narrative)narrative.textContent=e.narrative||'回答に表れた特徴を漢字3文字で表現しています。';list.innerHTML='';
  const design=e.design||{};const panel=$('personalEmblemPanel');if(panel){panel.dataset.emblemBg=design.background_style||'aurora';panel.dataset.emblemFrame=design.frame_style||'bezel';panel.dataset.emblemShape=design.shape_family||'orbital';(design.colors||[]).forEach((color,i)=>panel.style.setProperty(`--emblem-panel-c${i+1}`,color));}const colors=design.colors||e.palette?.colors||['#d9e8f5','#c9c0e5','#eee5f2'];seal.style.setProperty('--emblem-c1',colors[0]);seal.style.setProperty('--emblem-c2',colors[1]);seal.classList.toggle('is-pending',e.status!=='provisional');art.innerHTML=emblemSvgMarkup(design);
- if(e.status==='provisional'&&Array.isArray(e.kanji)&&e.kanji.length===3){
+ if(Array.isArray(e.kanji)&&e.kanji.length===3){
   name.textContent='';name.hidden=true;
   e.kanji.forEach(k=>{const item=document.createElement('div');item.className='emblem-kanji-item';const strong=document.createElement('strong');strong.textContent=k.kanji;const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)});
-  const axes=design.design_axes||{};foot.textContent='';foot.hidden=true;
  }else{
   name.textContent='';name.hidden=true;
-  const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent=e.status==='insufficient_distinction'?'同順位の特徴を恣意的に選ばないため、漢字の組み合わせを保留しています。':'有効な回答根拠が不足しているため、紋章と称号をまだ確定できません。';list.appendChild(item);foot.textContent='';foot.hidden=true;
+  const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item);
  }
+ foot.textContent='';foot.hidden=true;
 }
+
 function setupCompatibilityShare(){
  const make=$('makeShareCode'),copy=$('copyShareCode'),mine=$('myShareCode'),partner=$('partnerShareCode'),compare=$('comparePartner'),out=$('compatibilityResult');
  make?.addEventListener('click',()=>{try{mine.value=encodeCompatibilityAnswers(engineAnswers());copy.disabled=false;toast('共有コードを作成しました。相手に送る前に内容を確認してください。')}catch(e){toast(e.message)}});
