@@ -1268,7 +1268,7 @@ header{border-bottom:1px solid #d8dfd8!important}
    <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
     <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>回答から特徴が表れた部位を表示します。同点の部位も省略しません。</p></div></div>
     <div class="body-map-layout body-map-layout-v2">
-     <div class="human-visual human-visual-portrait"><img src="assets/human-personality-map-portrait.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots"></div></div>
+     <div class="human-visual human-visual-portrait"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots"></div></div>
      <div class="body-side body-side-v2">
       <div id="regionSelected" class="region-selected" aria-live="polite"><div class="region-selected-top"><span class="region-selected-rank">部位を選択</span><span class="region-selected-score">—</span></div><div class="region-selected-main"><span class="region-selected-image" aria-label="部位イメージ"></span><div><b>人体マップ</b><small>右側の順位から部位を選択してください</small></div></div></div>
       <div id="regionList" class="region-list region-list-v2"></div>
@@ -1515,9 +1515,21 @@ function renderBody(r){
  list.innerHTML='';hot.innerHTML='';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const map=r.human_map||r.body||{};const regions=map.regions||[];const top=regions.filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank);
+ // トリミング済み人体画像（615×1490）に対する座標。左右の部位は左右それぞれの解剖位置に配置。
  const positions={
-  brain:[[50,8]],eyes:[[47,12],[53,12]],ears:[[42,15],[58,15]],mouth_throat:[[50,19]],chest:[[50,30]],abdomen:[[50,41]],
-  shoulders:[[36,28],[64,28]],spine:[],arms:[[29,39],[71,39]],hands_fingers:[[24,55],[76,55]],skin:[[50,50]],legs_knees:[[43,70],[57,70]],feet:[[43,91],[57,91]]
+  brain:[[50,4.5]],
+  eyes:[[44.7,7.3],[55.3,7.3]],
+  ears:[[39.5,7.8],[60.5,7.8]],
+  mouth_throat:[[50,10.2]],
+  chest:[[50,20.5]],
+  abdomen:[[50,34.5]],
+  shoulders:[[27,17.2],[73,17.2]],
+  spine:[[50,47]],
+  arms:[[22,34.5],[78,34.5]],
+  hands_fingers:[[11.5,47.5],[88.5,47.5]],
+  skin:[[50,39.5]],
+  legs_knees:[[36,67.5],[64,67.5]],
+  feet:[[34,96],[66,96]]
  };
  const activeColor=p=>p.color||'#8CBFE0';
  const integrated=r.integrated_profile||{};
@@ -1871,5 +1883,40 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .spine-aux{display:flex;align-items:center;gap:8px;margin:8px 0;padding:7px 9px;background:#f7f8fc;border:1px solid #e0e4f3;border-radius:9px}
 #result .spine-aux svg{width:42px;height:64px;flex:none}
 #result .spine-aux span{font-size:10px;color:#59677a}
+
+/* 人体マップ最終調整：画像の余白を除去し、円マーカーを同一座標系に統一 */
+#result .human-visual-portrait{
+  width:100%!important; aspect-ratio:615/1490!important; height:auto!important;
+  min-height:0!important; max-height:470px!important; overflow:hidden!important;
+  padding:0!important; background:#f5f9ff!important; border:1px solid #c9dced!important;
+  border-radius:14px!important; position:relative!important; display:block!important;
+  box-shadow:inset 0 0 16px rgba(80,145,205,.08)!important;
+}
+#result .human-visual-portrait img{
+  position:absolute!important; inset:0!important; display:block!important;
+  width:100%!important; height:100%!important; max-height:none!important;
+  object-fit:fill!important; object-position:center!important; margin:0!important;
+}
+#result .human-visual-portrait:after{display:none!important;content:none!important}
+#result .human-visual-portrait .body-hotspots{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+#result .human-visual-portrait .body-hotspot{
+  position:absolute!important; transform:translate(-50%,-50%)!important;
+  width:12px!important;height:12px!important;min-width:0!important;min-height:0!important;
+  margin:0!important;padding:0!important;border:2px solid rgba(255,255,255,.98)!important;
+  border-radius:50%!important;background:var(--hot-color)!important;
+  box-shadow:0 0 0 2px rgba(18,70,115,.22),0 0 10px 3px var(--hot-color)!important;
+  opacity:.22!important;pointer-events:none!important;z-index:4!important;
+}
+#result .human-visual-portrait .body-hotspot.active{
+  width:21px!important;height:21px!important;opacity:1!important;
+  border-width:2px!important;animation:bodyBreathV5 1.7s ease-in-out infinite!important;
+  box-shadow:0 0 0 4px rgba(255,255,255,.72),0 0 17px 6px var(--hot-color)!important;
+}
+#result .human-visual-portrait .body-hotspot.active:after{display:none!important;content:none!important}
+@media(max-width:650px){
+ #result .human-visual-portrait{width:100%!important;aspect-ratio:615/1490!important;max-height:340px!important;min-height:0!important}
+ #result .human-visual-portrait .body-hotspot{width:10px!important;height:10px!important}
+ #result .human-visual-portrait .body-hotspot.active{width:18px!important;height:18px!important}
+}
 </style>
 </body></html>
