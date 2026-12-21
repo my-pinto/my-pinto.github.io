@@ -1219,6 +1219,58 @@ header{border-bottom:1px solid #d8dfd8!important}
 .domain-card p,.domain-card .count{color:#effff0!important;font-size:clamp(16px,3.5vw,19px)!important}
 .domain-card .count{font-weight:800!important;letter-spacing:.04em}
 
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 <style id="human-map-top3-integrated-layout">
 /* 02カード：左に人体、右に同じ高さの上位3パネル、下に統合説明 */
@@ -1287,6 +1339,58 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .region-detail-v2{margin-top:9px!important;padding:11px 12px!important}
  #result .region-detail-v2 .integrated-profile p{font-size:13px!important;line-height:1.72!important}
  #result .body-hotspot,#result .body-hotspot.active{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
+}
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
 }
 </style>
 
@@ -1585,7 +1689,6 @@ function renderBody(r){
   hands_fingers:[[11.5,47.5],[88.5,47.5]],skin:[[50,39.5]],
   legs_knees:[[36,67.5],[64,67.5]],feet:[[34,96],[66,96]]
  };
- const medals=['1位','2位','3位'];
  for(let i=0;i<3;i++){
   const part=top[i];
   const item=document.createElement('div');
@@ -1594,14 +1697,14 @@ function renderBody(r){
    const scoreValue=part.rank_score??part.score;
    // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
    const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
-   item.innerHTML=`<img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"><span class="region-rank">${medals[i]}</span><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
-   item.setAttribute('aria-label',`${medals[i]} ${part.name}`);
+   item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
+   item.setAttribute('aria-label',`${part.name} ${score}点`);
    const color=part.color||'#8CBFE0';
    (positions[part.id]||[]).forEach(([x,y])=>{
     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
    });
   }else{
-   item.innerHTML=`<span class="region-chip-image region-chip-image-empty" aria-hidden="true"></span><span class="region-rank">${medals[i]}</span><div class="region-chip-info"><span class="region-chip-name">—</span><b></b></div>`;
+   item.innerHTML=`<div class="region-image-panel region-image-panel-empty" aria-hidden="true"></div><div class="region-chip-info"><span class="region-chip-name">—</span><b></b></div>`;
   }
   list.appendChild(item);
  }
@@ -1669,7 +1772,59 @@ function wrapText(ctx,text,x,y,maxWidth,lineHeight){const words=text.split('');l
 
 $('startBtn').addEventListener('click',start);$('startBtn2').addEventListener('click',start);$('backBtn').addEventListener('click',back);$('statusBtn').addEventListener('click',chooseStatus);$('statusSelect').addEventListener('change',setStatus);$('retakeBtn').addEventListener('click',retake);$('saveBtn').addEventListener('click',saveImage);document.querySelectorAll('[data-share]').forEach(button=>button.addEventListener('click',()=>shareTo(button.dataset.share)));
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(e=>observer.observe(e));
-</script><style id="emblem-1024-layer-system">#result .emblem-seal{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 20px 20px rgba(25,40,65,.25))!important;overflow:visible!important}#result .emblem-seal:before,#result .emblem-seal:after{display:none!important}#result .emblem-artwork{inset:0!important;width:100%!important;height:100%!important;filter:none!important}#result .emblem-artwork svg{width:100%!important;height:100%!important;overflow:visible!important;filter:drop-shadow(0 10px 8px rgba(25,40,65,.24))!important}</style>
+</script><style id="emblem-1024-layer-system">#result .emblem-seal{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 20px 20px rgba(25,40,65,.25))!important;overflow:visible!important}#result .emblem-seal:before,#result .emblem-seal:after{display:none!important}#result .emblem-artwork{inset:0!important;width:100%!important;height:100%!important;filter:none!important}#result .emblem-artwork svg{width:100%!important;height:100%!important;overflow:visible!important;filter:drop-shadow(0 10px 8px rgba(25,40,65,.24))!important}
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
+</style>
 
 <style id="emblem-1024-panel-variants">
 #result .personal-emblem-panel{transition:background .35s ease,border-color .35s ease,box-shadow .35s ease,border-radius .35s ease!important}
@@ -1709,6 +1864,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 .region-detail-heading{display:flex;align-items:center;gap:10px;padding-bottom:10px;margin-bottom:9px;border-bottom:1px solid #dce6f2}.region-detail-image{display:block;flex:0 0 54px;width:54px;height:54px;border-radius:12px;background-color:#0b2344;background-size:400% 400%;background-repeat:no-repeat}.region-detail-heading div{flex:1;min-width:0}.region-detail-heading b{display:block;font-size:16px;color:#244c7a}.region-detail-heading span{display:block;font-size:11px;color:#647b98}.region-detail-heading strong{font-size:14px;color:#9a6c17;white-space:nowrap}.region-rationale{padding:10px 12px;margin:8px 0 10px;border-radius:11px;background:linear-gradient(120deg,rgba(222,239,255,.9),rgba(243,235,255,.85));border:1px solid #d9e5f3}.region-rationale b{display:block;font-size:12px;color:#315a85}.region-rationale p{font-size:12px;line-height:1.75;color:#405875;margin:5px 0 0}.region-score-summary{font-size:11px!important;color:#627995!important;margin:4px 0 10px!important}.region-feature-row{padding:9px 0;border-bottom:1px solid #e4ebf4}.region-feature-row b{display:block;color:#294f79;font-size:13px}.region-feature-row .region-score{display:block;font-size:10px;color:#72849a;margin-top:2px}.region-feature-row p{font-size:12px;line-height:1.7;margin:5px 0 0;color:#405875}.region-note{font-size:10px!important;color:#78899d!important;margin:10px 0 0!important}
 @media(max-width:650px){.body-map-layout-v2{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;gap:8px!important;align-items:start!important}.human-visual-portrait{aspect-ratio:2/3!important;min-height:0!important;max-height:340px!important}.body-side-v2{gap:6px!important}.region-selected{padding:8px!important;min-height:125px!important;border-radius:12px!important}.region-selected-top{padding-bottom:5px;margin-bottom:5px}.region-selected-rank{font-size:13px!important}.region-selected-score{font-size:19px!important}.region-selected-score small{font-size:9px}.region-selected-main{gap:6px;min-height:82px}.region-selected-image{flex-basis:70px!important;width:70px!important;height:70px!important}.region-selected-main b{font-size:15px}.region-selected-main small{font-size:9px;margin-top:3px}.region-list-v2{gap:4px!important}.region-list-v2 .region-chip{grid-template-columns:auto 28px minmax(0,1fr) auto!important;gap:4px!important;min-height:39px!important;padding:4px 5px!important;border-radius:8px!important;font-size:9px!important}.region-chip-image{width:27px!important;height:27px!important;border-radius:6px}.region-rank{font-size:8px!important}.region-chip-name{font-size:9px!important}.region-list-v2 .region-chip b{font-size:9px!important}.region-detail-v2{margin-top:9px!important;padding:11px!important;font-size:12px!important}.region-detail-image{flex-basis:42px;width:42px;height:42px}.region-detail-heading b{font-size:14px}.region-detail-heading span{font-size:9px}.region-detail-heading strong{font-size:11px}.region-feature-row{padding:7px 0}.region-feature-row b{font-size:12px}.region-feature-row p{font-size:11px}.region-rationale{padding:8px 9px}.region-rationale b{font-size:11px}.region-rationale p{font-size:11px}.region-score-summary{font-size:10px!important}}
 
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 
 
@@ -1825,6 +2032,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  .region-detail-image{width:100%!important;height:clamp(112px,34vw,145px)!important}
  .region-detail-comment{font-size:clamp(14px,3.8vw,17px)!important;line-height:1.55!important}
 }
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 
 
@@ -1883,6 +2142,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
   opacity:1!important;
  }
 }
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 
 <style id="mypinto-13-region-overrides">
@@ -1900,6 +2211,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .region-rationale small{font-size:10px;color:#6c786e}
 #result .map-note{display:block;margin-top:6px;color:#66746a;font-size:10px}
 @media(prefers-reduced-motion:reduce){#result .body-hotspot.active{animation:none!important}}
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 <style id="mypinto-supplemental-style">
 #result .supplemental-summary{margin-top:14px;padding:13px;border:1px solid #dce7dd;border-radius:14px;background:#fbfcfb}
@@ -1911,6 +2274,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .supplemental-tile-head strong{font-size:12px;color:#315d3b;font-variant-numeric:tabular-nums}
 #result .supplemental-tile small{display:block;margin-top:3px;color:#748075;font-size:9px}
 #result .supplemental-tile p{margin:4px 0 0;font-size:10px;line-height:1.5;color:#526055}
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 <style id="mypinto-portrait-map-layout">
 #result .body-map-layout{align-items:start}
@@ -1924,6 +2339,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .body-side{width:100%}
  #result .region-list{grid-template-columns:repeat(3,minmax(0,1fr))!important}
  #result .region-detail{max-height:none!important;overflow:visible!important}
+}
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
 }
 </style>
 <style id="mypinto-spine-aux-style">
@@ -1965,6 +2432,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .human-visual-portrait .body-hotspot{width:10px!important;height:10px!important}
  #result .human-visual-portrait .body-hotspot.active{width:18px!important;height:18px!important}
 }
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 </body></html>
 <style id="mypinto-stage-copy-refinement">
@@ -1972,6 +2491,58 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #diagnosis .domain-card p{max-width:25em!important;margin:0 auto!important;font-size:clamp(14px,3.8vw,16px)!important;line-height:1.65!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;text-wrap:balance!important}
 #diagnosis .domain-card .count{margin-top:12px!important;font-size:13px!important}
 @media(max-width:360px){#diagnosis .domain-card{padding:34px 14px!important}#diagnosis .domain-card h2{font-size:clamp(23px,7vw,28px)!important}#diagnosis .domain-card p{font-size:14px!important}}
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
 
 <style id="human-map-layout-correction-final">
@@ -2161,4 +2732,56 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(12px,3.3vw,16px)!important}
 }
 
+
+/* 02カード：部位画像と部位名・点数を独立した丸角パネルにする */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;
+ gap:8px!important;padding:0!important;min-width:0!important;min-height:0!important;
+ overflow:visible!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ grid-column:1!important;grid-row:1!important;display:block!important;
+ min-width:0!important;min-height:0!important;width:100%!important;height:100%!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(139,207,255,.55)!important;
+ background:#071b3c!important;box-shadow:0 4px 14px rgba(22,79,139,.18),inset 0 0 14px rgba(92,190,255,.12)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;border:0!important;
+ border-radius:14px!important;box-shadow:none!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:2!important;grid-row:1!important;display:flex!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;
+ min-height:0!important;padding:8px 7px!important;box-sizing:border-box!important;
+ overflow:hidden!important;border-radius:15px!important;
+ border:1px solid rgba(164,205,255,.52)!important;
+ background:linear-gradient(145deg,rgba(23,47,88,.97),rgba(39,39,91,.96))!important;
+ box-shadow:0 4px 14px rgba(22,55,110,.18),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(11px,2vw,16px)!important;line-height:1.3!important;font-weight:800!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(14px,2.5vw,22px)!important;line-height:1.1!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-image-panel{opacity:.45!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important;gap:6px!important}
+ #result .region-list-v2 .region-chip-static .region-image-panel{border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{border-radius:11px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
 </style>
