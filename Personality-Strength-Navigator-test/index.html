@@ -1704,11 +1704,11 @@ function renderBody(r){
  // 縦長人体画像（1024×1536）の実際の身体ランドマークに合わせた座標。
  // 座標は画像表示領域に対する％。左右対称部位は左右それぞれに配置。
  const positions={
-  brain:[[50,5.8]],eyes:[[44.7,7.9],[55.3,7.9]],ears:[[43.2,8.5],[56.8,8.5]],
+  brain:[[50,5.8]],eyes:[[44.7,7.9],[55.3,7.9]],ears:[[41.5,8.4],[58.5,8.4]],
   mouth_throat:[[50,10.1]],chest:[[50,24.2]],abdomen:[[50,41.5]],
   shoulders:[[36.5,22.7],[63.5,22.7]],spine:[[50,37.5]],arms:[[30.0,39.5],[70.0,39.5]],
-  hands_fingers:[[26.0,51.0],[74.0,51.0]],skin:[[50,33.0]],
-  legs_knees:[[40.0,67.0],[60.0,67.0]],feet:[[40.0,95.0],[60.0,95.0]]
+  hands_fingers:[[17.0,51.5],[83.0,51.5]],skin:[[50,33.0]],
+  legs_knees:[[40.0,67.0],[60.0,67.0]],feet:[[31.0,95.5],[69.0,95.5]]
  };
  for(let i=0;i<3;i++){
   const part=top[i];
@@ -2505,6 +2505,35 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .region-list-v2 .region-chip-static .region-chip-info{padding:5px 4px!important;gap:4px!important;border-radius:12px!important}
  #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
  #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
+}
+</style>
+<style id="human-map-marker-panel-image-final-v2">
+/* 左右の手・耳・足は画像上の実ランドマークに合わせて外側へ補正。 */
+/* 部位パネルと人体マーカーは同じ --region-color を共有。 */
+#result .region-list-v2 .region-chip-static .region-image-panel,
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ border-color:color-mix(in srgb,var(--region-color,#8CBFE0) 72%,white)!important;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#8CBFE0) 28%,transparent),0 0 13px color-mix(in srgb,var(--region-color,#8CBFE0) 35%,transparent)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ background:linear-gradient(145deg,
+ color-mix(in srgb,var(--region-color,#8CBFE0) 28%,#102747),
+ color-mix(in srgb,var(--region-color,#8CBFE0) 17%,#071a34))!important;
+}
+#result .human-visual-portrait .body-hotspot{
+ border-color:var(--hot-color)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--hot-color) 24%,transparent),
+ 0 0 14px 4px var(--hot-color)!important;
+}
+/* 一部の部位画像に焼き込まれた下端の白線を表示領域から除外。 */
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ overflow:hidden!important;line-height:0!important;background:#09244a!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel .region-chip-image{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:cover!important;object-position:center 48%!important;
+ border:0!important;outline:0!important;box-shadow:none!important;
+ clip-path:inset(0 0 3px 0)!important;transform:scale(1.025)!important;
 }
 </style>
 </body></html>
