@@ -423,6 +423,12 @@ header{border-bottom:1px solid #d8dfd8!important}
 .loading-track{height:7px;background:#e3ebe3;border-radius:8px;overflow:hidden}.loading-track span{display:block;width:0;height:100%;background:#008000;border-radius:8px;animation:resultProgress 7s linear forwards}
 .loading-core>small{display:block;margin-top:12px;color:#718075;font-size:9px;letter-spacing:.2em}
 @keyframes resultSpin{to{transform:rotate(360deg)}}@keyframes resultProgress{to{width:100%}}
+/* Aggregation-stage naming: multidimensional essence analysis */
+.loading-analysis-title{margin:15px 0 4px;color:#174b32;font-size:clamp(17px,4.5vw,22px);font-weight:850;letter-spacing:.025em;line-height:1.45}
+.loading-analysis-sub{margin:0;color:#315b42;font-size:12px;font-weight:750;letter-spacing:.04em}
+.loading-analysis-en{margin:5px 0 12px;color:#7b8b7d;font-size:8px;font-weight:700;letter-spacing:.12em;line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:420px){.loading-analysis-title{font-size:18px}.loading-analysis-sub{font-size:11px}.loading-analysis-en{font-size:7px;letter-spacing:.08em}}
+
 @media(max-width:650px){
  .hero{padding:46px 14px 48px!important}.hero h1{font-size:clamp(22px,7vw,29px)!important}.hero p{font-size:13px!important}
  .container{padding:38px 15px!important}.section-title{font-size:clamp(16px,5.3vw,20px)!important;letter-spacing:-.055em!important}.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.intro-card{min-height:155px;padding:12px!important}.intro-card h3{font-size:13px!important;white-space:normal!important}.intro-card p{font-size:11px!important;line-height:1.55!important}.preview-number{width:28px!important;height:28px!important;font-size:10px!important}
@@ -1547,7 +1553,7 @@ header{border-bottom:1px solid #d8dfd8!important}
  </div>
 </div>
 <div id="resultFlash" class="result-flash hidden" aria-hidden="true"></div>
-<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><p>60問の回答から、6つのテーマを整理しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
+<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><div class="loading-analysis-title">究極の多次元本質解析</div><div class="loading-analysis-sub">多層クロス解析アルゴリズム</div><div class="loading-analysis-en">MULTI-LAYER CROSS ANALYSIS ALGORITHM</div><p>60問の回答を多角的に照合し、あなたの個性と強みを分析しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
 import { buildPersonalityProfile, comparePersonalityProfiles } from "./js/profile-engine.js";
