@@ -2545,6 +2545,24 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 
 
 
+
+<style id="mypinto-region-panel-color-hard-override">
+/* 部位ごとの色を、実際に表示される右側情報パネルへ直接反映する最終上書き */
+#result .region-list-v2 .region-chip-static .region-chip-info{
+  border:2px solid var(--region-color, #58d6ff)!important;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--region-color,#58d6ff) 62%,#10213f),
+    color-mix(in srgb,var(--region-color,#58d6ff) 38%,#07152d))!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#58d6ff) 40%,transparent),
+    0 0 16px color-mix(in srgb,var(--region-color,#58d6ff) 48%,transparent),
+    inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel{
+  border:2px solid var(--region-color,#58d6ff)!important;
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#58d6ff) 35%,transparent),
+    0 0 13px color-mix(in srgb,var(--region-color,#58d6ff) 42%,transparent)!important;
+}
+</style>
 </body></html>
 <style id="mypinto-stage-copy-refinement">
 #diagnosis .domain-card h2{font-size:clamp(25px,6.8vw,36px)!important;line-height:1.3!important;white-space:nowrap!important;word-break:keep-all!important;letter-spacing:0!important;margin-bottom:10px!important}
