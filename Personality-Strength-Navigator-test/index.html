@@ -1728,13 +1728,9 @@ function renderBody(r){
    item.dataset.regionId=part.id;
    item.style.setProperty('--region-color',color);
    item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
-   // 部位IDごとの色を、生成直後に画像枠と情報パネルの両方へ強く適用する。
-   // 既存CSSの重複・!important指定に依存しないよう、インライン!importantで確定。
-   const imagePanel=item.querySelector('.region-image-panel');
+   // 部位色は情報パネルだけに適用。部位画像側には枠・背景・影を一切付けない。
    const infoPanel=item.querySelector('.region-chip-info');
    const rgb=parseInt(color.slice(1),16); const cr=(rgb>>16)&255,cg=(rgb>>8)&255,cb=rgb&255;
-   const glow=`0 0 0 1px rgba(${cr},${cg},${cb},.72),0 0 18px rgba(${cr},${cg},${cb},.78),inset 0 0 12px rgba(${cr},${cg},${cb},.24)`;
-   if(imagePanel){imagePanel.style.setProperty('border',`3px solid ${color}`,'important');imagePanel.style.setProperty('box-shadow',glow,'important');imagePanel.style.setProperty('background',`rgba(${cr},${cg},${cb},.16)`,'important');}
    if(infoPanel){infoPanel.style.setProperty('border',`3px solid ${color}`,'important');infoPanel.style.setProperty('background',`linear-gradient(145deg,rgba(${cr},${cg},${cb},.88),rgba(${cr},${cg},${cb},.68) 58%,rgba(${cr},${cg},${cb},.52))`,'important');infoPanel.style.setProperty('box-shadow',`0 0 18px rgba(${cr},${cg},${cb},.72),inset 0 1px 0 rgba(255,255,255,.38)`,'important');infoPanel.style.setProperty('color','#07172b','important');}
    item.setAttribute('aria-label',`${part.name} ${score}点`);
    (positions[part.id]||[]).forEach(([x,y])=>{
@@ -2876,11 +2872,13 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 
 <style id="mypinto-region-image-no-frame-final">
 /* 部位画像：外枠・縁取り・影を完全に 削除。画像と部位名/点数の色付きパネルは維持。 */
-#result .region-list-v2 .region-chip-static .region-image-panel{
+#result .region-list-v2 .region-chip-static .region-image-panel,
+#result .region-list-v2 .region-chip-static .region-image-panel.region-image-panel-empty{
   border:0!important;outline:0!important;box-shadow:none!important;
-  background:transparent!important;border-radius:0!important;
+  background:transparent!important;border-radius:0!important;overflow:visible!important;
 }
 #result .region-list-v2 .region-chip-static .region-image-panel .region-chip-image{
   border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+  background:transparent!important;filter:none!important;
 }
 </style>
