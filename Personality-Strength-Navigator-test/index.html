@@ -1758,7 +1758,7 @@ function renderBody(r){
   brain:[[50,3.9]],eyes:[[44.7,6.9],[55.3,6.9]],ears:[[41.5,8.4],[58.5,8.4]],
   mouth_throat:[[50,10.1]],chest:[[50,24.2]],abdomen:[[50,41.5]],
   shoulders:[[36.5,22.7],[63.5,22.7]],spine:[[50,37.5]],arms:[[26.0,39.5],[74.0,39.5]],
-  hands_fingers:[[17.0,51.5],[83.0,51.5]],skin:[[50,33.0]],
+  hands_fingers:[[17.0,51.5],[83.0,51.5]],
   legs_knees:[[40.0,67.0],[60.0,67.0]],feet:[[31.0,95.5],[69.0,95.5]]
  };
  for(let i=0;i<3;i++){
@@ -1779,9 +1779,22 @@ function renderBody(r){
    const rgb=parseInt(color.slice(1),16); const cr=(rgb>>16)&255,cg=(rgb>>8)&255,cb=rgb&255;
    if(infoPanel){infoPanel.style.setProperty('border',`3px solid ${color}`,'important');infoPanel.style.setProperty('background',`linear-gradient(145deg,rgba(${cr},${cg},${cb},.88),rgba(${cr},${cg},${cb},.68) 58%,rgba(${cr},${cg},${cb},.52))`,'important');infoPanel.style.setProperty('box-shadow',`0 0 18px rgba(${cr},${cg},${cb},.72),inset 0 1px 0 rgba(255,255,255,.38)`,'important');infoPanel.style.setProperty('color','#07172b','important');}
    item.setAttribute('aria-label',`${part.name} ${score}点`);
-   (positions[part.id]||[]).forEach(([x,y])=>{
-    const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
-   });
+   if(part.id==='skin'){
+     const svgNS='http://www.w3.org/2000/svg';
+     const outline=document.createElementNS(svgNS,'svg');
+     outline.setAttribute('viewBox','0 0 100 100');
+     outline.setAttribute('preserveAspectRatio','none');
+     outline.setAttribute('class','skin-body-outline-svg');
+     outline.setAttribute('aria-hidden','true');
+     outline.style.setProperty('--hot-color',color);
+     const path=document.createElementNS(svgNS,'path');
+     path.setAttribute('d','M50 0 C42 0 39 5 39 11 L37 14 L39 18 C39 25 42 29 45 32 L44 35 L35 36 C27 37 23 40 21 46 L17 56 L12 66 L9 72 L7 75 L7 79 L9 82 L11 84 L14 80 L18 72 L23 62 L27 51 L30 45 L32 44 L31 51 L29 59 L28 68 L28 78 L29 87 L28 92 L24 95 L23 97 L26 99 L37 99 L39 97 L38 93 L38 87 L41 78 L45 67 L48 59 L50 56 L52 59 L55 67 L59 78 L62 87 L62 93 L61 97 L63 99 L74 99 L77 97 L76 95 L72 92 L71 87 L72 78 L72 68 L71 59 L69 51 L68 44 L70 45 L73 51 L77 62 L82 72 L86 80 L89 84 L91 82 L93 79 L93 75 L91 72 L88 66 L83 56 L79 46 L77 40 L73 37 L56 35 L55 32 C58 29 61 25 61 18 L63 14 L61 11 C61 5 58 0 50 0 Z');
+     outline.appendChild(path);hot.appendChild(outline);
+    }else{
+    (positions[part.id]||[]).forEach(([x,y])=>{
+     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
+    });
+   }
   }else{
    item.innerHTML=`<div class="region-image-panel region-image-panel-empty" aria-hidden="true"></div><div class="region-chip-info"><span class="region-chip-name">—</span><b></b></div>`;
   }
@@ -2614,6 +2627,23 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
     0 0 13px color-mix(in srgb,var(--region-color,#58d6ff) 42%,transparent)!important;
 }
 </style>
+
+<style id="skin-full-body-overlay-final-v2">
+/* 全身皮膚表示：人体画像と同じ固有縦横比のSVG輪郭を重ねる */
+#result .body-hotspots .skin-body-outline-svg{
+ position:absolute!important;left:50%!important;top:0!important;height:100%!important;
+ width:auto!important;max-width:100%!important;aspect-ratio:615 / 1536!important;
+ transform:translateX(-50%)!important;overflow:visible!important;pointer-events:none!important;
+}
+#result .body-hotspots .skin-body-outline-svg path{
+ fill:color-mix(in srgb,var(--hot-color) 9%,transparent)!important;
+ stroke:color-mix(in srgb,var(--hot-color) 92%,white)!important;stroke-width:1.15!important;
+ stroke-linejoin:round!important;stroke-linecap:round!important;
+ filter:drop-shadow(0 0 1.5px var(--hot-color))!important;
+ animation:bodyBreath 1.65s ease-in-out infinite!important;
+}
+</style>
+
 </body></html>
 <style id="mypinto-stage-copy-refinement">
 #diagnosis .domain-card h2{font-size:clamp(25px,6.8vw,36px)!important;line-height:1.3!important;white-space:nowrap!important;word-break:keep-all!important;letter-spacing:0!important;margin-bottom:10px!important}
