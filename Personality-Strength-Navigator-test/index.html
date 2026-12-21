@@ -1271,6 +1271,25 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(10px,2.8vw,13px)!important}
  #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
 }
+
+/* 部位画像の下端に出る白い隙間を除去し、人体マーカーと情報パネルを同色化 */
+#result .region-list-v2 .region-chip-static .region-image-panel{
+ line-height:0!important;font-size:0!important;vertical-align:top!important;
+ border-color:color-mix(in srgb,var(--region-color,#8CBFE0) 78%,white)!important;
+ box-shadow:0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 30%,transparent),inset 0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 18%,transparent)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ vertical-align:top!important;line-height:0!important;
+ height:calc(100% + 2px)!important;margin:0 0 -2px!important;
+ transform:scale(1.006)!important;transform-origin:center!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ border-color:color-mix(in srgb,var(--region-color,#8CBFE0) 76%,white)!important;
+ background:linear-gradient(145deg,color-mix(in srgb,var(--region-color,#8CBFE0) 24%,#172f58),color-mix(in srgb,var(--region-color,#8CBFE0) 13%,#27275b))!important;
+ box-shadow:0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 22%,transparent),inset 0 1px 0 rgba(255,255,255,.16)!important;
+}
+#result .body-hotspot{--hot-color:var(--region-color,#8CBFE0)}
+
 </style>
 <style id="human-map-top3-integrated-layout">
 /* 02カード：左に人体、右に同じ高さの上位3パネル、下に統合説明 */
@@ -1682,12 +1701,14 @@ function renderBody(r){
  const regions=map.regions||[];
  const top=regions.filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank).slice(0,3);
  const integrated=r.integrated_profile||{};
+ // 縦長人体画像（1024×1536）の実際の身体ランドマークに合わせた座標。
+ // 座標は画像表示領域に対する％。左右対称部位は左右それぞれに配置。
  const positions={
-  brain:[[50,4.5]],eyes:[[44.7,7.3],[55.3,7.3]],ears:[[39.5,7.8],[60.5,7.8]],
-  mouth_throat:[[50,10.2]],chest:[[50,20.5]],abdomen:[[50,34.5]],
-  shoulders:[[27,17.2],[73,17.2]],spine:[[50,30.5]],arms:[[22,34.5],[78,34.5]],
-  hands_fingers:[[11.5,47.5],[88.5,47.5]],skin:[[50,39.5]],
-  legs_knees:[[36,67.5],[64,67.5]],feet:[[34,96],[66,96]]
+  brain:[[50,5.8]],eyes:[[44.7,7.9],[55.3,7.9]],ears:[[43.2,8.5],[56.8,8.5]],
+  mouth_throat:[[50,10.1]],chest:[[50,24.2]],abdomen:[[50,41.5]],
+  shoulders:[[36.5,22.7],[63.5,22.7]],spine:[[50,37.5]],arms:[[30.0,39.5],[70.0,39.5]],
+  hands_fingers:[[26.0,51.0],[74.0,51.0]],skin:[[50,33.0]],
+  legs_knees:[[40.0,67.0],[60.0,67.0]],feet:[[40.0,95.0],[60.0,95.0]]
  };
  for(let i=0;i<3;i++){
   const part=top[i];
@@ -1697,9 +1718,10 @@ function renderBody(r){
    const scoreValue=part.rank_score??part.score;
    // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
    const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
+   const color=part.color||'#8CBFE0';
+   item.style.setProperty('--region-color',color);
    item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
    item.setAttribute('aria-label',`${part.name} ${score}点`);
-   const color=part.color||'#8CBFE0';
    (positions[part.id]||[]).forEach(([x,y])=>{
     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
    });
