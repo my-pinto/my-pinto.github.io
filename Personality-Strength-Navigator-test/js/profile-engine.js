@@ -20,18 +20,7 @@ const PROFILE = {
  feet:{focus:'主体性・最初の一歩',action:'始める必要がある場面で最初の行動を自分で決め、できる範囲から取りかかる'}
 };
 const STRONG = new Set(['brain','eyes','ears','mouth_throat','chest','abdomen','shoulders','spine','arms','hands_fingers','skin','legs_knees','feet']);
-const GROUPS = [
- {ids:['brain','eyes'],text:'情報の中から重要な点や変化を拾い、背景や要素を整理して全体像をつかむ方向に力が表れています。'},
- {ids:['ears','mouth_throat'],text:'相手の話を受け止めて意図を確かめ、その内容を相手に伝わる言葉へ組み立てる流れが見られます。'},
- {ids:['ears','shoulders'],text:'相手の話の意図を確かめたうえで、異なる立場の事情を整理し、折り合える進め方を考える傾向がうかがえます。'},
- {ids:['brain','hands_fingers'],text:'考えを分析して終わらせず、手順や作業に落とし込み、結果を見ながら改善するところまでつなげやすい組み合わせです。'},
- {ids:['spine','arms'],text:'自分の判断基準を持ちながら、必要な場面では周囲に働きかけ、考えを具体的な行動へ移そうとする傾向が見られます。'},
- {ids:['shoulders','arms'],text:'人や意見の違いを整理するだけでなく、関係者に働きかけて協力を得ながら物事を進める方向に特徴が表れています。'},
- {ids:['chest','skin'],text:'自分の感情や負担に気づき、相手との関係を保ちながら関わる範囲や距離を調整することを重視する傾向があります。'},
- {ids:['legs_knees','feet'],text:'状況が変わったときに方法を切り替える柔軟さと、自分で最初の一歩を決めて動き出す姿勢が組み合わさっています。'},
- {ids:['abdomen','spine'],text:'自分の原動力を理解し、大切にしたい価値観を判断のよりどころにして、納得できる選択をしようとする傾向がうかがえます。'},
- {ids:['mouth_throat','arms'],text:'考えを言葉にして伝えることと、周囲に働きかけることが結びつき、提案や説明を通じて物事を前に進めようとします。'}
-];
+
 function strengthWording(score){
  if(score>=4.5) return '回答には、比較的はっきりとした傾向が表れています。';
  if(score>=3.75) return '回答には、その傾向が見られます。';
@@ -39,24 +28,45 @@ function strengthWording(score){
  return 'この部位については、今回の回答だけで強みと断定することはできません。';
 }
 function buildIntegratedNarrative(parts){
- if(!parts.length) return {title:'特徴を確定できませんでした',text:'人体性格マップの正式順位を出すには、各部位に対応する3問すべての有効回答が必要です。今回は順位を確定できる部位がないため、特徴を推測して補うことはしていません。',evidence:'有効回答がそろった部位がありません。'};
- const ids=parts.map(p=>p.id), names=parts.map(p=>p.name);
- const distinctRanks=[...new Set(parts.map(p=>p.rank))];
- const title=parts.length>3?(distinctRanks.length===1?'複数の領域に同じ順位で特徴が表れています':'複数の特徴が組み合わさっています'):
-  parts.length===1?`${names[0]}に特徴が表れています`:parts.length===2?`${names[0]}と${names[1]}の特徴が表れています`:`${names.slice(0,2).join('・')}などの特徴が組み合わさっています`;
- const lead=`今回の回答では、${names.join('・')}に関する傾向が正式順位の対象として表れています。同点は同じ順位として扱い、該当する部位をすべて反映しています。`;
- const themes=[];
- const cognitive=['brain','eyes','ears','mouth_throat'].filter(id=>ids.includes(id));
- const inner=['chest','abdomen','spine'].filter(id=>ids.includes(id));
- const interpersonal=['shoulders','arms','skin'].filter(id=>ids.includes(id));
- const action=['hands_fingers','legs_knees','feet'].filter(id=>ids.includes(id));
- if(cognitive.length) themes.push('情報の重要な点や変化を捉え、背景や相手の意図を整理し、必要に応じて言葉にして伝える');
- if(inner.length) themes.push('自分の感情や原動力、大切にしたい判断基準を把握し、納得できる選択につなげる');
- if(interpersonal.length) themes.push('相手や周囲の事情を踏まえ、協力の進め方や自分が関わる範囲を調整する');
- if(action.length) themes.push('手順を組み立てて行動に移し、状況が変われば方法を切り替えながら進める');
- let middle=themes.length>1?`${themes.slice(0,-1).map(x=>'「'+x+'こと」').join('、')}と、「${themes.at(-1)}こと」が組み合わさっています。`:themes.length===1?`「${themes[0]}こと」が表れています。`:'複数の行動傾向が重なっています。';
- const caution=parts.some(p=>p.score<3.75)?'ただし、今回の結果は自己回答に基づく傾向の整理であり、実際の能力やあらゆる状況での行動を断定するものではありません。':'これらの傾向は、いつでも同じように表れるという意味ではなく、経験や環境によって発揮のされ方が変わります。';
- return {title,text:[lead,middle,caution].join(' '),evidence:`統合対象：${names.join('・')}。各部位3問の基本回答に、意味的に関連する補助回答を加味して算出。`};
+ if(!parts.length) return {title:'特徴部位',text:'各部位の有効回答がそろっていないため、統合した説明を表示できません。',evidence:''};
+ const ids=new Set(parts.map(p=>p.id));
+ const cognitive=['brain','eyes','ears','mouth_throat'].some(id=>ids.has(id));
+ const inner=['chest','abdomen','spine'].some(id=>ids.has(id));
+ const interpersonal=['shoulders','arms','skin'].some(id=>ids.has(id));
+ const action=['hands_fingers','legs_knees','feet'].some(id=>ids.has(id));
+ let text='';
+ if(cognitive && inner && interpersonal && action){
+  text='情報や相手の意図を丁寧に捉え、自分が大切にする判断基準を踏まえて考えを整理しながら、周囲との関わり方を調整し、必要な手順を組み立てて行動へ移していく傾向が見られます。';
+ }else if(cognitive && inner && interpersonal){
+  text='情報や相手の意図を丁寧に捉え、自分の感情や大切にする判断基準も踏まえて考えを整理し、周囲の事情に合わせて関わり方を調整する傾向が見られます。';
+ }else if(cognitive && inner && action){
+  text='情報や状況の要点を捉え、自分の動機や判断基準を踏まえて考えを整理し、納得できる方法を組み立てて行動へ移す傾向が見られます。';
+ }else if(cognitive && interpersonal && action){
+  text='情報や相手の意図を捉えて状況を整理し、周囲と協力できる進め方を考えながら、必要な手順を組み立てて行動へ移す傾向が見られます。';
+ }else if(inner && interpersonal && action){
+  text='自分の感情や判断基準を大切にしながら、周囲との関わり方を調整し、状況に応じて方法を切り替えながら具体的な行動へつなげる傾向が見られます。';
+ }else if(cognitive && inner){
+  text='情報や状況の要点を捉え、自分の感情や原動力、大切にする判断基準を踏まえて考えを整理し、納得できる選択につなげる傾向が見られます。';
+ }else if(cognitive && interpersonal){
+  text='情報や相手の意図を丁寧に捉え、異なる事情を整理しながら、相手に伝わる形で考えをまとめ、協力しやすい関わり方を探る傾向が見られます。';
+ }else if(cognitive && action){
+  text='情報の重要な点や変化を捉えて全体像を整理し、必要な手順を組み立て、状況に合わせて改善しながら行動へ移す傾向が見られます。';
+ }else if(inner && interpersonal){
+  text='自分の感情や大切にする判断基準を把握しながら、相手や周囲の事情にも目を向け、互いに無理のない関わり方を調整する傾向が見られます。';
+ }else if(inner && action){
+  text='自分の原動力や判断基準を確かめ、納得できる目標や手順を組み立てながら、状況に応じて方法を調整して行動する傾向が見られます。';
+ }else if(interpersonal && action){
+  text='周囲の状況や相手の事情を踏まえて協力の進め方を考え、必要な相手に働きかけながら、具体的な行動へつなげる傾向が見られます。';
+ }else if(cognitive){
+  text='情報や状況の中から重要な点や変化を捉え、背景や相手の意図を整理して、全体像を理解しようとする傾向が見られます。';
+ }else if(inner){
+  text='自分の感情や原動力、大切にしたい判断基準を把握し、納得できる選択をしようとする傾向が見られます。';
+ }else if(interpersonal){
+  text='相手や周囲の事情を踏まえ、協力の進め方や自分が関わる範囲を調整しようとする傾向が見られます。';
+ }else{
+  text='必要な手順を組み立てて行動に移し、状況が変われば方法を切り替えながら進めようとする傾向が見られます。';
+ }
+ return {title:'特徴部位',text,evidence:''};
 }
 
 export function buildPersonalityProfile(answerMap={}){
