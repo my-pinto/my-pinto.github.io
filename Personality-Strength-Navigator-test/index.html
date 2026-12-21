@@ -1418,6 +1418,52 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .region-list-v2 .region-chip-static .region-image-panel{border:2px solid var(--region-color,#8CBFE0)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#8CBFE0) 38%,transparent),0 0 13px color-mix(in srgb,var(--region-color,#8CBFE0) 34%,transparent)!important}
 #result .region-list-v2 .region-chip-static .region-chip-info{border:2px solid var(--region-color,#8CBFE0)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--region-color,#8CBFE0) 42%,#071b3c),color-mix(in srgb,var(--region-color,#8CBFE0) 28%,#101b39))!important;box-shadow:0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.2)!important}
 </style>
+
+<style id="mypinto-body-image-panel-equal-height-final">
+/* 02カード：人体画像と右側3パネルの表示領域を同じ高さに固定 */
+#result .body-map-layout-v2{
+  display:grid!important;
+  grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;
+  grid-template-rows:minmax(0,1fr)!important;
+  align-items:stretch!important;
+  gap:8px!important;
+  height:clamp(245px,76vw,330px)!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+#result .body-map-layout-v2>.human-visual-portrait,
+#result .body-map-layout-v2>.body-side-v2{
+  height:100%!important;min-height:0!important;max-height:none!important;
+  align-self:stretch!important;box-sizing:border-box!important;
+}
+#result .body-map-layout-v2>.human-visual-portrait{
+  position:relative!important;aspect-ratio:auto!important;overflow:hidden!important;
+}
+#result .body-map-layout-v2 .human-map-inner{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+}
+#result .body-map-layout-v2 .human-map-inner>img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#result .body-map-layout-v2>.body-side-v2{
+  display:flex!important;flex-direction:column!important;
+}
+#result .body-map-layout-v2 .region-list-v2{
+  display:flex!important;flex:1 1 0!important;flex-direction:column!important;
+  justify-content:stretch!important;align-items:stretch!important;
+  gap:6px!important;width:100%!important;height:100%!important;
+  min-height:0!important;overflow:visible!important;box-sizing:border-box!important;
+}
+#result .body-map-layout-v2 .region-list-v2>.region-chip-static{
+  display:grid!important;flex:1 1 0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  width:100%!important;box-sizing:border-box!important;
+}
+@media(min-width:651px){
+ #result .body-map-layout-v2{height:clamp(300px,36vw,410px)!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important}
+}
+</style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
