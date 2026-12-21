@@ -2081,4 +2081,84 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .region-list-v2 .region-chip-static{grid-template-columns:38% 27% 35%!important}
  #result .region-list-v2 .region-chip-static .region-chip-image{width:100%!important;height:100%!important}
 }
+
+/* 02カード最終調整：左端まで部位画像／順位エンブレム／文字の見切れ防止 */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;
+ grid-template-columns:38% 25% minmax(0,37%)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ align-items:stretch!important;justify-items:stretch!important;
+ gap:0!important;padding:0!important;overflow:hidden!important;
+ min-width:0!important;box-sizing:border-box!important;
+ border:1px solid rgba(177,218,255,.42)!important;
+ background:linear-gradient(115deg,rgba(17,31,67,.96),rgba(35,38,88,.94) 54%,rgba(18,43,76,.96))!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ grid-column:1!important;grid-row:1!important;
+ display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ object-fit:cover!important;object-position:center!important;
+ border:0!important;border-radius:0!important;
+}
+#result .region-list-v2 .region-chip-static .region-rank{
+ grid-column:2!important;grid-row:1!important;
+ align-self:center!important;justify-self:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ position:relative!important;isolation:isolate!important;
+ width:clamp(38px,6.2vw,58px)!important;height:clamp(38px,6.2vw,58px)!important;
+ min-width:0!important;max-width:calc(100% - 4px)!important;
+ padding:0!important;box-sizing:border-box!important;border-radius:50%!important;
+ border:2px solid var(--emblem-edge)!important;
+ color:var(--emblem-text)!important;
+ background:radial-gradient(circle at 34% 26%,rgba(255,255,255,.98) 0%,var(--emblem-light) 15%,var(--emblem-mid) 48%,var(--emblem-dark) 100%)!important;
+ box-shadow:0 0 0 2px rgba(255,255,255,.24),0 0 12px var(--emblem-glow),inset 0 2px 5px rgba(255,255,255,.7),inset 0 -4px 7px rgba(0,0,0,.25)!important;
+ text-shadow:0 1px 2px rgba(0,0,0,.38)!important;
+ font-size:clamp(10px,1.8vw,15px)!important;font-weight:950!important;line-height:1!important;
+ white-space:nowrap!important;overflow:visible!important;
+}
+#result .region-list-v2 .region-chip-static .region-rank::before{
+ content:"✦"!important;position:absolute!important;z-index:-1!important;
+ inset:3px!important;border:1px solid rgba(255,255,255,.72)!important;
+ border-radius:50%!important;display:flex!important;align-items:flex-start!important;
+ justify-content:center!important;padding-top:2px!important;
+ color:rgba(255,255,255,.78)!important;font-size:9px!important;line-height:1!important;
+}
+#result .region-list-v2 .region-chip-static:nth-child(1) .region-rank{
+ --emblem-edge:#fff0a3;--emblem-text:#68400a;--emblem-light:#fff8c9;--emblem-mid:#f5c94d;--emblem-dark:#a96812;--emblem-glow:rgba(255,204,75,.72);
+}
+#result .region-list-v2 .region-chip-static:nth-child(2) .region-rank{
+ --emblem-edge:#f4f8ff;--emblem-text:#35465d;--emblem-light:#ffffff;--emblem-mid:#b9c9dc;--emblem-dark:#647b98;--emblem-glow:rgba(194,220,255,.68);
+}
+#result .region-list-v2 .region-chip-static:nth-child(3) .region-rank{
+ --emblem-edge:#ffe0bd;--emblem-text:#603516;--emblem-light:#ffe8cc;--emblem-mid:#c98959;--emblem-dark:#754225;--emblem-glow:rgba(218,145,91,.68);
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:3!important;grid-row:1!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:4px!important;width:100%!important;min-width:0!important;
+ max-width:100%!important;padding:4px 5px!important;box-sizing:border-box!important;
+ overflow:visible!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;word-break:normal!important;
+ font-size:clamp(10px,1.85vw,15px)!important;line-height:1.28!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;width:100%!important;min-width:0!important;
+ color:#fff!important;text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(13px,2.25vw,20px)!important;line-height:1.1!important;
+ font-weight:950!important;letter-spacing:.01em!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-chip-image{background:rgba(255,255,255,.08)!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:38% 25% minmax(0,37%)!important}
+ #result .region-list-v2 .region-chip-static .region-rank{width:clamp(34px,10vw,44px)!important;height:clamp(34px,10vw,44px)!important;font-size:clamp(9px,2.8vw,12px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info{gap:3px!important;padding:3px 3px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.22!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(12px,3.3vw,16px)!important}
+}
+
 </style>
