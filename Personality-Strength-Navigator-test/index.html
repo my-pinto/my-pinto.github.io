@@ -1413,6 +1413,11 @@ header{border-bottom:1px solid #d8dfd8!important}
 }
 </style>
 
+
+<style id="human-map-marker-panel-color-final-v4">
+#result .region-list-v2 .region-chip-static .region-image-panel{border:2px solid var(--region-color,#8CBFE0)!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#8CBFE0) 38%,transparent),0 0 13px color-mix(in srgb,var(--region-color,#8CBFE0) 34%,transparent)!important}
+#result .region-list-v2 .region-chip-static .region-chip-info{border:2px solid var(--region-color,#8CBFE0)!important;background:linear-gradient(145deg,color-mix(in srgb,var(--region-color,#8CBFE0) 42%,#071b3c),color-mix(in srgb,var(--region-color,#8CBFE0) 28%,#101b39))!important;box-shadow:0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.2)!important}
+</style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1704,9 +1709,9 @@ function renderBody(r){
  // 縦長人体画像（1024×1536）の実際の身体ランドマークに合わせた座標。
  // 座標は画像表示領域に対する％。左右対称部位は左右それぞれに配置。
  const positions={
-  brain:[[50,4.9]],eyes:[[44.7,7.9],[55.3,7.9]],ears:[[41.5,8.4],[58.5,8.4]],
+  brain:[[50,3.9]],eyes:[[44.7,6.9],[55.3,6.9]],ears:[[41.5,8.4],[58.5,8.4]],
   mouth_throat:[[50,10.1]],chest:[[50,24.2]],abdomen:[[50,41.5]],
-  shoulders:[[36.5,22.7],[63.5,22.7]],spine:[[50,37.5]],arms:[[30.0,39.5],[70.0,39.5]],
+  shoulders:[[36.5,22.7],[63.5,22.7]],spine:[[50,37.5]],arms:[[26.0,39.5],[74.0,39.5]],
   hands_fingers:[[17.0,51.5],[83.0,51.5]],skin:[[50,33.0]],
   legs_knees:[[40.0,67.0],[60.0,67.0]],feet:[[31.0,95.5],[69.0,95.5]]
  };
@@ -1718,7 +1723,8 @@ function renderBody(r){
    const scoreValue=part.rank_score??part.score;
    // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
    const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
-   const color=part.color||'#8CBFE0';
+   const BODY_PART_COLOR_BY_ID={brain:'#58d6ff',eyes:'#5bb7ff',ears:'#80d7ff',mouth_throat:'#8fbeff',chest:'#ff6e75',abdomen:'#ffad57',shoulders:'#e8bd65',spine:'#9d9bff',arms:'#63d89c',hands_fingers:'#45d8c9',skin:'#aa9aff',legs_knees:'#67c5a9',feet:'#9b9eff'};
+   const color=BODY_PART_COLOR_BY_ID[part.id]||part.color||'#8CBFE0';
    item.style.setProperty('--region-color',color);
    item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
    item.setAttribute('aria-label',`${part.name} ${score}点`);
@@ -2537,27 +2543,7 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 }
 </style>
 
-<style id="human-map-brain-and-panel-color-final-v3">
-/* 脳マーカー：頭蓋内の中央上部に合わせる */
-#result .body-hotspots .body-hotspot.active[style*="top:4.9%"]{
- transform:translate(-50%,-50%)!important;
-}
-/* 部位パネル：各部位のカラー変数を背景・縁取りに直接反映 */
-#result .region-list-v2 .region-chip-static .region-image-panel{
- border:2px solid var(--region-color,#8CBFE0)!important;
- box-shadow:0 0 0 1px color-mix(in srgb,var(--region-color,#8CBFE0) 38%,transparent),
-            0 0 13px color-mix(in srgb,var(--region-color,#8CBFE0) 34%,transparent)!important;
-}
-#result .region-list-v2 .region-chip-static .region-chip-info{
- border:2px solid var(--region-color,#8CBFE0)!important;
- background:var(--region-color,#8CBFE0)!important;
- background:linear-gradient(145deg,
-   color-mix(in srgb,var(--region-color,#8CBFE0) 38%,#071b3c),
-   color-mix(in srgb,var(--region-color,#8CBFE0) 23%,#101b39))!important;
- box-shadow:0 0 12px color-mix(in srgb,var(--region-color,#8CBFE0) 25%,transparent),
-            inset 0 1px 0 rgba(255,255,255,.2)!important;
-}
-</style>
+
 
 </body></html>
 <style id="mypinto-stage-copy-refinement">
