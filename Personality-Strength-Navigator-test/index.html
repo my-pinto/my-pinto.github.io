@@ -2872,3 +2872,15 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(13px,3.6vw,17px)!important}
 }
 </style>
+
+
+<style id="mypinto-region-image-no-frame-final">
+/* 部位画像：外枠・縁取り・影を完全に 削除。画像と部位名/点数の色付きパネルは維持。 */
+#result .region-list-v2 .region-chip-static .region-image-panel{
+  border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;border-radius:0!important;
+}
+#result .region-list-v2 .region-chip-static .region-image-panel .region-chip-image{
+  border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
+}
+</style>
