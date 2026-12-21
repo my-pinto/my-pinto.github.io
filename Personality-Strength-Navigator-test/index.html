@@ -1594,14 +1594,14 @@ function renderBody(r){
    const scoreValue=part.rank_score??part.score;
    // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
    const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
-   item.innerHTML=`<span class="region-rank">${medals[i]}</span><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b>`;
+   item.innerHTML=`<img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"><span class="region-rank">${medals[i]}</span><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
    item.setAttribute('aria-label',`${medals[i]} ${part.name}`);
    const color=part.color||'#8CBFE0';
    (positions[part.id]||[]).forEach(([x,y])=>{
     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
    });
   }else{
-   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-image region-chip-image-empty" aria-hidden="true"></span><span class="region-chip-name">—</span><b></b>`;
+   item.innerHTML=`<span class="region-chip-image region-chip-image-empty" aria-hidden="true"></span><span class="region-rank">${medals[i]}</span><div class="region-chip-info"><span class="region-chip-name">—</span><b></b></div>`;
   }
   list.appendChild(item);
  }
@@ -2033,10 +2033,52 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .region-list-v2 .region-chip-static .region-chip-name{grid-column:3!important;grid-row:1!important;width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
 #result .region-list-v2 .region-chip-static>b{grid-column:4!important;grid-row:1!important;font-size:clamp(12px,1.7vw,16px)!important;white-space:nowrap!important}
 @media(max-width:650px){
- #result .region-list-v2 .region-chip-static{grid-template-columns:2.15em 27px minmax(0,1fr) auto!important;gap:3px!important;padding:4px 3px!important}
- #result .region-list-v2 .region-chip-static .region-chip-image{width:27px!important;height:27px!important;border-radius:6px!important}
- #result .region-list-v2 .region-chip-static .region-rank{font-size:clamp(9px,2.7vw,11px)!important}
- #result .region-list-v2 .region-chip-static .region-chip-name{font-size:clamp(9px,2.8vw,11px)!important}
- #result .region-list-v2 .region-chip-static>b{font-size:clamp(10px,3vw,12px)!important}
+ #result .region-list-v2 .region-chip-static{grid-template-columns:minmax(0,1.15fr) minmax(27px,.8fr) minmax(0,1fr)!important;gap:3px!important;padding:4px 3px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;max-height:66px!important;border-radius:7px!important}
+ #result .region-list-v2 .region-chip-static .region-rank{font-size:clamp(9px,2.7vw,12px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{font-size:clamp(9px,2.8vw,12px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-info>b{font-size:clamp(11px,3.2vw,15px)!important}
+}
+/* 参考画像準拠：全体像の右に、部位画像→順位バッジ→部位名・点数 */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(34px,.82fr) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:stretch!important;justify-items:stretch!important;
+ gap:5px!important;padding:5px!important;overflow:hidden!important;white-space:normal!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ grid-column:1!important;grid-row:1!important;display:block!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;max-height:none!important;object-fit:cover!important;object-position:center!important;
+ border-radius:8px!important;border:1px solid rgba(255,255,255,.9)!important;
+}
+#result .region-list-v2 .region-chip-static .region-rank{
+ grid-column:2!important;grid-row:1!important;align-self:center!important;justify-self:center!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;
+ white-space:nowrap!important;font-size:clamp(10px,2.1vw,15px)!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info{
+ grid-column:3!important;grid-row:1!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;width:100%!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info .region-chip-name{
+ display:block!important;width:100%!important;text-align:center!important;white-space:normal!important;
+ overflow-wrap:anywhere!important;font-size:clamp(10px,2vw,15px)!important;line-height:1.25!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-info>b{
+ display:block!important;font-size:clamp(13px,2.5vw,21px)!important;line-height:1.1!important;
+ white-space:nowrap!important;text-align:center!important;font-weight:950!important;
+}
+#result .region-list-v2 .region-chip-static.is-empty .region-chip-image{background:rgba(255,255,255,.3)!important}
+
+/* 添付参考画像の比率：部位画像をパネル幅の約38％・パネル高いっぱいに表示 */
+#result .region-list-v2 .region-chip-static{
+ grid-template-columns:38% 27% 35%!important;
+}
+#result .region-list-v2 .region-chip-static .region-chip-image{
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ min-width:0!important;min-height:0!important;object-fit:cover!important;object-position:center!important;
+}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:38% 27% 35%!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{width:100%!important;height:100%!important}
 }
 </style>
