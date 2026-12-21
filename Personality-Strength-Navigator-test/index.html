@@ -1243,7 +1243,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 #result .body-side-v2{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;min-width:0!important;min-height:0!important}
 #result .region-list-v2{display:flex!important;flex-direction:column!important;justify-content:stretch!important;align-items:stretch!important;gap:9px!important;width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important}
 #result .region-chip-static{
- display:grid!important;grid-template-columns:3.2em minmax(0,1fr) auto!important;align-items:center!important;
+ display:grid!important;grid-template-columns:2.8em 42px minmax(0,1fr) auto!important;align-items:center!important;
  justify-items:center!important;flex:1 1 0!important;min-height:0!important;width:100%!important;
  gap:6px!important;padding:8px 9px!important;border:1px solid rgba(255,255,255,.86)!important;
  border-radius:14px!important;color:#17314b!important;text-align:center!important;white-space:nowrap!important;
@@ -1258,6 +1258,8 @@ header{border-bottom:1px solid #d8dfd8!important}
  white-space:nowrap!important;word-break:keep-all!important;overflow:hidden!important;text-overflow:clip!important;
 }
 #result .region-chip-static .region-chip-name{width:100%!important;text-align:center!important}
+#result .region-chip-static .region-chip-image{display:block!important;width:42px!important;height:42px!important;max-width:100%!important;object-fit:cover!important;object-position:center!important;border-radius:9px!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 2px 7px rgba(25,48,78,.18)!important}
+#result .region-chip-static .region-chip-image-empty{background:rgba(255,255,255,.35)!important}
 #result .region-chip-static>b small{font-size:.78em!important;font-weight:800!important}
 #result .region-chip-static.is-empty{opacity:.55!important}
 #result .region-detail-v2{display:block!important;width:100%!important;margin:12px 0 0!important;padding:15px 17px!important;border-radius:14px!important;background:rgba(255,255,255,.92)!important;border:1px solid rgba(126,164,198,.28)!important;color:#18334d!important}
@@ -1277,9 +1279,11 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .body-map-layout-v2{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)!important;gap:7px!important;height:clamp(235px,70vw,300px)!important}
  #result .human-map-inner{transform:scaleX(1.16)!important}
  #result .region-list-v2{gap:6px!important}
- #result .region-chip-static{grid-template-columns:2.8em minmax(0,1fr)!important;gap:3px!important;padding:6px 4px!important;border-radius:10px!important}
- #result .region-chip-static>b{grid-column:2!important;font-size:10px!important;justify-self:center!important}
+ #result .region-chip-static{grid-template-columns:2.5em 30px minmax(0,1fr) auto!important;gap:3px!important;padding:6px 4px!important;border-radius:10px!important}
+ #result .region-chip-static>b{grid-column:4!important;font-size:10px!important;justify-self:center!important}
  #result .region-chip-static .region-rank,#result .region-chip-static .region-chip-name{font-size:clamp(11px,3.25vw,13px)!important}
+ #result .region-chip-static .region-chip-image{width:30px!important;height:30px!important;border-radius:6px!important}
+ #result .region-chip-static .region-chip-name{font-size:clamp(9px,2.7vw,11px)!important;white-space:normal!important;overflow-wrap:anywhere!important}
  #result .region-detail-v2{margin-top:9px!important;padding:11px 12px!important}
  #result .region-detail-v2 .integrated-profile p{font-size:13px!important;line-height:1.72!important}
  #result .body-hotspot,#result .body-hotspot.active{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important}
@@ -1324,7 +1328,7 @@ header{border-bottom:1px solid #d8dfd8!important}
    </section>
 
    <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>回答から特徴が表れた部位を表示します。同点の部位も省略しません。</p></div></div>
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>あなたの性格部位です。</p></div></div>
     <div class="body-map-layout body-map-layout-v2">
      <div class="human-visual human-visual-portrait"><div class="human-map-inner"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots" aria-label="上位3部位の位置"></div></div></div>
      <div class="body-side body-side-v2"><div id="regionList" class="region-list region-list-v2" aria-label="人体性格マップ上位3部位"></div></div>
@@ -1590,18 +1594,18 @@ function renderBody(r){
    const scoreValue=part.rank_score??part.score;
    // 1〜5の回答平均を100倍し、500点満点の整数スコアとして表示。
    const score=scoreValue===null||scoreValue===undefined?'':String(Math.round(Number(scoreValue)*100));
-   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b>`;
+   item.innerHTML=`<span class="region-rank">${medals[i]}</span><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b>`;
    item.setAttribute('aria-label',`${medals[i]} ${part.name}`);
    const color=part.color||'#8CBFE0';
    (positions[part.id]||[]).forEach(([x,y])=>{
     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
    });
   }else{
-   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-name">—</span><b></b>`;
+   item.innerHTML=`<span class="region-rank">${medals[i]}</span><span class="region-chip-image region-chip-image-empty" aria-hidden="true"></span><span class="region-chip-name">—</span><b></b>`;
   }
   list.appendChild(item);
  }
- detail.innerHTML=`<div class="integrated-profile"><b>${esc(integrated.title||'3部位を統合した特徴')}</b><p>${esc(integrated.text||'各部位の有効回答がそろっていないため、統合した説明を表示できません。')}</p><small>上位3部位の回答傾向を一つの人物像としてまとめています。</small></div>`;
+ detail.innerHTML=`<div class="integrated-profile"><b>特徴部位</b><p>${esc(integrated.text||'各部位の有効回答がそろっていないため、統合した説明を表示できません。')}</p></div>`;
 }
 function renderEssence(r){ /* 既存の相性紋章UIと比較機能を維持します。 */ }
 function retake(){clearTimeout(resultTimer);$('resultLoading').classList.add('hidden');answers={};index=0;activeDomain=-1;clearTimeout(introTimer);clearTimeout(introExitTimer);diagnosis.classList.add('hidden');result.classList.add('hidden');landing.classList.remove('hidden');window.scrollTo(0,0)}
@@ -2017,5 +2021,22 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .region-list-v2 .region-chip-static .region-chip-name{font-size:clamp(10px,3vw,13px)!important}
  #result .region-list-v2 .region-chip-static>b{font-size:clamp(15px,4.2vw,19px)!important}
  #result .human-visual-portrait .body-hotspot,#result .human-visual-portrait .body-hotspot.active{width:15px!important;height:15px!important;min-width:15px!important;min-height:15px!important}
+}
+/* 02カード：順位・部位画像・部位名・500点スコアを1列に収める最終指定 */
+#result .region-list-v2 .region-chip-static{
+ display:grid!important;grid-template-columns:2.7em 42px minmax(0,1fr) auto!important;
+ grid-template-rows:minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;
+ gap:5px!important;padding:6px 8px!important;white-space:normal!important;
+}
+#result .region-list-v2 .region-chip-static .region-rank{grid-column:1!important;grid-row:1!important}
+#result .region-list-v2 .region-chip-static .region-chip-image{grid-column:2!important;grid-row:1!important;width:42px!important;height:42px!important;object-fit:cover!important}
+#result .region-list-v2 .region-chip-static .region-chip-name{grid-column:3!important;grid-row:1!important;width:100%!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+#result .region-list-v2 .region-chip-static>b{grid-column:4!important;grid-row:1!important;font-size:clamp(12px,1.7vw,16px)!important;white-space:nowrap!important}
+@media(max-width:650px){
+ #result .region-list-v2 .region-chip-static{grid-template-columns:2.15em 27px minmax(0,1fr) auto!important;gap:3px!important;padding:4px 3px!important}
+ #result .region-list-v2 .region-chip-static .region-chip-image{width:27px!important;height:27px!important;border-radius:6px!important}
+ #result .region-list-v2 .region-chip-static .region-rank{font-size:clamp(9px,2.7vw,11px)!important}
+ #result .region-list-v2 .region-chip-static .region-chip-name{font-size:clamp(9px,2.8vw,11px)!important}
+ #result .region-list-v2 .region-chip-static>b{font-size:clamp(10px,3vw,12px)!important}
 }
 </style>
