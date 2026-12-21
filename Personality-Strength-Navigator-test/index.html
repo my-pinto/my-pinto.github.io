@@ -420,7 +420,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 .loading-ring{width:100px;height:100px;margin:0 auto 20px;border:7px solid #e0e9e1;border-top-color:#008000;border-right-color:#3d9b4e;border-radius:50%;animation:resultSpin 1.2s linear infinite;display:grid;place-items:center}
 .loading-ring span{width:46px;height:46px;border-radius:50%;background:#e5f1e6;border:1px solid #a8cbaa}
 .loading-core>b{display:block;color:#18271b;font-size:18px}.loading-core>p{color:#566257;font-size:12px;margin:7px 0 18px}
-.loading-track{height:7px;background:#e3ebe3;border-radius:8px;overflow:hidden}.loading-track span{display:block;width:0;height:100%;background:#008000;border-radius:8px;animation:resultProgress 7s linear forwards}
+.loading-track{height:7px;background:#e3ebe3;border-radius:8px;overflow:hidden}.loading-track span{display:block;width:0;height:100%;background:#008000;border-radius:8px;animation:resultProgress 10s linear forwards}
 .loading-core>small{display:block;margin-top:12px;color:#718075;font-size:9px;letter-spacing:.2em}
 @keyframes resultSpin{to{transform:rotate(360deg)}}@keyframes resultProgress{to{width:100%}}
 /* Aggregation-stage naming: multidimensional essence analysis */
@@ -1743,7 +1743,7 @@ function showResult(){
  $('resultSummary')?.remove();
  renderPersonalEmblem(r);renderBody(r);renderEssence(r);
  diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
- resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},7000);
+ resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},10000);
 }
 const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
 // 新しい横長人体画像に合わせた座標（画像内の比率）。
