@@ -1782,13 +1782,13 @@ function renderBody(r){
    if(part.id==='skin'){
      const svgNS='http://www.w3.org/2000/svg';
      const outline=document.createElementNS(svgNS,'svg');
-     outline.setAttribute('viewBox','0 0 100 100');
-     outline.setAttribute('preserveAspectRatio','none');
+     outline.setAttribute('viewBox','0 0 615 1490');
+     outline.setAttribute('preserveAspectRatio','xMidYMid meet');
      outline.setAttribute('class','skin-body-outline-svg');
      outline.setAttribute('aria-hidden','true');
      outline.style.setProperty('--hot-color',color);
      const path=document.createElementNS(svgNS,'path');
-     path.setAttribute('d','M50 0 C42 0 39 5 39 11 L37 14 L39 18 C39 25 42 29 45 32 L44 35 L35 36 C27 37 23 40 21 46 L17 56 L12 66 L9 72 L7 75 L7 79 L9 82 L11 84 L14 80 L18 72 L23 62 L27 51 L30 45 L32 44 L31 51 L29 59 L28 68 L28 78 L29 87 L28 92 L24 95 L23 97 L26 99 L37 99 L39 97 L38 93 L38 87 L41 78 L45 67 L48 59 L50 56 L52 59 L55 67 L59 78 L62 87 L62 93 L61 97 L63 99 L74 99 L77 97 L76 95 L72 92 L71 87 L72 78 L72 68 L71 59 L69 51 L68 44 L70 45 L73 51 L77 62 L82 72 L86 80 L89 84 L91 82 L93 79 L93 75 L91 72 L88 66 L83 56 L79 46 L77 40 L73 37 L56 35 L55 32 C58 29 61 25 61 18 L63 14 L61 11 C61 5 58 0 50 0 Z');
+     path.setAttribute('d','M307 2 C276 2 251 16 244 42 C237 64 239 91 247 116 C252 139 265 157 280 170 L277 214 C261 222 242 226 218 231 C184 238 158 247 143 271 C128 296 126 329 119 363 L103 427 L82 493 L61 554 L43 620 L36 668 C33 690 37 713 45 732 L54 751 L62 766 L70 770 L76 760 L68 741 L63 720 L72 729 L87 757 L96 761 L101 752 L91 727 L81 704 L91 714 L108 737 L117 736 L119 725 L103 697 L91 674 L104 682 L119 698 L128 691 L121 675 L103 649 L91 628 L108 620 L128 588 L145 548 L158 506 L174 457 L188 420 L198 389 L205 420 L201 469 L190 520 L178 575 L170 632 L170 696 L174 758 L179 824 L181 894 L178 962 L174 1015 L179 1061 L187 1114 L190 1175 L185 1232 L178 1290 L173 1334 L160 1361 L145 1381 L139 1397 L147 1408 L169 1411 L194 1408 L207 1398 L207 1383 L198 1362 L197 1327 L203 1280 L213 1234 L224 1185 L238 1135 L251 1083 L263 1035 L274 993 L287 957 L307 937 L327 957 L340 993 L352 1035 L364 1083 L377 1135 L391 1185 L402 1234 L412 1280 L418 1327 L417 1362 L408 1383 L408 1398 L421 1408 L446 1411 L468 1408 L476 1397 L470 1381 L455 1361 L442 1334 L437 1290 L430 1232 L425 1175 L428 1114 L436 1061 L441 1015 L437 962 L434 894 L436 824 L441 758 L445 696 L445 632 L437 575 L425 520 L414 469 L410 420 L417 389 L427 420 L437 457 L453 506 L466 548 L483 588 L503 620 L524 628 L512 649 L494 675 L487 691 L496 698 L511 682 L524 674 L512 697 L496 725 L498 736 L507 737 L524 714 L534 704 L524 727 L514 752 L519 761 L528 757 L543 729 L552 720 L547 741 L539 760 L545 770 L553 766 L561 751 L570 732 C578 713 582 690 579 668 L572 620 L554 554 L533 493 L512 427 L496 363 C489 329 487 296 472 271 C457 247 431 238 397 231 C373 226 354 222 338 214 L335 170 C350 157 363 139 368 116 C376 91 378 64 371 42 C364 16 339 2 307 2 Z');
      outline.appendChild(path);hot.appendChild(outline);
     }else{
     (positions[part.id]||[]).forEach(([x,y])=>{
@@ -2632,8 +2632,8 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 /* 全身皮膚表示：人体画像と同じ固有縦横比のSVG輪郭を重ねる */
 #result .body-hotspots .skin-body-outline-svg{
  position:absolute!important;left:50%!important;top:0!important;height:100%!important;
- width:auto!important;max-width:100%!important;aspect-ratio:615 / 1536!important;
- transform:translateX(-50%)!important;overflow:visible!important;pointer-events:none!important;
+ width:auto!important;max-width:100%!important;aspect-ratio:615 / 1490!important;
+ transform:translateX(-50%)!important;overflow:hidden!important;pointer-events:none!important;
 }
 #result .body-hotspots .skin-body-outline-svg path{
  fill:color-mix(in srgb,var(--hot-color) 9%,transparent)!important;
