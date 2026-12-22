@@ -1470,6 +1470,17 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .body-map-layout-v2{height:clamp(300px,36vw,410px)!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important}
 }
 </style>
+<style id="mypinto-four-result-cards">
+@media(min-width:700px){.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.result-cards-vertical{display:flex!important;flex-direction:column!important;gap:18px!important}
+.result-kanji-card .emblem-kanji-panel{margin-top:4px}
+.result-kanji-card .emblem-kanji-heading{text-align:center}
+.mypinto-character-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px;padding:18px 12px 20px;border-radius:22px;background:radial-gradient(ellipse at 50% 38%,#fff 0%,#f5f8ff 62%,#eef3fb 100%);border:1px solid #e2e9f4;overflow:hidden}
+.mypinto-character-art{width:min(100%,340px);display:flex;align-items:center;justify-content:center}
+.mypinto-mascot-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible;filter:drop-shadow(0 12px 15px rgba(80,101,140,.12))}
+.mypinto-character-caption{margin-top:4px;color:#59677d;font-size:12px;line-height:1.6;text-align:center}
+@media(max-width:420px){.mypinto-character-stage{min-height:275px;padding:12px 8px 16px}.mypinto-mascot-svg{max-height:265px}}
+</style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1477,12 +1488,13 @@ header{border-bottom:1px solid #d8dfd8!important}
 <button class="primary-btn" id="startBtn">無料で診断をはじめる</button>
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
 </section><section class="container preview-section">
-<h2 class="section-title">診断結果でわかる3つのこと</h2>
-<p class="section-lead">60問の回答をもとに、あなた自身の個性と、他者との関係性を3つの視点から整理します。</p>
+<h2 class="section-title">診断結果でわかる4つのこと</h2>
+<p class="section-lead">60問の回答をもとに、あなたの個性を4つの視点から立体的に読み解きます。</p>
 <div class="intro-grid">
-<article class="intro-card reveal"><span class="preview-number">01</span><h3>個性紋章</h3><p>あなたの回答傾向から、あなたらしさを象徴する固有の幾何学シンボルと称号を表現します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">02</span><h3>人体性格マップ</h3><p>13部位の特徴を可視化し、個性が表れやすい部位と、その特徴や日常での表れ方を整理します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">03</span><h3>相性紋章</h3><p>相手の方と共有コードを交換して回答傾向を比較し、2人の関係性に表れる特徴を確認できます。</p></article>
+<article class="intro-card reveal"><span class="preview-number">01</span><h3>人体性格マップ</h3><p>13部位の特徴を可視化し、あなたらしさが表れやすい部位と特徴を整理します。</p></article>
+<article class="intro-card reveal"><span class="preview-number">02</span><h3>漢字称号</h3><p>回答傾向から、あなたの個性を象徴する漢字3文字の称号を導き出します。</p></article>
+<article class="intro-card reveal"><span class="preview-number">03</span><h3>キャラクター</h3><p>あなたの回答傾向を色や表情に反映した、あなたらしいオリジナルキャラクターを表示します。</p></article>
+<article class="intro-card reveal"><span class="preview-number">04</span><h3>相性</h3><p>相手の方と共有コードを交換して回答傾向を比較し、2人の関係性に表れる特徴を確認できます。</p></article>
 </div><p class="preview-note">※結果は自己回答に基づく振り返りです。医療・心理学的診断や客観的な能力証明ではありません。</p>
 </section><div class="start-area"><button class="primary-btn" id="startBtn2">無料で診断をはじめる</button></div><footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer></div>
 <div id="diagnosis" class="hidden"><div class="diagnosis-shell"><div id="introStage" class="domain-intro hidden"><div class="domain-card"><div class="stage-kicker" id="introStep">STEP 01 / 06</div><h2 id="introName">考え方・情報の捉え方</h2><p id="introDesc">情報の受け取り方や、考えを整理する傾向を確認します。</p><div class="count" id="introCount">全10問</div><div class="stage-track" id="stageTrack" aria-hidden="true"></div></div></div><div id="questionStage" class="hidden"><div class="progress-wrap"><div class="progress-meta"><span id="domainLabel">能力</span><span id="progressText">0 / 60</span></div><div class="overall-track"><div class="overall-fill" id="overallFill"></div></div><div class="domain-dots" id="domainDots"></div></div><div class="question-card"><p id="questionText"></p></div><div class="answers" id="answerButtons"></div><button class="status-link" id="statusBtn" type="button">この質問に当てはまらない場合はこちら</button><select id="statusSelect" class="status-select hidden" aria-label="回答できない理由を選択"><option value="">理由を選択してください</option><option value="no_experience">経験・機会がない</option><option value="varies_by_situation">状況によって異なる</option><option value="cannot_judge">判断できない</option><option value="prefer_not_to_answer">回答を控える</option></select><div class="question-nav"><button class="text-btn" id="backBtn">← 前の質問</button></div></div></div></div>
@@ -1493,31 +1505,33 @@ header{border-bottom:1px solid #d8dfd8!important}
    <h2>診断結果</h2>
   </header>
   <div class="result-cards result-cards-vertical">
-   <section class="result-card result-emblem-card" aria-labelledby="emblemCardTitle">
-    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="emblemCardTitle">個性紋章</h3><p>あなたの幾何学シンボルです。</p></div></div>
-    <section class="personal-emblem-panel" id="personalEmblemPanel" aria-label="あなた固有の幾何学シンボル">
-     <div class="emblem-kicker">YOUR PERSONAL EMBLEM</div>
-     <div class="emblem-main"><div class="emblem-seal is-pending" id="emblemSeal" aria-hidden="true"><div class="emblem-artwork" id="emblemArtwork"></div></div></div>
-     <div class="emblem-copy"><h4 id="emblemTitle" hidden></h4><div class="emblem-name" id="emblemName" hidden>分析中</div><p id="emblemNarrative" hidden>回答の特徴を整理しています。</p></div>
-     <p class="emblem-footnote" id="emblemFootnote" hidden></p>
-    </section>
+   <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
+    <div class="result-card-head"><span class="result-no">01</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>あなたの性格を象徴する部位です。</p></div></div>
+    <div class="body-map-layout body-map-layout-v2">
+     <div class="human-visual human-visual-portrait"><div class="human-map-inner"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots" aria-label="上位3部位の位置"></div></div></div>
+     <div class="body-side body-side-v2"><div id="regionList" class="region-list region-list-v2" aria-label="人体性格マップ上位3部位"></div></div>
+    </div>
+    <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite"><div class="integrated-profile"><b>あなたの性格特徴</b><p>診断結果を表示します。</p></div></div>
+   </section>
+
+   <section class="result-card result-kanji-card" aria-labelledby="kanjiCardTitle">
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="kanjiCardTitle">漢字称号</h3><p>あなたの個性を象徴する漢字3文字です。</p></div></div>
     <section class="emblem-kanji-panel" aria-label="漢字による個性の称号">
      <div class="emblem-kanji-heading">あなたの個性を漢字で称号</div>
      <div class="emblem-kanji-list" id="emblemKanjiList"></div>
     </section>
    </section>
 
-   <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>あなたの性格を象徴する部位です。</p></div></div>
-    <div class="body-map-layout body-map-layout-v2">
-     <div class="human-visual human-visual-portrait"><div class="human-map-inner"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots" aria-label="上位3部位の位置"></div></div></div>
-     <div class="body-side body-side-v2"><div id="regionList" class="region-list region-list-v2" aria-label="人体性格マップ上位3部位"></div></div>
+   <section class="result-card result-character-card" aria-labelledby="characterCardTitle">
+    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="characterCardTitle">キャラクター</h3><p>あなたの回答傾向から生まれた、あなただけのキャラクターです。</p></div></div>
+    <div class="mypinto-character-stage" id="mypintoCharacterStage" aria-label="診断結果を反映したオリジナルキャラクター">
+     <div class="mypinto-character-art" id="mypintoCharacterArt" role="img" aria-label="あなたの性格を表す丸みのあるオリジナルキャラクター"></div>
+     <div class="mypinto-character-caption" id="mypintoCharacterCaption">あなたらしさを映す、世界にひとつのキャラクター</div>
     </div>
-    <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite"><div class="integrated-profile"><b>3部位を統合した特徴</b><p>診断結果を表示します。</p></div></div>
    </section>
 
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
-    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="essenceCardTitle">相性紋章</h3><p>2人分の回答を比較し、関係性に表れる特徴を確認します。</p></div></div>
+    <div class="result-card-head"><span class="result-no">04</span><div><h3 id="essenceCardTitle">相性</h3><p>2人分の回答を比較し、関係性に表れる特徴を確認します。</p></div></div>
     <div id="relationshipList" class="relationship-list"></div>
     <section class="compatibility-note" id="compatibilityNote"><b>2人の回答から相性紋章をつくる</b><p>相手の方も診断を完了したら、共有コードを交換して比較できます。コードは本人が操作して作成・入力します。</p><span>共有コードには診断の回答値のみが含まれ、氏名・メールアドレスなどの個人情報は含みません。コードを受け取った相手だけに共有してください。</span><div class="compat-share-actions"><button type="button" id="makeShareCode">自分の回答から共有コードを作成</button><button type="button" id="copyShareCode" disabled>コードをコピー</button></div><textarea id="myShareCode" rows="3" readonly placeholder="作成した共有コードがここに表示されます"></textarea><label for="partnerShareCode">相手から受け取った共有コード</label><textarea id="partnerShareCode" rows="3" placeholder="相手の共有コードを貼り付けてください"></textarea><button type="button" id="comparePartner">2人の回答を比較する</button><div id="compatibilityResult" class="compat-result" aria-live="polite"></div><small>比較値は回答傾向の近さを示す参考情報です。関係の良し悪し、将来の相性、補完関係を保証・判定するものではありません。</small></section>
    </section>
@@ -1697,59 +1711,40 @@ function emblemSvgMarkup(d){
  return `<svg viewBox="0 0 220 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1">${materialGradient}</linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity="${material==='enamel'?.9:material==='polished-metal'?.72:.52}"/><stop offset=".5" stop-color="${c[1]}" stop-opacity="${material==='enamel'?.72:.24}"/><stop offset="1" stop-color="${c[2]}" stop-opacity="${material==='enamel'?.88:.58}"/></linearGradient><${bgKind} id="emBg" ${bgGradientAttrs}><stop offset="0" stop-color="${bgStops[0]}"/><stop offset=".5" stop-color="${bgStops[1]}"/><stop offset="1" stop-color="${bgStops[2]}"/></${bgKind}><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".38" stop-color="${c[0]}" stop-opacity=".58"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".06"/></radialGradient><clipPath id="emInside"><path d="${path}"/></clipPath></defs><path d="${path}" fill="url(#emBg)" stroke="none"/><g clip-path="url(#emInside)"><g transform="rotate(${Number(d?.background_angle)||0} 110 100)">${bgDecor}</g>${materialOverlay}<path d="M22 62H198M22 138H198" stroke="#fff" stroke-opacity=".18" stroke-width="12"/><g fill="none" stroke="${c[0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".96">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="5" opacity=".48" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".98" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g></g><g>${nodes}${glows}</g><circle cx="110" cy="100" r="27" fill="url(#emCore)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="#fff" stroke-opacity=".95" stroke-width="1.5"/><circle cx="110" cy="100" r="8" fill="none" stroke="url(#emMetal)" stroke-width="2"/>${framePath}${frameInner}${frameOrnament}<path d="${path}" fill="none" stroke="#17283f" stroke-opacity=".45" stroke-width="${frameWidth+8}" stroke-linejoin="round" opacity=".45" transform="translate(0 5)"/>${framePath}</svg>`;
 }
 function renderPersonalEmblem(r){
- const e=r.emblem||{};const title=$('emblemTitle'),name=$('emblemName'),narrative=$('emblemNarrative'),seal=$('emblemSeal'),art=$('emblemArtwork'),list=$('emblemKanjiList'),foot=$('emblemFootnote');
- if(title)title.textContent='';if(narrative)narrative.textContent=e.narrative||'回答に表れた特徴を漢字3文字で表現しています。';list.innerHTML='';
- const design=e.design||{};const panel=$('personalEmblemPanel');if(panel){panel.dataset.emblemBg=design.background_style||'aurora';panel.dataset.emblemFrame=design.frame_style||'bezel';panel.dataset.emblemShape=design.shape_family||'orbital';(design.colors||[]).forEach((color,i)=>panel.style.setProperty(`--emblem-panel-c${i+1}`,color));}const colors=design.colors||e.palette?.colors||['#d9e8f5','#c9c0e5','#eee5f2'];seal.style.setProperty('--emblem-c1',colors[0]);seal.style.setProperty('--emblem-c2',colors[1]);seal.classList.toggle('is-pending',e.status!=='provisional');art.innerHTML=emblemSvgMarkup(design);
- if(Array.isArray(e.kanji)&&e.kanji.length===3){
-  name.textContent='';name.hidden=true;
+ const e=r.emblem||{};const list=$('emblemKanjiList');
+ if(list)list.innerHTML='';
+ if(list&&Array.isArray(e.kanji)&&e.kanji.length===3){
   e.kanji.forEach(k=>{const item=document.createElement('div');item.className='emblem-kanji-item';const strong=document.createElement('strong');strong.textContent=k.kanji;const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)});
- }else{
-  name.textContent='';name.hidden=true;
-  const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item);
- }
- foot.textContent='';foot.hidden=true;
+ }else if(list){const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item)}
+ renderMyPintoCharacter(r);
+}
+function renderMyPintoCharacter(r){
+ const art=$('mypintoCharacterArt'),caption=$('mypintoCharacterCaption');if(!art)return;
+ const palette=r.emblem?.design?.colors||r.emblem?.palette?.colors||['#9bd9e8','#b9a8e8','#f4c9d9'];
+ const c1=palette[0]||'#9bd9e8',c2=palette[1]||'#b9a8e8',c3=palette[2]||'#f4c9d9';
+ const regions=(r.human_map?.regions||r.body?.regions||[]).filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank).slice(0,3);
+ const avg=regions.length?regions.reduce((n,x)=>n+Number(x.rank_score??x.score??3),0)/regions.length:3;
+ const eye=Math.max(0.88,Math.min(1.18,0.88+avg*0.06));
+ const eyeRy=(12*eye).toFixed(1),pupilRy=(6.2*eye).toFixed(1);
+ art.innerHTML=`<svg class="mypinto-mascot-svg" viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="丸みのある親しみやすいMyPintoオリジナルキャラクター">
+ <defs><linearGradient id="mpBodyGrad" x1=".12" y1=".08" x2=".9" y2=".95"><stop offset="0" stop-color="${c3}"/><stop offset=".48" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="mpShine" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="mpFoot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+ <ellipse cx="180" cy="292" rx="92" ry="13" fill="#8797b5" opacity=".15"/>
+ <path d="M116 236 Q91 255 98 275 Q105 291 132 280 L153 257 M244 236 Q269 255 262 275 Q255 291 228 280 L207 257" fill="none" stroke="${c2}" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="143" cy="278" rx="27" ry="14" fill="url(#mpFoot)"/><ellipse cx="217" cy="278" rx="27" ry="14" fill="url(#mpFoot)"/>
+ <path d="M111 104 Q88 74 105 55 Q124 37 143 78 Q180 56 217 78 Q236 37 255 55 Q272 74 249 104 Q279 139 273 194 Q267 258 180 264 Q93 258 87 194 Q81 139 111 104Z" fill="url(#mpBodyGrad)" stroke="${c2}" stroke-opacity=".38" stroke-width="3"/>
+ <path d="M112 121 Q105 90 128 83 Q150 76 163 97 Q137 103 112 121Z" fill="url(#mpShine)" opacity=".75"/>
+ <path d="M153 76 Q180 57 207 76 Q199 93 180 95 Q161 93 153 76Z" fill="${c3}" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+ <ellipse cx="145" cy="157" rx="${(13*eye).toFixed(1)}" ry="${eyeRy}" fill="#fff"/><ellipse cx="215" cy="157" rx="${(13*eye).toFixed(1)}" ry="${eyeRy}" fill="#fff"/>
+ <ellipse cx="147" cy="159" rx="7" ry="${pupilRy}" fill="#34465d"/><ellipse cx="213" cy="159" rx="7" ry="${pupilRy}" fill="#34465d"/>
+ <circle cx="149" cy="154" r="3" fill="#fff"/><circle cx="215" cy="154" r="3" fill="#fff"/>
+ <ellipse cx="119" cy="184" rx="15" ry="8" fill="#f59db0" opacity=".48"/><ellipse cx="241" cy="184" rx="15" ry="8" fill="#f59db0" opacity=".48"/>
+ <path d="M165 190 Q180 207 195 190" fill="none" stroke="#76566d" stroke-width="4" stroke-linecap="round"/>
+ <path d="M105 216 Q84 213 78 193 M255 216 Q276 213 282 193" fill="none" stroke="${c2}" stroke-width="15" stroke-linecap="round"/>
+ <circle cx="180" cy="235" r="5" fill="#fff" opacity=".65"/></svg>`;
+ if(caption)caption.textContent='あなたの回答傾向を、色・目の大きさ・表情に反映しています。';
+ art.dataset.eyeScale=eye.toFixed(2);
 }
 
-function setupCompatibilityShare(){
- const make=$('makeShareCode'),copy=$('copyShareCode'),mine=$('myShareCode'),partner=$('partnerShareCode'),compare=$('comparePartner'),out=$('compatibilityResult');
- make?.addEventListener('click',()=>{try{mine.value=encodeCompatibilityAnswers(engineAnswers());copy.disabled=false;toast('共有コードを作成しました。相手に送る前に内容を確認してください。')}catch(e){toast(e.message)}});
- copy?.addEventListener('click',async()=>{try{if(!mine.value)throw new Error('先に共有コードを作成してください。');if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(mine.value);toast('共有コードをコピーしました。')}else{mine.focus();mine.select();toast('コードを選択しました。長押ししてコピーしてください。')}}catch(e){toast(e.message||'コピーできませんでした。コードを長押ししてコピーしてください。')}});
- compare?.addEventListener('click',()=>{try{
-  const partnerAnswers=decodeCompatibilityAnswers(partner.value);
-  const partnerProfile=buildPersonalityProfile(partnerAnswers);
-  const comparison=comparePersonalityProfiles(window.__mypintoResult,partnerProfile);
-  const narrative=buildCompatibilityNarrative(comparison);out.innerHTML='';
-  const crest=document.createElement('section');crest.className='compat-crest';
-  const mark=document.createElement('div');mark.className='compat-crest-mark'+(narrative.status!=='estimated'?' is-pending':'');mark.setAttribute('aria-hidden','true');const crestImage=document.createElement('img');crestImage.src='assets/compatibility-crystal-crest.png';crestImage.alt='';crestImage.decoding='async';const crestGlyph=document.createElement('span');crestGlyph.textContent='✧';mark.append(crestImage,crestGlyph);
-  const copy=document.createElement('div');copy.className='compat-crest-copy';
-  const kicker=document.createElement('small');kicker.textContent='MY PINTO · RELATIONSHIP EMBLEM';
-  const title=document.createElement('h4');title.textContent=narrative.title;
-  const sub=document.createElement('p');sub.textContent=narrative.subtitle;
-  copy.append(kicker,title,sub);crest.append(mark,copy);out.appendChild(crest);
-  if(comparison.similarity_score===null){const p=document.createElement('p');p.textContent=comparison.reason||'比較できる根拠が不足しています。回答を確認してから、もう一度お試しください。';out.appendChild(p);return;}
-  const score=document.createElement('div');score.className='compat-score';score.textContent=`回答傾向の類似度（参考）：${comparison.similarity_score} / 100`;out.appendChild(score);
-  const note=document.createElement('p');note.textContent=comparison.reason;out.appendChild(note);
-  const section=(heading,items,empty)=>{const wrap=document.createElement('div');wrap.className='compat-insight';const h=document.createElement('b');h.textContent=heading;wrap.appendChild(h);const p=document.createElement('p');p.textContent=items.length?items.join('・'):empty;wrap.appendChild(p);out.appendChild(wrap)};
-  section('共通点として表れた領域',narrative.highlights,'今回の比較では、特に強い共通領域は特定されませんでした。');
-  section('違いが見られた領域',narrative.differences,'大きな差が見られる領域はありませんでした。');
-  section('関係を深める会話のヒント',narrative.prompts,'互いの感じ方を具体的な経験とともに話してみましょう。');
-  comparison.axes.forEach(axis=>{const row=document.createElement('div');row.className='compat-axis';const name=document.createElement('b');name.textContent=axis.name;const value=document.createElement('span');value.textContent=axis.score===null?'比較根拠不足':`${axis.score} / 100`;row.append(name,value);out.appendChild(row)});
- }catch(e){out.textContent=e.message||'共有コードを確認してください。'}});
-}
-setupCompatibilityShare();
-function showResult(){
- clearTimeout(resultTimer);
- const r=makeResult();window.__mypintoResult=r;
- $('resultSummary')?.remove();
- renderPersonalEmblem(r);renderBody(r);renderEssence(r);
- diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
- resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},10000);
-}
-const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
-// 新しい横長人体画像に合わせた座標（画像内の比率）。
-const BODY_POSITIONS=[
- [50,5],[49,7],[43,8],[50,11],[50,25],[50,42],[35,25],[50,40],[28,39],[24,53],[50,16],[50,56],[43,76],[50,95]
-];
 function renderBody(r){
  const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');
  list.innerHTML='';hot.innerHTML='';
@@ -1807,16 +1802,16 @@ function loadHtml2Canvas(){
 }
 async function saveImage(){
  const button=$('saveBtn');const cards=[...document.querySelectorAll('.result-cards .result-card')];
- if(cards.length!==3){toast('3枚の診断カードを確認できません。診断結果を再表示してください。');return}
+ if(cards.length!==4){toast('4枚の診断カードを確認できません。診断結果を再表示してください。');return}
  const original=button.textContent;let outputUrl=null;
  try{
-  button.disabled=true;button.textContent='3枚のカードをまとめています…';
+  button.disabled=true;button.textContent='4枚のカードをまとめています…';
   const html2canvas=await loadHtml2Canvas();
   if(document.fonts)await document.fonts.ready;
   const imagePromises=[...document.images].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve());await Promise.all(imagePromises);
   const snapshots=[];
   for(let i=0;i<cards.length;i++){
-   button.textContent=`診断カード ${i+1} / 3 を画像化しています…`;
+   button.textContent=`診断カード ${i+1} / 4 を画像化しています…`;
    const card=cards[i];card.setAttribute('data-export-card','true');
    const shot=await html2canvas(card,{backgroundColor:'#ffffff',scale:1.35,useCORS:true,allowTaint:false,logging:false,windowWidth:Math.max(card.clientWidth,900),onclone:doc=>{
     const target=doc.querySelector('[data-export-card="true"]');
@@ -1830,11 +1825,11 @@ async function saveImage(){
   const H=top+tileHeights.reduce((sum,h)=>sum+h,0)+gapY*(snapshots.length-1)+210;
   const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
   ctx.fillStyle='#f4f7f4';ctx.fillRect(0,0,W,H);ctx.fillStyle='#ffffff';roundRect(ctx,34,34,W-68,H-68,36);ctx.fill();ctx.strokeStyle='#d6e1d7';ctx.lineWidth=3;ctx.stroke();
-  ctx.fillStyle='#153e20';ctx.font='700 58px "LINE Seed JP",sans-serif';ctx.fillText('MyPinto',82,116);ctx.fillStyle='#25352a';ctx.font='700 38px "LINE Seed JP",sans-serif';ctx.fillText('性格・強み診断｜3つの診断結果',82,176);ctx.fillStyle='#627065';ctx.font='24px "LINE Seed JP",sans-serif';ctx.fillText('60問の回答から見えた、あなたの特徴をまとめました。',82,222);
+  ctx.fillStyle='#153e20';ctx.font='700 58px "LINE Seed JP",sans-serif';ctx.fillText('MyPinto',82,116);ctx.fillStyle='#25352a';ctx.font='700 38px "LINE Seed JP",sans-serif';ctx.fillText('性格・強み診断｜4つの診断結果',82,176);ctx.fillStyle='#627065';ctx.font='24px "LINE Seed JP",sans-serif';ctx.fillText('60問の回答から見えた、あなたの特徴をまとめました。',82,222);
   let tileY=top;snapshots.forEach((shot,i)=>{const tileH=tileHeights[i],x=left,y=tileY;ctx.fillStyle='#ffffff';roundRect(ctx,x,y,tileW,tileH,20);ctx.fill();ctx.strokeStyle='#cbd8cd';ctx.lineWidth=2;ctx.stroke();const maxW=tileW-pad*2,maxH=tileH-pad*2,scale=Math.min(maxW/shot.width,maxH/shot.height);const dw=shot.width*scale,dh=shot.height*scale;ctx.drawImage(shot,x+(tileW-dw)/2,y+(tileH-dh)/2,dw,dh);tileY+=tileH+gapY});
   ctx.fillStyle='#607064';ctx.font='22px "LINE Seed JP",sans-serif';ctx.fillText('この画像は自己回答に基づく振り返りです。医療・心理学的診断ではありません。',82,H-110);ctx.fillStyle='#153e20';ctx.font='700 26px "LINE Seed JP",sans-serif';ctx.fillText('https://my-pinto.github.io/',82,H-68);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',.88));if(!blob)throw new Error('画像ファイルを作成できませんでした');
-  outputUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=outputUrl;link.download='MyPinto_性格・強み診断_3つの結果.jpg';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(outputUrl),2000);toast('3つの診断結果を1枚の画像にまとめて保存しました');
+  outputUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=outputUrl;link.download='MyPinto_性格・強み診断_4つの結果.jpg';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(outputUrl),2000);toast('4つの診断結果を1枚の画像にまとめて保存しました');
  }catch(error){console.error(error);toast('画像保存に失敗しました。通信状態を確認して、もう一度お試しください')}
  finally{cards.forEach(card=>card.removeAttribute('data-export-card'));button.disabled=false;button.textContent=original}
 }
