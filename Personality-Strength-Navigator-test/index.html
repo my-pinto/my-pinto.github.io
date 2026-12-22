@@ -1470,16 +1470,19 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .body-map-layout-v2{height:clamp(300px,36vw,410px)!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)!important;gap:10px!important}
 }
 </style>
+
 <style id="mypinto-four-result-cards">
+@media(max-width:699px){.intro-grid{grid-template-columns:1fr!important}}
 @media(min-width:700px){.intro-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
-.result-cards-vertical{display:flex!important;flex-direction:column!important;gap:18px!important}
+#result .result-cards.result-cards-vertical{display:flex!important;flex-direction:column!important;gap:18px!important;overflow:visible!important;}
+#result .result-cards-vertical>.result-card{display:flex!important;flex:0 0 auto!important;width:100%!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;}
 .result-kanji-card .emblem-kanji-panel{margin-top:4px}
 .result-kanji-card .emblem-kanji-heading{text-align:center}
 .mypinto-character-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:310px;padding:18px 12px 20px;border-radius:22px;background:radial-gradient(ellipse at 50% 38%,#fff 0%,#f5f8ff 62%,#eef3fb 100%);border:1px solid #e2e9f4;overflow:hidden}
 .mypinto-character-art{width:min(100%,340px);display:flex;align-items:center;justify-content:center}
-.mypinto-mascot-svg{display:block;width:100%;height:auto;max-height:300px;overflow:visible;filter:drop-shadow(0 12px 15px rgba(80,101,140,.12))}
-.mypinto-character-caption{margin-top:4px;color:#59677d;font-size:12px;line-height:1.6;text-align:center}
-@media(max-width:420px){.mypinto-character-stage{min-height:275px;padding:12px 8px 16px}.mypinto-mascot-svg{max-height:265px}}
+.mypinto-mascot-svg{display:block;width:100%;height:auto;max-height:330px;overflow:visible}
+.mypinto-character-caption{margin-top:8px;text-align:center;color:#52647a;font-size:13px;line-height:1.6}
+@media(max-width:480px){.mypinto-character-stage{min-height:270px}.mypinto-character-art{width:min(100%,300px)}}
 </style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
@@ -1489,11 +1492,11 @@ header{border-bottom:1px solid #d8dfd8!important}
 <div class="sub-text">診断時間 約10分｜無料｜登録不要</div>
 </section><section class="container preview-section">
 <h2 class="section-title">診断結果でわかる4つのこと</h2>
-<p class="section-lead">60問の回答をもとに、あなたの個性を4つの視点から立体的に読み解きます。</p>
+<p class="section-lead">60問の回答をもとに、あなたの個性と他者との関係性を4つの視点から読み解きます。</p>
 <div class="intro-grid">
 <article class="intro-card reveal"><span class="preview-number">01</span><h3>人体性格マップ</h3><p>13部位の特徴を可視化し、あなたらしさが表れやすい部位と特徴を整理します。</p></article>
 <article class="intro-card reveal"><span class="preview-number">02</span><h3>漢字称号</h3><p>回答傾向から、あなたの個性を象徴する漢字3文字の称号を導き出します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">03</span><h3>キャラクター</h3><p>あなたの回答傾向を色や表情に反映した、あなたらしいオリジナルキャラクターを表示します。</p></article>
+<article class="intro-card reveal"><span class="preview-number">03</span><h3>キャラクター</h3><p>回答傾向を色や表情に反映した、あなたらしいオリジナルキャラクターを表示します。</p></article>
 <article class="intro-card reveal"><span class="preview-number">04</span><h3>相性</h3><p>相手の方と共有コードを交換して回答傾向を比較し、2人の関係性に表れる特徴を確認できます。</p></article>
 </div><p class="preview-note">※結果は自己回答に基づく振り返りです。医療・心理学的診断や客観的な能力証明ではありません。</p>
 </section><div class="start-area"><button class="primary-btn" id="startBtn2">無料で診断をはじめる</button></div><footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer></div>
@@ -1513,7 +1516,6 @@ header{border-bottom:1px solid #d8dfd8!important}
     </div>
     <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite"><div class="integrated-profile"><b>あなたの性格特徴</b><p>診断結果を表示します。</p></div></div>
    </section>
-
    <section class="result-card result-kanji-card" aria-labelledby="kanjiCardTitle">
     <div class="result-card-head"><span class="result-no">02</span><div><h3 id="kanjiCardTitle">漢字称号</h3><p>あなたの個性を象徴する漢字3文字です。</p></div></div>
     <section class="emblem-kanji-panel" aria-label="漢字による個性の称号">
@@ -1529,7 +1531,6 @@ header{border-bottom:1px solid #d8dfd8!important}
      <div class="mypinto-character-caption" id="mypintoCharacterCaption">あなたらしさを映す、世界にひとつのキャラクター</div>
     </div>
    </section>
-
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
     <div class="result-card-head"><span class="result-no">04</span><div><h3 id="essenceCardTitle">相性</h3><p>2人分の回答を比較し、関係性に表れる特徴を確認します。</p></div></div>
     <div id="relationshipList" class="relationship-list"></div>
@@ -1711,11 +1712,14 @@ function emblemSvgMarkup(d){
  return `<svg viewBox="0 0 220 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="回答傾向から生成した個別幾何学紋章" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="emMetal" x1="0" y1="0" x2="1" y2="1">${materialGradient}</linearGradient><linearGradient id="emGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}" stop-opacity="${material==='enamel'?.9:material==='polished-metal'?.72:.52}"/><stop offset=".5" stop-color="${c[1]}" stop-opacity="${material==='enamel'?.72:.24}"/><stop offset="1" stop-color="${c[2]}" stop-opacity="${material==='enamel'?.88:.58}"/></linearGradient><${bgKind} id="emBg" ${bgGradientAttrs}><stop offset="0" stop-color="${bgStops[0]}"/><stop offset=".5" stop-color="${bgStops[1]}"/><stop offset="1" stop-color="${bgStops[2]}"/></${bgKind}><radialGradient id="emCore"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".38" stop-color="${c[0]}" stop-opacity=".58"/><stop offset="1" stop-color="${c[1]}" stop-opacity=".06"/></radialGradient><clipPath id="emInside"><path d="${path}"/></clipPath></defs><path d="${path}" fill="url(#emBg)" stroke="none"/><g clip-path="url(#emInside)"><g transform="rotate(${Number(d?.background_angle)||0} 110 100)">${bgDecor}</g>${materialOverlay}<path d="M22 62H198M22 138H198" stroke="#fff" stroke-opacity=".18" stroke-width="12"/><g fill="none" stroke="${c[0]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" opacity=".96">${inner}</g><g fill="none" stroke="url(#emMetal)" stroke-width="5" opacity=".48" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g><g fill="none" stroke="#fff" stroke-width="1.5" opacity=".98" stroke-linecap="round" stroke-linejoin="round">${flowPath}</g></g><g>${nodes}${glows}</g><circle cx="110" cy="100" r="27" fill="url(#emCore)" stroke="url(#emMetal)" stroke-width="2.8"/><circle cx="110" cy="100" r="18" fill="url(#emGlass)" stroke="#fff" stroke-opacity=".95" stroke-width="1.5"/><circle cx="110" cy="100" r="8" fill="none" stroke="url(#emMetal)" stroke-width="2"/>${framePath}${frameInner}${frameOrnament}<path d="${path}" fill="none" stroke="#17283f" stroke-opacity=".45" stroke-width="${frameWidth+8}" stroke-linejoin="round" opacity=".45" transform="translate(0 5)"/>${framePath}</svg>`;
 }
 function renderPersonalEmblem(r){
- const e=r.emblem||{};const list=$('emblemKanjiList');
+ const e=r.emblem||{};
+ const list=$('emblemKanjiList');
  if(list)list.innerHTML='';
  if(list&&Array.isArray(e.kanji)&&e.kanji.length===3){
   e.kanji.forEach(k=>{const item=document.createElement('div');item.className='emblem-kanji-item';const strong=document.createElement('strong');strong.textContent=k.kanji;const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)});
- }else if(list){const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item)}
+ }else if(list){
+  const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item);
+ }
  renderMyPintoCharacter(r);
 }
 function renderMyPintoCharacter(r){
@@ -1745,6 +1749,46 @@ function renderMyPintoCharacter(r){
  art.dataset.eyeScale=eye.toFixed(2);
 }
 
+function setupCompatibilityShare(){
+ const make=$('makeShareCode'),copy=$('copyShareCode'),mine=$('myShareCode'),partner=$('partnerShareCode'),compare=$('comparePartner'),out=$('compatibilityResult');
+ make?.addEventListener('click',()=>{try{mine.value=encodeCompatibilityAnswers(engineAnswers());copy.disabled=false;toast('共有コードを作成しました。相手に送る前に内容を確認してください。')}catch(e){toast(e.message)}});
+ copy?.addEventListener('click',async()=>{try{if(!mine.value)throw new Error('先に共有コードを作成してください。');if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(mine.value);toast('共有コードをコピーしました。')}else{mine.focus();mine.select();toast('コードを選択しました。長押ししてコピーしてください。')}}catch(e){toast(e.message||'コピーできませんでした。コードを長押ししてコピーしてください。')}});
+ compare?.addEventListener('click',()=>{try{
+  const partnerAnswers=decodeCompatibilityAnswers(partner.value);
+  const partnerProfile=buildPersonalityProfile(partnerAnswers);
+  const comparison=comparePersonalityProfiles(window.__mypintoResult,partnerProfile);
+  const narrative=buildCompatibilityNarrative(comparison);out.innerHTML='';
+  const crest=document.createElement('section');crest.className='compat-crest';
+  const mark=document.createElement('div');mark.className='compat-crest-mark'+(narrative.status!=='estimated'?' is-pending':'');mark.setAttribute('aria-hidden','true');const crestImage=document.createElement('img');crestImage.src='assets/compatibility-crystal-crest.png';crestImage.alt='';crestImage.decoding='async';const crestGlyph=document.createElement('span');crestGlyph.textContent='✧';mark.append(crestImage,crestGlyph);
+  const copy=document.createElement('div');copy.className='compat-crest-copy';
+  const kicker=document.createElement('small');kicker.textContent='MY PINTO · RELATIONSHIP EMBLEM';
+  const title=document.createElement('h4');title.textContent=narrative.title;
+  const sub=document.createElement('p');sub.textContent=narrative.subtitle;
+  copy.append(kicker,title,sub);crest.append(mark,copy);out.appendChild(crest);
+  if(comparison.similarity_score===null){const p=document.createElement('p');p.textContent=comparison.reason||'比較できる根拠が不足しています。回答を確認してから、もう一度お試しください。';out.appendChild(p);return;}
+  const score=document.createElement('div');score.className='compat-score';score.textContent=`回答傾向の類似度（参考）：${comparison.similarity_score} / 100`;out.appendChild(score);
+  const note=document.createElement('p');note.textContent=comparison.reason;out.appendChild(note);
+  const section=(heading,items,empty)=>{const wrap=document.createElement('div');wrap.className='compat-insight';const h=document.createElement('b');h.textContent=heading;wrap.appendChild(h);const p=document.createElement('p');p.textContent=items.length?items.join('・'):empty;wrap.appendChild(p);out.appendChild(wrap)};
+  section('共通点として表れた領域',narrative.highlights,'今回の比較では、特に強い共通領域は特定されませんでした。');
+  section('違いが見られた領域',narrative.differences,'大きな差が見られる領域はありませんでした。');
+  section('関係を深める会話のヒント',narrative.prompts,'互いの感じ方を具体的な経験とともに話してみましょう。');
+  comparison.axes.forEach(axis=>{const row=document.createElement('div');row.className='compat-axis';const name=document.createElement('b');name.textContent=axis.name;const value=document.createElement('span');value.textContent=axis.score===null?'比較根拠不足':`${axis.score} / 100`;row.append(name,value);out.appendChild(row)});
+ }catch(e){out.textContent=e.message||'共有コードを確認してください。'}});
+}
+setupCompatibilityShare();
+function showResult(){
+ clearTimeout(resultTimer);
+ const r=makeResult();window.__mypintoResult=r;
+ $('resultSummary')?.remove();
+ renderPersonalEmblem(r);renderBody(r);renderEssence(r);
+ diagnosis.classList.add('hidden');result.classList.add('hidden');$('resultLoading').classList.remove('hidden');window.scrollTo(0,0);
+ resultTimer=setTimeout(()=>{const loading=$('resultLoading');loading.classList.add('loading-fade-out');setTimeout(()=>{loading.classList.add('hidden');result.classList.remove('hidden');result.classList.add('result-arriving');window.scrollTo(0,0);setTimeout(()=>{result.classList.remove('result-arriving')},4100)},650)},10000);
+}
+const BODY_COLORS=['#58d6ff','#5bb7ff','#80d7ff','#8fbeff','#ff6e75','#ffad57','#e8bd65','#9d9bff','#63d89c','#45d8c9','#aa9aff','#67c5a9','#9b9eff','#f3c66b'];
+// 新しい横長人体画像に合わせた座標（画像内の比率）。
+const BODY_POSITIONS=[
+ [50,5],[49,7],[43,8],[50,11],[50,25],[50,42],[35,25],[50,40],[28,39],[24,53],[50,16],[50,56],[43,76],[50,95]
+];
 function renderBody(r){
  const list=$('regionList'),hot=$('bodyHotspots'),detail=$('regionDetail');
  list.innerHTML='';hot.innerHTML='';
