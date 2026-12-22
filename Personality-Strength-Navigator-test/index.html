@@ -1508,7 +1508,7 @@ header{border-bottom:1px solid #d8dfd8!important}
    </section>
 
    <section class="result-card result-profile-card" aria-labelledby="bodyCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>あなたの性格部位です。</p></div></div>
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="bodyCardTitle">人体性格マップ</h3><p>あなたの性格を象徴する部位です。</p></div></div>
     <div class="body-map-layout body-map-layout-v2">
      <div class="human-visual human-visual-portrait"><div class="human-map-inner"><img src="assets/human-personality-map-portrait-cropped.png" alt="正面を向いた縦長の透明な人体ホログラム"/><div id="bodyHotspots" class="body-hotspots" aria-label="上位3部位の位置"></div></div></div>
      <div class="body-side body-side-v2"><div id="regionList" class="region-list region-list-v2" aria-label="人体性格マップ上位3部位"></div></div>
@@ -1795,7 +1795,7 @@ function renderBody(r){
   }
   list.appendChild(item);
  }
- detail.innerHTML=`<div class="integrated-profile"><b>特徴部位</b><p>${esc(integrated.text||'各部位の有効回答がそろっていないため、統合した説明を表示できません。')}</p></div>`;
+ detail.innerHTML=`<div class="integrated-profile"><b>あなたの性格特徴</b><p>${esc(integrated.text||'各部位の有効回答がそろっていないため、統合した説明を表示できません。')}</p></div>`;
 }
 function renderEssence(r){ /* 既存の相性紋章UIと比較機能を維持します。 */ }
 function retake(){clearTimeout(resultTimer);$('resultLoading').classList.add('hidden');answers={};index=0;activeDomain=-1;clearTimeout(introTimer);clearTimeout(introExitTimer);diagnosis.classList.add('hidden');result.classList.add('hidden');landing.classList.remove('hidden');window.scrollTo(0,0)}
