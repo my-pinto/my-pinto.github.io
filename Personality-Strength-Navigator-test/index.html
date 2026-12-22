@@ -1781,7 +1781,17 @@ function renderPersonalEmblem(r){
  const list=$('emblemKanjiList');
  if(list)list.innerHTML='';
  if(list&&Array.isArray(e.kanji)&&e.kanji.length===3){
-  e.kanji.forEach(k=>{const item=document.createElement('div');item.className='emblem-kanji-item';const strong=document.createElement('strong');strong.textContent=k.kanji;const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)});
+  e.kanji.forEach((k,index)=>{
+   const item=document.createElement('div');item.className='emblem-kanji-item';
+   const strong=document.createElement('button');strong.type='button';strong.className='kanji-flip';
+   strong.textContent='？';strong.dataset.kanji=k.kanji;strong.setAttribute('aria-label',`漢字${index+1}を表示`);
+   strong.addEventListener('click',()=>{
+    if(strong.classList.contains('is-revealed'))return;
+    strong.classList.add('is-flipping');
+    window.setTimeout(()=>{strong.textContent=strong.dataset.kanji;strong.classList.remove('is-flipping');strong.classList.add('is-revealed');strong.setAttribute('aria-label',`漢字${strong.dataset.kanji}を表示しました`);strong.disabled=true;},220);
+   });
+   const span=document.createElement('span');span.textContent=k.meaning;item.append(strong,span);list.appendChild(item)
+  });
  }else if(list){
   const item=document.createElement('div');item.className='emblem-kanji-item';item.style.gridColumn='1 / -1';item.textContent='漢字3文字を表示できませんでした。回答結果を確認してください。';list.appendChild(item);
  }
@@ -2724,6 +2734,64 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 }
 </style>
 
+
+
+
+<style id="mypinto-kanji-three-flip-panels">
+/* 02カード：漢字と意味を一組にした3枚の独立パネル */
+#result .result-kanji-card .emblem-kanji-panel{
+ margin:8px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .result-kanji-card .emblem-kanji-list{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;margin:0!important;align-items:stretch!important;
+}
+#result .result-kanji-card .emblem-kanji-item{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;gap:12px!important;min-width:0!important;
+ padding:13px 9px 15px!important;border:1px solid rgba(157,177,204,.45)!important;
+ border-radius:16px!important;background:linear-gradient(155deg,#fff 0%,#f2f5fa 100%)!important;
+ box-shadow:0 6px 16px rgba(31,48,73,.09),inset 0 1px 0 #fff!important;
+ text-align:center!important;
+}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:88px!important;min-width:88px!important;height:98px!important;min-height:98px!important;
+ padding:4px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#292c31 0%,#08090b 100%)!important;color:#fff!important;
+ font-family:"Yuji Boku","Yuji Syuku",serif!important;font-size:clamp(54px,10vw,62px)!important;
+ font-weight:400!important;line-height:1!important;letter-spacing:0!important;
+ text-shadow:0 1px 1px rgba(255,255,255,.16),0 3px 5px rgba(0,0,0,.5)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 11px rgba(0,0,0,.22)!important;
+ cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;
+ transform-style:preserve-3d!important;transition:transform .22s ease,filter .22s ease!important;
+}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-flipping{transform:rotateY(90deg) scale(.96)!important;filter:brightness(1.35)!important}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:kanjiFlipReveal .34s ease-out both!important;cursor:default!important}
+@keyframes kanjiFlipReveal{from{transform:rotateY(-90deg) scale(.96)}to{transform:rotateY(0) scale(1)}}
+#result .result-kanji-card .emblem-kanji-item span{
+ display:block!important;width:100%!important;margin:0!important;padding:0 2px!important;
+ color:#26364b!important;font-family:"LINE Seed JP",sans-serif!important;
+ font-size:clamp(11px,2.3vw,14px)!important;font-weight:500!important;
+ line-height:1.75!important;letter-spacing:.01em!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:520px){
+ #result .result-kanji-card .emblem-kanji-list{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ #result .result-kanji-card .emblem-kanji-item{gap:9px!important;padding:10px 5px 12px!important;border-radius:13px!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{width:88px!important;min-width:0!important;max-width:100%!important;height:98px!important;min-height:98px!important;font-size:56px!important}
+ #result .result-kanji-card .emblem-kanji-item span{font-size:clamp(10px,2.8vw,12px)!important;line-height:1.65!important;padding:0!important}
+}
+@media(max-width:360px){
+ #result .result-kanji-card .emblem-kanji-item{padding:8px 3px 10px!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{height:88px!important;min-height:88px!important;font-size:50px!important}
+ #result .result-kanji-card .emblem-kanji-item span{font-size:10px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{transition:none!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:none!important}
+}
+</style>
 
 </body></html>
 <style id="mypinto-stage-copy-refinement">
