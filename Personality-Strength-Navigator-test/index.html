@@ -1583,7 +1583,7 @@ header{border-bottom:1px solid #d8dfd8!important}
     <div id="regionDetail" class="region-detail region-detail-v2" aria-live="polite"><div class="integrated-profile"><b>あなたの性格特徴</b><p>診断結果を表示します。</p></div></div>
    </section>
    <section class="result-card result-kanji-card" aria-labelledby="kanjiCardTitle">
-    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="kanjiCardTitle">漢字称号</h3><p>あなたの個性を象徴する漢字です。</p></div></div>
+    <div class="result-card-head"><span class="result-no">02</span><div><h3 id="kanjiCardTitle">漢字称号</h3><p>あなたの個性を象徴する漢字です。</p><p class="kanji-tap-guide">「？」をタップしてください</p></div></div>
     <section class="emblem-kanji-panel" aria-label="漢字による個性の称号">
      <div class="emblem-kanji-list" id="emblemKanjiList"></div>
     </section>
@@ -2793,7 +2793,61 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 }
 </style>
 
-</body></html>
+</body>
+<style id="mypinto-kanji-vertical-independent-panels">
+/* 02カード：漢字＋説明を一組にした独立3パネルを縦に配置 */
+#result .result-kanji-card .kanji-tap-guide{
+ margin:6px 0 0!important;color:#64748b!important;font-size:12px!important;line-height:1.5!important;font-weight:600!important;
+}
+#result .result-kanji-card .emblem-kanji-panel{
+ margin:10px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#result .result-kanji-card .emblem-kanji-list{
+ display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important;margin:0!important;
+}
+#result .result-kanji-card .emblem-kanji-item{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;
+ gap:16px!important;width:100%!important;min-width:0!important;padding:14px!important;
+ border:1px solid rgba(157,177,204,.45)!important;border-radius:16px!important;
+ background:linear-gradient(155deg,#fff 0%,#f2f5fa 100%)!important;
+ box-shadow:0 6px 16px rgba(31,48,73,.09),inset 0 1px 0 #fff!important;text-align:left!important;
+}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip{
+ flex:0 0 94px!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:94px!important;min-width:94px!important;height:104px!important;min-height:104px!important;
+ padding:4px!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#292c31 0%,#08090b 100%)!important;color:#fff!important;
+ font-family:"Yuji Boku","Yuji Syuku",serif!important;font-size:60px!important;font-weight:400!important;
+ line-height:1!important;letter-spacing:0!important;text-shadow:0 1px 1px rgba(255,255,255,.16),0 3px 5px rgba(0,0,0,.5)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 5px 11px rgba(0,0,0,.22)!important;
+ cursor:pointer!important;appearance:none!important;-webkit-appearance:none!important;
+ transform-style:preserve-3d!important;transition:transform .22s ease,filter .22s ease!important;
+}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-flipping{transform:rotateY(90deg) scale(.96)!important;filter:brightness(1.35)!important}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:kanjiFlipReveal .34s ease-out both!important;cursor:default!important}
+#result .result-kanji-card .emblem-kanji-item span{
+ display:block!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;margin:0!important;padding:0!important;
+ color:#26364b!important;font-family:"LINE Seed JP",sans-serif!important;font-size:14px!important;
+ font-weight:500!important;line-height:1.8!important;letter-spacing:.01em!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:520px){
+ #result .result-kanji-card .emblem-kanji-list{gap:10px!important}
+ #result .result-kanji-card .emblem-kanji-item{gap:13px!important;padding:11px!important;border-radius:14px!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{flex-basis:88px!important;width:88px!important;min-width:88px!important;height:98px!important;min-height:98px!important;font-size:56px!important}
+ #result .result-kanji-card .emblem-kanji-item span{font-size:12px!important;line-height:1.75!important}
+}
+@media(max-width:360px){
+ #result .result-kanji-card .emblem-kanji-item{gap:10px!important;padding:9px!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{flex-basis:80px!important;width:80px!important;min-width:80px!important;height:90px!important;min-height:90px!important;font-size:52px!important}
+ #result .result-kanji-card .emblem-kanji-item span{font-size:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip{transition:none!important}
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:none!important}
+}
+</style>
+</html>
 <style id="mypinto-stage-copy-refinement">
 #diagnosis .domain-card h2{font-size:clamp(25px,6.8vw,36px)!important;line-height:1.3!important;white-space:nowrap!important;word-break:keep-all!important;letter-spacing:0!important;margin-bottom:10px!important}
 #diagnosis .domain-card p{max-width:25em!important;margin:0 auto!important;font-size:clamp(14px,3.8vw,16px)!important;line-height:1.65!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;text-wrap:balance!important}
