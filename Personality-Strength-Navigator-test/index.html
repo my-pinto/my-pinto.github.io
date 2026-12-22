@@ -3038,4 +3038,15 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
   border:0!important;outline:0!important;box-shadow:none!important;border-radius:0!important;
   background:transparent!important;filter:none!important;
 }
+
+/* Final targeted adjustments: enlarge kanji tiles and remove the white backing panel behind the 01-card profile text. */
+#result .result-kanji-card .emblem-kanji-item{grid-template-columns:88px minmax(0,1fr)!important;gap:16px!important}
+#result .result-kanji-card .emblem-kanji-item strong{min-height:98px!important;font-size:clamp(54px,10vw,62px)!important}
+#result .region-detail-v2{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin-top:12px!important}
+#result .region-detail-v2 .integrated-profile{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+@media(max-width:520px){
+ #result .result-kanji-card .emblem-kanji-item{grid-template-columns:80px minmax(0,1fr)!important;gap:13px!important}
+ #result .result-kanji-card .emblem-kanji-item strong{min-height:90px!important;font-size:56px!important}
+ #result .region-detail-v2{margin-top:9px!important;padding:0!important}
+}
 </style>
