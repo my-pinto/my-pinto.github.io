@@ -1901,7 +1901,11 @@ function renderBody(r){
    item.setAttribute('aria-label',`${part.name} ${score}点`);
    const nameControl=item.querySelector('.region-chip-name');
    const focusBodyPart=()=>{
-    hot.querySelectorAll('.body-hotspot').forEach(marker=>marker.classList.toggle('is-breathing',marker.dataset.regionId===part.id));
+    hot.querySelectorAll('.body-hotspot').forEach(marker=>{
+     const selected=marker.dataset.regionId===part.id;
+     marker.classList.toggle('is-breathing',selected);
+     marker.setAttribute('aria-label',selected?`${part.name}を選択中`:'');
+    });
    };
    nameControl?.addEventListener('click',focusBodyPart);
    nameControl?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();focusBodyPart();}});
@@ -3276,4 +3280,32 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
  #result .result-kanji-card .emblem-kanji-item strong{min-height:90px!important;font-size:56px!important}
  #result .region-detail-v2{margin-top:9px!important;padding:0!important}
 }
+
+/* 最終上書き：選択中の人体マーカーに呼吸アニメーションを適用 */
+#result .human-visual-portrait .body-hotspot.is-breathing{
+  animation:mypintoBodyBreathOverride 1.5s cubic-bezier(.4,0,.2,1) infinite!important;
+  opacity:1!important;z-index:20!important;will-change:transform,box-shadow,opacity;
+}
+@keyframes mypintoBodyBreathOverride{
+  0%,100%{transform:translate(-50%,-50%) scale(.72);box-shadow:0 0 0 2px rgba(110,205,255,.35),0 0 10px 3px var(--hot-color);opacity:.72}
+  50%{transform:translate(-50%,-50%) scale(1.72);box-shadow:0 0 0 9px rgba(110,205,255,.30),0 0 28px 10px var(--hot-color);opacity:1}
+}
+/* 漢字パネル：タップ後の拡大を強め、前面に表示 */
+#result .result-kanji-card .emblem-kanji-item{overflow:visible!important}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip{position:relative!important;z-index:1!important;overflow:visible!important;transform-origin:center center!important}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{
+  position:relative!important;z-index:30!important;
+  animation:mypintoKanjiImpactOverride .9s cubic-bezier(.16,1.12,.28,1) both!important;
+}
+@keyframes mypintoKanjiImpactOverride{
+  0%{transform:perspective(700px) rotateY(-88deg) scale(.58);opacity:.35;filter:brightness(1.8)}
+  42%{transform:perspective(700px) rotateY(7deg) scale(1.72);opacity:1;filter:brightness(1.35);box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 38px rgba(120,185,255,.65),0 14px 28px rgba(0,0,0,.34)}
+  68%{transform:perspective(700px) rotateY(-2deg) scale(1.28);filter:brightness(1.12)}
+  100%{transform:perspective(700px) rotateY(0) scale(1.08);opacity:1;filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+  #result .human-visual-portrait .body-hotspot.is-breathing{animation:none!important;transform:translate(-50%,-50%) scale(1.25)!important}
+  #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:none!important;transform:scale(1.08)!important}
+}
+
 </style>
