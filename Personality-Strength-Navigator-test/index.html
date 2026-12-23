@@ -3294,14 +3294,29 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 #result .result-kanji-card .emblem-kanji-item{overflow:visible!important}
 #result .result-kanji-card .emblem-kanji-item .kanji-flip{position:relative!important;z-index:1!important;overflow:visible!important;transform-origin:center center!important}
 #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{
-  position:relative!important;z-index:30!important;
-  animation:mypintoKanjiImpactOverride .9s cubic-bezier(.16,1.12,.28,1) both!important;
+  position:relative!important;
+  z-index:30!important;
+  backface-visibility:hidden!important;
+  transform:translateZ(0);
+  animation:mypintoKanjiImpactSmooth 1.12s cubic-bezier(.22,.72,.24,1) both!important;
 }
-@keyframes mypintoKanjiImpactOverride{
-  0%{transform:perspective(700px) rotateY(-88deg) scale(.58);opacity:.35;filter:brightness(1.8)}
-  42%{transform:perspective(700px) rotateY(7deg) scale(1.72);opacity:1;filter:brightness(1.35);box-shadow:0 0 0 5px rgba(255,255,255,.18),0 0 38px rgba(120,185,255,.65),0 14px 28px rgba(0,0,0,.34)}
-  68%{transform:perspective(700px) rotateY(-2deg) scale(1.28);filter:brightness(1.12)}
-  100%{transform:perspective(700px) rotateY(0) scale(1.08);opacity:1;filter:none}
+@keyframes mypintoKanjiImpactSmooth{
+  0%{
+    transform:perspective(900px) rotateY(-62deg) scale(.88);
+    opacity:.45;
+  }
+  62%{
+    transform:perspective(900px) rotateY(0) scale(1.16);
+    opacity:1;
+  }
+  82%{
+    transform:perspective(900px) rotateY(0) scale(1.10);
+    opacity:1;
+  }
+  100%{
+    transform:perspective(900px) rotateY(0) scale(1.08);
+    opacity:1;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   #result .human-visual-portrait .body-hotspot.is-breathing{animation:none!important;transform:translate(-50%,-50%) scale(1.25)!important}
