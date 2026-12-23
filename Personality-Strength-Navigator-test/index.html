@@ -1633,7 +1633,7 @@ header{border-bottom:1px solid #d8dfd8!important}
  </div>
 </div>
 <div id="resultFlash" class="result-flash hidden" aria-hidden="true"></div>
-<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><div class="loading-analysis-title">究極の多次元本質解析</div><div class="loading-analysis-sub">多層クロス解析アルゴリズム</div><div class="loading-analysis-en">MULTI-LAYER CROSS ANALYSIS ALGORITHM</div><p>60問の回答を多角的に照合し、あなたの個性と強みを分析しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
+<div id="resultLoading" class="result-loading hidden" role="status" aria-live="polite"><div class="loading-core"><div class="loading-ring"><span></span></div><b>診断結果を集計しています</b><div class="loading-analysis-title">究極の多次元本質解析</div><div class="loading-analysis-sub"><span>多層クロス</span><span>解析アルゴリズム</span></div><p>60問の回答を多角的に照合し、あなたの個性と強みを分析しています。</p><div class="loading-track"><span></span></div><small>RESULT ANALYSIS</small></div></div>
 <div id="toast" class="toast hidden" role="status"></div>
 <script type="module">
 import { buildPersonalityProfile, comparePersonalityProfiles } from "./js/profile-engine.js";
@@ -1799,104 +1799,29 @@ function renderPersonalEmblem(r){
 }
 function renderMyPintoCharacter(r){
  const art=$('mypintoCharacterArt'),caption=$('mypintoCharacterCaption');if(!art)return;
- // 60問の回答値をシードにし、同じ診断結果なら同じ造形になるようにする。
- const answerEntries=Object.entries(r.analysis?.answers||{}).sort((a,b)=>a[0].localeCompare(b[0]));
- const answerValues=answerEntries.map(([id,a])=>`${id}:${a?.value??a?.status??0}`).join('|');
- let seed=2166136261;
- for(let i=0;i<answerValues.length;i++){seed^=answerValues.charCodeAt(i);seed=Math.imul(seed,16777619);}
- const pick=(n)=>Math.abs(seed>>>0)%n;
- const palette=r.emblem?.design?.colors||r.emblem?.palette?.colors||['#8dd8dc','#a99be8','#f3c3d4'];
- const colors=[palette[0]||'#8dd8dc',palette[1]||'#a99be8',palette[2]||'#f3c3d4'];
- const ranked=(r.analysis?.ranked_body||[]).slice(0,3);
- const scores=ranked.map(x=>Number(x.rank_score||x.score||3));
- const avg=scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:3;
- const eyeScale=Math.max(.88,Math.min(1.22,.86+avg*.075));
- const bodyScale=[.94,1,1.07][pick(3)];
- const earStyle=pick(4),crestStyle=pick(4),outfit=pick(6),accessory=pick(6),pattern=pick(5),eyeStyle=pick(4),tailStyle=pick(4);
- const c1=colors[0],c2=colors[1],c3=colors[2];
- const ears=[
-  '<path d="M112 111Q75 72 91 42Q119 47 143 91Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".72" stroke-width="3"/><path d="M108 91Q96 66 101 58Q118 67 126 91Z" fill="'+c3+'" opacity=".78"/>',
-  '<path d="M116 105Q83 80 99 49Q126 55 145 94Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M244 105Q277 80 261 49Q234 55 215 94Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>',
-  '<path d="M115 108Q73 93 86 62Q112 52 145 91Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M245 108Q287 93 274 62Q248 52 215 91Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>',
-  '<path d="M117 104Q91 77 108 39Q132 57 147 92Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M243 104Q269 77 252 39Q228 57 213 92Z" fill="url(#mpBody)" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>'
- ][earStyle];
- const crest=[
-  `<path d="M143 91Q130 58 158 48Q170 66 180 82Q191 48 211 55Q216 83 198 99Z" fill="${c3}" stroke="#fff" stroke-width="3"/>`,
-  `<path d="M145 92Q141 57 174 43Q185 68 180 91Q203 58 222 71Q215 97 195 106Z" fill="${c2}" stroke="#fff" stroke-width="3"/>`,
-  `<path d="M147 91Q151 55 180 48Q209 55 213 91Q180 107 147 91Z" fill="${c3}" stroke="#fff" stroke-width="3"/>`,
-  `<path d="M153 88Q142 62 162 45Q180 61 180 83Q198 48 216 61Q216 86 195 101Z" fill="${c1}" stroke="#fff" stroke-width="3"/>`
- ][crestStyle];
- const bodyPath=bodyScale<1?`M180 88C121 88 91 128 94 190C97 251 131 277 180 277C229 277 263 251 266 190C269 128 239 88 180 88Z`:bodyScale>1?`M180 80C113 80 83 126 87 193C91 261 128 286 180 286C232 286 269 261 273 193C277 126 247 80 180 80Z`:`M180 84C119 84 87 126 91 192C95 257 130 281 180 281C230 281 265 257 269 192C273 126 241 84 180 84Z`;
- const outfitMarkup=[
-  `<path d="M111 207Q180 181 249 207L259 265Q180 294 101 265Z" fill="${c2}" stroke="#fff" stroke-width="3"/><path d="M127 211Q180 233 233 211L228 267Q180 282 132 267Z" fill="${c1}" opacity=".9"/><path d="M180 215V273" stroke="#fff" stroke-width="3" opacity=".7"/><circle cx="180" cy="239" r="6" fill="#f8df9a" stroke="#fff" stroke-width="2"/>`,
-  `<path d="M108 200Q180 177 252 200L271 270Q180 305 89 270Z" fill="${c3}" stroke="#fff" stroke-width="3"/><path d="M121 207L145 273M239 207L215 273" stroke="#fff" stroke-width="5" opacity=".55"/><path d="M145 213Q180 235 215 213" fill="none" stroke="#f8df9a" stroke-width="5"/>`,
-  `<path d="M105 204Q180 184 255 204L246 268Q180 289 114 268Z" fill="#29456f" stroke="#d9e9ff" stroke-width="3"/><path d="M115 215L245 215L236 260L124 260Z" fill="${c1}" opacity=".9"/><path d="M180 216L180 269" stroke="#f7e3a5" stroke-width="4"/><path d="M142 226L218 226" stroke="#fff" stroke-width="2" opacity=".8"/>`,
-  `<path d="M111 204Q180 181 249 204L259 267Q180 293 101 267Z" fill="#f3eee8" stroke="#c6b6a8" stroke-width="3"/><path d="M112 215Q180 243 248 215L240 267Q180 286 120 267Z" fill="${c2}" opacity=".86"/><path d="M180 220V270" stroke="#fff" stroke-width="4"/>`,
-  `<path d="M108 203Q180 182 252 203L264 268Q180 300 96 268Z" fill="#315f60" stroke="#d6f0df" stroke-width="3"/><path d="M123 214L145 275M237 214L215 275" stroke="${c3}" stroke-width="12"/><path d="M155 224Q180 238 205 224" fill="none" stroke="#f5d48d" stroke-width="5"/>`,
-  `<path d="M109 202Q180 180 251 202L259 266Q180 291 101 266Z" fill="#76518c" stroke="#ead8ff" stroke-width="3"/><path d="M120 215Q180 243 240 215L231 269Q180 283 129 269Z" fill="${c1}" opacity=".86"/><path d="M144 231L180 250L216 231" fill="none" stroke="#f7dc9c" stroke-width="4"/>`
- ][outfit];
- const patternMarkup=[
-  `<g fill="none" stroke="#fff" stroke-width="3" opacity=".55"><path d="M116 143Q180 117 244 143M108 160Q180 135 252 160"/></g>`,
-  `<g fill="${c3}" opacity=".7"><circle cx="121" cy="174" r="5"/><circle cx="239" cy="174" r="5"/><circle cx="137" cy="198" r="3"/><circle cx="223" cy="198" r="3"/></g>`,
-  `<path d="M110 178Q180 150 250 178" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="5 8" opacity=".6"/>`,
-  `<g fill="#fff" opacity=".65"><path d="M129 132l5 10 10 5-10 5-5 10-5-10-10-5 10-5Z"/><path d="M231 132l4 8 8 4-8 4-4 8-4-8-8-4 8-4Z"/></g>`,
-  `<path d="M112 187Q180 220 248 187" fill="none" stroke="${c2}" stroke-width="8" opacity=".55"/>`
- ][pattern];
- const eyes=eyeStyle===0?`<ellipse cx="145" cy="165" rx="${13*eyeScale}" ry="${15*eyeScale}" fill="#fff"/><ellipse cx="215" cy="165" rx="${13*eyeScale}" ry="${15*eyeScale}" fill="#fff"/><ellipse cx="148" cy="167" rx="7" ry="9" fill="#263c60"/><ellipse cx="212" cy="167" rx="7" ry="9" fill="#263c60"/>`:
- eyeStyle===1?`<path d="M129 165Q145 145 161 165Q145 183 129 165ZM199 165Q215 145 231 165Q215 183 199 165Z" fill="#fff"/><ellipse cx="145" cy="164" rx="7" ry="9" fill="#263c60"/><ellipse cx="215" cy="164" rx="7" ry="9" fill="#263c60"/>`:
- eyeStyle===2?`<ellipse cx="145" cy="165" rx="${15*eyeScale}" ry="${12*eyeScale}" fill="#fff"/><ellipse cx="215" cy="165" rx="${15*eyeScale}" ry="${12*eyeScale}" fill="#fff"/><ellipse cx="145" cy="165" rx="7" ry="8" fill="#263c60"/><ellipse cx="215" cy="165" rx="7" ry="8" fill="#263c60"/>`:
- `<path d="M130 166Q145 151 160 166M200 166Q215 151 230 166" fill="none" stroke="#31415e" stroke-width="7" stroke-linecap="round"/>`;
- const accessoryMarkup=[
-  `<path d="M120 132Q145 111 166 132M194 132Q215 111 240 132" fill="none" stroke="#e6c77b" stroke-width="6"/><circle cx="145" cy="132" r="17" fill="none" stroke="#e6c77b" stroke-width="5"/><circle cx="215" cy="132" r="17" fill="none" stroke="#e6c77b" stroke-width="5"/>`,
-  `<path d="M180 194L180 225" stroke="#e7c879" stroke-width="4"/><path d="M180 218L193 231L180 247L167 231Z" fill="${c3}" stroke="#fff" stroke-width="3"/><circle cx="180" cy="231" r="5" fill="#fff"/>`,
-  `<path d="M236 205Q270 201 276 232L270 266Q245 272 229 251Z" fill="#8d6a4f" stroke="#fff" stroke-width="3"/><path d="M237 218L266 218" stroke="#e9ce9c" stroke-width="4"/><circle cx="252" cy="239" r="8" fill="${c3}" stroke="#fff" stroke-width="2"/>`,
-  `<path d="M111 105Q180 77 249 105L240 121Q180 101 120 121Z" fill="#f0d28a" stroke="#fff" stroke-width="3"/><circle cx="180" cy="104" r="9" fill="${c2}" stroke="#fff" stroke-width="2"/>`,
-  `<path d="M246 112Q282 91 286 125Q284 150 255 151Z" fill="${c2}" stroke="#fff" stroke-width="3"/><path d="M260 124L279 113" stroke="#fff" stroke-width="3"/>`,
-  `<path d="M180 219L180 242" stroke="#e9d08d" stroke-width="4"/><circle cx="180" cy="251" r="15" fill="${c1}" stroke="#fff" stroke-width="3"/><path d="M180 239L185 249L180 260L175 249Z" fill="#fff"/>`
- ][accessory];
- const tail=[
-  `<path d="M252 234Q303 225 299 183Q298 164 282 166Q274 169 279 181Q285 202 251 205Z" fill="${c3}" stroke="#fff" stroke-width="4"/>`,
-  `<path d="M251 239Q306 251 306 211Q306 187 289 190Q279 193 285 207Q289 218 255 213Z" fill="${c2}" stroke="#fff" stroke-width="4"/>`,
-  `<path d="M251 239Q294 268 313 239Q325 220 307 212Q294 209 293 225Q288 238 255 216Z" fill="${c1}" stroke="#fff" stroke-width="4"/>`,
-  `<path d="M251 235Q300 223 291 178Q285 158 270 169Q263 176 275 188Q285 202 250 208Z" fill="${c3}" stroke="#fff" stroke-width="4"/><path d="M280 178L292 188" stroke="#fff" stroke-width="4"/>`
- ][tailStyle];
- art.innerHTML=`<svg class="mypinto-mascot-svg" viewBox="0 0 360 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="60問の回答傾向から造形・衣装・装飾を組み合わせた3D風オリジナルキャラクター">
- <defs>
-  <linearGradient id="mpBody" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".98"/><stop offset=".22" stop-color="${c3}"/><stop offset=".62" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
-  <radialGradient id="mpFace" cx=".32" cy=".2" r=".85"><stop stop-color="#fff" stop-opacity=".95"/><stop offset=".38" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="${c2}" stop-opacity=".15"/></radialGradient>
-  <linearGradient id="mpCloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".55"/><stop offset=".4" stop-color="${c2}"/><stop offset="1" stop-color="${c1}"/></linearGradient>
-  <linearGradient id="mpGold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4c8"/><stop offset=".45" stop-color="#d5a94f"/><stop offset="1" stop-color="#fff0ad"/></linearGradient>
-  <filter id="mpShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur stdDeviation="8"/></filter>
-  <filter id="mpSoft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
-  <clipPath id="mpBodyClip"><path d="${bodyPath}"/></clipPath>
- </defs>
- <ellipse cx="180" cy="318" rx="103" ry="15" fill="#61718d" opacity=".2" filter="url(#mpShadow)"/>
- ${tail}
- <path d="M113 240Q86 258 100 282Q110 296 139 278L151 254M247 240Q274 258 260 282Q250 296 221 278L209 254" fill="none" stroke="${c2}" stroke-width="18" stroke-linecap="round"/>
- <ellipse cx="143" cy="286" rx="27" ry="14" fill="url(#mpBody)" stroke="#fff" stroke-width="3"/><ellipse cx="217" cy="286" rx="27" ry="14" fill="url(#mpBody)" stroke="#fff" stroke-width="3"/>
- ${ears}
- <path d="${bodyPath}" fill="url(#mpBody)" stroke="#fff" stroke-width="4"/>
- <g clip-path="url(#mpBodyClip)"><ellipse cx="145" cy="135" rx="92" ry="77" fill="url(#mpFace)"/>${patternMarkup}<path d="M90 214Q180 260 270 214" fill="none" stroke="#fff" stroke-width="13" opacity=".13"/></g>
- ${crest}
- <path d="M110 117Q100 152 113 194" fill="none" stroke="#fff" stroke-width="8" opacity=".42" stroke-linecap="round"/>
- ${eyes}
- <circle cx="124" cy="190" r="15" fill="#f49bb2" opacity=".36"/><circle cx="236" cy="190" r="15" fill="#f49bb2" opacity=".36"/>
- <path d="M171 192Q180 201 189 192" fill="none" stroke="#76566d" stroke-width="4" stroke-linecap="round"/>
- <circle cx="153" cy="150" r="4" fill="#fff"/><circle cx="223" cy="150" r="4" fill="#fff"/>
- ${outfitMarkup}
- <path d="M115 206Q86 198 83 175Q105 181 119 193M245 206Q274 198 277 175Q255 181 241 193" fill="none" stroke="url(#mpCloth)" stroke-width="15" stroke-linecap="round"/>
- ${accessoryMarkup}
- <path d="M113 270Q180 294 247 270" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
- <g transform="translate(278 88)"><circle cx="0" cy="0" r="24" fill="${c1}" opacity=".2"/><path d="M0 -20L14 -3L0 19L-14 -3Z" fill="url(#mpGold)" stroke="#fff" stroke-width="2"/><path d="M0 -20V19" stroke="#fff" stroke-width="2" opacity=".8"/></g>
- <g fill="url(#mpGold)" stroke="#fff" stroke-width="1.5"><path d="M75 116l5 10 10 5-10 5-5 10-5-10-10-5 10-5Z"/><circle cx="288" cy="164" r="5"/><circle cx="72" cy="226" r="4"/></g>
- <path d="M130 105Q180 78 230 105" fill="none" stroke="#fff" stroke-width="3" opacity=".65"/>
- </svg>`;
- const traitNames=['観察と洞察を映す探究スタイル','思考と発想を映すクリエイタースタイル','共感と調和を映すコンパニオンスタイル','実行と挑戦を映すアドベンチャースタイル','柔軟さと工夫を映すクラフタースタイル','意志と推進力を映すリーダースタイル'];
- const labels=[...ranked.map(x=>x.name||x.focus).filter(Boolean),traitNames[(outfit+accessory)%traitNames.length]];
- if(caption)caption.textContent=`${labels.slice(0,2).join(' × ')}。回答傾向から、体型・表情・衣装・装飾を組み合わせて生成しています。`;
- art.dataset.answerSignature=(seed>>>0).toString(16);
- art.dataset.outfit=String(outfit);
- art.dataset.accessory=String(accessory);
+ const palette=r.emblem?.design?.colors||r.emblem?.palette?.colors||['#9bd9e8','#b9a8e8','#f4c9d9'];
+ const c1=palette[0]||'#9bd9e8',c2=palette[1]||'#b9a8e8',c3=palette[2]||'#f4c9d9';
+ const regions=(r.human_map?.regions||r.body?.regions||[]).filter(x=>x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank).slice(0,3);
+ const avg=regions.length?regions.reduce((n,x)=>n+Number(x.rank_score??x.score??3),0)/regions.length:3;
+ const eye=Math.max(0.88,Math.min(1.18,0.88+avg*0.06));
+ const eyeRy=(12*eye).toFixed(1),pupilRy=(6.2*eye).toFixed(1);
+ art.innerHTML=`<svg class="mypinto-mascot-svg" viewBox="0 0 360 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="丸みのある親しみやすいMyPintoオリジナルキャラクター">
+ <defs><linearGradient id="mpBodyGrad" x1=".12" y1=".08" x2=".9" y2=".95"><stop offset="0" stop-color="${c3}"/><stop offset=".48" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="mpShine" cx=".3" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="mpFoot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+ <ellipse cx="180" cy="292" rx="92" ry="13" fill="#8797b5" opacity=".15"/>
+ <path d="M116 236 Q91 255 98 275 Q105 291 132 280 L153 257 M244 236 Q269 255 262 275 Q255 291 228 280 L207 257" fill="none" stroke="${c2}" stroke-width="17" stroke-linecap="round"/>
+ <ellipse cx="143" cy="278" rx="27" ry="14" fill="url(#mpFoot)"/><ellipse cx="217" cy="278" rx="27" ry="14" fill="url(#mpFoot)"/>
+ <path d="M111 104 Q88 74 105 55 Q124 37 143 78 Q180 56 217 78 Q236 37 255 55 Q272 74 249 104 Q279 139 273 194 Q267 258 180 264 Q93 258 87 194 Q81 139 111 104Z" fill="url(#mpBodyGrad)" stroke="${c2}" stroke-opacity=".38" stroke-width="3"/>
+ <path d="M112 121 Q105 90 128 83 Q150 76 163 97 Q137 103 112 121Z" fill="url(#mpShine)" opacity=".75"/>
+ <path d="M153 76 Q180 57 207 76 Q199 93 180 95 Q161 93 153 76Z" fill="${c3}" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+ <ellipse cx="145" cy="157" rx="${(13*eye).toFixed(1)}" ry="${eyeRy}" fill="#fff"/><ellipse cx="215" cy="157" rx="${(13*eye).toFixed(1)}" ry="${eyeRy}" fill="#fff"/>
+ <ellipse cx="147" cy="159" rx="7" ry="${pupilRy}" fill="#34465d"/><ellipse cx="213" cy="159" rx="7" ry="${pupilRy}" fill="#34465d"/>
+ <circle cx="149" cy="154" r="3" fill="#fff"/><circle cx="215" cy="154" r="3" fill="#fff"/>
+ <ellipse cx="119" cy="184" rx="15" ry="8" fill="#f59db0" opacity=".48"/><ellipse cx="241" cy="184" rx="15" ry="8" fill="#f59db0" opacity=".48"/>
+ <path d="M165 190 Q180 207 195 190" fill="none" stroke="#76566d" stroke-width="4" stroke-linecap="round"/>
+ <path d="M105 216 Q84 213 78 193 M255 216 Q276 213 282 193" fill="none" stroke="${c2}" stroke-width="15" stroke-linecap="round"/>
+ <circle cx="180" cy="235" r="5" fill="#fff" opacity=".65"/></svg>`;
+ if(caption)caption.textContent='あなたの回答傾向を、色・目の大きさ・表情に反映しています。';
+ art.dataset.eyeScale=eye.toFixed(2);
 }
 
 function setupCompatibilityShare(){
@@ -1968,14 +1893,20 @@ function renderBody(r){
    const color=BODY_PART_COLOR_BY_ID[part.id]||part.color||'#8CBFE0';
    item.dataset.regionId=part.id;
    item.style.setProperty('--region-color',color);
-   item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name">${esc(part.name)}</span><b>${score}</b></div>`;
+   item.innerHTML=`<div class="region-image-panel"><img class="region-chip-image" src="assets/body-parts/${encodeURIComponent(part.id)}.jpg" alt="${esc(part.name)}の部位画像"></div><div class="region-chip-info"><span class="region-chip-name" role="button" tabindex="0" aria-label="${esc(part.name)}の位置を人体画像で強調">${esc(part.name)}</span><b>${score}</b></div>`;
    // 部位色は情報パネルだけに適用。部位画像側には枠・背景・影を一切付けない。
    const infoPanel=item.querySelector('.region-chip-info');
    const rgb=parseInt(color.slice(1),16); const cr=(rgb>>16)&255,cg=(rgb>>8)&255,cb=rgb&255;
    if(infoPanel){infoPanel.style.setProperty('border',`3px solid ${color}`,'important');infoPanel.style.setProperty('background',`linear-gradient(145deg,rgba(${cr},${cg},${cb},.88),rgba(${cr},${cg},${cb},.68) 58%,rgba(${cr},${cg},${cb},.52))`,'important');infoPanel.style.setProperty('box-shadow',`0 0 18px rgba(${cr},${cg},${cb},.72),inset 0 1px 0 rgba(255,255,255,.38)`,'important');infoPanel.style.setProperty('color','#07172b','important');}
    item.setAttribute('aria-label',`${part.name} ${score}点`);
+   const nameControl=item.querySelector('.region-chip-name');
+   const focusBodyPart=()=>{
+    hot.querySelectorAll('.body-hotspot').forEach(marker=>marker.classList.toggle('is-breathing',marker.dataset.regionId===part.id));
+   };
+   nameControl?.addEventListener('click',focusBodyPart);
+   nameControl?.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();focusBodyPart();}});
    (positions[part.id]||[]).forEach(([x,y])=>{
-     const dot=document.createElement('span');dot.className='body-hotspot active';dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
+     const dot=document.createElement('span');dot.className='body-hotspot active';dot.dataset.regionId=part.id;dot.style.left=x+'%';dot.style.top=y+'%';dot.style.setProperty('--hot-color',color);dot.setAttribute('aria-hidden','true');hot.appendChild(dot);
     });
    /* skin: 左右の上腕外側に2つの円形マーカーを表示 */
 
@@ -2865,6 +2796,105 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 @media(prefers-reduced-motion:reduce){
  #result .result-kanji-card .emblem-kanji-item .kanji-flip{transition:none!important}
  #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:none!important}
+}
+</style>
+
+
+<style id="mypinto-requested-final-interactions">
+/* 01カード：部位名を押すと、対応する人体マーカーだけが呼吸する */
+#result .region-chip-info .region-chip-name[role="button"]{
+ cursor:pointer!important;touch-action:manipulation!important;
+ text-decoration:underline!important;text-decoration-color:rgba(255,255,255,.55)!important;
+ text-underline-offset:3px!important;outline-offset:3px!important;
+}
+#result .region-chip-info .region-chip-name[role="button"]:focus-visible{
+ outline:2px solid #fff!important;border-radius:4px!important;
+}
+#result .human-visual-portrait .body-hotspot.is-breathing{
+ animation:myPintoSelectedPartBreath 1.55s cubic-bezier(.4,0,.2,1) infinite!important;
+ opacity:1!important;z-index:8!important;
+}
+@keyframes myPintoSelectedPartBreath{
+ 0%,100%{transform:translate(-50%,-50%) scale(.78);box-shadow:0 0 0 2px color-mix(in srgb,var(--hot-color) 28%,transparent),0 0 8px 2px var(--hot-color);opacity:.68}
+ 50%{transform:translate(-50%,-50%) scale(1.55);box-shadow:0 0 0 7px color-mix(in srgb,var(--hot-color) 22%,transparent),0 0 22px 7px var(--hot-color);opacity:1}
+}
+
+/* 02カード：力強い筆文字と、めくれた瞬間に大きく弾む登場演出 */
+#result .result-kanji-card .emblem-kanji-item .kanji-flip{
+ font-family:"Yuji Boku","Yuji Syuku",serif!important;
+ font-size:clamp(58px,12vw,70px)!important;
+ font-weight:400!important;letter-spacing:0!important;
+ -webkit-font-smoothing:antialiased!important;
+ text-shadow:0 1px 0 rgba(255,255,255,.28),0 3px 0 rgba(255,255,255,.08),0 6px 12px rgba(0,0,0,.58)!important;
+}
+#result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{
+ animation:myPintoKanjiImpact .72s cubic-bezier(.16,1.25,.32,1) both!important;
+}
+@keyframes myPintoKanjiImpact{
+ 0%{transform:perspective(700px) rotateY(-88deg) scale(.56);opacity:.35;filter:brightness(1.8);}
+ 48%{transform:perspective(700px) rotateY(9deg) scale(1.42);opacity:1;filter:brightness(1.35);}
+ 70%{transform:perspective(700px) rotateY(-3deg) scale(.94);filter:brightness(1.08);}
+ 100%{transform:perspective(700px) rotateY(0) scale(1.12);opacity:1;filter:brightness(1);}
+}
+
+/* 集計演出：異次元のホログラム空間。英語サブタイトルは表示しない */
+#resultLoading{
+ background:radial-gradient(ellipse at 50% 45%,rgba(47,92,158,.28),rgba(4,10,31,.96) 72%)!important;
+ backdrop-filter:blur(12px)!important;-webkit-backdrop-filter:blur(12px)!important;
+}
+#resultLoading .loading-core{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ width:min(100%,460px)!important;padding:34px 24px 30px!important;
+ border:1px solid rgba(119,205,255,.62)!important;border-radius:25px!important;
+ background:
+  radial-gradient(ellipse at 50% 0%,rgba(105,170,255,.26),transparent 48%),
+  radial-gradient(ellipse at 100% 100%,rgba(152,91,255,.20),transparent 42%),
+  linear-gradient(155deg,rgba(9,25,58,.98),rgba(14,18,52,.98) 54%,rgba(20,15,61,.98))!important;
+ box-shadow:0 0 0 1px rgba(176,225,255,.12),0 0 34px rgba(53,153,255,.28),0 24px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.22)!important;
+ text-align:center!important;
+}
+#resultLoading .loading-core::before{
+ content:""!important;position:absolute!important;inset:10px!important;z-index:-1!important;
+ border:1px solid rgba(125,190,255,.16)!important;border-radius:18px!important;
+ background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(120,185,255,.045) 28px 29px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(120,185,255,.035) 28px 29px)!important;
+ pointer-events:none!important;
+}
+#resultLoading .loading-core>b{color:#f3f8ff!important;font-size:clamp(16px,4vw,19px)!important;letter-spacing:.06em!important;text-shadow:0 0 12px rgba(132,201,255,.42)!important}
+#resultLoading .loading-ring{
+ background:conic-gradient(from 0deg,#67e8ff,#8b7dff,#f18dff,#7be7ff,#67e8ff)!important;
+ box-shadow:0 0 0 8px rgba(94,151,255,.09),0 0 25px rgba(83,174,255,.52),0 0 52px rgba(147,101,255,.24)!important;
+}
+#resultLoading .loading-ring::before{background:#101b3d!important}
+#resultLoading .loading-ring span{background:radial-gradient(circle at 35% 30%,#e7fbff,#6c9ee5 58%,#342b70)!important;border:1px solid rgba(220,246,255,.7)!important;box-shadow:0 0 18px rgba(105,208,255,.6)!important}
+#resultLoading .loading-analysis-title{
+ margin:18px 0 8px!important;color:#fff!important;
+ font-size:clamp(19px,5vw,25px)!important;font-weight:900!important;letter-spacing:.07em!important;
+ text-shadow:0 0 8px rgba(103,217,255,.9),0 0 22px rgba(91,134,255,.62)!important;
+}
+#resultLoading .loading-analysis-sub{
+ display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;
+ margin:7px 0 16px!important;color:#a9edff!important;
+ font-size:clamp(23px,6.3vw,31px)!important;font-weight:900!important;letter-spacing:.09em!important;line-height:1.38!important;
+ text-shadow:0 0 7px rgba(110,226,255,.95),0 0 18px rgba(95,125,255,.85),0 0 34px rgba(143,86,255,.5)!important;
+ animation:myPintoAnalysisBlink 1.35s ease-in-out infinite!important;
+}
+#resultLoading .loading-analysis-sub span{display:block!important;white-space:nowrap!important}
+@keyframes myPintoAnalysisBlink{
+ 0%,100%{opacity:.7;filter:brightness(.9)}
+ 50%{opacity:1;filter:brightness(1.45)}
+}
+#resultLoading .loading-core>p{color:#d5e8ff!important;font-size:12px!important;line-height:1.8!important;white-space:normal!important}
+#resultLoading .loading-track{height:7px!important;background:rgba(151,192,255,.18)!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35)!important}
+#resultLoading .loading-track span{background:linear-gradient(90deg,#4ce4ff,#7f8cff,#d28cff,#64e9ff)!important;box-shadow:0 0 12px rgba(97,203,255,.75)!important}
+#resultLoading .loading-core>small{color:#9fbbe8!important;letter-spacing:.24em!important}
+@media(max-width:420px){
+ #resultLoading .loading-core{padding:28px 15px 24px!important;border-radius:21px!important}
+ #resultLoading .loading-analysis-sub{font-size:clamp(21px,6.5vw,27px)!important;letter-spacing:.045em!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #result .result-kanji-card .emblem-kanji-item .kanji-flip.is-revealed{animation:none!important;transform:scale(1.08)!important}
+ #resultLoading .loading-analysis-sub{animation:none!important;opacity:1!important}
+ #result .human-visual-portrait .body-hotspot.is-breathing{animation:none!important;transform:translate(-50%,-50%) scale(1.3)!important}
 }
 </style>
 
