@@ -1550,6 +1550,27 @@ header{border-bottom:1px solid #d8dfd8!important}
  #result .result-kanji-card .emblem-kanji-item span{font-size:12px!important;line-height:1.75!important}
 }
 </style>
+
+<style id="mypinto-character-trading-card-v1">
+#result .result-character-card{padding:12px!important;background:linear-gradient(160deg,#fff 0%,#f5f8ff 100%)!important;border:1px solid #cbd5e4!important;border-radius:18px!important;box-shadow:0 9px 24px rgba(31,48,75,.12)!important}
+#result .result-character-card:before{display:none!important}
+.mypinto-character-card{display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;padding:10px;border:1px solid #d8e0ed;border-radius:15px;background:linear-gradient(180deg,#fff 0%,#f4f7fc 100%);overflow:hidden}
+.mypinto-character-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+.mypinto-character-name{font-size:16px;font-weight:850;letter-spacing:.025em;color:#17243b}
+.mypinto-character-type{display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#e9eef8;color:#344967;font-size:11px;font-weight:750;white-space:nowrap}
+.mypinto-character-type span:first-child{font-size:15px;color:#8064c8}
+.mypinto-character-art{width:100%;height:clamp(190px,48vw,270px);display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:11px;background:radial-gradient(ellipse at 50% 42%,#fff 0%,#edf2fa 72%,#e5ebf5 100%)}
+.mypinto-mascot-img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0}
+.mypinto-character-meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;padding:2px 1px}
+.mypinto-meter{min-width:0}
+.mypinto-meter-head{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-bottom:3px;color:#344258;font-size:10px;line-height:1.2}
+.mypinto-meter-head span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mypinto-meter-head b{font-size:10px;font-variant-numeric:tabular-nums;color:#263c5b}
+.mypinto-meter-track{height:5px;border-radius:99px;background:#e1e7f0;overflow:hidden}
+.mypinto-meter-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7896d8,#8b79c9)}
+.mypinto-character-profile{margin:0;padding:8px 9px;border-radius:9px;background:#fff;color:#44536a;font-size:11px;line-height:1.55}
+@media(min-width:600px){.mypinto-character-card{padding:13px;gap:10px}.mypinto-character-art{height:300px}.mypinto-character-name{font-size:18px}.mypinto-meter-head,.mypinto-meter-head b{font-size:12px}.mypinto-character-profile{font-size:13px}}
+</style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1590,10 +1611,11 @@ header{border-bottom:1px solid #d8dfd8!important}
    </section>
 
    <section class="result-card result-character-card" aria-labelledby="characterCardTitle">
-    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="characterCardTitle">キャラクター</h3><p>あなたの回答傾向から生まれた、あなただけのキャラクターです。</p></div></div>
-    <div class="mypinto-character-stage" id="mypintoCharacterStage" aria-label="診断結果を反映したオリジナルキャラクター">
-     <div class="mypinto-character-art" id="mypintoCharacterArt" role="img" aria-label="あなたの性格を表す丸みのあるオリジナルキャラクター"></div>
-     <div class="mypinto-character-caption" id="mypintoCharacterCaption">あなたらしさを映す、世界にひとつのキャラクター</div>
+    <div class="mypinto-character-card" id="mypintoCharacterStage" aria-label="診断結果を反映したMyPintoキャラクター">
+     <div class="mypinto-character-top"><div class="mypinto-character-name" id="mypintoCharacterName">MyPinto</div><div class="mypinto-character-type"><span id="mypintoCharacterMark" aria-hidden="true">✦</span><span id="mypintoCharacterType">個性タイプ</span></div></div>
+     <div class="mypinto-character-art" id="mypintoCharacterArt" role="img" aria-label="あなたの性格を表すオリジナルキャラクター"></div>
+     <div class="mypinto-character-meters" id="mypintoCharacterMeters" aria-label="性格の10項目スコア"></div>
+     <p class="mypinto-character-profile" id="mypintoCharacterCaption">あなたの個性を表すプロフィール</p>
     </div>
    </section>
    <section class="result-card result-compatibility-card" aria-labelledby="essenceCardTitle">
@@ -1799,9 +1821,7 @@ function renderPersonalEmblem(r){
 }
 function renderMyPintoCharacter(r){
  const art=$('mypintoCharacterArt'),caption=$('mypintoCharacterCaption');if(!art)return;
- const regions=(r.human_map?.regions||r.body?.regions||[])
-  .filter(x=>x&&x.selected&&x.rank!==null)
-  .sort((a,b)=>a.rank-b.rank);
+ const regions=(r.human_map?.regions||r.body?.regions||[]).filter(x=>x&&x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank);
  const emblem=r.emblem||{};
  const kanji=Array.isArray(emblem.kanji)?emblem.kanji.map(x=>String(x?.kanji||'')).join(''):'';
  const profile=regions.map(x=>`${x.id||x.key||x.name||''}:${Number(x.rank_score??x.score??0).toFixed(2)}`).join('|');
@@ -1809,17 +1829,30 @@ function renderMyPintoCharacter(r){
  let hash=2166136261;
  for(let i=0;i<signature.length;i++){hash^=signature.charCodeAt(i);hash=Math.imul(hash,16777619);}
  const characterId=(hash>>>0)%100+1;
- const imagePath=`assets/characters/mascot-${String(characterId).padStart(3,'0')}.webp`;
+ const idText=String(characterId).padStart(3,'0');
+ const imagePath=`assets/characters/mascot-${idText}.webp`;
  art.innerHTML='';
- const img=document.createElement('img');
- img.className='mypinto-mascot-img';
- img.src=imagePath;
- img.alt='診断結果から選ばれたMyPintoオリジナルキャラクター';
- img.width=512;img.height=512;img.decoding='async';
- img.dataset.characterId=String(characterId);
- art.appendChild(img);
- if(caption)caption.textContent='あなたの回答傾向から選ばれた、100種類の中のオリジナルキャラクターです。';
- art.dataset.characterId=String(characterId);
+ const img=document.createElement('img');img.className='mypinto-mascot-img';img.src=imagePath;
+ img.alt=`MyPintoオリジナルキャラクター No.${idText}`;img.width=512;img.height=512;img.decoding='async';img.dataset.characterId=String(characterId);art.appendChild(img);
+ const name=$('mypintoCharacterName');if(name)name.textContent=`MyPinto No.${idText}`;
+ const type=$('mypintoCharacterType');if(type)type.textContent='個性タイプ';
+ const mark=$('mypintoCharacterMark');if(mark)mark.textContent='✦';
+ const meterRoot=$('mypintoCharacterMeters');
+ if(meterRoot){
+  meterRoot.innerHTML='';
+  const metrics=Array.isArray(r.character_domains)?r.character_domains:[];
+  metrics.forEach(metric=>{
+   const item=document.createElement('div');item.className='mypinto-meter';
+   const head=document.createElement('div');head.className='mypinto-meter-head';
+   const label=document.createElement('span');label.textContent=metric.name;
+   const value=document.createElement('b');value.textContent=metric.score==null?'--':String(metric.score);
+   const track=document.createElement('div');track.className='mypinto-meter-track';
+   const fill=document.createElement('span');fill.style.width=`${metric.score==null?0:metric.score}%`;track.appendChild(fill);
+   head.append(label,value);item.append(head,track);meterRoot.appendChild(item);
+  });
+ }
+ if(caption)caption.textContent=r.integrated_profile?.text||'あなたの回答傾向から見られる個性の特徴です。';
+ const stage=$('mypintoCharacterStage');if(stage)stage.dataset.characterId=String(characterId);
 }
 
 function setupCompatibilityShare(){
