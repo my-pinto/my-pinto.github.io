@@ -21,6 +21,37 @@ const PROFILE = {
 };
 const STRONG = new Set(['brain','eyes','ears','mouth_throat','chest','abdomen','shoulders','spine','arms','hands_fingers','skin','legs_knees','feet']);
 
+const CHARACTER_METRIC_SOURCES = [
+ {id:'motivation',name:'動機',kind:'supplemental',source:'motivation'},
+ {id:'needs',name:'欲求',kind:'supplemental',source:'needs'},
+ {id:'values',name:'価値観',kind:'supplemental',source:'values'},
+ {id:'thinking',name:'思考',kind:'body',source:['brain','eyes']},
+ {id:'emotion',name:'感情',kind:'body',source:['chest']},
+ {id:'action',name:'行動',kind:'supplemental',source:'behavior'},
+ {id:'interpersonal',name:'対人',kind:'body',source:['ears','mouth_throat','shoulders','arms','skin']},
+ {id:'strength',name:'強み',kind:'body',source: 'all'},
+ {id:'adaptation',name:'適応',kind:'body',source:['skin','legs_knees']},
+ {id:'environment',name:'環境',kind:'supplemental',source:'environment'}
+];
+function toHundred(score){return score==null?null:Math.max(0,Math.min(100,Math.round((score-1)*25)));}
+function buildCharacterDomains(analysis){
+ const supplemental=new Map((analysis.supplemental||[]).map(x=>[x.id,x]));
+ const body=new Map((analysis.body||[]).map(x=>[x.id,x]));
+ return CHARACTER_METRIC_SOURCES.map(metric=>{
+  let score=null,complete=false;
+  if(metric.kind==='supplemental'){
+   const source=supplemental.get(metric.source);
+   if(source?.complete&&source.valid_count===source.question_count&&source.score!=null){score=toHundred(source.score);complete=true;}
+  }else{
+   const parts=metric.source==='all'?[...body.values()]:metric.source.map(id=>body.get(id)).filter(Boolean);
+   if(parts.length&&(metric.source==='all'?parts.length===13:parts.length===metric.source.length)&&parts.every(x=>x.complete&&x.valid_count===x.question_count&&x.score!=null)){
+    score=toHundred(parts.reduce((sum,x)=>sum+x.score,0)/parts.length);complete=true;
+   }
+  }
+  return {id:metric.id,name:metric.name,score,complete};
+ });
+}
+
 function strengthWording(score){
  if(score>=4.5) return '回答には、比較的はっきりとした傾向が表れています。';
  if(score>=3.75) return '回答には、その傾向が見られます。';
@@ -75,9 +106,10 @@ export function buildPersonalityProfile(answerMap={}){
  const domains=buildDomainProfile(analysis);
  const emblem=buildPersonalEmblem(analysis);
  const selected=analysis.ranked_body.map(part=>({...part,focus:PROFILE[part.id]?.focus||part.purpose}));
+ const character_domains=buildCharacterDomains(analysis);
  const narrative=buildIntegratedNarrative(selected);
  return {
-  version:'mypinto-profile-13body-60q-v2', analysis, body:selected, human_map, domains, emblem,
+  version:'mypinto-profile-13body-60q-v2', analysis, body:selected, human_map, domains, emblem, character_domains,
   answer_count:analysis.answer_count,
   integrated_profile:narrative,
   interpretation:{is_self_report:true,is_medical_assessment:false,is_objective_ability_test:false,body_map_is_metaphor:true,note:'本人の自己回答から傾向を整理したもので、身体機能・医学的状態・客観的能力を測定するものではありません。'},
