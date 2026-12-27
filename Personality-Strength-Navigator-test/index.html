@@ -1570,6 +1570,13 @@ header{border-bottom:1px solid #d8dfd8!important}
 .mypinto-meter-track span{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7896d8,#8b79c9)}
 .mypinto-character-profile{margin:0;padding:8px 9px;border-radius:9px;background:#fff;color:#44536a;font-size:11px;line-height:1.55}
 @media(min-width:600px){.mypinto-character-card{padding:13px;gap:10px}.mypinto-character-art{height:300px}.mypinto-character-name{font-size:18px}.mypinto-meter-head,.mypinto-meter-head b{font-size:12px}.mypinto-character-profile{font-size:13px}}
+
+.mypinto-character-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;min-width:0}
+.mypinto-character-no{font-size:9px;font-weight:650;letter-spacing:.06em;color:#8793a6;line-height:1}
+.mypinto-character-type{border:1px solid color-mix(in srgb,var(--character-accent,#8793a6) 28%,white);background:color-mix(in srgb,var(--character-accent,#8793a6) 10%,white);color:#344258}
+.mypinto-character-type span:first-child{color:var(--character-accent,#8064c8)}
+.mypinto-character-name{font-size:clamp(17px,4.6vw,21px)!important;font-weight:900!important}
+.mypinto-character-card{--character-accent:#8793a6}
 </style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
@@ -1612,7 +1619,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 
    <section class="result-card result-character-card" aria-labelledby="characterCardTitle">
     <div class="mypinto-character-card" id="mypintoCharacterStage" aria-label="診断結果を反映したMyPintoキャラクター">
-     <div class="mypinto-character-top"><div class="mypinto-character-name" id="mypintoCharacterName">MyPinto</div><div class="mypinto-character-type"><span id="mypintoCharacterMark" aria-hidden="true">✦</span><span id="mypintoCharacterType">個性タイプ</span></div></div>
+     <div class="mypinto-character-top"><div class="mypinto-character-name" id="mypintoCharacterName">キャラクター名</div><div class="mypinto-character-meta"><div class="mypinto-character-type"><span id="mypintoCharacterMark" aria-hidden="true">✦</span><span id="mypintoCharacterType">属性タイプ</span></div><span class="mypinto-character-no" id="mypintoCharacterNo">MyPinto No.001</span></div></div>
      <div class="mypinto-character-art" id="mypintoCharacterArt" role="img" aria-label="あなたの性格を表すオリジナルキャラクター"></div>
      <div class="mypinto-character-meters" id="mypintoCharacterMeters" aria-label="性格の10項目スコア"></div>
      <p class="mypinto-character-profile" id="mypintoCharacterCaption">あなたの個性を表すプロフィール</p>
@@ -1819,6 +1826,109 @@ function renderPersonalEmblem(r){
  }
  renderMyPintoCharacter(r);
 }
+const MY_PINTO_CHARACTER_CATALOG = [
+{id:1,name:"ルミオ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:2,name:"ヒカリ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:3,name:"アカリ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:4,name:"ホノカ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:5,name:"カガリ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:6,name:"アサヒ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:7,name:"キラリ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:8,name:"シャイン",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:9,name:"メイラ",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:10,name:"コハク",type:"フレア",mark:"✦",color:"#F28A55",profile:"自分の内側にある熱意を行動のきっかけに変え、興味を持ったことへ前向きに取り組むタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:11,name:"ミナモ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:12,name:"ナギサ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:13,name:"シズク",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:14,name:"アオイ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:15,name:"ミオ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:16,name:"スイレン",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:17,name:"サザナミ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:18,name:"ミズキ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:19,name:"アマネ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:20,name:"トワ",type:"アクア",mark:"◈",color:"#48AFC8",profile:"周囲の変化や相手の様子を受け止め、状況に合わせて柔軟に考え方を整えるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:21,name:"ソヨカ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:22,name:"ハヤテ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:23,name:"カゼノ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:24,name:"フウカ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:25,name:"ツバサ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:26,name:"コハル",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:27,name:"ハルカ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:28,name:"ユラリ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:29,name:"ナオ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:30,name:"アオバ",type:"ブリーズ",mark:"〰",color:"#70B9A6",profile:"ひとつの見方にとらわれず、情報や人との対話から新しい可能性を見つけるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:31,name:"モリノ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:32,name:"ワカバ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:33,name:"コモレ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:34,name:"ミドリ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:35,name:"ハナネ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:36,name:"ツムギ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:37,name:"カエデ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:38,name:"イツキ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:39,name:"ユズハ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:40,name:"セナ",type:"テラ",mark:"◆",color:"#9B9567",profile:"大切にしたい基準を持ち、目の前のことを一つずつ積み重ねて形にしていくタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:41,name:"ノエル",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:42,name:"ステラ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:43,name:"リラ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:44,name:"ミライ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:45,name:"セレス",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:46,name:"ルナリ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:47,name:"ティアラ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:48,name:"キセキ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:49,name:"アリア",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:50,name:"エトワ",type:"ルミナ",mark:"✧",color:"#A78BD7",profile:"細かな違いや背景に目を向け、気づいたことを自分なりの理解へつなげるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:51,name:"ノヴァン",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:52,name:"ライカ",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:53,name:"リオン",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:54,name:"ゼノ",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:55,name:"カナタ",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:56,name:"ソラト",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:57,name:"レイ",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:58,name:"アステル",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:59,name:"ユニ",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:60,name:"シオン",type:"ノヴァ",mark:"✺",color:"#668DDA",profile:"未知のテーマにも関心を広げ、複数の情報を組み合わせて新しい道筋を考えるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:61,name:"ハナビ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:62,name:"サクラ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:63,name:"モモカ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:64,name:"ツバキ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:65,name:"スミレ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:66,name:"カリン",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:67,name:"フローラ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:68,name:"ミツキ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:69,name:"コトハ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:70,name:"ナノハ",type:"ブルーム",mark:"❀",color:"#D98BAF",profile:"自分や周囲の変化を丁寧に捉え、関係性や環境を育てながら力を発揮するタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:71,name:"マボロ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:72,name:"カゲロ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:73,name:"ユメミ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:74,name:"ミラ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:75,name:"アヤメ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:76,name:"オーロ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:77,name:"シエル",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:78,name:"カスミ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:79,name:"ヨルネ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:80,name:"セツナ",type:"ミラージュ",mark:"◇",color:"#9B86C8",profile:"視点を切り替えながら物事の意味を探り、状況に応じた別の方法を見つけるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:81,name:"ライゾ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:82,name:"ビート",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:83,name:"イナズ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:84,name:"サンダ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:85,name:"トキワ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:86,name:"リズム",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:87,name:"ジン",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:88,name:"ハルマ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:89,name:"ソニア",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:90,name:"カイリ",type:"ボルト",mark:"ϟ",color:"#D6A044",profile:"決めたことに集中し、必要な一歩を素早く起こして前進につなげるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"},
+{id:91,name:"オービ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。考えを整理してから動くことで、自分らしい力を発揮しやすくなります。"},
+{id:92,name:"セカイ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。小さな気づきを大切にすると、次の選択肢が見つかりやすくなります。"},
+{id:93,name:"メグル",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。自分のペースを保ちながら取り組むことで、持ち味が自然に表れます。"},
+{id:94,name:"アトラ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。周囲と情報を共有すると、考えていることを形にしやすくなります。"},
+{id:95,name:"キズナ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。興味のあるテーマを深める時間が、新しい工夫につながります。"},
+{id:96,name:"ミチル",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。状況を一度整理してから優先順位を決めると、行動に移しやすくなります。"},
+{id:97,name:"ヒビキ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。異なる視点を取り入れることで、自分だけでは気づかなかった方法が見えてきます。"},
+{id:98,name:"リッカ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。無理のない範囲で試し、手応えを確かめながら進めることが得意さにつながります。"},
+{id:99,name:"ユイナ",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。大切にしたい基準を意識すると、迷ったときも選択を整えやすくなります。"},
+{id:100,name:"アース",type:"オービット",mark:"◎",color:"#648E9D",profile:"全体のつながりや周囲とのバランスを見ながら、自分に合う進め方を組み立てるタイプです。経験を振り返って次に活かすことで、自分なりの進め方を育てていけます。"}
+];
+
 function renderMyPintoCharacter(r){
  const art=$('mypintoCharacterArt'),caption=$('mypintoCharacterCaption');if(!art)return;
  const regions=(r.human_map?.regions||r.body?.regions||[]).filter(x=>x&&x.selected&&x.rank!==null).sort((a,b)=>a.rank-b.rank);
@@ -1829,14 +1939,18 @@ function renderMyPintoCharacter(r){
  let hash=2166136261;
  for(let i=0;i<signature.length;i++){hash^=signature.charCodeAt(i);hash=Math.imul(hash,16777619);}
  const characterId=(hash>>>0)%100+1;
+ const character=MY_PINTO_CHARACTER_CATALOG[characterId-1];
  const idText=String(characterId).padStart(3,'0');
  const imagePath=`assets/characters/mascot-${idText}.webp`;
  art.innerHTML='';
  const img=document.createElement('img');img.className='mypinto-mascot-img';img.src=imagePath;
- img.alt=`MyPintoオリジナルキャラクター No.${idText}`;img.width=512;img.height=512;img.decoding='async';img.dataset.characterId=String(characterId);art.appendChild(img);
- const name=$('mypintoCharacterName');if(name)name.textContent=`MyPinto No.${idText}`;
- const type=$('mypintoCharacterType');if(type)type.textContent='個性タイプ';
- const mark=$('mypintoCharacterMark');if(mark)mark.textContent='✦';
+ img.alt=`${character.name}｜${character.type}｜MyPinto No.${idText}`;
+ img.width=512;img.height=512;img.decoding='async';img.dataset.characterId=String(characterId);art.appendChild(img);
+ const name=$('mypintoCharacterName');if(name)name.textContent=character.name;
+ const type=$('mypintoCharacterType');if(type)type.textContent=character.type;
+ const mark=$('mypintoCharacterMark');if(mark)mark.textContent=character.mark;
+ const number=$('mypintoCharacterNo');if(number)number.textContent=`MyPinto No.${idText}`;
+ const stage=$('mypintoCharacterStage');if(stage){stage.dataset.characterId=String(characterId);stage.style.setProperty('--character-accent',character.color);}
  const meterRoot=$('mypintoCharacterMeters');
  if(meterRoot){
   meterRoot.innerHTML='';
@@ -1847,14 +1961,12 @@ function renderMyPintoCharacter(r){
    const label=document.createElement('span');label.textContent=metric.name;
    const value=document.createElement('b');value.textContent=metric.score==null?'--':String(metric.score);
    const track=document.createElement('div');track.className='mypinto-meter-track';
-   const fill=document.createElement('span');fill.style.width=`${metric.score==null?0:metric.score}%`;track.appendChild(fill);
+   const fill=document.createElement('span');fill.style.width=`${metric.score==null?0:Math.max(0,Math.min(100,metric.score))}%`;track.appendChild(fill);
    head.append(label,value);item.append(head,track);meterRoot.appendChild(item);
   });
  }
- if(caption)caption.textContent=r.integrated_profile?.text||'あなたの回答傾向から見られる個性の特徴です。';
- const stage=$('mypintoCharacterStage');if(stage)stage.dataset.characterId=String(characterId);
+ if(caption)caption.textContent=character.profile;
 }
-
 function setupCompatibilityShare(){
  const make=$('makeShareCode'),copy=$('copyShareCode'),mine=$('myShareCode'),partner=$('partnerShareCode'),compare=$('comparePartner'),out=$('compatibilityResult');
  make?.addEventListener('click',()=>{try{mine.value=encodeCompatibilityAnswers(engineAnswers());copy.disabled=false;toast('共有コードを作成しました。相手に送る前に内容を確認してください。')}catch(e){toast(e.message)}});
