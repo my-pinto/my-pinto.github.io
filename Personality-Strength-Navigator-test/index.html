@@ -1571,6 +1571,15 @@ header{border-bottom:1px solid #d8dfd8!important}
 .mypinto-character-profile{margin:0;padding:8px 9px;border-radius:9px;background:#fff;color:#44536a;font-size:11px;line-height:1.55}
 @media(min-width:600px){.mypinto-character-card{padding:13px;gap:10px}.mypinto-character-art{height:300px}.mypinto-character-name{font-size:18px}.mypinto-meter-head,.mypinto-meter-head b{font-size:12px}.mypinto-character-profile{font-size:13px}}
 </style>
+
+<style id="mypinto-character-attribute-mark-v1">
+.mypinto-character-type{display:inline-flex!important;align-items:center!important;gap:5px!important}
+.mypinto-character-mark{display:block;width:22px;height:22px;object-fit:contain;flex:0 0 22px;filter:drop-shadow(0 1px 2px rgba(44,59,95,.16))}
+.mypinto-character-mark[hidden]{display:none!important}
+.mypinto-character-type[hidden]{display:none!important}
+.result-character-card>.result-card-head{margin-bottom:10px}
+.result-character-card>.result-card-head p{line-height:1.65}
+</style>
 </head><body>
 <div id="landing"><header><div class="header-inner"><a class="logo" href="https://my-pinto.github.io/">MyPinto</a><span class="header-category">性格・強み診断</span></div></header><section class="hero">
 <h1><span>あなたの性格・強みを</span><span>60問で無料診断</span></h1>
@@ -1583,7 +1592,7 @@ header{border-bottom:1px solid #d8dfd8!important}
 <div class="intro-grid">
 <article class="intro-card reveal"><span class="preview-number">01</span><h3>人体性格マップ</h3><p>13部位の特徴を可視化し、あなたらしさが表れやすい部位と特徴を整理します。</p></article>
 <article class="intro-card reveal"><span class="preview-number">02</span><h3>漢字称号</h3><p>回答傾向から、あなたの個性を象徴する漢字3文字の称号を導き出します。</p></article>
-<article class="intro-card reveal"><span class="preview-number">03</span><h3>キャラクター</h3><p>回答傾向を色や表情に反映した、あなたらしいオリジナルキャラクターを表示します。</p></article>
+<article class="intro-card reveal"><span class="preview-number">03</span><h3>キャラクター</h3><p>診断結果から導かれた、あなたの個性を表すMyPintoオリジナルキャラクターです。</p></article>
 <article class="intro-card reveal"><span class="preview-number">04</span><h3>相性</h3><p>相手の方と共有コードを交換して回答傾向を比較し、2人の関係性に表れる特徴を確認できます。</p></article>
 </div><p class="preview-note">※結果は自己回答に基づく振り返りです。医療・心理学的診断や客観的な能力証明ではありません。</p>
 </section><div class="start-area"><button class="primary-btn" id="startBtn2">無料で診断をはじめる</button></div><footer class="footer"><div class="footer-brand">MyPinto</div><nav class="footer-links" aria-label="フッターメニュー"><a href="https://my-pinto.github.io/">MyPintoトップページ</a><a href="https://my-pinto.github.io/contact.html">お問い合わせ</a><a href="https://my-pinto.github.io/privacy.html">プライバシーポリシー</a><a href="https://my-pinto.github.io/about.html">運営者情報・免責事項</a></nav><div class="copyright">© MyPinto. All Rights Reserved.</div></footer></div>
@@ -1611,8 +1620,9 @@ header{border-bottom:1px solid #d8dfd8!important}
    </section>
 
    <section class="result-card result-character-card" aria-labelledby="characterCardTitle">
+    <div class="result-card-head"><span class="result-no">03</span><div><h3 id="characterCardTitle">キャラクター</h3><p>診断結果から導かれた、あなたの個性を表すMyPintoオリジナルキャラクターです。</p></div></div>
     <div class="mypinto-character-card" id="mypintoCharacterStage" aria-label="診断結果を反映したMyPintoキャラクター">
-     <div class="mypinto-character-top"><div class="mypinto-character-name-wrap"><div class="mypinto-character-name" id="mypintoCharacterName">MyPinto</div><div class="mypinto-character-name-en" id="mypintoCharacterNameEn">MYPINTO</div></div><div class="mypinto-character-meta"><div class="mypinto-character-no" id="mypintoCharacterNo">No.001</div><div class="mypinto-character-type"><span id="mypintoCharacterMark" aria-hidden="true">✦</span><span id="mypintoCharacterType">個性タイプ</span></div></div></div>
+     <div class="mypinto-character-top"><div class="mypinto-character-name-wrap"><div class="mypinto-character-name" id="mypintoCharacterName">MyPinto</div><div class="mypinto-character-name-en" id="mypintoCharacterNameEn">MYPINTO</div></div><div class="mypinto-character-meta"><div class="mypinto-character-no" id="mypintoCharacterNo">No.001</div><div class="mypinto-character-type" id="mypintoCharacterAttribute"><img id="mypintoCharacterMark" class="mypinto-character-mark" alt="属性マーク"/><span id="mypintoCharacterType">属性タイプ</span></div></div></div>
      <div class="mypinto-character-art" id="mypintoCharacterArt" role="img" aria-label="あなたの性格を表すオリジナルキャラクター"></div>
      <div class="mypinto-character-meters" id="mypintoCharacterMeters" aria-label="性格の10項目スコア"></div>
      <p class="mypinto-character-profile" id="mypintoCharacterCaption">あなたの個性を表すプロフィール</p>
@@ -1941,8 +1951,32 @@ function renderMyPintoCharacter(r){
  const name=$('mypintoCharacterName');if(name)name.innerHTML=catalog.html;
  const englishName=$('mypintoCharacterNameEn');if(englishName)englishName.textContent=catalog.en;
  const number=$('mypintoCharacterNo');if(number)number.textContent=`MyPinto No.${idText}`;
- const type=$('mypintoCharacterType');if(type)type.textContent='個性タイプ';
- const mark=$('mypintoCharacterMark');if(mark)mark.textContent='✦';
+ const attributeByMetric={
+  motivation:{id:'flare',label:'FLARE'},
+  emotion:{id:'aqua',label:'AQUA'},
+  interpersonal:{id:'breeze',label:'BREEZE'},
+  values:{id:'terra',label:'TERRA'},
+  thinking:{id:'lumina',label:'LUMINA'},
+  strength:{id:'nova',label:'NOVA'},
+  needs:{id:'bloom',label:'BLOOM'},
+  environment:{id:'mirage',label:'MIRAGE'},
+  action:{id:'bolt',label:'BOLT'},
+  adaptation:{id:'orbit',label:'ORBIT'}
+ };
+ const rankedAttributes=(Array.isArray(r.character_domains)?r.character_domains:[])
+  .filter(metric=>metric&&metric.complete===true&&Number.isFinite(Number(metric.score))&&attributeByMetric[metric.id])
+  .sort((a,b)=>Number(b.score)-Number(a.score));
+ const selectedAttribute=rankedAttributes.length?attributeByMetric[rankedAttributes[0].id]:null;
+ const mark=$('mypintoCharacterMark'),type=$('mypintoCharacterType'),attribute=$('mypintoCharacterAttribute');
+ if(selectedAttribute){
+  if(mark){mark.src=`assets/attribute-marks/${selectedAttribute.id}.png`;mark.alt=`${selectedAttribute.label}属性マーク`;mark.hidden=false;}
+  if(type)type.textContent=selectedAttribute.label;
+  if(attribute)attribute.hidden=false;
+ }else{
+  if(mark){mark.removeAttribute('src');mark.hidden=true;}
+  if(type)type.textContent='属性判定中';
+  if(attribute)attribute.hidden=false;
+ }
  const meterRoot=$('mypintoCharacterMeters');
  if(meterRoot){
   meterRoot.innerHTML='';
