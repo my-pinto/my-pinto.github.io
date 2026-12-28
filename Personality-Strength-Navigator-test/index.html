@@ -1997,7 +1997,7 @@ function renderMyPintoCharacter(r){
   });
  }
  if(caption)caption.textContent=r.integrated_profile?.text||'あなたの回答傾向から見られる個性の特徴です。';
- const stage=$('mypintoCharacterStage');if(stage)stage.dataset.characterId=String(characterId);
+ const stage=$('mypintoCharacterStage');if(stage){stage.dataset.characterId=String(characterId);stage.dataset.attributeId=selectedAttribute?.id||'default';}
 }
 
 function setupCompatibilityShare(){
@@ -2159,43 +2159,44 @@ async function saveCharacterCollectionCard(){
   await decode(art);if(markEl&&!markEl.hidden&&markEl.getAttribute('src'))await decode(markEl);
   const W=1440,H=2160,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
   const c=canvas.getContext('2d');if(!c)throw new Error('画像描画を開始できません');
+  const palettes={aqua:{base:'#071d3d',mid:'#123f72',deep:'#07162f',glow:'rgba(52,190,255,.27)',foil:['#70e7ff','#8ab8ff','#f2e4b1','#8de9e0','#70e7ff'],accent:'#b9efff',bar:['#3fc9ed','#7fbbff','#d7f5ff']},bloom:{base:'#35162d',mid:'#71365e',deep:'#251126',glow:'rgba(255,115,190,.25)',foil:['#ffc0df','#f8a9d4','#ffe4b0','#d7a7ff','#ffc0df'],accent:'#ffd7ec',bar:['#ef83c2','#c18be9','#ffe0ee']},breeze:{base:'#082c37',mid:'#17606b',deep:'#09232d',glow:'rgba(79,226,211,.24)',foil:['#8cf5e4','#a3e9ff','#f6e8b5','#83d8c7','#8cf5e4'],accent:'#c4fff3',bar:['#55dbc9','#76c9ed','#d1fff5']},flare:{base:'#3a1b16',mid:'#79351f',deep:'#24110f',glow:'rgba(255,132,61,.25)',foil:['#ffd28a','#ff9c65','#fff0b5','#f3b6a0','#ffd28a'],accent:'#ffe0ad',bar:['#ff9c52','#f5c26f','#fff0c7']},lumina:{base:'#34250b',mid:'#74521a',deep:'#211806',glow:'rgba(255,213,91,.24)',foil:['#fff0a3','#f7d46f','#fff6d1','#e9b85d','#fff0a3'],accent:'#fff1bb',bar:['#f6c95c','#ffe59b','#fff5cf']},mirage:{base:'#211a43',mid:'#49356f',deep:'#17132e',glow:'rgba(172,145,255,.25)',foil:['#c8b7ff','#a9c5ff','#ffe1c2','#e7a9ff','#c8b7ff'],accent:'#e4d9ff',bar:['#9b8cf0','#9ec7ff','#f0d4ff']},nova:{base:'#20143e',mid:'#493078',deep:'#140e2a',glow:'rgba(164,119,255,.27)',foil:['#d1a9ff','#a8a2ff','#f7d8a7','#e2b2ff','#d1a9ff'],accent:'#e8d4ff',bar:['#9b82f4','#b5a5ff','#f0d2ff']},orbit:{base:'#10264a',mid:'#244f81',deep:'#0b1832',glow:'rgba(91,166,255,.26)',foil:['#9cdcff','#8caeff','#f4dfaa','#8de2ee','#9cdcff'],accent:'#d0edff',bar:['#5bb8f2','#8caeff','#d8f4ff']},terra:{base:'#102c25',mid:'#28604b',deep:'#0b1d19',glow:'rgba(86,210,151,.24)',foil:['#a7efc4','#8ed9b2','#f2dfad','#8edecb','#a7efc4'],accent:'#d0f7df',bar:['#5acb91','#a1d98e','#e5f5bc']},bolt:{base:'#38250b',mid:'#75501a',deep:'#211606',glow:'rgba(255,194,67,.26)',foil:['#ffe28b','#ffc04e','#fff1b7','#f3c878','#ffe28b'],accent:'#ffedb3',bar:['#ffb83e','#f5d16e','#fff0b5']}};
+  const palette=palettes[stage.dataset.attributeId]||palettes.aqua;
   const rr=(x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
   const fillRound=(x,y,w,h,r,fill,stroke,lw=2)=>{rr(x,y,w,h,r);c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}};
-  const grad=c.createLinearGradient(0,0,W,H);grad.addColorStop(0,'#101a39');grad.addColorStop(.38,'#25345e');grad.addColorStop(.72,'#30264e');grad.addColorStop(1,'#101a35');c.fillStyle=grad;c.fillRect(0,0,W,H);
-  const glow=c.createRadialGradient(720,730,60,720,730,850);glow.addColorStop(0,'rgba(113,213,255,.22)');glow.addColorStop(.52,'rgba(180,145,255,.10)');glow.addColorStop(1,'rgba(20,25,55,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
+  const grad=c.createLinearGradient(0,0,W,H);grad.addColorStop(0,palette.base);grad.addColorStop(.38,palette.mid);grad.addColorStop(.72,palette.deep);grad.addColorStop(1,palette.base);c.fillStyle=grad;c.fillRect(0,0,W,H);
+  const glow=c.createRadialGradient(720,730,60,720,730,850);glow.addColorStop(0,palette.glow);glow.addColorStop(.52,'rgba(255,255,255,.07)');glow.addColorStop(1,'rgba(20,25,55,0)');c.fillStyle=glow;c.fillRect(0,0,W,H);
   fillRound(30,30,W-60,H-60,46,'rgba(255,255,255,.035)','#d9c48b',5);
   fillRound(48,48,W-96,H-96,38,'rgba(10,18,42,.20)','rgba(180,210,255,.42)',2);
   // Fine holographic edge accents.
-  const foil=c.createLinearGradient(80,80,W-80,H-80);['#83eaff','#c3a7ff','#f7d99a','#f4a9d7','#91e7db','#83eaff'].forEach((v,i)=>foil.addColorStop(i/5,v));
+  const foil=c.createLinearGradient(80,80,W-80,H-80);palette.foil.forEach((v,i)=>foil.addColorStop(i/(palette.foil.length-1),v));
   c.strokeStyle=foil;c.lineWidth=5;rr(66,66,W-132,H-132,30);c.stroke();
   c.textAlign='left';c.fillStyle='#d8e8ff';c.font='700 28px "LINE Seed JP",sans-serif';c.fillText('MY PINTO  /  CHARACTER COLLECTION',112,142);
   c.fillStyle='rgba(225,235,255,.55)';c.font='600 18px "LINE Seed JP",sans-serif';c.fillText('PERSONALITY & STRENGTH PROFILE',114,180);
   // Name: furigana is rendered above kanji only; kana remains on the same baseline.
   const segments=[];for(const node of nameEl.childNodes){if(node.nodeType===Node.TEXT_NODE){if(node.textContent.trim())segments.push({base:node.textContent,reading:''})}else if(node.nodeType===Node.ELEMENT_NODE&&node.tagName.toLowerCase()==='ruby'){const rt=node.querySelector('rt');let base='';node.childNodes.forEach(ch=>{if(ch.nodeType===Node.TEXT_NODE)base+=ch.textContent});segments.push({base:base||node.textContent.replace(rt?.textContent||'',''),reading:rt?.textContent||''})}else if(node.nodeType===Node.ELEMENT_NODE){segments.push({base:node.textContent,reading:''})}}
-  const nameFont='900 76px "LINE Seed JP",sans-serif';c.font=nameFont;const total=segments.reduce((s,v)=>s+c.measureText(v.base).width+10,0);let nx=Math.max(112,(W-total)/2-160);const nameY=292;
-  for(const seg of segments){c.font='900 76px "LINE Seed JP",sans-serif';const bw=c.measureText(seg.base).width;if(seg.reading){c.font='700 24px "LINE Seed JP",sans-serif';c.fillStyle='#c9d8f3';c.textAlign='center';c.fillText(seg.reading,nx+bw/2,nameY-62)}c.font='900 76px "LINE Seed JP",sans-serif';c.fillStyle='#fff7df';c.textAlign='left';c.shadowColor='rgba(111,190,255,.45)';c.shadowBlur=16;c.fillText(seg.base,nx,nameY);c.shadowBlur=0;nx+=bw+10}
-  c.textAlign='left';c.fillStyle='#b7c8e7';c.font='700 25px "Arial",sans-serif';c.fillText(enEl?.textContent||'MYPINTO',114,340);
+  const nameMaxWidth=900;let nameSize=76;const measureName=size=>segments.reduce((sum,seg)=>{c.font=`900 ${size}px "LINE Seed JP",sans-serif`;return sum+c.measureText(seg.base).width+10},0);while(nameSize>42&&measureName(nameSize)>nameMaxWidth)nameSize-=2;const nameTotal=measureName(nameSize);let nx=112+(nameMaxWidth-nameTotal)/2;const nameY=292;
+  for(const seg of segments){c.font=`900 ${nameSize}px "LINE Seed JP",sans-serif`;const bw=c.measureText(seg.base).width;if(seg.reading){c.font=`700 ${Math.max(16,Math.round(nameSize*.32))}px "LINE Seed JP",sans-serif`;c.fillStyle=palette.accent;c.textAlign='center';c.fillText(seg.reading,nx+bw/2,nameY-Math.round(nameSize*.78))}c.font=`900 ${nameSize}px "LINE Seed JP",sans-serif`;c.fillStyle='#fffaf0';c.textAlign='left';c.shadowColor=palette.glow;c.shadowBlur=14;c.fillText(seg.base,nx,nameY);c.shadowBlur=0;nx+=bw+10}
+  c.textAlign='left';c.fillStyle=palette.accent;c.font='700 25px "Arial",sans-serif';c.fillText(enEl?.textContent||'MYPINTO',114,340);
   c.textAlign='right';c.fillStyle='#e7d9ac';c.font='800 23px "Arial",sans-serif';c.fillText(noEl?.textContent||'MyPinto',W-114,142);
   // Attribute medallion.
-  const badgeX=W-260,badgeY=230;fillRound(badgeX,badgeY,150,150,30,'rgba(255,255,255,.09)','rgba(224,207,151,.8)',3);
+  const badgeX=W-260,badgeY=230;fillRound(badgeX,badgeY,150,150,30,'rgba(255,255,255,.10)',palette.foil[0],3);
   if(markEl&&!markEl.hidden&&markEl.naturalWidth){c.drawImage(markEl,badgeX+22,badgeY+10,106,106)}
-  c.textAlign='center';c.fillStyle='#f5e8bd';c.font='800 20px "Arial",sans-serif';c.fillText(typeEl?.textContent||'MYPINTO',badgeX+75,badgeY+132);
+  c.textAlign='center';c.fillStyle=palette.accent;c.font='800 20px "Arial",sans-serif';c.fillText(typeEl?.textContent||'MYPINTO',badgeX+75,badgeY+132);
   // Character artwork panel; contain preserves every edge of the original mascot illustration.
   fillRound(92,390,W-184,850,34,'rgba(255,255,255,.075)','rgba(191,214,255,.42)',2);
   const iw=art.naturalWidth||art.width,ih=art.naturalHeight||art.height,scale=Math.min(790/iw,790/ih),dw=iw*scale,dh=ih*scale;c.save();rr(108,406,W-216,818,24);c.clip();c.drawImage(art,(W-dw)/2,410+(818-dh)/2,dw,dh);c.restore();
   // Soft glass highlights and corner glints.
   const sheen=c.createLinearGradient(120,420,1000,1120);sheen.addColorStop(0,'rgba(255,255,255,.16)');sheen.addColorStop(.24,'rgba(255,255,255,0)');sheen.addColorStop(.55,'rgba(255,255,255,.06)');sheen.addColorStop(1,'rgba(255,255,255,0)');fillRound(108,406,W-216,818,24,sheen,null);
   // Ten domain scores, preserving the diagnosis labels and values.
-  c.textAlign='left';c.fillStyle='#f4e6bf';c.font='800 30px "LINE Seed JP",sans-serif';c.fillText('PERSONALITY PARAMETERS',112,1300);c.fillStyle='rgba(219,231,255,.62)';c.font='600 17px "LINE Seed JP",sans-serif';c.fillText('10 DIMENSIONS  /  YOUR RESULT',114,1332);
+  c.textAlign='left';c.fillStyle=palette.accent;c.font='800 30px "LINE Seed JP",sans-serif';c.fillText('PERSONALITY PARAMETERS',112,1300);c.fillStyle='rgba(219,231,255,.62)';c.font='600 17px "LINE Seed JP",sans-serif';c.fillText('10 DIMENSIONS  /  YOUR RESULT',114,1332);
   const metrics=[...meterRoot.querySelectorAll('.mypinto-meter')].map(item=>({label:item.querySelector('.mypinto-meter-head span')?.textContent||'',value:item.querySelector('.mypinto-meter-head b')?.textContent||'--',width:parseFloat(item.querySelector('.mypinto-meter-track span')?.style.width)||0}));
   const cols=2,colW=590,rowH=78,startX=112,startY=1380;
-  metrics.slice(0,10).forEach((m,i)=>{const col=i%2,row=Math.floor(i/2),x=startX+col*(colW+36),y=startY+row*rowH;fillRound(x,y,colW,rowH-10,15,'rgba(255,255,255,.075)','rgba(190,211,255,.20)',1);c.textAlign='left';c.fillStyle='#f4f6ff';c.font='700 22px "LINE Seed JP",sans-serif';c.fillText(m.label,x+18,y+29);c.textAlign='right';c.fillStyle='#f5dfaa';c.font='800 23px "Arial",sans-serif';c.fillText(m.value,x+colW-18,y+29);fillRound(x+18,y+45,colW-36,9,5,'rgba(9,15,36,.72)',null);const bw=Math.max(0,Math.min(colW-36,(colW-36)*m.width/100));if(bw>0){const mg=c.createLinearGradient(x+18,y,x+colW-18,y);mg.addColorStop(0,'#78d9f0');mg.addColorStop(.5,'#b6a7ff');mg.addColorStop(1,'#f3c7a1');fillRound(x+18,y+45,bw,9,5,mg,null)}});
+  metrics.slice(0,10).forEach((m,i)=>{const col=i%2,row=Math.floor(i/2),x=startX+col*(colW+36),y=startY+row*rowH;fillRound(x,y,colW,rowH-10,15,'rgba(255,255,255,.075)','rgba(190,211,255,.20)',1);c.textAlign='left';c.fillStyle='#f4f6ff';c.font='700 22px "LINE Seed JP",sans-serif';c.fillText(m.label,x+18,y+29);c.textAlign='right';c.fillStyle='#f5dfaa';c.font='800 23px "Arial",sans-serif';c.fillText(m.value,x+colW-18,y+29);fillRound(x+18,y+45,colW-36,9,5,'rgba(9,15,36,.72)',null);const bw=Math.max(0,Math.min(colW-36,(colW-36)*m.width/100));if(bw>0){const mg=c.createLinearGradient(x+18,y,x+colW-18,y);mg.addColorStop(0,palette.bar[0]);mg.addColorStop(.5,palette.bar[1]);mg.addColorStop(1,palette.bar[2]);fillRound(x+18,y+45,bw,9,5,mg,null)}});
   // Integrated profile.
   const profile=(profileEl?.textContent||'あなたの回答傾向から見られる個性の特徴です。').trim();
-  fillRound(92,1810,W-184,245,26,'rgba(255,255,255,.075)','rgba(218,199,146,.46)',2);
-  c.textAlign='left';c.fillStyle='#f4e6bf';c.font='800 26px "LINE Seed JP",sans-serif';c.fillText('YOUR PERSONALITY PROFILE',124,1860);
-  c.fillStyle='#f0f3ff';c.font='500 25px "LINE Seed JP",sans-serif';
-  const maxWidth=W-248,lineHeight=34;let line='',py=1908,lines=0;for(const ch of profile){const test=line+ch;if(c.measureText(test).width>maxWidth&&line){c.fillText(line,124,py);line=ch;py+=lineHeight;lines++;if(lines>=4)break}else line=test}if(lines<4&&line)c.fillText(line,124,py);
+  fillRound(92,1810,W-184,245,26,'rgba(255,255,255,.075)',palette.foil[0],2);
+  c.textAlign='left';c.fillStyle=palette.accent;c.font='800 26px "LINE Seed JP",sans-serif';c.fillText('YOUR PERSONALITY PROFILE',124,1860);
+  const maxWidth=W-248;let profileSize=25,profileLines=[];const wrapProfile=size=>{c.font=`500 ${size}px "LINE Seed JP",sans-serif`;const out=[];let line='';for(const ch of profile){if(c.measureText(line+ch).width>maxWidth&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out};profileLines=wrapProfile(profileSize);while(profileLines.length>5&&profileSize>17){profileSize--;profileLines=wrapProfile(profileSize)}c.fillStyle='#f0f3ff';c.font=`500 ${profileSize}px "LINE Seed JP",sans-serif`;const lineHeight=Math.max(25,Math.round(profileSize*1.38));profileLines.slice(0,5).forEach((txt,i)=>c.fillText(txt,124,1908+i*lineHeight));
   c.textAlign='center';c.fillStyle='rgba(220,231,255,.62)';c.font='600 18px "Arial",sans-serif';c.fillText('MYPINTO  •  DISCOVER YOUR OWN COLORS',W/2,2100);
   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('PNG画像を作成できませんでした');
   objectUrl=URL.createObjectURL(blob);const link=document.createElement('a');link.href=objectUrl;link.download=`MyPinto_Character_${String(stage.dataset.characterId||'001').padStart(3,'0')}.png`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),3000);toast('キャラクターのコレクションカードを保存しました');
